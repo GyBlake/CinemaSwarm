@@ -88,6 +88,7 @@ function App() {
         for (const episodeId of episodeIds) {
           await clearAssetLinks(episodeId, null);
           const panelIds = data.panels.filter((item) => item.episodeId === episodeId).map((item) => item.id);
+          await clearCharacterStates((state) => state.episodeId === episodeId || panelIds.includes(state.panelId));
           for (const panelId of panelIds) {
             for (const review of data.reviews.filter((item) => item.panelId === panelId)) await removeRecord("reviews", review.id);
             for (const cue of data.cues.filter((item) => item.panelId === panelId)) await removeRecord("cues", cue.id);
@@ -99,6 +100,7 @@ function App() {
       } else if (store === "episodes") {
         await clearAssetLinks(id, null);
         const panelIds = data.panels.filter((item) => item.episodeId === id).map((item) => item.id);
+        await clearCharacterStates((state) => state.episodeId === id || panelIds.includes(state.panelId));
         for (const panelId of panelIds) {
           for (const review of data.reviews.filter((item) => item.panelId === panelId)) await removeRecord("reviews", review.id);
           for (const cue of data.cues.filter((item) => item.panelId === panelId)) await removeRecord("cues", cue.id);
@@ -107,7 +109,10 @@ function App() {
         for (const cue of data.cues.filter((item) => item.episodeId === id)) await removeRecord("cues", cue.id);
       } else if (store === "panels") {
         await clearAssetLinks(null, id);
+        await clearCharacterStates((state) => state.panelId === id);
         for (const review of data.reviews.filter((item) => item.panelId === id)) await removeRecord("reviews", review.id);
+      } else if (store === "characters") {
+        await clearCharacterStates((state) => state.characterId === id);
         for (const cue of data.cues.filter((item) => item.panelId === id)) await removeRecord("cues", cue.id);
       }
       await removeRecord(store, id);
