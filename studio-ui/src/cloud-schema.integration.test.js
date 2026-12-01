@@ -20,9 +20,11 @@ const prelude = `
   create function auth.uid()
   returns uuid
   language sql stable
-  as $$
+  as $
     select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
-  $$;
+  $;
+  grant usage on schema auth to authenticated, service_role;
+  grant execute on function auth.uid() to authenticated, service_role;
 
   create schema storage;
   create table storage.buckets (
