@@ -2,7 +2,7 @@ import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import { STORE_NAMES, replaceWorkspace } from "./db.js";
 
 const FORMAT = "cinemaswarm-studio-backup";
-const VERSION = 1;
+const VERSION = 2;
 const MAX_ARCHIVE_BYTES = 512 * 1024 * 1024;
 
 export async function createWorkspaceBackup(workspace) {
@@ -51,15 +51,20 @@ export async function restoreWorkspaceBackup(file) {
   } catch {
     throw new Error("Backup manifest is not valid JSON.");
   }
-  if (manifest.format !== FORMAT || manifest.version !== VERSION) {
+  if (manifest.format !== FORMAT || ![1, VERSION].includes(manifest.version)) {
     throw new Error("Unsupported backup format or version.");
   }
   if (!manifest.workspace || typeof manifest.workspace !== "object") {
     throw new Error("Backup does not contain a workspace.");
   }
   const restored = {};
+  const sourceWorkspace = { ...manifest.workspace };
+  if (manifest.version === 1) {
+    if (!Array.isArray(sourceWorkspace.characters)) sourceWorkspace.characters = [];
+    if (!Array.isArray(sourceWorkspace.characterStates)) sourceWorkspace.characterStates = [];
+  }
   for (const store of STORE_NAMES) {
-    const records = manifest.workspace[store];
+    const records = sourceWorkspace[store];
     if (!Array.isArray(records)) throw new Error("Backup is missing the " + store + " registry.");
     restored[store] = records.map((record) => ({ ...record }));
   }
