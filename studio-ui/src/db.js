@@ -30,8 +30,9 @@ const seed = {
   ],
   assets: [],
   cues: [
-    { id: "cue-harbor-bed", title: "Breakwater harbor bed", category: "Ambience", episodeId: "jelani-s01-e05", panelId: "jelani-s01-e05-p001", notes: "Continuous harbor air, distant rigging, crowd wash. Duck under dialogue.", assetId: null, status: "Briefed", createdAt: "2026-12-01T00:00:00.000Z" },
-    { id: "cue-auction-pulse", title: "Auction tension pulse", category: "Score", episodeId: "jelani-s01-e05", panelId: "jelani-s01-e05-p003", notes: "A restrained rhythmic pulse that rises with the bidding and leaves space for the reaction.", assetId: null, status: "Briefed", createdAt: "2026-12-01T00:00:00.000Z" }
+    { id: "cue-harbor-bed", title: "Breakwater harbor bed", category: "Ambience", episodeId: "jelani-s01-e05", panelId: "jelani-s01-e05-p001", notes: "Continuous harbor air, distant rigging, crowd wash. Duck under dialogue.", startSeconds: 0, durationSeconds: 480, gainDb: -24, fadeInSeconds: 4, fadeOutSeconds: 6, loop: true, duckUnderDialogue: true, assetId: null, status: "Briefed", createdAt: "2026-12-01T00:00:00.000Z" },
+    { id: "cue-auction-pulse", title: "Auction tension pulse", category: "Score", episodeId: "jelani-s01-e05", panelId: "jelani-s01-e05-p003", notes: "A restrained rhythmic pulse that rises with the bidding and leaves space for the reaction.", startSeconds: 25, durationSeconds: 105, gainDb: -16, fadeInSeconds: 8, fadeOutSeconds: 9, loop: false, duckUnderDialogue: true, assetId: null, status: "Briefed", createdAt: "2026-12-01T00:00:00.000Z" },
+    { id: "cue-breakwater-score-bed", title: "Breakwater score bed", category: "Score", episodeId: "jelani-s01-e05", panelId: "", notes: "Continuous restrained musical bed across the episode sequence. Let dialogue remain forward; shape the bed around transitions and emotional turns.", startSeconds: 0, durationSeconds: 480, gainDb: -20, fadeInSeconds: 12, fadeOutSeconds: 10, loop: true, duckUnderDialogue: true, assetId: null, status: "Briefed", createdAt: "2026-12-01T00:00:00.000Z" }
   ],
   reviews: [
     { id: "review-p001-narrative", panelId: "jelani-s01-e05-p001", discipline: "Narrative", reviewer: "Narrative review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
@@ -133,6 +134,21 @@ export async function initializeDatabase() {
       tx.oncomplete = resolve;
       tx.onerror = () => reject(tx.error);
       tx.onabort = () => reject(tx.error || new Error("Canon review migration interrupted."));
+    });
+  }
+  const scoreSeeded = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("score-bed-seed-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read soundtrack seed metadata."));
+  });
+  if (!scoreSeeded) {
+    const tx = db.transaction(["cues", "meta"], "readwrite");
+    tx.objectStore("cues").put(seed.cues.find((cue) => cue.id === "cue-breakwater-score-bed"));
+    tx.objectStore("meta").put({ id: "score-bed-seed-v1", initializedAt: new Date().toISOString() });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error("Soundtrack seed migration interrupted."));
     });
   }
   return Object.fromEntries(await Promise.all(STORES.map(async name => [name, await listRecords(name)])));
