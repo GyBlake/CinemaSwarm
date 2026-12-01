@@ -87,36 +87,36 @@ test("Supabase migration executes on PostgreSQL and enforces project roles", { s
     );
 
     const worldResult = await client.query(
-      "insert into public.worlds(project_id, name, genre) values ($1, 'Jelani', 'Afro-Caribbean mythic sci-fi fantasy') returning id",
+      "insert into public.worlds(project_id, client_key, name, genre) values ($1, 'world-jelani', 'Jelani', 'Afro-Caribbean mythic sci-fi fantasy') returning id",
       [projectId]
     );
     const worldId = worldResult.rows[0].id;
     const characterResult = await client.query(
-      "insert into public.characters(project_id, world_id, name, invariant_identity) values ($1, $2, 'Jelani', 'Unlicensed Maroon sea captain; trade ambition, not rulership') returning id",
+      "insert into public.characters(project_id, client_key, world_id, name, invariant_identity) values ($1, 'character-jelani', $2, 'Jelani', 'Unlicensed Maroon sea captain; trade ambition, not rulership') returning id",
       [projectId, worldId]
     );
     const characterId = characterResult.rows[0].id;
     const episodeResult = await client.query(
-      "insert into public.episodes(project_id, world_id, episode_number, title) values ($1, $2, 1, 'Test Episode') returning id",
+      "insert into public.episodes(project_id, client_key, world_id, episode_number, title) values ($1, 'episode-01', $2, 1, 'Test Episode') returning id",
       [projectId, worldId]
     );
     const episodeId = episodeResult.rows[0].id;
     const panelResult = await client.query(
-      "insert into public.panels(project_id, episode_id, panel_number, title) values ($1, $2, 1, 'Test Panel') returning id",
+      "insert into public.panels(project_id, client_key, episode_id, panel_number, title) values ($1, 'panel-001', $2, 1, 'Test Panel') returning id",
       [projectId, episodeId]
     );
     const panelId = panelResult.rows[0].id;
     await client.query(
-      "insert into public.character_states(project_id, character_id, episode_id, panel_id, wardrobe) values ($1, $2, $3, $4, 'Reference wardrobe state')",
+      "insert into public.character_states(project_id, client_key, character_id, episode_id, panel_id, wardrobe) values ($1, 'state-001', $2, $3, $4, 'Reference wardrobe state')",
       [projectId, characterId, episodeId, panelId]
     );
 
     await client.query(
-      "insert into public.media_assets(id, project_id, world_id, episode_id, panel_id, asset_type, display_name, storage_path, mime_type, byte_size) values ($1, $2, $3, $4, $5, 'image', 'panel-reference.png', $6, 'image/png', 10)",
+      "insert into public.media_assets(id, project_id, client_key, world_id, episode_id, panel_id, asset_type, display_name, storage_path, mime_type, byte_size) values ($1, $2, 'asset-001', $3, $4, $5, 'image', 'panel-reference.png', $6, 'image/png', 10)",
       [ids.asset, projectId, worldId, episodeId, panelId, projectId + "/" + ids.asset + "/panel-reference.png"]
     );
     await client.query(
-      "insert into public.media_assets(id, project_id, asset_type, display_name, storage_path, mime_type, byte_size) values ($1, $2, 'image', 'generated-variation.png', $3, 'image/png', 10)",
+      "insert into public.media_assets(id, project_id, client_key, asset_type, display_name, storage_path, mime_type, byte_size) values ($1, $2, 'asset-002', 'image', 'generated-variation.png', $3, 'image/png', 10)",
       [ids.outputAsset, projectId, projectId + "/" + ids.outputAsset + "/generated-variation.png"]
     );
     await client.query(
@@ -136,11 +136,11 @@ test("Supabase migration executes on PostgreSQL and enforces project roles", { s
       [projectId, ids.asset]
     );
     await client.query(
-      "insert into public.sound_cues(project_id, episode_id, panel_id, media_asset_id, title, category, start_ms, duration_ms, gain_db) values ($1, $2, $3, $4, 'Score bed', 'score', 0, 480000, -20)",
+      "insert into public.sound_cues(project_id, client_key, episode_id, panel_id, media_asset_id, title, category, start_ms, duration_ms, gain_db) values ($1, 'cue-score-bed', $2, $3, $4, 'Score bed', 'score', 0, 480000, -20)",
       [projectId, episodeId, panelId, ids.asset]
     );
     const jobResult = await client.query(
-      "insert into public.generation_jobs(project_id, episode_id, panel_id, job_type, prompt_text) values ($1, $2, $3, 'image', 'Test generation') returning id",
+      "insert into public.generation_jobs(project_id, client_key, episode_id, panel_id, job_type, prompt_text) values ($1, 'job-001', $2, $3, 'image', 'Test generation') returning id",
       [projectId, episodeId, panelId]
     );
     await client.query(
@@ -158,7 +158,7 @@ test("Supabase migration executes on PostgreSQL and enforces project roles", { s
     const reviewerCanRead = await client.query("select count(*)::int as count from public.panels where project_id = $1", [projectId]);
     assert.equal(reviewerCanRead.rows[0].count, 1);
     await client.query(
-      "insert into public.review_decisions(project_id, panel_id, discipline, result, notes) values ($1, $2, 'canon_integrity', 'PASS', 'Test review')",
+      "insert into public.review_decisions(project_id, client_key, panel_id, discipline, result, notes) values ($1, 'review-001', $2, 'canon_integrity', 'PASS', 'Test review')",
       [projectId, panelId]
     );
     await assert.rejects(
