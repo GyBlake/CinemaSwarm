@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getCloudConfig } from "./cloud.js";
+import { getCloudConfig, validateWorkspaceSnapshot } from "./cloud.js";
 
 test("cloud configuration accepts the current Supabase publishable key", () => {
   const config = getCloudConfig({
@@ -146,4 +146,48 @@ test("cloud preflight catches missing canonical references", async () => {
   const workspace = validWorkspace();
   workspace.characters[0].referenceAssetIds = ["missing-asset"];
   await assert.rejects(pushWorkspaceSnapshot(workspace, project, user, { client: createMockSupabase() }), /missing canonical asset/);
+});
+
+test("snapshot validation accepts a linked production workspace", () => {
+  const workspace = {
+    worlds: [{ id: "world-1", name: "Jelani" }],
+    characters: [{ id: "character-1", name: "Jelani", worldId: "world-1", referenceAssetIds: ["asset-1"] }],
+    episodes: [{ id: "episode-1", worldId: "world-1", title: "Episode 01" }],
+    panels: [{ id: "panel-1", episodeId: "episode-1", title: "Opening" }],
+    characterStates: [{ id: "state-1", characterId: "character-1", episodeId: "episode-1", panelId: "panel-1", assetIds: ["asset-1"] }],
+    assets: [{ id: "asset-1", name: "Jelani reference" }],
+    cues: [{ id: "cue-1", episodeId: "episode-1", panelId: "panel-1", assetId: "asset-1", title: "Theme" }],
+    reviews: [{ id: "review-1", panelId: "panel-1", discipline: "Canon integrity" }]
+  };
+  assert.equal(validateWorkspaceSnapshot(workspace).valid, true);
+});
+
+test("snapshot validation refuses panels that point to missing episodes", () => {
+  const workspace = {
+    worlds: [{ id: "world-1", name: "Jelani" }],
+    characters: [], episodes: [],
+    panels: [{ id: "panel-1", episodeId: "missing-episode", title: "Opening" }],
+    characterStates: [], assets: [], cues: [], reviews: []
+  };
+  assert.throws(() => validateWorkspaceSnapshot(workspace), /missing episode/);
+});
+
+test("snapshot validation refuses character-state logs with cross-episode panel links", () => {
+  const workspace = {
+    worlds: [{ id: "world-1", name: "Jelani" }],
+    characters: [{ id: "character-1", name: "Jelani" }],
+    episodes: [{ id: "episode-1", worldId: "world-1", title: "Episode 01" }, { id: "episode-2", worldId: "world-1", title: "Episode 02" }],
+    panels: [{ id: "panel-1", episodeId: "episode-2", title: "Other episode panel" }],
+    characterStates: [{ id: "state-1", characterId: "character-1", episodeId: "episode-1", panelId: "panel-1" }],
+    assets: [], cues: [], reviews: []
+  };
+  assert.throws(() => validateWorkspaceSnapshot(workspace), /must belong to the selected episode/);
+});
+
+test("snapshot validation rejects duplicate local IDs before any remote write", () => {
+  const workspace = {
+    worlds: [{ id: "world-1", name: "World one" }, { id: "world-1", name: "Duplicate" }],
+    characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: []
+  };
+  assert.throws(() => validateWorkspaceSnapshot(workspace), /Duplicate local ID/);
 });
