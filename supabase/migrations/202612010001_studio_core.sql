@@ -240,6 +240,7 @@ create table public.character_states (
   created_by uuid references auth.users(id) on delete set null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
+  unique (id, project_id),
   foreign key (character_id, project_id) references public.characters(id, project_id) on delete cascade,
   foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete cascade,
   foreign key (panel_id, project_id) references public.panels(id, project_id) on delete cascade
