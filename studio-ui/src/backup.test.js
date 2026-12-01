@@ -2,6 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { strFromU8, unzipSync } from "fflate";
 import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
+import { indexedDB } from "fake-indexeddb";
+import { readWorkspace } from "./db.js";
+
+globalThis.indexedDB = indexedDB;
 
 const emptyWorkspace = {
   worlds: [], episodes: [], panels: [], assets: [], cues: [], reviews: []
@@ -51,4 +55,26 @@ test("restore rejects an unsupported backup format before touching storage", asy
     restoreWorkspaceBackup(new Blob([bytes])),
     /Unsupported backup format/
   );
+});
+
+test("restore replaces local registries and restores original media", async () => {
+  const source = new Blob(["restore-me"], { type: "audio/mpeg" });
+  const workspace = {
+    worlds: [{ id: "restored-world", name: "Restored world" }],
+    episodes: [{ id: "restored-episode", worldId: "restored-world", number: 1, title: "One" }],
+    panels: [{ id: "restored-panel", episodeId: "restored-episode", number: 1, title: "One" }],
+    assets: [{ id: "restored-asset", name: "track.mp3", mime: "audio/mpeg", size: source.size, blob: source }],
+    cues: [{ id: "restored-cue", title: "Theme", assetId: "restored-asset" }],
+    reviews: [{ id: "restored-review", panelId: "restored-panel", discipline: "Canon integrity", status: "Not reviewed" }]
+  };
+  const archive = await createWorkspaceBackup(workspace);
+  const result = await restoreWorkspaceBackup(new Blob([archive]));
+  assert.equal(result.assets, 1);
+  const restored = await readWorkspace();
+  assert.equal(restored.worlds[0].name, "Restored world");
+  assert.equal(restored.episodes[0].title, "One");
+  assert.equal(restored.panels[0].id, "restored-panel");
+  assert.equal(restored.cues[0].assetId, "restored-asset");
+  assert.equal(restored.reviews[0].discipline, "Canon integrity");
+  assert.equal(await restored.assets[0].blob.text(), "restore-me");
 });
