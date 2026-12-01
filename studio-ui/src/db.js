@@ -51,6 +51,7 @@ function openDatabase() {
       const db = request.result;
       for (const name of STORES) {
         if (!db.objectStoreNames.contains(name)) db.createObjectStore(name, { keyPath: "id" });
+      if (!db.objectStoreNames.contains("meta")) db.createObjectStore("meta", { keyPath: "id" });
       }
     };
     request.onsuccess = () => resolve(request.result);
@@ -91,17 +92,22 @@ export async function removeRecord(storeName, id) {
 
 export async function initializeDatabase() {
   const db = await openDatabase();
-  for (const storeName of STORES) {
-    const existing = await listRecords(storeName);
-    if (existing.length === 0 && seed[storeName]?.length) {
-      const tx = db.transaction(storeName, "readwrite");
-      for (const item of seed[storeName]) tx.objectStore(storeName).put(item);
-      await new Promise((resolve, reject) => {
-        tx.oncomplete = resolve;
-        tx.onerror = () => reject(tx.error);
-        tx.onabort = () => reject(tx.error || new Error("Seed initialization interrupted."));
-      });
+  const initialized = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("workspace-seeded-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read workspace metadata."));
+  });
+  if (!initialized) {
+    const tx = db.transaction([...STORES, "meta"], "readwrite");
+    for (const storeName of STORES) {
+      for (const item of seed[storeName] || []) tx.objectStore(storeName).put(item);
     }
+    tx.objectStore("meta").put({ id: "workspace-seeded-v1", initializedAt: new Date().toISOString() });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error("Seed initialization interrupted."));
+    });
   }
   return Object.fromEntries(await Promise.all(STORES.map(async name => [name, await listRecords(name)])));
 }
