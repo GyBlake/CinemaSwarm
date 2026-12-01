@@ -13,7 +13,6 @@ A local-first, multi-page production workspace prototype for CinemaSwarm. This b
 - **Asset Library:** import image, audio, video, and reference files; search and filter the registry; remove media.
 - **Sound Studio:** arrange ambience, continuous score beds, dialogue, foley, and transitions on episode-scoped timelines; audition imported clips locally with gain, fades, looping, and dialogue ducking; attach audio files and export an editorial cue sheet.
 - **Review & Governance:** separate narrative, canon-integrity, and visual-continuity review records with status, evidence notes, and explicit save actions.
-- **Cloud & Sync:** Supabase magic-link authentication, remote project creation/selection, and explicit one-way local-to-cloud snapshot push.
 - **Cloud & Sync:** Supabase magic-link authentication, remote project registry, and explicit local-to-cloud workspace push with private binary-media upload.
 
 ## Continuity seed
@@ -45,7 +44,7 @@ Deleting a world or episode removes its dependent panels, reviews, and sound cue
 
 The **Backup** action exports a ZIP archive containing all eight structured registries plus original imported media binaries. Backup format version 2 also restores version 1 archives by initializing the character registries as empty. **Restore** validates the archive manifest and media payloads, asks before replacing the current local workspace, then restores the registries in a single IndexedDB transaction. The JSON manifest and Asset Library registry exports remain available for inspection, but they do not contain media binaries.
 
-**Important:** IndexedDB is browser-profile-local. Data is not currently synchronized across devices, collaborators, or browsers. Clearing browser site data can remove locally stored project media. There is no server database, account system, cloud upload, permission model, or collaborative locking in this prototype.
+**Important:** IndexedDB is browser-profile-local and remains the local editing source. Clearing browser site data can remove local project records and media, so keep ZIP backups. An optional Supabase integration supports authenticated project storage and an explicit one-way local-to-cloud snapshot push after the migration and browser credentials are configured. It does not yet provide cloud-to-local pull, concurrent-edit reconciliation, real-time collaboration, or remote deletion of cloud-only rows.
 
 ## Run locally
 
@@ -93,6 +92,6 @@ The next backend boundary is explicit:
 
 - The app is a local-first prototype with an initial Supabase push path, not yet a fully synchronized multi-user production SaaS application.
 - No image or video generation is triggered by the interface. Sound Studio can locally audition imported audio clips, but it does not render or master a final soundtrack.
-- Imported media is stored in the current browser; it is not uploaded to a server.
+- In local-only mode, imported media stays in the current browser. An explicit Supabase push can upload original media to the private project bucket.
 - The visual world artwork is abstract interface art, not a claim to be Jelani canon imagery.
 - The existing ChatGPT-hosted CinemaSwarm URL is not connected to this repository through the available editing path. This branch does not directly change that deployed site.
