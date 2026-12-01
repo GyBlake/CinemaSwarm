@@ -29,3 +29,121 @@ test("cloud configuration remains disabled until both public values are present"
   assert.equal(getCloudConfig({ VITE_SUPABASE_URL: "https://example.supabase.co" }).configured, false);
   assert.equal(getCloudConfig({ VITE_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_example" }).configured, false);
 });
+
+
+import { pushWorkspaceSnapshot, validateWorkspaceSnapshot } from "./cloud.js";
+
+const project = { id: "00000000-0000-4000-8000-000000000010", name: "CinemaSwarm" };
+const user = { id: "00000000-0000-4000-8000-000000000020" };
+
+function validWorkspace() {
+  const image = new Blob(["art"], { type: "image/png" });
+  return {
+    worlds: [{ id: "world-jelani", name: "Jelani", genre: "Afro-Caribbean mythic sci-fi fantasy", canon: "Trade, not rulership." }],
+    characters: [{ id: "character-jelani", worldId: "world-jelani", name: "Jelani", identity: "Unlicensed Maroon sea captain", referenceAssetIds: ["asset-jelani-reference"] }],
+    episodes: [{ id: "episode-01", worldId: "world-jelani", number: 1, title: "Episode 01", targetRuntime: "6–8 min" }],
+    panels: [{ id: "panel-001", episodeId: "episode-01", number: 1, title: "First panel", beat: "The auction opens.", shot: "Wide establishing frame.", audio: "Harbor ambience." }],
+    characterStates: [{ id: "state-001", characterId: "character-jelani", episodeId: "episode-01", panelId: "panel-001", wardrobe: "Unset", assetIds: ["asset-jelani-reference"] }],
+    assets: [{ id: "asset-jelani-reference", name: "jelani-reference.png", kind: "Image", mime: "image/png", size: image.size, blob: image, episodeId: "episode-01", panelId: "panel-001", tags: [], referenceAssetIds: [] }],
+    cues: [{ id: "cue-score", title: "Continuous score bed", category: "Score", episodeId: "episode-01", panelId: "panel-001", assetId: "asset-jelani-reference", startSeconds: 0, durationSeconds: 480, gainDb: -20, fadeInSeconds: 8, fadeOutSeconds: 10, loop: true, duckUnderDialogue: true, notes: "Editorial cue brief", status: "Briefed" }],
+    reviews: [
+      { id: "review-narrative", panelId: "panel-001", discipline: "Narrative", status: "Not reviewed", notes: "" },
+      { id: "review-canon", panelId: "panel-001", discipline: "Canon integrity", status: "Pass", notes: "Canon checked." },
+      { id: "review-visual", panelId: "panel-001", discipline: "Visual continuity", status: "Not reviewed", notes: "" }
+    ]
+  };
+}
+
+function createMockSupabase() {
+  const calls = [];
+  const uploads = [];
+  return {
+    calls,
+    uploads,
+    from(table) {
+      const query = {
+        table,
+        mode: "select",
+        rows: [],
+        upsert(rows, options) { this.mode = "upsert"; this.rows = rows; this.options = options; return this; },
+        select(columns) { this.columns = columns; return this; },
+        delete() { this.mode = "delete"; return this; },
+        insert(rows) { calls.push({ table, mode: "insert", rows }); return Promise.resolve({ data: rows, error: null }); },
+        eq(column, value) { this.filters ||= []; this.filters.push([column, value]); return this; },
+        in(column, values) { this.filters ||= []; this.filters.push([column, values]); return this; },
+        then(resolve, reject) {
+          let result;
+          if (this.mode === "upsert") {
+            calls.push({ table, mode: "upsert", rows: this.rows, options: this.options });
+            result = { data: this.rows.map((row) => ({ id: "cloud:" + table + ":" + row.client_key, client_key: row.client_key })), error: null };
+          } else if (this.mode === "delete") {
+            calls.push({ table, mode: "delete", filters: this.filters || [] });
+            result = { data: null, error: null };
+          } else {
+            calls.push({ table, mode: "select", filters: this.filters || [] });
+            result = { data: [], error: null };
+          }
+          return Promise.resolve(result).then(resolve, reject);
+        }
+      };
+      return query;
+    },
+    storage: { from(bucket) { return { async upload(path, blob, options) { uploads.push({ bucket, path, size: blob.size, options }); return { data: { path }, error: null }; } }; } }
+  };
+}
+
+test("preflight accepts a coherent local production graph", () => {
+  const result = validateWorkspaceSnapshot(validWorkspace());
+  assert.equal(result.valid, true);
+  assert.equal(result.counts.worlds, 1);
+  assert.equal(result.counts.characters, 1);
+  assert.equal(result.counts.characterStates, 1);
+  assert.equal(result.counts.reviews, 3);
+});
+
+test("preflight rejects a panel linked to a missing episode", () => {
+  const workspace = validWorkspace();
+  workspace.panels[0].episodeId = "missing-episode";
+  assert.throws(() => validateWorkspaceSnapshot(workspace), /missing episode/);
+});
+
+test("preflight rejects panel-level character state assigned to another episode", () => {
+  const workspace = validWorkspace();
+  workspace.episodes.push({ id: "episode-02", worldId: "world-jelani", number: 2, title: "Episode 02" });
+  workspace.characterStates[0].episodeId = "episode-02";
+  assert.throws(() => validateWorkspaceSnapshot(workspace), /must belong to the selected episode/);
+});
+
+test("cloud snapshot pushes media and project-scoped continuity relationships", async () => {
+  const workspace = validWorkspace();
+  const client = createMockSupabase();
+  const result = await pushWorkspaceSnapshot(workspace, project, user, { client, bucket: "test-private-media" });
+  assert.equal(result.counts.worlds, 1);
+  assert.equal(result.counts.characters, 1);
+  assert.equal(result.counts.episodes, 1);
+  assert.equal(result.counts.panels, 1);
+  assert.equal(result.counts.characterStates, 1);
+  assert.equal(result.counts.assets, 1);
+  assert.equal(result.counts.cues, 1);
+  assert.equal(result.counts.reviews, 3);
+  assert.equal(result.counts.characterReferences, 1);
+  assert.equal(result.counts.characterStateEvidence, 1);
+  assert.equal(client.uploads.length, 1);
+  assert.equal(client.uploads[0].bucket, "test-private-media");
+  assert.ok(client.uploads[0].path.startsWith(project.id + "/"));
+  const characterLinks = client.calls.find((call) => call.table === "character_reference_assets" && call.mode === "insert");
+  assert.equal(characterLinks.rows.length, 1);
+  assert.equal(characterLinks.rows[0].reference_role, "canonical");
+  const stateLinks = client.calls.find((call) => call.table === "character_state_assets" && call.mode === "insert");
+  assert.equal(stateLinks.rows.length, 1);
+  assert.equal(stateLinks.rows[0].purpose, "continuity_evidence");
+  const cueUpsert = client.calls.find((call) => call.table === "sound_cues" && call.mode === "upsert");
+  assert.equal(cueUpsert.rows[0].duration_ms, 480000);
+  assert.equal(cueUpsert.rows[0].loop_to_duration, true);
+});
+
+test("cloud preflight catches missing canonical references", async () => {
+  const workspace = validWorkspace();
+  workspace.characters[0].referenceAssetIds = ["missing-asset"];
+  await assert.rejects(pushWorkspaceSnapshot(workspace, project, user, { client: createMockSupabase() }), /missing canonical asset/);
+});
