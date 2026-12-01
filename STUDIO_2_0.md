@@ -11,8 +11,9 @@ A local-first, multi-page production workspace prototype for CinemaSwarm. This b
 - **Episodes:** create and track episodes against a world.
 - **Panel Board:** sequence panels with story beats, camera/staging direction, sound direction, and production status. Export a TSV shot list.
 - **Asset Library:** import image, audio, video, and reference files; search and filter the registry; remove media.
-- **Sound Studio:** arrange ambience, continuous score beds, dialogue, foley, and transitions on episode-scoped timelines; edit cue start/duration/gain/fades/looping/dialogue ducking; attach imported audio and export an editorial cue sheet.
+- **Sound Studio:** arrange ambience, continuous score beds, dialogue, foley, and transitions on episode-scoped timelines; audition imported clips locally with gain, fades, looping, and dialogue ducking; attach audio files and export an editorial cue sheet.
 - **Review & Governance:** separate narrative, canon-integrity, and visual-continuity review records with status, evidence notes, and explicit save actions.
+- **Cloud & Sync:** Supabase magic-link authentication, remote project creation/selection, and explicit one-way local-to-cloud snapshot push.
 - **Cloud & Sync:** Supabase magic-link authentication, remote project registry, and explicit local-to-cloud workspace push with private binary-media upload.
 
 ## Continuity seed
@@ -29,7 +30,7 @@ The world bible preserves these canon constraints: Jelani is a locally prominent
 
 ## Data and persistence
 
-The browser stores structured records and imported media in IndexedDB (`cinemaswarm-studio`). Stores are versioned in `studio-ui/src/db.js`:
+The browser's local-first data adapter stores structured records and imported media in IndexedDB (`cinemaswarm-studio`). Stores are versioned in `studio-ui/src/db.js`:
 
 - `worlds`
 - `characters`
@@ -71,6 +72,12 @@ The Studio UI has a browser-side Supabase client using PKCE magic-link authentic
 
 The Supabase account connection in ChatGPT is separate from the JavaScript client running in the browser. The project URL and public publishable key must be configured for the app. The service-role key must never be included in browser code or a `VITE_` variable.
 
+## Cloud synchronization boundary
+
+The Studio browser client supports Supabase magic-link authentication, project listing/creation, and a user-confirmed local-to-cloud snapshot push. Configure `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and optionally `VITE_SUPABASE_STORAGE_BUCKET`. The cloud push upserts content by stable per-project client keys, uploads original media to the private bucket, and populates project-scoped character-reference, character-state evidence, and media-provenance joins. Preflight validation catches missing or cross-episode local links before remote writes begin.
+
+This is currently **one-way**: local → cloud. There is no pull/sync from cloud to browser, conflict resolution for simultaneous edits, real-time collaboration, or remote deletion of cloud-only rows. The SQL migration is validated by a disposable PostgreSQL 17 CI service but has not been applied to the user's Supabase project. The existing local IndexedDB workspace remains the source until the intended project migration is explicitly run.
+
 ## Architecture path to production
 
 The next backend boundary is explicit:
@@ -84,8 +91,8 @@ The next backend boundary is explicit:
 
 ## Current boundaries
 
-- The app is a working local-first prototype, not a production SaaS application.
-- No image, video, or soundtrack generation is triggered by the interface.
+- The app is a local-first prototype with an initial Supabase push path, not yet a fully synchronized multi-user production SaaS application.
+- No image or video generation is triggered by the interface. Sound Studio can locally audition imported audio clips, but it does not render or master a final soundtrack.
 - Imported media is stored in the current browser; it is not uploaded to a server.
 - The visual world artwork is abstract interface art, not a claim to be Jelani canon imagery.
 - The existing ChatGPT-hosted CinemaSwarm URL is not connected to this repository through the available editing path. This branch does not directly change that deployed site.
