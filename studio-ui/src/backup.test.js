@@ -93,8 +93,10 @@ test("version 1 backup migrates forward with empty character registries", async 
     }
   };
   const bytes = zipSync({ "manifest.json": strToU8(JSON.stringify(v1)) });
-  await assert.rejects(
-    restoreWorkspaceBackup(new Blob([bytes])),
-    /IndexedDB is not defined/
-  );
+  const result = await restoreWorkspaceBackup(new Blob([bytes]));
+  assert.equal(result.characters, 0);
+  assert.equal(result.characterStates, 0);
+  const restored = await readWorkspace();
+  assert.deepEqual(restored.characters, []);
+  assert.deepEqual(restored.characterStates, []);
 });
