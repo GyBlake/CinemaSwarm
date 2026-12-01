@@ -5,11 +5,11 @@ import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
 import "./style.css";
 
 const NAV = [
-  ["Overview", "◈"], ["Worlds", "◎"], ["Episodes", "▤"],
+  ["Overview", "◈"], ["Worlds", "◎"], ["Characters", "♙"], ["Episodes", "▤"],
   ["Panel Board", "▦"], ["Asset Library", "▧"], ["Sound Studio", "♫"],
   ["Review & Governance", "✓"]
 ];
-const EMPTY = { worlds: [], episodes: [], panels: [], assets: [], cues: [], reviews: [] };
+const EMPTY = { worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: [] };
 const uid = (prefix) => prefix + "-" + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2));
 const stamp = () => new Date().toISOString();
 const prettyDate = (value) => value ? new Date(value).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "—";
@@ -79,6 +79,9 @@ function App() {
           else if (panelId && next.panelId === panelId) { next.panelId = ""; changed = true; }
           if (changed) await saveRecord("assets", next);
         }
+      };
+      const clearCharacterStates = async (predicate) => {
+        for (const state of data.characterStates.filter(predicate)) await removeRecord("characterStates", state.id);
       };
       if (store === "worlds") {
         const episodeIds = data.episodes.filter((item) => item.worldId === id).map((item) => item.id);
@@ -203,7 +206,7 @@ function App() {
   const currentWorld = data.worlds[0];
   const activeEpisodes = data.episodes.filter((episode) => !currentWorld || episode.worldId === currentWorld.id);
   const counts = {
-    worlds: data.worlds.length, episodes: data.episodes.length, panels: data.panels.length,
+    worlds: data.worlds.length, characters: data.characters.length, episodes: data.episodes.length, panels: data.panels.length,
     assets: data.assets.length, cues: data.cues.length,
     reviewQueue: data.reviews.filter((review) => review.status === "Not reviewed" || review.status === "Needs changes").length
   };
@@ -223,6 +226,7 @@ function App() {
           {NAV.map(([label, glyph]) => (
             <button key={label} className={"nav-item " + (page === label ? "selected" : "")} onClick={() => setPage(label)}>
               <span className="nav-glyph">{glyph}</span><span>{label}</span>
+              {label === "Characters" && counts.characters > 0 && <span className="nav-count">{counts.characters}</span>}
               {label === "Review & Governance" && counts.reviewQueue > 0 && <span className="nav-count">{counts.reviewQueue}</span>}
             </button>
           ))}
@@ -253,6 +257,7 @@ function App() {
               {error && <div className="error-banner"><span>{error}</span><button onClick={() => setError("")}>Dismiss</button></div>}
               {page === "Overview" && <Overview data={data} counts={counts} onNavigate={setPage} onCreate={openCreate} />}
               {page === "Worlds" && <Worlds data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
+              {page === "Characters" && <Characters data={data} onCreate={openCreate} onDelete={remove} />}
               {page === "Episodes" && <Episodes data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
               {page === "Panel Board" && <PanelBoard data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onExport={exportShotList} />}
               {page === "Asset Library" && <AssetLibrary data={data} urls={assetUrls} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} onSave={commit} />}
@@ -298,6 +303,7 @@ function Overview({ data, counts, onNavigate, onCreate }) {
     </section>
     <section className="metric-grid">
       <Metric label="WORLD REGISTRY" value={counts.worlds} note="Canonical world seeds" />
+      <Metric label="CHARACTERS" value={counts.characters} note="Continuity profiles" />
       <Metric label="EPISODES" value={counts.episodes} note="Across this workspace" />
       <Metric label="PANELS" value={counts.panels} note="Storyboard records" />
       <Metric label="ASSETS" value={counts.assets} note="Media registered" />
@@ -315,6 +321,7 @@ function Overview({ data, counts, onNavigate, onCreate }) {
     <div className="module-grid">
       {[
         ["▤","Worlds & canon","World bible, premise, invariant rules","Worlds"],
+        ["♙","Character continuity","Invariant identity and changing state","Characters"],
         ["▦","Episodes & panels","Sequence planning and shot direction","Panel Board"],
         ["▧","Asset library","Media registration and source tracking","Asset Library"],
         ["♫","Sound studio","Score, ambience, dialogue, and stems","Sound Studio"],
