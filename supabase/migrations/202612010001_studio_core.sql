@@ -99,16 +99,6 @@ grant execute on function private.can_access_project(uuid) to authenticated, ser
 grant execute on function private.can_edit_project(uuid) to authenticated, service_role;
 grant execute on function private.can_admin_project(uuid) to authenticated, service_role;
 
--- Trigger-only SECURITY DEFINER functions are not RPC endpoints.
-revoke all on function private.add_project_owner_membership() from public, anon, authenticated, service_role;
-revoke all on function private.protect_owner_membership() from public, anon, authenticated, service_role;
--- Simple invoker trigger functions are callable by project editors only.
-revoke all on function private.prevent_project_owner_change() from public, anon;
-revoke all on function private.bind_review_decision_identity() from public, anon;
-revoke all on function private.touch_updated_at() from public, anon;
-grant execute on function private.prevent_project_owner_change() to authenticated, service_role;
-grant execute on function private.bind_review_decision_identity() to authenticated, service_role;
-grant execute on function private.touch_updated_at() to authenticated, service_role;
 
 create or replace function private.prevent_project_owner_change()
 returns trigger
@@ -472,12 +462,27 @@ create index generation_job_assets_job_idx on public.generation_job_assets(proje
 create or replace function private.touch_updated_at()
 returns trigger language plpgsql
 set search_path = pg_catalog, public
-as $$
+as $
 begin
   new.updated_at = now();
   return new;
 end;
-$$;
+$;
+
+-- Trigger-only functions are kept in the non-exposed private schema.
+-- Authenticated roles receive EXECUTE only so table triggers can fire on their writes;
+-- these trigger-returning routines are not callable as PostgREST RPC endpoints.
+revoke all on function private.add_project_owner_membership() from public, anon;
+revoke all on function private.protect_owner_membership() from public, anon;
+grant execute on function private.add_project_owner_membership() to authenticated, service_role;
+grant execute on function private.protect_owner_membership() to authenticated, service_role;
+
+revoke all on function private.prevent_project_owner_change() from public, anon;
+revoke all on function private.bind_review_decision_identity() from public, anon;
+revoke all on function private.touch_updated_at() from public, anon;
+grant execute on function private.prevent_project_owner_change() to authenticated, service_role;
+grant execute on function private.bind_review_decision_identity() to authenticated, service_role;
+grant execute on function private.touch_updated_at() to authenticated, service_role;
 
 do $$
 declare
