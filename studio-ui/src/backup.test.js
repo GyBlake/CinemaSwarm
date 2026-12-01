@@ -3,13 +3,27 @@ import assert from "node:assert/strict";
 import { strFromU8, unzipSync } from "fflate";
 import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
 import { indexedDB } from "fake-indexeddb";
-import { readWorkspace } from "./db.js";
+import { initializeDatabase, readWorkspace } from "./db.js";
 
 globalThis.indexedDB = indexedDB;
 
 const emptyWorkspace = {
   worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: []
 };
+
+test("fresh workspace seeds the Jelani character, canon reviews, and score bed", async () => {
+  const workspace = await initializeDatabase();
+  assert.equal(workspace.worlds.length, 1);
+  assert.equal(workspace.characters.length, 1);
+  assert.equal(workspace.characters[0].name, "Jelani");
+  assert.match(workspace.characters[0].identity, /high-seas trade/);
+  assert.equal(workspace.episodes.length, 1);
+  assert.equal(workspace.panels.length, 3);
+  assert.equal(workspace.characterStates.length, 0);
+  assert.equal(workspace.reviews.length, 9);
+  assert.ok(workspace.reviews.every((review) => ["Narrative", "Canon integrity", "Visual continuity"].includes(review.discipline)));
+  assert.ok(workspace.cues.some((cue) => cue.title === "Breakwater score bed" && cue.durationSeconds === 480));
+});
 
 test("backup archive contains every workspace registry and original media bytes", async () => {
   const original = new Blob(["cinemaswarm-media-payload"], { type: "image/png" });
