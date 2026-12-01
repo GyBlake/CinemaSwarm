@@ -224,3 +224,23 @@ export async function replaceWorkspace(workspace) {
     tx.onabort = () => reject(tx.error || new Error("Workspace restore was interrupted."));
   });
 }
+
+export async function getWorkspacePreference(key) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("preference:" + key);
+    request.onsuccess = () => resolve(request.result?.value ?? null);
+    request.onerror = () => reject(request.error || new Error("Could not read workspace preference."));
+  });
+}
+
+export async function setWorkspacePreference(key, value) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("meta", "readwrite");
+    tx.objectStore("meta").put({ id: "preference:" + key, value, updatedAt: new Date().toISOString() });
+    tx.oncomplete = () => resolve(value);
+    tx.onerror = () => reject(tx.error || new Error("Could not save workspace preference."));
+    tx.onabort = () => reject(tx.error || new Error("Preference update was interrupted."));
+  });
+}
