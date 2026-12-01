@@ -422,14 +422,18 @@ create or replace function public.bind_review_decision_identity()
 returns trigger
 language plpgsql
 set search_path = public
-as $$
+as $
 begin
-  if auth.uid() is not null then
-    new.reviewer_id := auth.uid();
+  if tg_op = 'INSERT' then
+    if auth.uid() is not null then
+      new.reviewer_id := auth.uid();
+    end if;
+  else
+    new.reviewer_id := old.reviewer_id;
   end if;
   return new;
 end;
-$$;
+$;
 
 create trigger review_decisions_bind_reviewer
 before insert or update on public.review_decisions
