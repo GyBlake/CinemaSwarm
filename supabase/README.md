@@ -14,13 +14,16 @@ This folder contains the first shared-backend schema for CinemaSwarm Studio. The
 
 - A Supabase project owned by the user.
 - PostgreSQL 15 or newer. The migration uses column-scoped `ON DELETE SET NULL (column_name)` actions for composite foreign keys so nullable relationship IDs can be cleared without nulling the required `project_id`.
+- The CI pipeline runs the migration against an ephemeral PostgreSQL 17 service with test `auth` and `storage` schemas, then exercises owner/editor/reviewer/viewer isolation and media storage policies.
 - A reviewed backup of any existing local browser workspace before any future local-to-cloud migration.
 
 ## Migration
 
-Apply `migrations/202612010001_studio_core.sql` using the Supabase SQL editor or the Supabase CLI after linking the intended project. Review the SQL and the RLS/storage policies before applying. The migration creates the private media bucket and role-scoped project access policies.
+Apply `migrations/202612010001_studio_core.sql` using the Supabase SQL editor or the Supabase CLI after linking the intended project. Review the SQL and the RLS/storage policies before applying. The migration creates the private media bucket and role-scoped project access policies. Media provenance uses project-scoped join tables (`character_reference_assets`, `character_state_assets`, `media_asset_references`, and `generation_job_assets`) rather than unchecked UUID arrays, so referenced records must belong to the same project.
 
 The migration uses PostgreSQL 15+ column-scoped `ON DELETE SET NULL` constraints to detach optional relationships without clearing the tenant/project key. It also prevents the owner membership from being removed or demoted and restricts role-helper function execution to authenticated/service roles.
+
+The project owner role and `owner_id` are immutable in this initial schema. Direct removal or demotion of the owner membership is blocked, while deleting the entire project is permitted to cascade its membership and content.
 
 The migration assumes an object storage path of:
 
@@ -58,6 +61,12 @@ Review decisions can be deleted only by project owners/admins. The project owner
 5. Connect Vercel to this repository and set the project root/build configuration from the root `vercel.json`.
 6. Configure only the public Supabase URL and anon/publishable key in the browser environment; keep secrets server-side.
 7. Deploy a private preview, run smoke tests, and only then consider promoting it to a production domain.
+
+## CI validation
+
+The Studio UI workflow starts a disposable PostgreSQL 17 service, applies the complete migration, and tests: owner membership creation and protection, editor content/media writes, reviewer-only review receipts, viewer read-only access, outsider isolation, same-project asset references, and project cascade deletion. Static contract checks also verify the deployment config and migration structure.
+
+This CI database is disposable and does not connect to the user's Supabase project.
 
 ## Migration state
 
