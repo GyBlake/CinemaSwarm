@@ -418,6 +418,23 @@ create table public.generation_job_assets (
   foreign key (asset_id, project_id) references public.media_assets(id, project_id) on delete cascade
 );
 
+create or replace function public.bind_review_decision_identity()
+returns trigger
+language plpgsql
+set search_path = public
+as $
+begin
+  if auth.uid() is not null then
+    new.reviewer_id := auth.uid();
+  end if;
+  return new;
+end;
+$;
+
+create trigger review_decisions_bind_reviewer
+before insert or update on public.review_decisions
+for each row execute function public.bind_review_decision_identity();
+
 create index worlds_project_idx on public.worlds(project_id);
 create index characters_project_world_idx on public.characters(project_id, world_id);
 create index episodes_project_world_idx on public.episodes(project_id, world_id, season_number, episode_number);
@@ -512,8 +529,20 @@ create policy "reviewers can record review decisions"
   with check (public.has_project_role(project_id, array['owner','admin','producer','editor','reviewer']));
 create policy "reviewers can update review decisions"
   on public.review_decisions for update
-  using (public.has_project_role(project_id, array['owner','admin','producer','editor','reviewer']))
-  with check (public.has_project_role(project_id, array['owner','admin','producer','editor','reviewer']));
+  using (
+    public.has_project_role(project_id, array['owner','admin','producer','editor'])
+    or (
+      reviewer_id = auth.uid()
+      and public.has_project_role(project_id, array['reviewer'])
+    )
+  )
+  with check (
+    public.has_project_role(project_id, array['owner','admin','producer','editor'])
+    or (
+      reviewer_id = auth.uid()
+      and public.has_project_role(project_id, array['reviewer'])
+    )
+  );
 create policy "project admins can delete review decisions"
   on public.review_decisions for delete
   using (public.can_admin_project(project_id));
