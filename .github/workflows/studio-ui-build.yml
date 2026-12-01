@@ -1,0 +1,29 @@
+name: Studio UI build
+on:
+  push:
+    branches: [studio-2-0-architecture]
+    paths:
+      - 'studio-ui/**'
+      - '.github/workflows/studio-ui-build.yml'
+  pull_request:
+    paths:
+      - 'studio-ui/**'
+      - '.github/workflows/studio-ui-build.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio-ui
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build production bundle
+        run: npm run build
