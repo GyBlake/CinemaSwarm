@@ -116,6 +116,10 @@ test("Supabase migration executes on PostgreSQL and enforces project roles", { s
       [ids.asset, projectId, worldId, episodeId, panelId, projectId + "/" + ids.asset + "/panel-reference.png"]
     );
     await client.query(
+      "insert into public.media_assets(id, project_id, asset_type, display_name, storage_path, mime_type, byte_size) values ($1, $2, 'image', 'generated-variation.png', $3, 'image/png', 10)",
+      [ids.outputAsset, projectId, projectId + "/" + ids.outputAsset + "/generated-variation.png"]
+    );
+    await client.query(
       "insert into public.character_reference_assets(project_id, character_id, asset_id, reference_role) values ($1, $2, $3, 'canonical')",
       [projectId, characterId, ids.asset]
     );
@@ -125,8 +129,8 @@ test("Supabase migration executes on PostgreSQL and enforces project roles", { s
     );
     await client.query(
       "insert into public.media_asset_references(project_id, asset_id, reference_asset_id, relationship) values ($1, $2, $3, 'derived_from')",
-      [projectId, ids.asset, ids.outputAsset]
-    ).catch(() => {});
+      [projectId, ids.outputAsset, ids.asset]
+    );
     await client.query(
       "insert into public.asset_versions(project_id, asset_id, version_number, storage_path) values ($1, $2, 1, 'versions/1.png')",
       [projectId, ids.asset]
@@ -175,10 +179,11 @@ test("Supabase migration executes on PostgreSQL and enforces project roles", { s
       client.query("insert into public.review_decisions(project_id, panel_id, discipline, result) values ($1, $2, 'narrative', 'PASS')", [projectId, panelId]),
       /row-level security/i
     );
-    await assert.rejects(
-      client.query("update public.review_decisions set notes = 'viewer write attempt' where project_id = $1", [projectId]),
-      /row-level security/i
+    const viewerUpdate = await client.query(
+      "update public.review_decisions set notes = 'viewer write attempt' where project_id = $1",
+      [projectId]
     );
+    assert.equal(viewerUpdate.rowCount, 0, "viewer updates should be filtered by RLS");
     const viewerCanReadMedia = await client.query("select count(*)::int as count from storage.objects where bucket_id = 'cinemaswarm-media' and name = $1", [objectName]);
     assert.equal(viewerCanReadMedia.rows[0].count, 1);
 
