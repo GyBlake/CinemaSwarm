@@ -459,37 +459,32 @@ create policy "project members can read media objects"
   on storage.objects for select
   using (
     bucket_id = 'cinemaswarm-media'
-    and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
-
+    and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
     and public.can_access_project((split_part(name, '/', 1))::uuid)
   );
 create policy "project editors can upload media objects"
   on storage.objects for insert
   with check (
     bucket_id = 'cinemaswarm-media'
-    and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
-
+    and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
     and public.can_edit_project((split_part(name, '/', 1))::uuid)
   );
 create policy "project editors can update media objects"
   on storage.objects for update
   using (
     bucket_id = 'cinemaswarm-media'
-    and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
-
+    and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
     and public.can_edit_project((split_part(name, '/', 1))::uuid)
   )
   with check (
     bucket_id = 'cinemaswarm-media'
-    and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
-
+    and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
     and public.can_edit_project((split_part(name, '/', 1))::uuid)
   );
 create policy "project editors can delete media objects"
   on storage.objects for delete
   using (
     bucket_id = 'cinemaswarm-media'
-    and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
-
+    and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
     and public.can_edit_project((split_part(name, '/', 1))::uuid)
   );
