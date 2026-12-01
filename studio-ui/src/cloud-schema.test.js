@@ -10,7 +10,8 @@ test("cloud schema includes all core production registries", async () => {
   for (const table of [
     "studio_projects", "project_members", "worlds", "characters",
     "episodes", "panels", "character_states", "media_assets",
-    "character_reference_assets", "character_state_assets", "media_asset_references",\n    "asset_versions", "sound_cues", "review_decisions", "generation_jobs", "generation_job_assets"
+    "character_reference_assets", "character_state_assets", "media_asset_references",
+    "asset_versions", "sound_cues", "review_decisions", "generation_jobs", "generation_job_assets"
   ]) {
     assert.ok(sql.toLowerCase().includes("create table public." + table), table + " table missing");
   }
@@ -30,8 +31,8 @@ test("cloud schema enables row-level security and private project-scoped media",
   assert.ok(sql.includes("project admins can delete review decisions"));
   assert.ok(sql.includes("project_members_protect_owner"));
   assert.ok(sql.includes("prevent_project_owner_change"));
-  assert.equal((sql.match(/\\$\\$/g) || []).length % 2, 0, "PL/pgSQL dollar quote delimiters must be paired");
-  assert.ok(!sql.includes("\\n$;"), "single-dollar PL/pgSQL terminators are invalid");
+  assert.equal((sql.match(/\$\$/g) || []).length % 2, 0, "PL/pgSQL dollar quote delimiters must be paired");
+  assert.ok(!/^\s*\$;\s*$/m.test(sql), "single-dollar PL/pgSQL terminators are invalid");
 });
 
 test("composite optional foreign keys only null the optional relationship column", async () => {
