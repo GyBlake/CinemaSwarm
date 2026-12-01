@@ -2,6 +2,10 @@
 -- Apply only after creating a Supabase project and reviewing access policies.
 create extension if not exists pgcrypto;
 
+create schema if not exists private;
+revoke all on schema private from public, anon;
+grant usage on schema private to authenticated, service_role;
+
 do $$ begin
   create type public.veridex_result as enum ('PASS', 'FAIL', 'UNMEASURED', 'BLOCKED', 'INCONCLUSIVE');
 exception when duplicate_object then null; end $$;
@@ -24,7 +28,7 @@ create table public.project_members (
   unique (project_id, user_id)
 );
 
-create or replace function public.has_project_role(target_project uuid, allowed_roles text[])
+create or replace function private.has_project_role(target_project uuid, allowed_roles text[])
 returns boolean
 language sql stable security definer
 set search_path = public
@@ -39,34 +43,34 @@ as $$
   );
 $$;
 
-create or replace function public.can_access_project(target_project uuid)
+create or replace function private.can_access_project(target_project uuid)
 returns boolean
 language sql stable security definer
 set search_path = public
 set row_security = off
 as $$
-  select public.has_project_role(target_project, array['owner','admin','producer','editor','reviewer','viewer']);
+  select private.has_project_role(target_project, array['owner','admin','producer','editor','reviewer','viewer']);
 $$;
 
-create or replace function public.can_edit_project(target_project uuid)
+create or replace function private.can_edit_project(target_project uuid)
 returns boolean
 language sql stable security definer
 set search_path = public
 set row_security = off
 as $$
-  select public.has_project_role(target_project, array['owner','admin','producer','editor']);
+  select private.has_project_role(target_project, array['owner','admin','producer','editor']);
 $$;
 
-create or replace function public.can_admin_project(target_project uuid)
+create or replace function private.can_admin_project(target_project uuid)
 returns boolean
 language sql stable security definer
 set search_path = public
 set row_security = off
 as $$
-  select public.has_project_role(target_project, array['owner','admin']);
+  select private.has_project_role(target_project, array['owner','admin']);
 $$;
 
-create or replace function public.add_project_owner_membership()
+create or replace function private.add_project_owner_membership()
 returns trigger
 language plpgsql security definer
 set search_path = public
@@ -82,19 +86,31 @@ $$;
 
 create trigger studio_projects_add_owner
 after insert on public.studio_projects
-for each row execute function public.add_project_owner_membership();
+for each row execute function private.add_project_owner_membership();
 
--- Role predicates are used by authenticated RLS policies, not exposed to anonymous clients.
-revoke all on function public.has_project_role(uuid, text[]) from public, anon;
-revoke all on function public.can_access_project(uuid) from public, anon;
-revoke all on function public.can_edit_project(uuid) from public, anon;
-revoke all on function public.can_admin_project(uuid) from public, anon;
-grant execute on function public.has_project_role(uuid, text[]) to authenticated, service_role;
-grant execute on function public.can_access_project(uuid) to authenticated, service_role;
-grant execute on function public.can_edit_project(uuid) to authenticated, service_role;
-grant execute on function public.can_admin_project(uuid) to authenticated, service_role;
+-- Authorization predicates live in a non-exposed schema. Only authenticated callers
+-- can execute them; each function evaluates membership against auth.uid().
+revoke all on function private.has_project_role(uuid, text[]) from public, anon;
+revoke all on function private.can_access_project(uuid) from public, anon;
+revoke all on function private.can_edit_project(uuid) from public, anon;
+revoke all on function private.can_admin_project(uuid) from public, anon;
+grant execute on function private.has_project_role(uuid, text[]) to authenticated, service_role;
+grant execute on function private.can_access_project(uuid) to authenticated, service_role;
+grant execute on function private.can_edit_project(uuid) to authenticated, service_role;
+grant execute on function private.can_admin_project(uuid) to authenticated, service_role;
 
-create or replace function public.prevent_project_owner_change()
+-- Trigger-only SECURITY DEFINER functions are not RPC endpoints.
+revoke all on function private.add_project_owner_membership() from public, anon, authenticated, service_role;
+revoke all on function private.protect_owner_membership() from public, anon, authenticated, service_role;
+-- Simple invoker trigger functions are callable by project editors only.
+revoke all on function private.prevent_project_owner_change() from public, anon;
+revoke all on function private.bind_review_decision_identity() from public, anon;
+revoke all on function private.touch_updated_at() from public, anon;
+grant execute on function private.prevent_project_owner_change() to authenticated, service_role;
+grant execute on function private.bind_review_decision_identity() to authenticated, service_role;
+grant execute on function private.touch_updated_at() to authenticated, service_role;
+
+create or replace function private.prevent_project_owner_change()
 returns trigger
 language plpgsql
 set search_path = public
@@ -109,9 +125,9 @@ $$;
 
 create trigger studio_projects_owner_immutable
 before update of owner_id on public.studio_projects
-for each row execute function public.prevent_project_owner_change();
+for each row execute function private.prevent_project_owner_change();
 
-create or replace function public.protect_owner_membership()
+create or replace function private.protect_owner_membership()
 returns trigger
 language plpgsql security definer
 set search_path = public
@@ -149,7 +165,7 @@ $$;
 
 create trigger project_members_protect_owner
 before insert or update or delete on public.project_members
-for each row execute function public.protect_owner_membership();
+for each row execute function private.protect_owner_membership();
 
 create table public.worlds (
   id uuid primary key default gen_random_uuid(),
@@ -418,7 +434,7 @@ create table public.generation_job_assets (
   foreign key (asset_id, project_id) references public.media_assets(id, project_id) on delete cascade
 );
 
-create or replace function public.bind_review_decision_identity()
+create or replace function private.bind_review_decision_identity()
 returns trigger
 language plpgsql
 set search_path = public
@@ -437,7 +453,7 @@ $$;
 
 create trigger review_decisions_bind_reviewer
 before insert or update on public.review_decisions
-for each row execute function public.bind_review_decision_identity();
+for each row execute function private.bind_review_decision_identity();
 
 create index worlds_project_idx on public.worlds(project_id);
 create index characters_project_world_idx on public.characters(project_id, world_id);
@@ -453,7 +469,7 @@ create index character_state_assets_state_idx on public.character_state_assets(p
 create index media_asset_references_source_idx on public.media_asset_references(project_id, asset_id);
 create index generation_job_assets_job_idx on public.generation_job_assets(project_id, generation_job_id);
 
-create or replace function public.touch_updated_at()
+create or replace function private.touch_updated_at()
 returns trigger language plpgsql
 set search_path = public
 as $$
@@ -471,7 +487,7 @@ begin
     'studio_projects','worlds','characters','episodes','panels',
     'character_states','media_assets','sound_cues','review_decisions'
   ] loop
-    execute format('create trigger %I_touch_updated_at before update on public.%I for each row execute function public.touch_updated_at()', table_name, table_name);
+    execute format('create trigger %I_touch_updated_at before update on public.%I for each row execute function private.touch_updated_at()', table_name, table_name);
   end loop;
 end;
 $$;
@@ -479,14 +495,14 @@ $$;
 alter table public.studio_projects enable row level security;
 create policy "project owner and members can read project"
   on public.studio_projects for select
-  using (owner_id = auth.uid() or public.can_access_project(id));
+  using (owner_id = auth.uid() or private.can_access_project(id));
 create policy "authenticated users can create owned project"
   on public.studio_projects for insert
   with check (owner_id = auth.uid());
 create policy "project admins can update project"
   on public.studio_projects for update
-  using (public.can_admin_project(id))
-  with check (public.can_admin_project(id));
+  using (private.can_admin_project(id))
+  with check (private.can_admin_project(id));
 create policy "project owner can delete project"
   on public.studio_projects for delete
   using (owner_id = auth.uid());
@@ -494,17 +510,17 @@ create policy "project owner can delete project"
 alter table public.project_members enable row level security;
 create policy "project members can read membership"
   on public.project_members for select
-  using (public.can_access_project(project_id));
+  using (private.can_access_project(project_id));
 create policy "project admins can add membership"
   on public.project_members for insert
-  with check (public.can_admin_project(project_id));
+  with check (private.can_admin_project(project_id));
 create policy "project admins can update membership"
   on public.project_members for update
-  using (public.can_admin_project(project_id))
-  with check (public.can_admin_project(project_id));
+  using (private.can_admin_project(project_id))
+  with check (private.can_admin_project(project_id));
 create policy "project admins can remove membership"
   on public.project_members for delete
-  using (public.can_admin_project(project_id));
+  using (private.can_admin_project(project_id));
 
 do $$
 declare
@@ -516,10 +532,10 @@ begin
     'media_asset_references','asset_versions','sound_cues','generation_jobs','generation_job_assets'
   ] loop
     execute format('alter table public.%I enable row level security', table_name);
-    execute format('create policy %I on public.%I for select using (public.can_access_project(project_id))', table_name || '_members_read', table_name);
-    execute format('create policy %I on public.%I for insert with check (public.can_edit_project(project_id))', table_name || '_editors_insert', table_name);
-    execute format('create policy %I on public.%I for update using (public.can_edit_project(project_id)) with check (public.can_edit_project(project_id))', table_name || '_editors_update', table_name);
-    execute format('create policy %I on public.%I for delete using (public.can_edit_project(project_id))', table_name || '_editors_delete', table_name);
+    execute format('create policy %I on public.%I for select using (private.can_access_project(project_id))', table_name || '_members_read', table_name);
+    execute format('create policy %I on public.%I for insert with check (private.can_edit_project(project_id))', table_name || '_editors_insert', table_name);
+    execute format('create policy %I on public.%I for update using (private.can_edit_project(project_id)) with check (private.can_edit_project(project_id))', table_name || '_editors_update', table_name);
+    execute format('create policy %I on public.%I for delete using (private.can_edit_project(project_id))', table_name || '_editors_delete', table_name);
   end loop;
 end;
 $$;
@@ -527,29 +543,29 @@ $$;
 alter table public.review_decisions enable row level security;
 create policy "project members can read review decisions"
   on public.review_decisions for select
-  using (public.can_access_project(project_id));
+  using (private.can_access_project(project_id));
 create policy "reviewers can record review decisions"
   on public.review_decisions for insert
-  with check (public.has_project_role(project_id, array['owner','admin','producer','editor','reviewer']));
+  with check (private.has_project_role(project_id, array['owner','admin','producer','editor','reviewer']));
 create policy "reviewers can update review decisions"
   on public.review_decisions for update
   using (
-    public.has_project_role(project_id, array['owner','admin','producer','editor'])
+    private.has_project_role(project_id, array['owner','admin','producer','editor'])
     or (
       reviewer_id = auth.uid()
-      and public.has_project_role(project_id, array['reviewer'])
+      and private.has_project_role(project_id, array['reviewer'])
     )
   )
   with check (
-    public.has_project_role(project_id, array['owner','admin','producer','editor'])
+    private.has_project_role(project_id, array['owner','admin','producer','editor'])
     or (
       reviewer_id = auth.uid()
-      and public.has_project_role(project_id, array['reviewer'])
+      and private.has_project_role(project_id, array['reviewer'])
     )
   );
 create policy "project admins can delete review decisions"
   on public.review_decisions for delete
-  using (public.can_admin_project(project_id));
+  using (private.can_admin_project(project_id));
 
 -- PostgREST requires table privileges in addition to RLS policies.
 -- No application table privileges are granted to anon.
@@ -584,31 +600,31 @@ create policy "project members can read media objects"
   using (
     bucket_id = 'cinemaswarm-media'
     and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
-    and public.can_access_project((split_part(name, '/', 1))::uuid)
+    and private.can_access_project((split_part(name, '/', 1))::uuid)
   );
 create policy "project editors can upload media objects"
   on storage.objects for insert
   with check (
     bucket_id = 'cinemaswarm-media'
     and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
-    and public.can_edit_project((split_part(name, '/', 1))::uuid)
+    and private.can_edit_project((split_part(name, '/', 1))::uuid)
   );
 create policy "project editors can update media objects"
   on storage.objects for update
   using (
     bucket_id = 'cinemaswarm-media'
     and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
-    and public.can_edit_project((split_part(name, '/', 1))::uuid)
+    and private.can_edit_project((split_part(name, '/', 1))::uuid)
   )
   with check (
     bucket_id = 'cinemaswarm-media'
     and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
-    and public.can_edit_project((split_part(name, '/', 1))::uuid)
+    and private.can_edit_project((split_part(name, '/', 1))::uuid)
   );
 create policy "project editors can delete media objects"
   on storage.objects for delete
   using (
     bucket_id = 'cinemaswarm-media'
     and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
-    and public.can_edit_project((split_part(name, '/', 1))::uuid)
+    and private.can_edit_project((split_part(name, '/', 1))::uuid)
   );
