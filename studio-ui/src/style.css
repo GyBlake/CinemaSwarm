@@ -373,3 +373,19 @@ button:disabled{opacity:.55;cursor:wait}
 .cloud-boundary-note p{font-size:9px;color:#96938d;line-height:1.65;margin:5px 0 0}
 @media(max-width:900px){.cloud-workspace-grid{grid-template-columns:1fr}}
 @media(max-width:650px){.cloud-auth-card{grid-template-columns:1fr}.cloud-auth-art{min-height:130px}.cloud-auth-form{padding:19px}.cloud-setup-card{padding:18px}.cloud-account-copy small{max-width:190px}.cloud-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.cloud-account-card{align-items:flex-start;flex-wrap:wrap}.cloud-account-card .button-secondary{margin-left:51px}}
+
+.multi-select-field select{min-height:104px;line-height:1.6}
+.multi-select-field small{font-size:8px;line-height:1.5;color:#777b84}
+.character-reference-assets{border-top:1px solid #303139;padding-top:12px;margin-top:13px}
+.character-reference-assets>span{font-size:8px;letter-spacing:1.2px;color:#b49a73;font-weight:700}
+.character-reference-assets>div{display:flex;gap:9px;flex-wrap:wrap;margin-top:9px}
+.character-reference-thumb{display:flex;align-items:center;gap:7px;background:#101217;border:1px solid #34353d;border-radius:6px;padding:5px;max-width:190px}
+.character-reference-thumb img{width:35px;height:35px;object-fit:cover;border-radius:4px}
+.character-reference-thumb small{font-size:8px;color:#b0aeb0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.state-reference-strip{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.state-reference-strip>div{display:flex;align-items:center;gap:5px;padding:4px 5px;border:1px solid #35363e;border-radius:5px;background:#101217;max-width:170px}
+.state-reference-strip img{width:26px;height:24px;object-fit:cover;border-radius:3px}
+.state-reference-strip span{width:26px;height:24px;display:grid;place-items:center;color:#c9ad83}
+.state-reference-strip small{font-size:7px;color:#a8a7ad;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.asset-link-fields .asset-reference-select{grid-column:1/-1}
+.asset-link-fields .asset-reference-select select{min-height:65px}
