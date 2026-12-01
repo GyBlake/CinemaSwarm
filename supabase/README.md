@@ -41,7 +41,7 @@ Every uploaded object is checked against the first path segment, which must be a
 - `reviewer`: read project records and create/update review decisions, but cannot edit production content.
 - `viewer`: read-only project access.
 
-Review decisions can be deleted only by project owners/admins. The project owner membership and `owner_id` are immutable in this initial schema. A deliberate ownership-transfer workflow must be designed before transfers are supported.
+Review decisions can be deleted only by project owners/admins. The reviewer identity is assigned from `auth.uid()` at insert and remains immutable on subsequent updates. Reviewers can update only their own receipts; owners/admins/producers/editors retain project-level review management. The project owner membership and `owner_id` are immutable in this initial schema. A deliberate ownership-transfer workflow must be designed before transfers are supported.
 
 ## Important security notes
 
