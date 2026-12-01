@@ -1,0 +1,116 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { strFromU8, unzipSync } from "fflate";
+import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
+import { indexedDB } from "fake-indexeddb";
+import { initializeDatabase, readWorkspace } from "./db.js";
+
+globalThis.indexedDB = indexedDB;
+
+const emptyWorkspace = {
+  worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: []
+};
+
+test("fresh workspace seeds the Jelani character, canon reviews, and score bed", async () => {
+  const workspace = await initializeDatabase();
+  assert.equal(workspace.worlds.length, 1);
+  assert.equal(workspace.characters.length, 1);
+  assert.equal(workspace.characters[0].name, "Jelani");
+  assert.match(workspace.characters[0].identity, /high-seas trade/);
+  assert.equal(workspace.episodes.length, 1);
+  assert.equal(workspace.panels.length, 3);
+  assert.equal(workspace.characterStates.length, 0);
+  assert.equal(workspace.reviews.length, 9);
+  assert.ok(workspace.reviews.every((review) => ["Narrative", "Canon integrity", "Visual continuity"].includes(review.discipline)));
+  assert.ok(workspace.cues.some((cue) => cue.title === "Breakwater score bed" && cue.durationSeconds === 480));
+});
+
+test("backup archive contains every workspace registry and original media bytes", async () => {
+  const original = new Blob(["cinemaswarm-media-payload"], { type: "image/png" });
+  const workspace = {
+    ...emptyWorkspace,
+    worlds: [{ id: "world-1", name: "Test world" }],
+    assets: [{ id: "asset-1", name: "seed.png", mime: "image/png", size: original.size, blob: original }]
+  };
+  const bytes = await createWorkspaceBackup(workspace);
+  const archive = unzipSync(bytes);
+  assert.ok(archive["manifest.json"]);
+  const manifest = JSON.parse(strFromU8(archive["manifest.json"]));
+  assert.equal(manifest.format, "cinemaswarm-studio-backup");
+  assert.equal(manifest.version, 2);
+  assert.equal(manifest.workspace.worlds[0].name, "Test world");
+  assert.equal(manifest.mediaCount, 1);
+  const mediaPath = manifest.workspace.assets[0].blobPath;
+  assert.ok(mediaPath.startsWith("media/"));
+  assert.equal(new TextDecoder().decode(archive[mediaPath]), "cinemaswarm-media-payload");
+  assert.equal("blob" in manifest.workspace.assets[0], false);
+});
+
+test("restore rejects a non-ZIP file with a clear error", async () => {
+  await assert.rejects(
+    restoreWorkspaceBackup(new Blob(["not a zip"])),
+    /readable ZIP archive/
+  );
+});
+
+test("restore rejects a ZIP without the workspace manifest", async () => {
+  const { zipSync, strToU8 } = await import("fflate");
+  const bytes = zipSync({ "readme.txt": strToU8("not a CinemaSwarm backup") });
+  await assert.rejects(
+    restoreWorkspaceBackup(new Blob([bytes])),
+    /manifest is missing/
+  );
+});
+
+test("restore rejects an unsupported backup format before touching storage", async () => {
+  const { zipSync, strToU8 } = await import("fflate");
+  const bytes = zipSync({ "manifest.json": strToU8(JSON.stringify({ format: "unknown", version: 1, workspace: {} })) });
+  await assert.rejects(
+    restoreWorkspaceBackup(new Blob([bytes])),
+    /Unsupported backup format/
+  );
+});
+
+test("restore replaces local registries and restores original media", async () => {
+  const source = new Blob(["restore-me"], { type: "audio/mpeg" });
+  const workspace = {
+    worlds: [{ id: "restored-world", name: "Restored world" }],
+    characters: [{ id: "restored-character", name: "Jelani" }],
+    episodes: [{ id: "restored-episode", worldId: "restored-world", number: 1, title: "One" }],
+    panels: [{ id: "restored-panel", episodeId: "restored-episode", number: 1, title: "One" }],
+    characterStates: [{ id: "restored-state", characterId: "restored-character", panelId: "restored-panel", wardrobe: "Test costume" }],
+    assets: [{ id: "restored-asset", name: "track.mp3", mime: "audio/mpeg", size: source.size, blob: source }],
+    cues: [{ id: "restored-cue", title: "Theme", assetId: "restored-asset" }],
+    reviews: [{ id: "restored-review", panelId: "restored-panel", discipline: "Canon integrity", status: "Not reviewed" }]
+  };
+  const archive = await createWorkspaceBackup(workspace);
+  const result = await restoreWorkspaceBackup(new Blob([archive]));
+  assert.equal(result.assets, 1);
+  const restored = await readWorkspace();
+  assert.equal(restored.worlds[0].name, "Restored world");
+  assert.equal(restored.characters[0].name, "Jelani");
+  assert.equal(restored.episodes[0].title, "One");
+  assert.equal(restored.characterStates[0].wardrobe, "Test costume");
+  assert.equal(restored.panels[0].id, "restored-panel");
+  assert.equal(restored.cues[0].assetId, "restored-asset");
+  assert.equal(restored.reviews[0].discipline, "Canon integrity");
+  assert.equal(await restored.assets[0].blob.text(), "restore-me");
+});
+
+test("version 1 backup migrates forward with empty character registries", async () => {
+  const { zipSync, strToU8 } = await import("fflate");
+  const v1 = {
+    format: "cinemaswarm-studio-backup",
+    version: 1,
+    workspace: {
+      worlds: [], episodes: [], panels: [], assets: [], cues: [], reviews: []
+    }
+  };
+  const bytes = zipSync({ "manifest.json": strToU8(JSON.stringify(v1)) });
+  const result = await restoreWorkspaceBackup(new Blob([bytes]));
+  assert.equal(result.characters, 0);
+  assert.equal(result.characterStates, 0);
+  const restored = await readWorkspace();
+  assert.deepEqual(restored.characters, []);
+  assert.deepEqual(restored.characterStates, []);
+});

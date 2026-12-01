@@ -1,0 +1,97 @@
+# CinemaSwarm Studio 2.0
+
+A local-first, multi-page production workspace prototype for CinemaSwarm. This branch is additive: it does not modify the existing production CLI or the repository's default branch.
+
+## Product structure
+
+- **Overview:** workspace pulse, active world, current episode, sequence preview, and module navigation.
+- **Worlds:** create and edit world bibles with a premise, genre, canon, and line-by-line guardrails.
+- **Characters:** store invariant identity, canonical appearance, voice/performance reference, abilities, relationships, and baseline wardrobe/equipment separately from mutable state.
+- **Character continuity:** log wardrobe, body condition, equipment, carried items, and change notes against an episode or exact panel.
+- **Episodes:** create and track episodes against a world.
+- **Panel Board:** sequence panels with story beats, camera/staging direction, sound direction, and production status. Export a TSV shot list.
+- **Asset Library:** import image, audio, video, and reference files; search and filter the registry; remove media.
+- **Sound Studio:** arrange ambience, continuous score beds, dialogue, foley, and transitions on episode-scoped timelines; audition imported clips locally with gain, fades, looping, and dialogue ducking; attach audio files and export an editorial cue sheet.
+- **Review & Governance:** separate narrative, canon-integrity, and visual-continuity review records with status, evidence notes, and explicit save actions.
+- **Cloud & Sync:** Supabase magic-link authentication, remote project registry, and explicit local-to-cloud workspace push with private binary-media upload.
+
+## Continuity seed
+
+The initial local workspace includes the Jelani world seed, a conservative Jelani character profile, the three Episode 05 panel records visible in the current project context, and a continuous score-bed cue:
+
+1. What His Family Sold
+2. The Smudge in the Deed
+3. Two Paddles, One Bid
+
+The episode title is marked as a working title. Jelani's appearance and voice remain explicitly unestablished until approved reference assets are linked. Wardrobe and equipment baselines are not inferred. The seed does not claim that generated art, audio, automated review, independent agent review, or authentication has occurred. Sound records and timeline values are editorial production briefs, not finished audio or a rendered mix.
+
+The world bible preserves these canon constraints: Jelani is a locally prominent sovereign, unlicensed Maroon sea captain; his ambition is high-seas trade, not flags or territorial rulership; the Crown brands him a pirate, a label he later reclaims as freedom rather than lawlessness; astral navigation develops through water, land, sky, celestial, dimensional, and destiny navigation; the Nexus System is private to Jelani and activates only at the established abyssal crossing. No other character knows about the System.
+
+## Data and persistence
+
+The browser's local-first data adapter stores structured records and imported media in IndexedDB (`cinemaswarm-studio`). Stores are versioned in `studio-ui/src/db.js`:
+
+- `worlds`
+- `characters`
+- `episodes`
+- `panels`
+- `characterStates`
+- `assets` (metadata plus the original `Blob`)
+- `cues`
+- `reviews`
+
+Deleting a world or episode removes its dependent panels, reviews, and sound cues. Deleting a panel removes its review records and panel-specific cues.
+
+The **Backup** action exports a ZIP archive containing all eight structured registries plus original imported media binaries. Backup format version 2 also restores version 1 archives by initializing the character registries as empty. **Restore** validates the archive manifest and media payloads, asks before replacing the current local workspace, then restores the registries in a single IndexedDB transaction. The JSON manifest and Asset Library registry exports remain available for inspection, but they do not contain media binaries.
+
+**Important:** IndexedDB is browser-profile-local and remains the local editing source. Clearing browser site data can remove local project records and media, so keep ZIP backups. An optional Supabase integration supports authenticated project storage and an explicit one-way local-to-cloud snapshot push after the migration and browser credentials are configured. It does not yet provide cloud-to-local pull, concurrent-edit reconciliation, real-time collaboration, or remote deletion of cloud-only rows.
+
+## Run locally
+
+Requirements: Node.js 22+ and npm.
+
+```bash
+cd studio-ui
+npm install
+npm run dev
+```
+
+For a production bundle:
+
+```bash
+npm run build
+npm run preview
+```
+
+A GitHub Actions workflow runs the backup/restore archive tests and builds the app on pushes and pull requests affecting `studio-ui/`.
+
+## Supabase application connection
+
+The Studio UI has a browser-side Supabase client using PKCE magic-link authentication, project creation/selection, project-scoped upserts using stable `client_key` values, and uploads into the private media bucket. Configure `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and `VITE_SUPABASE_STORAGE_BUCKET` in `studio-ui/.env.local` or the deployment environment after applying the SQL migration. The `Cloud & Sync` page performs an explicit local-to-cloud push. It does not yet pull remote changes or reconcile concurrent edits. A retry uses the same local client keys and updates matching rows without deleting cloud-only records. Storage uploads are retryable to deterministic project/asset paths.
+
+The Supabase account connection in ChatGPT is separate from the JavaScript client running in the browser. The project URL and public publishable key must be configured for the app. The service-role key must never be included in browser code or a `VITE_` variable.
+
+## Cloud synchronization boundary
+
+The Studio browser client supports Supabase magic-link authentication, project listing/creation, and a user-confirmed local-to-cloud snapshot push. Configure `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and optionally `VITE_SUPABASE_STORAGE_BUCKET`. The cloud push upserts content by stable per-project client keys, uploads original media to the private bucket, and populates project-scoped character-reference, character-state evidence, and media-provenance joins. Preflight validation catches missing or cross-episode local links before remote writes begin.
+
+This is currently **one-way**: local → cloud. There is no pull/sync from cloud to browser, conflict resolution for simultaneous edits, real-time collaboration, or remote deletion of cloud-only rows. The SQL migration is validated by a disposable PostgreSQL 17 CI service but has not been applied to the user's Supabase project. The existing local IndexedDB workspace remains the source until the intended project migration is explicitly run.
+
+## Architecture path to production
+
+The next backend boundary is explicit:
+
+1. Keep source canon, application code, schemas, and review definitions versioned in Git.
+2. Move media binaries to durable object storage (Git LFS for selected canonical assets or an S3-compatible media store for production).
+3. Move searchable records and workflow state from browser IndexedDB to a database with stable IDs and version history.
+4. Add authentication, project/role permissions, audit receipts, and safe multi-user writes.
+5. Connect generation tools through job records with provenance, seed references, prompt/version receipts, and explicit artifact outputs.
+6. Keep narrative review, visual continuity review, creator approval, and any external authentication as distinct gates.
+
+## Current boundaries
+
+- The app is a local-first prototype with an initial Supabase push path, not yet a fully synchronized multi-user production SaaS application.
+- No image or video generation is triggered by the interface. Sound Studio can locally audition imported audio clips, but it does not render or master a final soundtrack.
+- In local-only mode, imported media stays in the current browser. An explicit Supabase push can upload original media to the private project bucket.
+- The visual world artwork is abstract interface art, not a claim to be Jelani canon imagery.
+- The existing ChatGPT-hosted CinemaSwarm URL is not connected to this repository through the available editing path. This branch does not directly change that deployed site.

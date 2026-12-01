@@ -1,0 +1,246 @@
+const DB_NAME = "cinemaswarm-studio";
+const DB_VERSION = 4;
+const STORES = ["worlds", "characters", "episodes", "panels", "characterStates", "assets", "cues", "reviews"];
+
+const seed = {
+  worlds: [{
+    id: "world-jelani",
+    name: "Jelani",
+    genre: "Afro-Caribbean mythic sci-fi fantasy",
+    logline: "A Maroon sea captain navigates a world where maritime power, cultivation, and the stars shape the high seas.",
+    canon: "Jelani is a locally prominent sovereign, unlicensed Maroon sea captain. His ambition is to dominate high-seas trade, not to rule territory or restore a flag. The Crown brands him a pirate; he initially rejects the label and later reclaims it as freedom rather than lawlessness. His innate astral maritime navigation develops through water, land, sky, celestial, dimensional, and destiny navigation. The Nexus System is private to Jelani and activates only at the established abyssal crossing. No other character knows about it.",
+    canonRules: "Jelani seeks dominance in high-seas trade, not flags, territory, or rulership.\nHe does not initially identify as a pirate; he later reclaims the label as freedom rather than lawlessness.\nAstral navigation progression is water → land → sky → celestial → dimensional → destiny.\nThe private Nexus System activates only at the established abyssal crossing.\nNo NPC or other character knows about Jelani’s System or transmigration.",
+    status: "Active",
+    createdAt: "2026-12-01T00:00:00.000Z"
+  }],
+  characters: [{
+    id: "character-jelani",
+    name: "Jelani",
+    role: "Maroon sea captain",
+    identity: "A locally prominent sovereign, unlicensed Maroon sea captain. His ambition is to dominate high-seas trade, not flags, territory, or rulership. The Crown brands him a pirate; he initially rejects the label and later reclaims it as freedom rather than lawlessness.",
+    canonicalAppearance: "Not established in this seed. Attach an approved canonical reference before locking appearance details. Do not invent facial, body, wardrobe, or equipment specifics.",
+    voice: "Not yet canonized. Link an approved voice reference when one is selected.",
+    abilities: "Astral maritime navigation progresses through water, land, sky, celestial, dimensional, and destiny navigation.",
+    relationships: "Record only explicitly established relationships and their current state. No relationship details are inferred by this seed.",
+    baselineWardrobe: "Not established in this seed.",
+    baselineEquipment: "Not established in this seed.",
+    notes: "The Nexus System is private to Jelani and activates only at the established abyssal crossing. No other character knows about Jelani's System or transmigration.",
+    status: "Active",
+    createdAt: "2026-12-01T00:00:00.000Z"
+  }],
+  episodes: [{
+    id: "jelani-s01-e05",
+    worldId: "world-jelani",
+    number: 5,
+    title: "Episode 05 · Working title",
+    synopsis: "Current production records cover the Breakwater auction, the registry loft, and the auction-platform bidding sequence.",
+    status: "In production",
+    targetRuntime: "6–8 min",
+    createdAt: "2026-12-01T00:00:00.000Z"
+  }],
+  characterStates: [],
+  panels: [
+    { id: "jelani-s01-e05-p001", episodeId: "jelani-s01-e05", number: 1, title: "What His Family Sold", beat: "Breakwater auction. The cost of the family's choice becomes visible.", shot: "Wide establishing frame, then a slow push toward the object on the block.", audio: "Low harbor wind, rope strain, distant auction murmur; score held beneath dialogue.", status: "In progress", createdAt: "2026-12-01T00:00:00.000Z" },
+    { id: "jelani-s01-e05-p002", episodeId: "jelani-s01-e05", number: 2, title: "The Smudge in the Deed", beat: "Registry loft. A small irregularity changes the meaning of the document.", shot: "Insert on the smudge, rack focus to the observer.", audio: "Paper friction, timber creak, restrained pulse in the low strings.", status: "In progress", createdAt: "2026-12-01T00:00:00.000Z" },
+    { id: "jelani-s01-e05-p003", episodeId: "jelani-s01-e05", number: 3, title: "Two Paddles, One Bid", beat: "Auction platform. Two bids converge and force a public choice.", shot: "Alternating medium close-ups; hold the final reaction before cutting.", audio: "Auction calls, crowd texture, score rises then drops at the choice.", status: "Planned", createdAt: "2026-12-01T00:00:00.000Z" }
+  ],
+  assets: [],
+  cues: [
+    { id: "cue-harbor-bed", title: "Breakwater harbor bed", category: "Ambience", episodeId: "jelani-s01-e05", panelId: "jelani-s01-e05-p001", notes: "Continuous harbor air, distant rigging, crowd wash. Duck under dialogue.", startSeconds: 0, durationSeconds: 480, gainDb: -24, fadeInSeconds: 4, fadeOutSeconds: 6, loop: true, duckUnderDialogue: true, assetId: null, status: "Briefed", createdAt: "2026-12-01T00:00:00.000Z" },
+    { id: "cue-auction-pulse", title: "Auction tension pulse", category: "Score", episodeId: "jelani-s01-e05", panelId: "jelani-s01-e05-p003", notes: "A restrained rhythmic pulse that rises with the bidding and leaves space for the reaction.", startSeconds: 25, durationSeconds: 105, gainDb: -16, fadeInSeconds: 8, fadeOutSeconds: 9, loop: false, duckUnderDialogue: true, assetId: null, status: "Briefed", createdAt: "2026-12-01T00:00:00.000Z" },
+    { id: "cue-breakwater-score-bed", title: "Breakwater score bed", category: "Score", episodeId: "jelani-s01-e05", panelId: "", notes: "Continuous restrained musical bed across the episode sequence. Let dialogue remain forward; shape the bed around transitions and emotional turns.", startSeconds: 0, durationSeconds: 480, gainDb: -20, fadeInSeconds: 12, fadeOutSeconds: 10, loop: true, duckUnderDialogue: true, assetId: null, status: "Briefed", createdAt: "2026-12-01T00:00:00.000Z" }
+  ],
+  reviews: [
+    { id: "review-p001-narrative", panelId: "jelani-s01-e05-p001", discipline: "Narrative", reviewer: "Narrative review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p001-visual", panelId: "jelani-s01-e05-p001", discipline: "Visual continuity", reviewer: "Visual continuity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p001-canon", panelId: "jelani-s01-e05-p001", discipline: "Canon integrity", reviewer: "Canon integrity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p002-narrative", panelId: "jelani-s01-e05-p002", discipline: "Narrative", reviewer: "Narrative review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p002-visual", panelId: "jelani-s01-e05-p002", discipline: "Visual continuity", reviewer: "Visual continuity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p002-canon", panelId: "jelani-s01-e05-p002", discipline: "Canon integrity", reviewer: "Canon integrity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p003-narrative", panelId: "jelani-s01-e05-p003", discipline: "Narrative", reviewer: "Narrative review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p003-visual", panelId: "jelani-s01-e05-p003", discipline: "Visual continuity", reviewer: "Visual continuity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p003-canon", panelId: "jelani-s01-e05-p003", discipline: "Canon integrity", reviewer: "Canon integrity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" }
+  ]
+};
+
+let dbPromise;
+function openDatabase() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      for (const name of STORES) {
+        if (!db.objectStoreNames.contains(name)) db.createObjectStore(name, { keyPath: "id" });
+      }
+      if (!db.objectStoreNames.contains("meta")) db.createObjectStore("meta", { keyPath: "id" });
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error("Could not open the Studio database."));
+  });
+  return dbPromise;
+}
+
+export async function listRecords(storeName) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const request = db.transaction(storeName, "readonly").objectStore(storeName).getAll();
+    request.onsuccess = () => resolve(request.result || []);
+    request.onerror = () => reject(request.error || new Error("Could not read " + storeName + "."));
+  });
+}
+
+export async function saveRecord(storeName, record) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, "readwrite");
+    tx.objectStore(storeName).put(record);
+    tx.oncomplete = () => resolve(record);
+    tx.onerror = () => reject(tx.error || new Error("Could not save record."));
+    tx.onabort = () => reject(tx.error || new Error("Save was interrupted."));
+  });
+}
+
+export async function removeRecord(storeName, id) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, "readwrite");
+    tx.objectStore(storeName).delete(id);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error || new Error("Could not delete record."));
+  });
+}
+
+export async function initializeDatabase() {
+  const db = await openDatabase();
+  const initialized = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("workspace-seeded-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read workspace metadata."));
+  });
+  if (!initialized) {
+    const tx = db.transaction([...STORES, "meta"], "readwrite");
+    for (const storeName of STORES) {
+      for (const item of seed[storeName] || []) tx.objectStore(storeName).put(item);
+    }
+    tx.objectStore("meta").put({ id: "workspace-seeded-v1", initializedAt: new Date().toISOString() });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error("Seed initialization interrupted."));
+    });
+  }
+  const panels = await listRecords("panels");
+  const reviews = await listRecords("reviews");
+  const missingCanonReviews = panels.filter((panel) => !reviews.some((review) => review.panelId === panel.id && review.discipline === "Canon integrity"));
+  if (missingCanonReviews.length) {
+    const tx = db.transaction("reviews", "readwrite");
+    for (const panel of missingCanonReviews) {
+      tx.objectStore("reviews").put({
+        id: "review-" + panel.id + "-canon",
+        panelId: panel.id,
+        discipline: "Canon integrity",
+        reviewer: "Canon integrity review",
+        status: "Not reviewed",
+        notes: "",
+        updatedAt: new Date().toISOString()
+      });
+    }
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error("Canon review migration interrupted."));
+    });
+  }
+  const charactersSeeded = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("character-seed-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read character seed metadata."));
+  });
+  if (!charactersSeeded) {
+    const existing = await listRecords("characters");
+    const tx = db.transaction(["characters", "meta"], "readwrite");
+    if (!existing.some((character) => character.id === "character-jelani")) {
+      tx.objectStore("characters").put(seed.characters[0]);
+    }
+    tx.objectStore("meta").put({ id: "character-seed-v1", initializedAt: new Date().toISOString() });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error("Character seed migration interrupted."));
+    });
+  }
+  const scoreSeeded = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("score-bed-seed-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read soundtrack seed metadata."));
+  });
+  if (!scoreSeeded) {
+    const tx = db.transaction(["cues", "meta"], "readwrite");
+    tx.objectStore("cues").put(seed.cues.find((cue) => cue.id === "cue-breakwater-score-bed"));
+    tx.objectStore("meta").put({ id: "score-bed-seed-v1", initializedAt: new Date().toISOString() });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error("Soundtrack seed migration interrupted."));
+    });
+  }
+  return Object.fromEntries(await Promise.all(STORES.map(async name => [name, await listRecords(name)])));
+}
+
+export async function readWorkspace() {
+  return Object.fromEntries(await Promise.all(STORES.map(async name => [name, await listRecords(name)])));
+}
+
+export const STORE_NAMES = STORES;
+
+export async function replaceWorkspace(workspace) {
+  for (const storeName of STORES) {
+    if (!Array.isArray(workspace?.[storeName])) {
+      throw new Error("Workspace backup is missing the " + storeName + " registry.");
+    }
+    const ids = new Set();
+    for (const record of workspace[storeName]) {
+      if (!record || typeof record.id !== "string" || !record.id.trim()) {
+        throw new Error("Invalid record in " + storeName + ".");
+      }
+      if (ids.has(record.id)) throw new Error("Duplicate record ID in " + storeName + ": " + record.id);
+      ids.add(record.id);
+    }
+  }
+  const db = await openDatabase();
+  const tx = db.transaction([...STORES, "meta"], "readwrite");
+  for (const storeName of STORES) {
+    const objectStore = tx.objectStore(storeName);
+    objectStore.clear();
+    for (const record of workspace[storeName]) objectStore.put(record);
+  }
+  tx.objectStore("meta").put({ id: "workspace-seeded-v1", initializedAt: new Date().toISOString(), restoredAt: new Date().toISOString() });
+  tx.objectStore("meta").put({ id: "score-bed-seed-v1", initializedAt: new Date().toISOString(), restoredAt: new Date().toISOString() });
+  tx.objectStore("meta").put({ id: "character-seed-v1", initializedAt: new Date().toISOString(), restoredAt: new Date().toISOString() });
+  await new Promise((resolve, reject) => {
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error || new Error("Workspace restore failed."));
+    tx.onabort = () => reject(tx.error || new Error("Workspace restore was interrupted."));
+  });
+}
+
+export async function getWorkspacePreference(key) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("preference:" + key);
+    request.onsuccess = () => resolve(request.result?.value ?? null);
+    request.onerror = () => reject(request.error || new Error("Could not read workspace preference."));
+  });
+}
+
+export async function setWorkspacePreference(key, value) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("meta", "readwrite");
+    tx.objectStore("meta").put({ id: "preference:" + key, value, updatedAt: new Date().toISOString() });
+    tx.oncomplete = () => resolve(value);
+    tx.onerror = () => reject(tx.error || new Error("Could not save workspace preference."));
+    tx.onabort = () => reject(tx.error || new Error("Preference update was interrupted."));
+  });
+}

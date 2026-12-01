@@ -1,0 +1,1115 @@
+import React, { useEffect, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { getWorkspacePreference, initializeDatabase, readWorkspace, removeRecord, saveRecord, setWorkspacePreference } from "./db.js";
+import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
+import { createCloudProject, getCloudConfig, getCloudSession, listCloudProjects, pushWorkspaceSnapshot, sendMagicLink, signOutCloud, subscribeToCloudAuth } from "./cloud.js";
+import "./style.css";
+
+const NAV = [
+  ["Overview", "◈"], ["Worlds", "◎"], ["Characters", "♙"], ["Episodes", "▤"],
+  ["Panel Board", "▦"], ["Asset Library", "▧"], ["Sound Studio", "♫"],
+  ["Review & Governance", "✓"], ["Cloud & Sync", "☁"]
+];
+const EMPTY = { worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: [] };
+const uid = (prefix) => prefix + "-" + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2));
+const stamp = () => new Date().toISOString();
+const prettyDate = (value) => value ? new Date(value).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "—";
+
+function App() {
+  const [page, setPage] = useState("Overview");
+  const [data, setData] = useState(EMPTY);
+  const [ready, setReady] = useState(false);
+  const [error, setError] = useState("");
+  const [toast, setToast] = useState("");
+  const [modal, setModal] = useState(null);
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState("All");
+  const [assetUrls, setAssetUrls] = useState({});
+  const backupInputRef = useRef(null);
+  const cloudConfig = getCloudConfig();
+  const [cloudSession, setCloudSession] = useState(null);
+  const [cloudProjects, setCloudProjects] = useState([]);
+  const [activeCloudProjectId, setActiveCloudProjectId] = useState("");
+  const [cloudBusy, setCloudBusy] = useState(false);
+  const [cloudError, setCloudError] = useState("");
+  const [cloudNotice, setCloudNotice] = useState("");
+  const [lastCloudSync, setLastCloudSync] = useState(null);
+
+  async function refresh() {
+    const next = await readWorkspace();
+    setData(next);
+  }
+
+  useEffect(() => {
+    initializeDatabase().then((workspace) => {
+      setData(workspace);
+      setReady(true);
+    }).catch((err) => {
+      setError(err.message || "The local workspace could not be opened.");
+      setReady(true);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!cloudConfig.configured) return;
+    let mounted = true;
+    getCloudSession().then((session) => {
+      if (mounted) setCloudSession(session);
+    }).catch((err) => {
+      if (mounted) setCloudError(err.message || "Could not read Supabase session.");
+    });
+    let unsubscribe = () => {};
+    try {
+      unsubscribe = subscribeToCloudAuth((session) => {
+        if (mounted) setCloudSession(session);
+      });
+    } catch (err) {
+      setCloudError(err.message || "Supabase authentication could not initialize.");
+    }
+    return () => {
+      mounted = false;
+      unsubscribe();
+    };
+  }, [cloudConfig.configured]);
+
+  useEffect(() => {
+    if (!cloudSession?.user?.id) {
+      setCloudProjects([]);
+      setActiveCloudProjectId("");
+      return;
+    }
+    let mounted = true;
+    setCloudBusy(true);
+    listCloudProjects().then(async (projects) => {
+      if (!mounted) return;
+      setCloudProjects(projects);
+      const savedProjectId = await getWorkspacePreference("activeCloudProjectId");
+      const preferred = projects.find((project) => project.id === savedProjectId) || projects[0] || null;
+      setActiveCloudProjectId(preferred?.id || "");
+    }).catch((err) => {
+      if (mounted) setCloudError(err.message || "Could not load cloud projects.");
+    }).finally(() => {
+      if (mounted) setCloudBusy(false);
+    });
+    return () => { mounted = false; };
+  }, [cloudSession?.user?.id]);
+
+  useEffect(() => {
+    const urls = {};
+    data.assets.forEach((asset) => {
+      if (asset.blob instanceof Blob) urls[asset.id] = URL.createObjectURL(asset.blob);
+    });
+    setAssetUrls(urls);
+    return () => Object.values(urls).forEach((url) => URL.revokeObjectURL(url));
+  }, [data.assets]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(""), 3200);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  async function handleCloudSignIn(email) {
+    setCloudError("");
+    setCloudNotice("");
+    try {
+      setCloudBusy(true);
+      await sendMagicLink(email);
+      setCloudNotice("A sign-in link has been sent to " + email.trim() + ". Open it in this browser to complete sign-in.");
+    } catch (err) {
+      setCloudError(err.message || "Could not send a sign-in link.");
+    } finally {
+      setCloudBusy(false);
+    }
+  }
+
+  async function handleCloudSignOut() {
+    try {
+      setCloudBusy(true);
+      await signOutCloud();
+      setCloudSession(null);
+      setCloudProjects([]);
+      setActiveCloudProjectId("");
+      await setWorkspacePreference("activeCloudProjectId", "");
+      setCloudNotice("Signed out of the CinemaSwarm cloud workspace.");
+    } catch (err) {
+      setCloudError(err.message || "Could not sign out.");
+    } finally {
+      setCloudBusy(false);
+    }
+  }
+
+  async function handleCreateCloudProject(name) {
+    if (!cloudSession?.user) return;
+    try {
+      setCloudBusy(true);
+      setCloudError("");
+      const project = await createCloudProject(name, cloudSession.user.id);
+      setCloudProjects((current) => [project, ...current]);
+      setActiveCloudProjectId(project.id);
+      await setWorkspacePreference("activeCloudProjectId", project.id);
+      setCloudNotice("Cloud project created. It is separate from your local workspace until you push a snapshot.");
+    } catch (err) {
+      setCloudError(err.message || "Could not create cloud project.");
+    } finally {
+      setCloudBusy(false);
+    }
+  }
+
+  async function handleSelectCloudProject(projectId) {
+    setActiveCloudProjectId(projectId);
+    try {
+      await setWorkspacePreference("activeCloudProjectId", projectId);
+      setCloudNotice("");
+    } catch (err) {
+      setCloudError(err.message || "Could not save the selected cloud project.");
+    }
+  }
+
+  async function handlePushWorkspace() {
+    const project = cloudProjects.find((item) => item.id === activeCloudProjectId);
+    if (!project || !cloudSession?.user) {
+      setCloudError("Sign in and select a cloud project before pushing the workspace.");
+      return;
+    }
+    const confirmed = window.confirm("Push the current local workspace into “" + project.name + "”? Existing cloud records with matching local IDs will be updated. Cloud-only records will not be deleted. Local data remains unchanged.");
+    if (!confirmed) return;
+    try {
+      setCloudBusy(true);
+      setCloudError("");
+      setCloudNotice("");
+      const result = await pushWorkspaceSnapshot(data, project, cloudSession.user);
+      setLastCloudSync(result);
+      setCloudNotice("Workspace snapshot pushed successfully at " + new Date(result.syncedAt).toLocaleString() + ".");
+    } catch (err) {
+      setCloudError(err.message || "Workspace sync failed.");
+    } finally {
+      setCloudBusy(false);
+    }
+  }
+
+  async function commit(store, record, message = "Changes saved") {
+    try {
+      await saveRecord(store, record);
+      await refresh();
+      setToast(message);
+      return true;
+    } catch (err) {
+      setError(err.message || "The change could not be saved.");
+      return false;
+    }
+  }
+
+  async function remove(store, id) {
+    if (!window.confirm("Delete this record and its dependent production records? This cannot be undone.")) return;
+    try {
+      const clearAssetLinks = async (episodeId, panelId) => {
+        for (const asset of data.assets) {
+          const next = { ...asset };
+          let changed = false;
+          if (episodeId && next.episodeId === episodeId) { next.episodeId = ""; next.panelId = ""; changed = true; }
+          else if (panelId && next.panelId === panelId) { next.panelId = ""; changed = true; }
+          if (changed) await saveRecord("assets", next);
+        }
+      };
+      const clearCharacterStates = async (predicate) => {
+        for (const state of data.characterStates.filter(predicate)) await removeRecord("characterStates", state.id);
+      };
+      if (store === "worlds") {
+        const episodeIds = data.episodes.filter((item) => item.worldId === id).map((item) => item.id);
+        for (const episodeId of episodeIds) {
+          await clearAssetLinks(episodeId, null);
+          const panelIds = data.panels.filter((item) => item.episodeId === episodeId).map((item) => item.id);
+          await clearCharacterStates((state) => state.episodeId === episodeId || panelIds.includes(state.panelId));
+          for (const panelId of panelIds) {
+            for (const review of data.reviews.filter((item) => item.panelId === panelId)) await removeRecord("reviews", review.id);
+            for (const cue of data.cues.filter((item) => item.panelId === panelId)) await removeRecord("cues", cue.id);
+            await removeRecord("panels", panelId);
+          }
+          for (const cue of data.cues.filter((item) => item.episodeId === episodeId)) await removeRecord("cues", cue.id);
+          await removeRecord("episodes", episodeId);
+        }
+        for (const character of data.characters.filter((item) => item.worldId === id)) {
+          await saveRecord("characters", { ...character, worldId: "" });
+        }
+      } else if (store === "episodes") {
+        await clearAssetLinks(id, null);
+        const panelIds = data.panels.filter((item) => item.episodeId === id).map((item) => item.id);
+        await clearCharacterStates((state) => state.episodeId === id || panelIds.includes(state.panelId));
+        for (const panelId of panelIds) {
+          for (const review of data.reviews.filter((item) => item.panelId === panelId)) await removeRecord("reviews", review.id);
+          for (const cue of data.cues.filter((item) => item.panelId === panelId)) await removeRecord("cues", cue.id);
+          await removeRecord("panels", panelId);
+        }
+        for (const cue of data.cues.filter((item) => item.episodeId === id)) await removeRecord("cues", cue.id);
+      } else if (store === "panels") {
+        await clearAssetLinks(null, id);
+        await clearCharacterStates((state) => state.panelId === id);
+        for (const review of data.reviews.filter((item) => item.panelId === id)) await removeRecord("reviews", review.id);
+        for (const cue of data.cues.filter((item) => item.panelId === id)) await removeRecord("cues", cue.id);
+      } else if (store === "characters") {
+        await clearCharacterStates((state) => state.characterId === id);
+      } else if (store === "assets") {
+        for (const character of data.characters.filter((item) => (item.referenceAssetIds || []).includes(id))) {
+          await saveRecord("characters", {
+            ...character,
+            referenceAssetIds: character.referenceAssetIds.filter((assetId) => assetId !== id)
+          });
+        }
+        for (const state of data.characterStates.filter((item) => (item.assetIds || []).includes(id))) {
+          await saveRecord("characterStates", {
+            ...state,
+            assetIds: state.assetIds.filter((assetId) => assetId !== id)
+          });
+        }
+        for (const cue of data.cues.filter((item) => item.assetId === id)) {
+          await saveRecord("cues", { ...cue, assetId: null });
+        }
+        for (const asset of data.assets.filter((item) => (item.referenceAssetIds || []).includes(id))) {
+          await saveRecord("assets", {
+            ...asset,
+            referenceAssetIds: asset.referenceAssetIds.filter((assetId) => assetId !== id)
+          });
+        }
+      }
+      await removeRecord(store, id);
+      await refresh();
+      setToast("Record and dependent items deleted");
+    } catch (err) {
+      setError(err.message || "The record could not be deleted.");
+    }
+  }
+
+  async function importFiles(fileList) {
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+    let count = 0;
+    for (const file of files) {
+      const kind = file.type.startsWith("image/") ? "Image" : file.type.startsWith("audio/") ? "Audio" : file.type.startsWith("video/") ? "Video" : "File";
+      try {
+        await saveRecord("assets", {
+          id: uid("asset"), name: file.name, kind, mime: file.type || "application/octet-stream",
+          size: file.size, blob: file, episodeId: "", panelId: "", tags: [],
+          source: "Local import", status: "Registered", createdAt: stamp()
+        });
+        count += 1;
+      } catch (err) {
+        setError("Could not store " + file.name + ": " + (err.message || "storage error"));
+      }
+    }
+    await refresh();
+    setToast(count + " asset" + (count === 1 ? "" : "s") + " registered in this browser");
+  }
+
+  function exportWorkspace() {
+    const clean = {};
+    for (const [key, records] of Object.entries(data)) {
+      clean[key] = records.map((record) => {
+        const copy = { ...record };
+        if (copy.blob) {
+          delete copy.blob;
+          copy.binaryIncluded = false;
+        }
+        return copy;
+      });
+    }
+    const payload = {
+      format: "cinemaswarm-studio-workspace",
+      version: 1,
+      exportedAt: stamp(),
+      note: "Media binaries are stored in this browser and are not embedded in this JSON snapshot.",
+      workspace: clean
+    };
+    downloadText(JSON.stringify(payload, null, 2), "cinemaswarm-workspace-" + new Date().toISOString().slice(0, 10) + ".json", "application/json");
+    setToast("Workspace manifest exported");
+  }
+
+  async function exportFullBackup() {
+    try {
+      const archiveBytes = await createWorkspaceBackup(data);
+      downloadBlob(new Blob([archiveBytes], { type: "application/zip" }), "cinemaswarm-studio-backup-" + new Date().toISOString().slice(0, 10) + ".zip");
+      setToast("Complete workspace backup exported");
+    } catch (err) {
+      setError(err.message || "Could not create workspace backup.");
+    }
+  }
+
+  async function restoreFullBackup(file) {
+    if (!file) return;
+    if (!window.confirm("Restore this backup and replace the current local workspace, including its media? Export a backup of the current workspace first if you need to keep it.")) {
+      if (backupInputRef.current) backupInputRef.current.value = "";
+      return;
+    }
+    try {
+      const result = await restoreWorkspaceBackup(file);
+      await refresh();
+      setToast("Workspace restored · " + result.assets + " media assets");
+    } catch (err) {
+      setError(err.message || "Could not restore workspace backup.");
+    } finally {
+      if (backupInputRef.current) backupInputRef.current.value = "";
+    }
+  }
+
+  function exportShotList() {
+    const rows = [["Episode", "Panel", "Title", "Beat", "Shot", "Audio", "Status"]];
+    [...data.panels].sort((a, b) => a.number - b.number).forEach((panel) => {
+      const episode = data.episodes.find((item) => item.id === panel.episodeId);
+      rows.push([
+        episode?.title || "Unassigned", String(panel.number).padStart(3, "0"), panel.title,
+        panel.beat, panel.shot, panel.audio, panel.status
+      ]);
+    });
+    const tsv = rows.map((row) => row.map((cell) => String(cell || "").replaceAll("\t", " ").replaceAll("\n", " ")).join("\t")).join("\n");
+    downloadText(tsv, "cinemaswarm-shot-list.tsv", "text/tab-separated-values");
+    setToast("Shot list exported");
+  }
+
+  const currentWorld = data.worlds[0];
+  const activeEpisodes = data.episodes.filter((episode) => !currentWorld || episode.worldId === currentWorld.id);
+  const counts = {
+    worlds: data.worlds.length, characters: data.characters.length, episodes: data.episodes.length, panels: data.panels.length,
+    assets: data.assets.length, cues: data.cues.length,
+    reviewQueue: data.reviews.filter((review) => review.status === "Not reviewed" || review.status === "Needs changes").length
+  };
+
+  function openCreate(kind, record = null) { setModal({ kind, record }); }
+
+  return (
+    <div className="app-shell">
+      <aside className="sidebar">
+        <div className="brand-lockup">
+          <div className="brand-mark">CS</div>
+          <div><strong>CINEMASWARM</strong><small>PRODUCTION STUDIO</small></div>
+        </div>
+        <div className="workspace-switch"><span className="live-dot" /> JELANI · SEASON 01 <span className="chevron">⌄</span></div>
+        <div className="nav-caption">PRODUCTION WORKSPACE</div>
+        <nav className="primary-nav" aria-label="Studio navigation">
+          {NAV.map(([label, glyph]) => (
+            <button key={label} className={"nav-item " + (page === label ? "selected" : "")} onClick={() => setPage(label)}>
+              <span className="nav-glyph">{glyph}</span><span>{label}</span>
+              {label === "Characters" && counts.characters > 0 && <span className="nav-count">{counts.characters}</span>}
+              {label === "Review & Governance" && counts.reviewQueue > 0 && <span className="nav-count">{counts.reviewQueue}</span>}
+            </button>
+          ))}
+        </nav>
+        <div className="sidebar-bottom">
+          <div className="storage-indicator"><span className="green-dot" /> LOCAL WORKSPACE READY</div>
+          <p>Indexed media · continuity records · production reviews</p>
+          <button className="sidebar-export" onClick={exportWorkspace}>⇩ Export workspace manifest</button>
+        </div>
+      </aside>
+
+      <main className="main-area">
+        <header className="topbar">
+          <div className="breadcrumbs">CinemaSwarm <span>/</span> Jelani <span>/</span> {page}</div>
+          <div className="topbar-actions">
+            <span className="local-pill"><i /> Local workspace</span>
+            <button className="topbar-text-action" onClick={exportFullBackup}>Backup</button>
+            <button className="topbar-text-action" onClick={() => backupInputRef.current?.click()}>Restore</button>
+            <button className="icon-button" title="Export shot list" onClick={exportShotList}>⇩</button>
+            <input ref={backupInputRef} type="file" accept=".zip,application/zip" hidden onChange={(e) => restoreFullBackup(e.target.files?.[0])} />
+            <div className="user-chip">AP</div>
+          </div>
+        </header>
+
+        <div className="page-wrap">
+          {!ready ? <div className="loading-state"><div className="loader" /><span>Opening production workspace…</span></div> : (
+            <>
+              {error && <div className="error-banner"><span>{error}</span><button onClick={() => setError("")}>Dismiss</button></div>}
+              {page === "Overview" && <Overview data={data} urls={assetUrls} counts={counts} onNavigate={setPage} onCreate={openCreate} />}
+              {page === "Worlds" && <Worlds data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
+              {page === "Characters" && <Characters data={data} urls={assetUrls} onCreate={openCreate} onDelete={remove} />}
+              {page === "Episodes" && <Episodes data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
+              {page === "Panel Board" && <PanelBoard data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onExport={exportShotList} />}
+              {page === "Asset Library" && <AssetLibrary data={data} urls={assetUrls} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} onSave={commit} />}
+              {page === "Sound Studio" && <SoundStudio data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={importFiles} />}
+              {page === "Review & Governance" && <ReviewGovernance data={data} onSave={commit} />}
+              {page === "Cloud & Sync" && <CloudWorkspace
+                config={cloudConfig}
+                session={cloudSession}
+                projects={cloudProjects}
+                activeProjectId={activeCloudProjectId}
+                busy={cloudBusy}
+                error={cloudError}
+                notice={cloudNotice}
+                lastSync={lastCloudSync}
+                localCounts={counts}
+                onSignIn={handleCloudSignIn}
+                onSignOut={handleCloudSignOut}
+                onCreateProject={handleCreateCloudProject}
+                onSelectProject={handleSelectCloudProject}
+                onPush={handlePushWorkspace}
+                onDismissError={() => setCloudError("")}
+                onDismissNotice={() => setCloudNotice("")}
+              />}
+              <footer className="app-footer"><span>CINEMASWARM STUDIO 2.0</span><span>LOCAL-FIRST PROTOTYPE</span><span>PROJECT DATA STAYS IN THIS BROWSER</span></footer>
+            </>
+          )}
+        </div>
+      </main>
+
+      {modal && <EditorModal modal={modal} data={data} onClose={() => setModal(null)} onCommit={commit} />}
+      {toast && <div className="toast" role="status">{toast}</div>}
+    </div>
+  );
+}
+
+function PageHeader({ eyebrow, title, description, actions }) {
+  return <div className="page-heading">
+    <div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div>
+    {actions && <div className="heading-actions">{actions}</div>}
+  </div>;
+}
+
+function Overview({ data, urls, counts, onNavigate, onCreate }) {
+  const world = data.worlds[0];
+  const episode = [...data.episodes].sort((a, b) => b.number - a.number)[0];
+  const latestPanels = [...data.panels].sort((a, b) => a.number - b.number).slice(0, 3);
+  const reviewed = data.reviews.filter((item) => item.status === "Pass").length;
+  const reviewTotal = data.reviews.length;
+  return <>
+    <PageHeader eyebrow="CREATIVE PRODUCTION / WORKSPACE" title="Studio overview" description="The production desk for worlds, episodes, images, sound, and continuity." actions={<><button className="button-secondary" onClick={() => onNavigate("Panel Board")}>Open panel board ↗</button><button className="button-primary" onClick={() => onCreate("episode")}>＋ New episode</button></>} />
+    <section className="overview-hero">
+      <div className="hero-copy">
+        <div className="status-kicker"><span className="live-dot" /> ACTIVE WORLD</div>
+        <div className="hero-overline">WORLD / SEASON 01</div>
+        <h2>{world?.name || "Create your first world"}</h2>
+        <p>{world?.genre || "Set the genre, premise, and continuity rules for your production."}</p>
+        <div className="hero-logline">{world?.logline || "A world seed becomes the source of truth for every scene and asset."}</div>
+        <button className="button-light" onClick={() => onNavigate("Worlds")}>World bible <span>↗</span></button>
+      </div>
+      <div className="hero-art"><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-sun" /><div className="art-horizon" /><div className="art-coordinates">WORLD SEED · 001<br />MARITIME / MYTHIC</div><div className="art-caption">A WORLD IN MOTION</div></div>
+    </section>
+    <section className="metric-grid">
+      <Metric label="WORLD REGISTRY" value={counts.worlds} note="Canonical world seeds" />
+      <Metric label="CHARACTERS" value={counts.characters} note="Continuity profiles" />
+      <Metric label="EPISODES" value={counts.episodes} note="Across this workspace" />
+      <Metric label="PANELS" value={counts.panels} note="Storyboard records" />
+      <Metric label="ASSETS" value={counts.assets} note="Media registered" />
+      <Metric label="REVIEW QUEUE" value={counts.reviewQueue} note="Awaiting a decision" />
+    </section>
+    <div className="section-heading"><div><span className="eyebrow">IN PRODUCTION</span><h2>Current episode</h2></div><button className="inline-link" onClick={() => onNavigate("Episodes")}>All episodes ↗</button></div>
+    {episode ? <div className="episode-feature">
+      <div className="episode-number">EP<br /><b>{String(episode.number).padStart(2, "0")}</b></div>
+      <div className="episode-info"><div className="card-kicker">{world?.name || "World"} / SEASON 01</div><h3>{episode.title}</h3><p>{episode.synopsis}</p><div className="episode-meta"><span>{episode.status}</span><span>{episode.targetRuntime || "Runtime unset"}</span><span>{data.panels.filter((p) => p.episodeId === episode.id).length} panels</span></div></div>
+      <button className="button-secondary" onClick={() => onNavigate("Panel Board")}>Open sequence →</button>
+    </div> : <EmptyState title="No episode has been created" body="Create an episode to begin the production pipeline." action="Create episode" onClick={() => onCreate("episode")} />}
+    <div className="section-heading"><div><span className="eyebrow">STORYBOARD / LATEST BEATS</span><h2>Panel sequence</h2></div><button className="inline-link" onClick={() => onNavigate("Panel Board")}>Open panel board ↗</button></div>
+    {latestPanels.length ? <div className="panel-preview-grid">{latestPanels.map((panel) => <PanelPreview key={panel.id} panel={panel} episode={data.episodes.find((item) => item.id === panel.episodeId)} asset={data.assets.find((asset) => asset.panelId === panel.id && asset.kind === "Image")} preview={urls[data.assets.find((asset) => asset.panelId === panel.id && asset.kind === "Image")?.id]} />)}</div> : <EmptyState title="The storyboard is empty" body="Add the first beat to establish the visual sequence." action="Add panel" onClick={() => onCreate("panel")} />}
+    <div className="section-heading"><div><span className="eyebrow">CONNECTED TOOLS</span><h2>Production modules</h2></div></div>
+    <div className="module-grid">
+      {[
+        ["▤","Worlds & canon","World bible, premise, invariant rules","Worlds"],
+        ["♙","Character continuity","Invariant identity and changing state","Characters"],
+        ["▦","Episodes & panels","Sequence planning and shot direction","Panel Board"],
+        ["▧","Asset library","Media registration and source tracking","Asset Library"],
+        ["♫","Sound studio","Score, ambience, dialogue, and stems","Sound Studio"],
+        ["✓","Review & governance","Separate narrative and visual review gates","Review & Governance"]
+      ].map(([glyph,title,description,target]) => <button className="module-card" key={target} onClick={() => onNavigate(target)}><span className="module-icon">{glyph}</span><span className="module-copy"><b>{title}</b><small>{description}</small></span><span className="module-arrow">↗</span></button>)}
+    </div>
+  </>;
+}
+
+function Metric({ label, value, note }) {
+  return <div className="metric-card"><span>{label}</span><b>{String(value).padStart(2, "0")}</b><small>{note}</small></div>;
+}
+
+function Worlds({ data, onCreate, onSave, onDelete }) {
+  return <>
+    <PageHeader eyebrow="FOUNDATION / CONTINUITY" title="Worlds" description="The world bible is the source of truth for setting, premise, and canon." actions={<button className="button-primary" onClick={() => onCreate("world")}>＋ Create world</button>} />
+    {data.worlds.length ? <div className="world-grid">{data.worlds.map((world, index) => <article className="world-card" key={world.id}>
+      <div className="world-card-top"><span className="world-emblem">W{String(index + 1).padStart(2, "0")}</span><span className="status-label">{world.status || "Draft"}</span></div>
+      <div className="eyebrow">WORLD SEED / {world.genre}</div><h2>{world.name}</h2><p className="world-logline">{world.logline}</p>
+      <div className="canon-box"><span>CANON & INVARIANTS</span><p>{world.canon || "No canon notes added yet."}</p></div>{world.canonRules && <div className="canon-rules"><span>CHECK AGAINST THESE GUARDRAILS</span><ol>{world.canonRules.split(/\r?\n/).filter(Boolean).map((rule, index) => <li key={index}>{rule}</li>)}</ol></div>}
+      <div className="card-actions"><button className="button-secondary" onClick={() => onCreate("world", world)}>Edit world bible</button><button className="subtle-danger" onClick={() => onDelete("worlds", world.id)}>Delete</button></div>
+    </article>)}</div> : <EmptyState title="No worlds seeded" body="Start by defining the world's genre, premise, and rules. Episodes and assets can then inherit that context." action="Create world" onClick={() => onCreate("world")} />}
+  </>;
+}
+
+function Characters({ data, urls, onCreate, onDelete }) {
+  return <>
+    <PageHeader eyebrow="CAST / IDENTITY / CONTINUITY" title="Characters" description="Lock what must remain invariant. Log what changes from panel to panel." actions={<button className="button-primary" onClick={() => onCreate("character")}>＋ Create character</button>} />
+    <div className="character-principle"><span className="module-icon">♙</span><div><b>Identity is not wardrobe</b><p>Canonical appearance, voice, identity, abilities, and relationships belong to the character profile. Wardrobe, equipment, body condition, and carried items are logged against a specific episode or panel.</p></div></div>
+    {data.characters.length ? <div className="character-grid">{data.characters.map((character) => {
+      const states = data.characterStates.filter((state) => state.characterId === character.id).sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+      const referenceAssets = data.assets.filter((asset) => (character.referenceAssetIds || []).includes(asset.id));
+      return <article className="character-card" key={character.id}>
+        <div className="character-card-head"><div className="character-avatar">♙</div><div className="character-title"><span className="eyebrow">CHARACTER / CANON PROFILE</span><h2>{character.name}</h2><p>{character.role || "Role not yet specified"}</p></div><span className="status-label">{character.status || "Draft"}</span></div>
+        <div className="character-identity"><span>INVARIANT IDENTITY</span><p>{character.identity || "Identity not yet recorded."}</p></div>
+        <div className="character-profile-grid">
+          <ProfileFact label="CANONICAL APPEARANCE" value={character.canonicalAppearance} />
+          <ProfileFact label="VOICE / PERFORMANCE" value={character.voice} />
+          <ProfileFact label="ABILITIES" value={character.abilities} />
+          <ProfileFact label="RELATIONSHIPS" value={character.relationships} />
+          <ProfileFact label="BASELINE WARDROBE" value={character.baselineWardrobe} />
+          <ProfileFact label="BASELINE EQUIPMENT" value={character.baselineEquipment} />
+        </div>
+        {character.notes && <div className="character-notes"><span>CANON NOTES</span><p>{character.notes}</p></div>}
+        {referenceAssets.length > 0 && <div className="character-reference-assets"><span>APPROVED CHARACTER REFERENCES</span><div>{referenceAssets.map((asset) => <div className="character-reference-thumb" key={asset.id}>{urls[asset.id] && <img src={urls[asset.id]} alt={asset.name} /> }<small>{asset.name}</small></div>)}</div></div>}
+        <div className="character-action-row"><button className="button-secondary" onClick={() => onCreate("character", character)}>Edit character profile</button><button className="button-primary" onClick={() => onCreate("characterState", { characterId: character.id, episodeId: data.episodes[0]?.id || "", panelId: "" })}>＋ Log state</button></div>
+        <div className="state-log-heading"><div><span className="eyebrow">MUTABLE STATE</span><h3>Continuity log</h3></div><span>{states.length} entries</span></div>
+        {states.length ? <div className="state-log-list">{states.map((state) => {
+          const episode = data.episodes.find((item) => item.id === state.episodeId);
+          const panel = data.panels.find((item) => item.id === state.panelId);
+          const stateAssets = data.assets.filter((asset) => (state.assetIds || []).includes(asset.id));
+          return <div className="state-log-entry" key={state.id}><div className="state-log-marker" /><div className="state-log-content"><div className="card-kicker">{episode ? "E" + String(episode.number).padStart(2, "0") + " · " + episode.title : "Unassigned episode"}{panel ? " / P" + String(panel.number).padStart(3, "0") : ""}</div><div className="state-summary"><span>{state.wardrobe || "Wardrobe unchanged / unset"}</span><span>{state.bodyCondition || "Body state not logged"}</span></div><p>{state.changeNotes || state.equipment || state.carriedItems || "No state-change note."}</p>{stateAssets.length > 0 && <div className="state-reference-strip">{stateAssets.map((asset) => <div key={asset.id}>{urls[asset.id] && asset.kind === "Image" ? <img src={urls[asset.id]} alt={asset.name} /> : <span>{asset.kind === "Audio" ? "♫" : "▤"}</span>}<small>{asset.name}</small></div>)}</div>}<div className="state-log-actions"><button className="text-action" onClick={() => onCreate("characterState", state)}>Edit entry</button><button className="subtle-danger" onClick={() => onDelete("characterStates", state.id)}>Delete</button></div></div></div>;
+        })}</div> : <div className="state-log-empty">No mutable-state entries yet. Log wardrobe, equipment, body condition, or carried items when the story changes them.</div>}
+      </article>;
+    })}</div> : <EmptyState title="No character profiles" body="Create a character profile to establish invariant identity, appearance, voice, abilities, and relationships." action="Create character" onClick={() => onCreate("character")} />}
+  </>;
+}
+
+function ProfileFact({ label, value }) {
+  return <div className="profile-fact"><span>{label}</span><p>{value || "Not established yet."}</p></div>;
+}
+
+function CloudWorkspace({
+  config, session, projects, activeProjectId, busy, error, notice, lastSync, localCounts,
+  onSignIn, onSignOut, onCreateProject, onSelectProject, onPush, onDismissError, onDismissNotice
+}) {
+  const [email, setEmail] = useState("");
+  const [projectName, setProjectName] = useState("CinemaSwarm · Jelani");
+  const activeProject = projects.find((project) => project.id === activeProjectId);
+  return <>
+    <PageHeader
+      eyebrow="CLOUD / IDENTITY / SHARED WORKSPACE"
+      title="Cloud & sync"
+      description="Authenticate with Supabase, choose a cloud project, and explicitly push a local workspace snapshot."
+      actions={<span className={"cloud-state-pill " + (session ? "connected" : config.configured ? "available" : "unconfigured")}><i />{session ? "AUTHENTICATED" : config.configured ? "CONFIGURED / SIGN IN" : "CONFIGURATION REQUIRED"}</span>}
+    />
+    {error && <div className="error-banner"><span>{error}</span><button onClick={onDismissError}>Dismiss</button></div>}
+    {notice && <div className="cloud-notice"><span>{notice}</span><button onClick={onDismissNotice}>Dismiss</button></div>}
+    {!config.configured && <section className="cloud-setup-card">
+      <div className="cloud-setup-symbol">☁</div>
+      <div className="eyebrow">ONE-TIME APP CONFIGURATION</div>
+      <h2>Connect this Studio build to your Supabase project</h2>
+      <p>The Supabase account connection in ChatGPT does not automatically configure the browser application. Add the project's public URL and publishable key to the Studio environment, then restart the dev server or redeploy.</p>
+      <div className="setup-step"><b>1. Open your Supabase project</b><span>Find the Project URL and publishable key in Project Settings → API Keys.</span></div>
+      <div className="setup-step"><b>2. Create <code>studio-ui/.env.local</code></b><span>Keep this local file out of Git. It is intentionally ignored by the repository.</span></div>
+      <pre className="env-sample">{["VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co","VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_SB_PUBLISHABLE_KEY","VITE_SUPABASE_STORAGE_BUCKET=cinemaswarm-media"].join("\n")}</pre>
+      <div className="setup-step"><b>3. Configure Auth redirect URLs</b><span>Allow your local development origin and the final deployed Studio domain in Supabase Authentication → URL Configuration.</span></div>
+      <div className="cloud-security-note"><b>Key safety</b><p>Use only the public publishable key in the browser. Never put a service-role or secret API key in a VITE_ variable, commit, or client bundle.</p></div>
+    </section>}
+    {config.configured && !session && <section className="cloud-auth-card">
+      <div className="cloud-auth-art"><span>CS</span><div className="auth-orbit" /></div>
+      <div className="cloud-auth-form"><div className="eyebrow">SUPABASE AUTHENTICATION</div><h2>Sign in to your Studio</h2><p>Use a one-time email link. The session is stored by Supabase Auth in this browser.</p>
+        <form onSubmit={(event) => { event.preventDefault(); onSignIn(email); }}>
+          <label className="form-field"><span>Email address</span><input type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" /></label>
+          <button className="button-primary" type="submit" disabled={busy}>{busy ? "Sending…" : "Send sign-in link"}</button>
+        </form>
+        <small>New accounts can be created if your Supabase Auth settings permit sign-up.</small>
+      </div>
+    </section>}
+    {config.configured && session && <>
+      <section className="cloud-account-card">
+        <div className="cloud-account-avatar">{String(session.user?.email || "CS").slice(0,1).toUpperCase()}</div>
+        <div className="cloud-account-copy"><span className="eyebrow">SIGNED IN ACCOUNT</span><b>{session.user?.email || "Authenticated user"}</b><small>Supabase user ID · {session.user?.id}</small></div>
+        <button className="button-secondary" onClick={onSignOut} disabled={busy}>Sign out</button>
+      </section>
+      <div className="cloud-workspace-grid">
+        <section className="cloud-project-card">
+          <div className="eyebrow">REMOTE PROJECT REGISTRY</div><h2>Choose a project</h2><p>Cloud projects are isolated by Supabase Row Level Security and project membership.</p>
+          {projects.length > 0 ? <label className="form-field"><span>ACTIVE CLOUD PROJECT</span><select value={activeProjectId} onChange={(event) => onSelectProject(event.target.value)}><option value="">Choose a project</option>{projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}</select></label> : <div className="cloud-empty-projects">No projects are visible to this account yet.</div>}
+          <form className="cloud-create-form" onSubmit={(event) => { event.preventDefault(); onCreateProject(projectName); }}>
+            <label className="form-field"><span>NEW PROJECT NAME</span><input value={projectName} onChange={(event) => setProjectName(event.target.value)} required minLength={2} maxLength={80} /></label>
+            <button className="button-secondary" type="submit" disabled={busy}>{busy ? "Working…" : "＋ Create cloud project"}</button>
+          </form>
+        </section>
+        <section className="cloud-sync-card">
+          <div className="eyebrow">LOCAL → CLOUD</div><h2>Push workspace snapshot</h2><p>Destination: <b>{activeProject?.name || "No project selected"}</b>. This operation uploads the current local data and binary media. Records with matching local IDs are updated. It never deletes cloud-only records.</p>
+          <div className="cloud-counts">
+            <Metric label="WORLDS" value={localCounts.worlds} note="Local records" />
+            <Metric label="CHARACTERS" value={localCounts.characters} note="Local records" />
+            <Metric label="EPISODES" value={localCounts.episodes} note="Local records" />
+            <Metric label="PANELS" value={localCounts.panels} note="Local records" />
+            <Metric label="MEDIA" value={localCounts.assets} note="Local records" />
+            <Metric label="SOUND CUES" value={localCounts.cues} note="Local records" />
+          </div>
+          <button className="button-primary cloud-push-button" onClick={onPush} disabled={busy || !activeProjectId}>{busy ? "Sync in progress…" : "⇧ Push local snapshot to cloud"}</button>
+          {!activeProjectId && <small className="cloud-inline-help">Create or select a cloud project to enable sync.</small>}
+          {lastSync && <div className="cloud-last-sync"><span className="green-dot" /><div><b>Last successful push</b><small>{new Date(lastSync.syncedAt).toLocaleString()} · {lastSync.counts.worlds} worlds · {lastSync.counts.panels} panels · {lastSync.counts.assets} media files</small>{lastSync.skippedAssets?.length > 0 && <small>{lastSync.skippedAssets.length} assets skipped because local binary data was unavailable.</small>}{lastSync.skippedLinks?.length > 0 && <small>{lastSync.skippedLinks.length} reference links skipped because their media was not present in the cloud project.</small>}{lastSync.skippedLinks?.length > 0 && <small>{lastSync.skippedLinks.length} asset relationships skipped because a referenced item was not registered in the cloud project.</small>}</div></div>}
+        </section>
+      </div>
+    </>}
+    <div className="cloud-boundary-note"><b>Sync boundary</b><p>This first connection is deliberately one-way: local records are pushed to a selected cloud project. It does not yet pull remote changes, reconcile concurrent edits, or delete remote records. Keep the ZIP backup before migrating important work.</p></div>
+  </>;
+}
+
+function Episodes({ data, onCreate, onSave, onDelete }) {
+  const [worldFilter, setWorldFilter] = useState("All");
+  const episodes = data.episodes.filter((item) => worldFilter === "All" || item.worldId === worldFilter).sort((a, b) => a.number - b.number);
+  return <>
+    <PageHeader eyebrow="PRODUCTION / SEASON MANAGEMENT" title="Episodes" description="Track each episode from premise through storyboard, sound, review, and assembly." actions={<button className="button-primary" onClick={() => onCreate("episode")}>＋ New episode</button>} />
+    <div className="toolbar-row"><span className="toolbar-label">{episodes.length} EPISODES REGISTERED</span><select className="select-control" value={worldFilter} onChange={(e) => setWorldFilter(e.target.value)}><option value="All">All worlds</option>{data.worlds.map((world) => <option key={world.id} value={world.id}>{world.name}</option>)}</select></div>
+    {episodes.length ? <div className="episode-list">{episodes.map((episode) => {
+      const world = data.worlds.find((item) => item.id === episode.worldId);
+      const panels = data.panels.filter((item) => item.episodeId === episode.id);
+      const cues = data.cues.filter((item) => item.episodeId === episode.id);
+      return <article className="episode-row" key={episode.id}>
+        <div className="episode-badge">E{String(episode.number).padStart(2, "0")}</div>
+        <div className="episode-row-main"><div className="card-kicker">{world?.name || "Unassigned world"} / SEASON 01</div><h3>{episode.title}</h3><p>{episode.synopsis}</p><div className="episode-meta"><span>{panels.length} panels</span><span>{cues.length} sound cues</span><span>{episode.targetRuntime || "Runtime unset"}</span></div></div>
+        <div className="episode-row-status"><span className="status-label">{episode.status}</span><button className="button-secondary" onClick={() => onCreate("episode", episode)}>Edit</button><button className="subtle-danger" onClick={() => onDelete("episodes", episode.id)}>Delete</button></div>
+      </article>;
+    })}</div> : <EmptyState title="No episodes in this view" body="Create an episode and connect it to a world." action="Create episode" onClick={() => onCreate("episode")} />}
+  </>;
+}
+
+function PanelBoard({ data, urls, onCreate, onSave, onDelete, onExport }) {
+  const [episodeId, setEpisodeId] = useState(data.episodes[0]?.id || "");
+  useEffect(() => { if (!data.episodes.some((item) => item.id === episodeId)) setEpisodeId(data.episodes[0]?.id || ""); }, [data.episodes, episodeId]);
+  const panels = data.panels.filter((panel) => !episodeId || panel.episodeId === episodeId).sort((a, b) => a.number - b.number);
+  const episode = data.episodes.find((item) => item.id === episodeId);
+  return <>
+    <PageHeader eyebrow="STORY / SHOT DESIGN" title="Panel board" description="Build the sequence beat by beat. Keep narrative intent, camera direction, and sound notes attached to each panel." actions={<><button className="button-secondary" onClick={onExport}>⇩ Shot list</button><button className="button-primary" onClick={() => onCreate("panel")}>＋ Add panel</button></>} />
+    <div className="board-toolbar"><div><span className="toolbar-label">SEQUENCE</span><select className="select-control" value={episodeId} onChange={(e) => setEpisodeId(e.target.value)}>{data.episodes.map((item) => <option key={item.id} value={item.id}>{String(item.number).padStart(2, "0")} · {item.title}</option>)}</select></div><div className="board-total"><b>{panels.length}</b><span>PANELS IN SEQUENCE</span></div></div>
+    {episode && <div className="sequence-context"><div><span className="eyebrow">EPISODE {String(episode.number).padStart(2, "0")}</span><h2>{episode.title}</h2><p>{episode.synopsis}</p></div><div className="sequence-status">{episode.status}</div></div>}
+    {panels.length ? <div className="panel-list">{panels.map((panel) => <PanelRow key={panel.id} panel={panel} reviews={data.reviews.filter((review) => review.panelId === panel.id)} assets={data.assets.filter((asset) => asset.panelId === panel.id)} urls={urls} onEdit={() => onCreate("panel", panel)} onSave={onSave} onDelete={() => onDelete("panels", panel.id)} />)}</div> : <EmptyState title="No panels in this episode" body="Add a panel to define the first story beat and production direction." action="Add panel" onClick={() => onCreate("panel")} />}
+  </>;
+}
+
+function PanelRow({ panel, reviews, assets = [], urls = {}, onEdit, onSave, onDelete }) {
+  const [expanded, setExpanded] = useState(false);
+  const passCount = reviews.filter((item) => item.status === "Pass").length;
+  return <article className={"panel-row " + (expanded ? "expanded" : "")}>
+    <div className="panel-number">{String(panel.number).padStart(3, "0")}</div>
+    <div className="panel-main"><div className="panel-topline"><span className="card-kicker">PANEL {String(panel.number).padStart(3, "0")}</span><span className={"status-label " + statusClass(panel.status)}>{panel.status}</span></div><h3>{panel.title}</h3><p>{panel.beat}</p>{assets.length > 0 && <div className="panel-media-strip">{assets.map((asset) => <div className="panel-media-chip" key={asset.id}>{asset.kind === "Image" && urls[asset.id] ? <img src={urls[asset.id]} alt={asset.name} /> : <span>{asset.kind === "Audio" ? "♫" : asset.kind === "Video" ? "▷" : "▤"}</span>}<small>{asset.name}</small></div>)}</div>}<div className="panel-quick-meta"><span>◉ {panel.shot ? "Shot notes added" : "Shot notes missing"}</span><span>♫ {panel.audio ? "Sound notes added" : "Sound notes missing"}</span><span>✓ {passCount}/{reviews.length || 3} reviews passed</span></div></div>
+    <div className="panel-actions"><button className="button-secondary" onClick={onEdit}>Edit panel</button><button className="icon-button" onClick={() => setExpanded(!expanded)}>{expanded ? "⌃" : "⌄"}</button><button className="subtle-danger" onClick={onDelete}>Delete</button></div>
+    {expanded && <div className="panel-expanded"><div><span>CAMERA / STAGING</span><p>{panel.shot || "No camera direction recorded."}</p></div><div><span>SOUND / MUSIC</span><p>{panel.audio || "No sound direction recorded."}</p></div></div>}
+    <div className="panel-status-control"><label>Production status</label><select className="select-control small-select" value={panel.status} onChange={(e) => onSave("panels", { ...panel, status: e.target.value, updatedAt: stamp() }, "Panel status updated")}><option>Planned</option><option>In progress</option><option>Ready for review</option><option>Approved</option><option>Blocked</option></select></div>
+  </article>;
+}
+
+function AssetLibrary({ data, urls, search, setSearch, filter, setFilter, onImport, onDelete, onSave }) {
+  const inputRef = React.useRef(null);
+  const assets = data.assets.filter((asset) => {
+    const text = [asset.name, asset.kind, asset.source, ...(asset.tags || [])].join(" ").toLowerCase();
+    return text.includes(search.toLowerCase()) && (filter === "All" || asset.kind === filter);
+  }).sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+  return <>
+    <PageHeader eyebrow="MEDIA / REGISTRY" title="Asset library" description="Register source media once, then associate it with episodes, panels, and sound cues." actions={<><button className="button-secondary" onClick={() => downloadText(JSON.stringify(data.assets.map(({ blob, ...meta }) => ({ ...meta, binaryIncluded: false })), null, 2), "cinemaswarm-assets.json", "application/json")}>⇩ Export registry</button><button className="button-primary" onClick={() => inputRef.current?.click()}>＋ Import media</button></>} />
+    <input ref={inputRef} type="file" multiple accept="image/*,audio/*,video/*,.pdf,.txt" hidden onChange={(e) => { onImport(e.target.files); e.target.value = ""; }} />
+    <div className="asset-toolbar"><input className="search-input" placeholder="Search by name, type, or source…" value={search} onChange={(e) => setSearch(e.target.value)} /><select className="select-control" value={filter} onChange={(e) => setFilter(e.target.value)}><option>All</option><option>Image</option><option>Audio</option><option>Video</option><option>File</option></select><span className="asset-count">{assets.length} / {data.assets.length} ASSETS</span></div>
+    {assets.length ? <div className="asset-grid">{assets.map((asset) => <AssetCard key={asset.id} asset={asset} preview={urls[asset.id]} episodes={data.episodes} panels={data.panels} allAssets={data.assets} onSave={onSave} onDelete={() => onDelete("assets", asset.id)} />)}</div> : <EmptyState title={data.assets.length ? "No matching assets" : "The library is ready for media"} body="Import image, video, audio, or reference files. Media is saved in this browser's IndexedDB store." action="Import media" onClick={() => inputRef.current?.click()} />}
+    <div className="storage-note"><span className="green-dot" /><div><b>Local-first media storage</b><p>Files are retained in this browser profile using IndexedDB. They are not yet synchronized across devices or collaborators. Exporting the registry creates a manifest, not a media backup.</p></div></div>
+  </>;
+}
+
+function AssetCard({ asset, preview, episodes, panels, allAssets, onSave, onDelete }) {
+  const linkedPanels = panels.filter((panel) => !asset.episodeId || panel.episodeId === asset.episodeId);
+  const referenceAssets = allAssets.filter((item) => item.id !== asset.id);
+  return <article className="asset-card">
+    <div className={"asset-preview " + asset.kind.toLowerCase()}>
+      {asset.kind === "Image" && preview ? <img src={preview} alt={asset.name} /> : asset.kind === "Video" && preview ? <video src={preview} controls /> : <span className="file-glyph">{asset.kind === "Audio" ? "♫" : asset.kind === "Video" ? "▷" : "▤"}</span>}
+      <span className="asset-kind">{asset.kind}</span>
+    </div>
+    <div className="asset-card-body">
+      <h3 title={asset.name}>{asset.name}</h3><p>{formatBytes(asset.size)} · {asset.mime || "Unknown type"}</p>
+      <div className="asset-link-fields">
+        <label><span>EPISODE</span><select value={asset.episodeId || ""} onChange={(e) => onSave("assets", { ...asset, episodeId: e.target.value, panelId: "" }, "Asset episode link saved")}><option value="">Unassigned</option>{episodes.map((episode) => <option key={episode.id} value={episode.id}>{String(episode.number).padStart(2, "0")} · {episode.title}</option>)}</select></label>
+        <label><span>PANEL</span><select value={asset.panelId || ""} onChange={(e) => onSave("assets", { ...asset, panelId: e.target.value }, "Asset panel link saved")}><option value="">Unassigned</option>{linkedPanels.map((panel) => <option key={panel.id} value={panel.id}>P{String(panel.number).padStart(3, "0")} · {panel.title}</option>)}</select></label>
+        <label className="asset-reference-select"><span>DERIVED FROM / REFERENCES</span><select multiple value={asset.referenceAssetIds || []} onChange={(e) => onSave("assets", { ...asset, referenceAssetIds: Array.from(e.target.selectedOptions, (option) => option.value) }, "Asset provenance links saved")}>{referenceAssets.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+      </div>
+      <div className="asset-card-foot"><span>{asset.status || "Registered"}</span><button className="subtle-danger" onClick={onDelete}>Remove</button></div>
+    </div>
+  </article>;
+}
+
+function SoundStudio({ data, urls, onCreate, onSave, onDelete, onImport }) {
+  const audioAssets = data.assets.filter((asset) => asset.kind === "Audio");
+  const [episodeId, setEpisodeId] = useState(data.episodes[0]?.id || "");
+  useEffect(() => {
+    if (!data.episodes.some((episode) => episode.id === episodeId)) setEpisodeId(data.episodes[0]?.id || "");
+  }, [data.episodes, episodeId]);
+  const activeEpisode = data.episodes.find((episode) => episode.id === episodeId);
+  const episodeCues = data.cues.filter((cue) => !episodeId || cue.episodeId === episodeId);
+  const duration = Math.max(runtimeCeilingSeconds(activeEpisode?.targetRuntime), ...episodeCues.map((cue) => Number(cue.startSeconds || 0) + Number(cue.durationSeconds || 60)));
+  function exportCueSheet() {
+    const rows = [...episodeCues].sort((a, b) => Number(a.startSeconds || 0) - Number(b.startSeconds || 0));
+    downloadText(JSON.stringify({
+      format: "cinemaswarm-sound-cue-sheet",
+      version: 1,
+      exportedAt: stamp(),
+      episodeId,
+      episodeTitle: activeEpisode?.title || "All episodes",
+      note: "This is an editorial cue arrangement, not a rendered mix.",
+      timelineSeconds: duration,
+      cues: rows.map((cue) => ({
+        id: cue.id, title: cue.title, category: cue.category,
+        episodeId: cue.episodeId, panelId: cue.panelId,
+        startSeconds: Number(cue.startSeconds || 0),
+        durationSeconds: Number(cue.durationSeconds || 60),
+        gainDb: Number(cue.gainDb ?? -18),
+        fadeInSeconds: Number(cue.fadeInSeconds || 0),
+        fadeOutSeconds: Number(cue.fadeOutSeconds || 0),
+        loop: Boolean(cue.loop),
+        duckUnderDialogue: Boolean(cue.duckUnderDialogue),
+        assetId: cue.assetId || null,
+        notes: cue.notes || ""
+      }))
+    }, null, 2), "cinemaswarm-sound-cue-sheet.json", "application/json");
+  }
+  return <>
+    <PageHeader eyebrow="AUDIO / SCORE / MIX" title="Sound studio" description="Arrange ambience, score, dialogue, foley, and transitions against a shared episode timeline." actions={<><label className="button-secondary file-button">Import audio<input type="file" accept="audio/*" multiple hidden onChange={(e) => { onImport(e.target.files); e.target.value = ""; }} /></label><button className="button-secondary" onClick={exportCueSheet}>⇩ Export cue sheet</button><button className="button-primary" onClick={() => onCreate("cue")}>＋ Add sound cue</button></>} />
+    <div className="sound-principle"><span className="sound-wave">♫</span><div><b>Music is a continuous story layer</b><p>Preview an episode's imported clips in sequence with cue timing, gain, fades, looping, and dialogue ducking. This is a local audition mix, not a final mastered soundtrack.</p></div></div>
+    <SoundPreview cues={episodeId ? episodeCues : []} assets={audioAssets} enabled={Boolean(episodeId)} />
+    <div className="sound-summary"><Metric label="CUES" value={episodeCues.length} note="Timed cues in this episode" /><Metric label="AUDIO FILES" value={audioAssets.length} note="Imported source media" /><Metric label="LINKED CUES" value={data.cues.filter((cue) => cue.assetId).length} note="Cues with an audio asset" /></div>
+    <section className="timeline-section"><div className="timeline-heading"><div><span className="eyebrow">SEQUENCE ARRANGEMENT</span><h2>Episode sound timeline</h2></div><div className="timeline-controls"><select className="select-control" value={episodeId} onChange={(e) => setEpisodeId(e.target.value)}><option value="">All episodes</option>{data.episodes.map((episode) => <option key={episode.id} value={episode.id}>E{String(episode.number).padStart(2, "0")} · {episode.title}</option>)}</select><span className="timeline-length">{formatClock(duration)} view</span></div></div><SoundTimeline cues={episodeCues} duration={duration} onEdit={(cue) => onCreate("cue", cue)} /></section>
+    {episodeCues.length ? <div className="cue-list">{episodeCues.map((cue) => {
+      const asset = audioAssets.find((item) => item.id === cue.assetId);
+      const episode = data.episodes.find((item) => item.id === cue.episodeId);
+      const panel = data.panels.find((item) => item.id === cue.panelId);
+      return <article className="cue-card" key={cue.id}><div className="cue-symbol">{cue.category === "Score" ? "♫" : cue.category === "Dialogue" ? "◌" : "≈"}</div><div className="cue-main"><div className="card-kicker">{cue.category} / {episode?.title || "Unassigned episode"}{panel ? " / P" + String(panel.number).padStart(3, "0") : ""}</div><h3>{cue.title}</h3><div className="cue-timing">{formatClock(Number(cue.startSeconds || 0))} start · {formatClock(Number(cue.durationSeconds || 60))} duration · {Number(cue.gainDb ?? -18)} dB{cue.loop ? " · loop" : ""}{cue.duckUnderDialogue ? " · dialogue ducking" : ""}</div><p>{cue.notes}</p>{asset && urls[asset.id] && <audio controls src={urls[asset.id]} />}{!asset && <span className="cue-unlinked">No audio file linked · brief only</span>}</div><div className="cue-actions"><span className="status-label">{cue.status}</span><button className="button-secondary" onClick={() => onCreate("cue", cue)}>Edit cue</button><button className="subtle-danger" onClick={() => onDelete("cues", cue.id)}>Delete</button></div></article>;
+    })}</div> : <EmptyState title="No sound cues yet" body="Create an ambience, score, dialogue, or transition cue and connect it to a panel." action="Add sound cue" onClick={() => onCreate("cue")} />}
+    {!audioAssets.length && <div className="inline-notice">No audio files are registered yet. Import audio to attach playable source media to a cue.</div>}
+  </>;
+}
+
+
+function SoundPreview({ cues, assets, enabled }) {
+  const [playing, setPlaying] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const playback = useRef({ context: null, sources: [] });
+  const playable = cues.filter((cue) => assets.some((asset) => asset.id === cue.assetId && asset.blob instanceof Blob));
+  const cueSignature = cues.map((cue) => [cue.id, cue.updatedAt || "", cue.startSeconds || 0, cue.durationSeconds || 0, cue.assetId || ""].join(":")).join("|");
+
+  async function stopPlayback(showMessage = false) {
+    const active = playback.current;
+    playback.current = { context: null, sources: [] };
+    for (const source of active.sources) {
+      try { source.stop(); } catch {}
+    }
+    if (active.context && active.context.state !== "closed") {
+      try { await active.context.close(); } catch {}
+    }
+    setPlaying(false);
+    if (showMessage) setMessage("Local soundtrack preview stopped.");
+  }
+
+  useEffect(() => () => {
+    const active = playback.current;
+    for (const source of active.sources) {
+      try { source.stop(); } catch {}
+    }
+    if (active.context && active.context.state !== "closed") active.context.close().catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    stopPlayback();
+  }, [enabled, cueSignature]);
+
+  async function startPlayback() {
+    if (!enabled) {
+      setMessage("Choose one episode to preview its soundtrack timeline.");
+      return;
+    }
+    if (!playable.length) {
+      setMessage("No cue has an imported audio file attached yet. Attach an audio asset to a cue to audition the arrangement.");
+      return;
+    }
+    await stopPlayback();
+    setMessage("");
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) {
+      setMessage("This browser does not support local multi-track audio preview.");
+      return;
+    }
+    setBusy(true);
+    const context = new AudioContextClass();
+    playback.current = { context, sources: [] };
+    try {
+      await context.resume();
+      const decoded = [];
+      for (const cue of playable) {
+        const asset = assets.find((item) => item.id === cue.assetId);
+        try {
+          const bytes = await asset.blob.arrayBuffer();
+          decoded.push({ cue, buffer: await context.decodeAudioData(bytes), asset });
+        } catch (error) {
+          setMessage((current) => current || ("Could not decode " + asset.name + ": " + (error.message || "unsupported audio format")));
+        }
+      }
+      if (!decoded.length) throw new Error("None of the linked audio files could be decoded by this browser.");
+
+      const intervals = cues
+        .filter((cue) => String(cue.category).toLowerCase() === "dialogue")
+        .map((cue) => ({
+          start: Math.max(0, Number(cue.startSeconds || 0)),
+          end: Math.max(0, Number(cue.startSeconds || 0)) + Math.max(0.1, Number(cue.durationSeconds || 60))
+        }))
+        .sort((a, b) => a.start - b.start);
+      const dialogueWindows = [];
+      for (const interval of intervals) {
+        const previous = dialogueWindows[dialogueWindows.length - 1];
+        if (previous && interval.start <= previous.end) previous.end = Math.max(previous.end, interval.end);
+        else dialogueWindows.push({ ...interval });
+      }
+
+      const timelineStart = context.currentTime + 0.2;
+      const sources = [];
+      for (const item of decoded) {
+        const cue = item.cue;
+        const offset = Math.max(0, Number(cue.startSeconds || 0));
+        const durationSeconds = Math.max(0.1, Number(cue.durationSeconds || 60));
+        const endOffset = offset + durationSeconds;
+        const startAt = timelineStart + offset;
+        const endAt = timelineStart + endOffset;
+        const amplitude = Math.pow(10, Number(cue.gainDb ?? -18) / 20);
+        const fadeIn = Math.min(durationSeconds, Math.max(0, Number(cue.fadeInSeconds || 0)));
+        const fadeOut = Math.min(durationSeconds, Math.max(0, Number(cue.fadeOutSeconds || 0)));
+
+        const source = context.createBufferSource();
+        const envelope = context.createGain();
+        const duck = context.createGain();
+        source.buffer = item.buffer;
+        source.loop = Boolean(cue.loop);
+        source.connect(envelope);
+        envelope.connect(duck);
+        duck.connect(context.destination);
+
+        envelope.gain.setValueAtTime(fadeIn > 0 ? 0 : amplitude, startAt);
+        if (fadeIn > 0) envelope.gain.linearRampToValueAtTime(amplitude, startAt + fadeIn);
+        if (fadeOut > 0) {
+          const fadeOutAt = Math.max(startAt, endAt - fadeOut);
+          envelope.gain.setValueAtTime(amplitude, fadeOutAt);
+          envelope.gain.linearRampToValueAtTime(0, endAt);
+        } else {
+          envelope.gain.setValueAtTime(0, endAt);
+        }
+
+        duck.gain.setValueAtTime(1, startAt);
+        if (cue.duckUnderDialogue && String(cue.category).toLowerCase() !== "dialogue") {
+          for (const window of dialogueWindows) {
+            const overlapStart = Math.max(offset, window.start);
+            const overlapEnd = Math.min(endOffset, window.end);
+            if (overlapEnd <= overlapStart) continue;
+            const attackAt = timelineStart + overlapStart;
+            const releaseAt = timelineStart + overlapEnd;
+            const attack = Math.min(0.12, (overlapEnd - overlapStart) / 3);
+            const release = Math.min(0.16, (overlapEnd - overlapStart) / 3);
+            duck.gain.setValueAtTime(1, attackAt);
+            duck.gain.linearRampToValueAtTime(0.28, attackAt + attack);
+            duck.gain.setValueAtTime(0.28, Math.max(attackAt + attack, releaseAt - release));
+            duck.gain.linearRampToValueAtTime(1, releaseAt);
+          }
+        }
+
+        source.start(startAt);
+        source.stop(endAt);
+        sources.push(source);
+      }
+      playback.current.sources = sources;
+      for (const source of sources) {
+        source.onended = () => {
+          const active = playback.current;
+          if (active.context !== context) return;
+          active.sources = active.sources.filter((candidate) => candidate !== source);
+          if (active.sources.length === 0) {
+            playback.current = { context: null, sources: [] };
+            context.close().catch(() => {});
+            setPlaying(false);
+            setMessage("Local soundtrack preview finished.");
+          }
+        };
+      }
+      setPlaying(true);
+      if (decoded.length !== playable.length) setMessage((current) => current || (playable.length - decoded.length) + " linked audio file(s) could not be decoded and were skipped.");
+      else setMessage("Previewing this episode's local soundtrack arrangement.");
+    } catch (error) {
+      await stopPlayback();
+      setMessage(error.message || "The local soundtrack preview could not start.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <div className="sound-preview-control">
+    <button className={playing ? "button-secondary" : "button-primary"} disabled={busy || (!enabled && !playing)} onClick={() => playing ? stopPlayback(true) : startPlayback()}>
+      {busy ? "Preparing audio…" : playing ? "■ Stop soundtrack preview" : "▶ Play episode soundtrack"}
+    </button>
+    {message && <span role="status">{message}</span>}
+  </div>;
+}
+
+function SoundTimeline({ cues, duration, onEdit }) {
+  const categories = ["Ambience", "Score", "Dialogue", "Foley", "Transition"];
+  const marks = Array.from({ length: 9 }, (_, index) => index / 8 * duration);
+  return <div className="sound-timeline">
+    <div className="timeline-ruler"><div className="timeline-track-name">TRACK</div><div className="timeline-track-area">{marks.map((mark) => <span key={mark}>{formatClock(mark)}</span>)}</div></div>
+    {categories.map((category) => {
+      const trackCues = cues.filter((cue) => cue.category === category).sort((a, b) => Number(a.startSeconds || 0) - Number(b.startSeconds || 0));
+      return <div className="timeline-track" key={category}><div className="timeline-track-name">{category}</div><div className="timeline-track-area">{trackCues.map((cue) => {
+        const start = Math.max(0, Number(cue.startSeconds || 0));
+        const span = Math.max(1, Number(cue.durationSeconds || 60));
+        return <button key={cue.id} className={"timeline-cue " + category.toLowerCase()} title={cue.title + " · " + formatClock(start) + " to " + formatClock(start + span)} style={{ left: (start / duration * 100) + "%", width: Math.max(2, span / duration * 100) + "%" }} onClick={() => onEdit(cue)}>{cue.title}</button>;
+      })}</div></div>;
+    })}
+  </div>;
+}
+
+function ReviewGovernance({ data, onSave }) {
+  const panelIds = [...new Set(data.reviews.map((review) => review.panelId))];
+  const reviewsByPanel = panelIds.map((id) => ({ panel: data.panels.find((item) => item.id === id), reviews: data.reviews.filter((item) => item.panelId === id) })).filter((group) => group.panel);
+  const passed = data.reviews.filter((item) => item.status === "Pass").length;
+  const failed = data.reviews.filter((item) => item.status === "Needs changes").length;
+  return <>
+    <PageHeader eyebrow="QUALITY / REVIEW GATES" title="Review & governance" description="Narrative quality, canon integrity, and visual continuity are separate gates. Each requires its own evidence and explicit decision." />
+    <div className="review-summary"><Metric label="REVIEW RECORDS" value={data.reviews.length} note="Across registered panels" /><Metric label="PASSED" value={passed} note="Explicit pass decisions" /><Metric label="NEEDS CHANGES" value={failed} note="Open remediation items" /><Metric label="NOT REVIEWED" value={data.reviews.filter((item) => item.status === "Not reviewed").length} note="No decision recorded" /></div>
+    <div className="governance-key"><span><i className="key-pass" /> Pass</span><span><i className="key-fail" /> Needs changes</span><span><i className="key-open" /> Not reviewed</span><span><i className="key-block" /> Blocked</span></div>
+    {reviewsByPanel.length ? <div className="review-groups">{reviewsByPanel.map(({ panel, reviews }) => <section className="review-group" key={panel.id}><div className="review-panel-head"><span className="panel-number">{String(panel.number).padStart(3, "0")}</span><div><span className="card-kicker">PANEL {String(panel.number).padStart(3, "0")}</span><h3>{panel.title}</h3></div><span className="status-label">{reviews.length >= 3 && reviews.every((item) => item.status === "Pass") ? "All gates passed" : "Gate review open"}</span></div><div className="review-lanes">{reviews.map((review) => <ReviewLane key={review.id} review={review} onSave={onSave} />)}</div></section>)}</div> : <EmptyState title="No review records" body="Review records are created for a panel when it is first added. Add a panel to open the review gates." action="Go to panel board" onClick={() => window.dispatchEvent(new CustomEvent("cs:navigate", { detail: "Panel Board" }))} />}
+    <div className="governance-footnote"><b>Governance boundary</b><p>These are creator-managed review records. The interface does not claim that independent agents, automated validators, or external authentication services have run. Record the reviewer, decision, and notes explicitly.</p></div>
+  </>;
+}
+
+function ReviewLane({ review, onSave }) {
+  const [status, setStatus] = useState(review.status);
+  const [notes, setNotes] = useState(review.notes || "");
+  useEffect(() => { setStatus(review.status); setNotes(review.notes || ""); }, [review.status, review.notes]);
+  return <div className="review-lane"><div className="review-lane-head"><div><span className="review-discipline">{review.discipline}</span><small>{review.reviewer}</small></div><select className={"select-control review-select " + statusClass(status)} value={status} onChange={(e) => setStatus(e.target.value)}><option>Not reviewed</option><option>Pass</option><option>Needs changes</option><option>Blocked</option></select></div><textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Record evidence, continuity observations, or required corrections…" rows="2" /><div className="review-lane-foot"><small>Updated {prettyDate(review.updatedAt)}</small><button className="button-secondary" onClick={() => onSave("reviews", { ...review, status, notes, updatedAt: stamp() }, "Review decision recorded")}>Save decision</button></div></div>;
+}
+
+function EditorModal({ modal, data, onClose, onCommit }) {
+  const record = modal.record;
+  const kind = modal.kind;
+  const [form, setForm] = useState(() => getInitialForm(kind, record, data));
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const set = (key, value) => setForm((current) => ({ ...current, [key]: value }));
+  const titles = { world: record ? "Edit world bible" : "Create world", character: record?.id ? "Edit character profile" : "Create character", characterState: record?.id ? "Edit continuity entry" : "Log character state", episode: record ? "Edit episode" : "Create episode", panel: record ? "Edit panel" : "Add panel", cue: record ? "Edit sound cue" : "Add sound cue" };
+  async function submit(event) {
+    event.preventDefault();
+    setBusy(true);
+    setError("");
+    const store = { world: "worlds", character: "characters", characterState: "characterStates", episode: "episodes", panel: "panels", cue: "cues" }[kind];
+    const payload = { ...form, id: record?.id || uid(kind), createdAt: record?.createdAt || stamp(), updatedAt: stamp() };
+    if (kind === "cue") {
+      payload.startSeconds = Math.max(0, Number(form.startSeconds || 0));
+      payload.durationSeconds = Math.max(1, Number(form.durationSeconds || 60));
+      payload.gainDb = Math.min(12, Math.max(-60, Number(form.gainDb ?? -18)));
+      payload.fadeInSeconds = Math.max(0, Number(form.fadeInSeconds || 0));
+      payload.fadeOutSeconds = Math.max(0, Number(form.fadeOutSeconds || 0));
+      payload.loop = Boolean(form.loop);
+      payload.duckUnderDialogue = Boolean(form.duckUnderDialogue);
+    }
+    if (kind === "panel" && !record) {
+      payload.number = Number(form.number || 1);
+      const reviews = ["Narrative", "Canon integrity", "Visual continuity"].map((discipline) => ({
+        id: uid("review"), panelId: payload.id, discipline,
+        reviewer: discipline + " review", status: "Not reviewed", notes: "", updatedAt: stamp()
+      }));
+      const ok = await onCommit(store, payload, "Panel added to sequence");
+      if (ok) {
+        for (const review of reviews) await onCommit("reviews", review, "Review gate initialized");
+        onClose();
+      } else setError("The panel could not be saved.");
+    } else {
+      const messages = { world: "World bible saved", character: "Character profile saved", characterState: "Character state logged", episode: "Episode saved", panel: "Panel updated", cue: "Sound cue saved" };
+      const ok = await onCommit(store, payload, messages[kind] || "Record saved");
+      if (ok) onClose(); else setError("The record could not be saved. Check the local database and try again.");
+    }
+    setBusy(false);
+  }
+
+  return <div className="modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}><section className="editor-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div className="modal-header"><div><span className="eyebrow">STUDIO REGISTRY</span><h2 id="modal-title">{titles[kind]}</h2></div><button className="icon-button" onClick={onClose} aria-label="Close">×</button></div>
+    <form onSubmit={submit}>
+      {kind === "world" && <><Field label="World name" value={form.name} onChange={(v) => set("name", v)} required placeholder="e.g. Jelani" /><Field label="Genre / tonal identity" value={form.genre} onChange={(v) => set("genre", v)} placeholder="Genre, setting, and tone" /><Field label="World logline" value={form.logline} onChange={(v) => set("logline", v)} required textarea rows={2} placeholder="What is this world about?" /><Field label="Canon and invariants" value={form.canon} onChange={(v) => set("canon", v)} textarea rows={5} placeholder="Character truths, world rules, forbidden contradictions…" /><Field label="Canon guardrails (one per line)" value={form.canonRules || ""} onChange={(v) => set("canonRules", v)} textarea rows={5} placeholder="Rules that each panel must preserve…" /><Field label="Status" value={form.status} onChange={(v) => set("status", v)} select options={["Draft", "Active", "On hold", "Archived"]} /></>}
+      {kind === "character" && <><Field label="Character name" value={form.name} onChange={(v) => set("name", v)} required placeholder="Name" /><Field label="Role / story position" value={form.role} onChange={(v) => set("role", v)} placeholder="Occupation, rank, or narrative role" /><Field label="Invariant identity and traits" value={form.identity} onChange={(v) => set("identity", v)} textarea rows={4} placeholder="What remains true across the season?" /><Field label="Canonical appearance" value={form.canonicalAppearance} onChange={(v) => set("canonicalAppearance", v)} textarea rows={3} placeholder="Approved visual reference, immutable features, exclusions…" /><Field label="Voice / performance reference" value={form.voice} onChange={(v) => set("voice", v)} textarea rows={2} placeholder="Approved voice ID, delivery, accent, cadence, performance notes…" /><Field label="Abilities / capabilities" value={form.abilities} onChange={(v) => set("abilities", v)} textarea rows={3} placeholder="Established abilities and progression rules…" /><Field label="Relationships" value={form.relationships} onChange={(v) => set("relationships", v)} textarea rows={3} placeholder="Explicit relationships and their state…" /><MultiSelectField label="Canonical reference assets" value={form.referenceAssetIds || []} onChange={(v) => set("referenceAssetIds", v)} options={data.assets.filter((asset) => ["Image", "File"].includes(asset.kind)).map((asset) => ({ value: asset.id, label: asset.name }))} help="Select approved images or reference documents. Keep appearance unset until an approved source is attached." /><div className="form-grid"><Field label="Baseline wardrobe" value={form.baselineWardrobe} onChange={(v) => set("baselineWardrobe", v)} textarea rows={2} placeholder="Not established until approved" /><Field label="Baseline equipment" value={form.baselineEquipment} onChange={(v) => set("baselineEquipment", v)} textarea rows={2} placeholder="Not established until approved" /></div><Field label="Canon notes / reference IDs" value={form.notes} onChange={(v) => set("notes", v)} textarea rows={3} placeholder="Link approved image, voice, or source records by ID…" /><Field label="Status" value={form.status} onChange={(v) => set("status", v)} select options={["Draft", "Active", "On hold", "Archived"]} /></>}
+      {kind === "characterState" && <><Field label="Character" value={form.characterId} onChange={(v) => set("characterId", v)} select options={data.characters.map((character) => ({ value: character.id, label: character.name }))} required /><Field label="Episode" value={form.episodeId} onChange={(v) => { set("episodeId", v); set("panelId", ""); }} select options={data.episodes.map((episode) => ({ value: episode.id, label: "E" + String(episode.number).padStart(2, "0") + " · " + episode.title }))} required /><Field label="Panel / scene" value={form.panelId || ""} onChange={(v) => set("panelId", v)} select options={[{ value: "", label: "Episode-level state" }, ...data.panels.filter((panel) => !form.episodeId || panel.episodeId === form.episodeId).map((panel) => ({ value: panel.id, label: "P" + String(panel.number).padStart(3, "0") + " · " + panel.title }))]} /><Field label="Wardrobe / visual state" value={form.wardrobe} onChange={(v) => set("wardrobe", v)} textarea rows={2} placeholder="Current clothing, condition, changes, continuity notes…" /><Field label="Body condition" value={form.bodyCondition} onChange={(v) => set("bodyCondition", v)} textarea rows={2} placeholder="Injuries, fatigue, physical condition, transformation…" /><Field label="Equipment" value={form.equipment} onChange={(v) => set("equipment", v)} textarea rows={2} placeholder="Weapons, tools, armor, worn equipment…" /><Field label="Carried items" value={form.carriedItems} onChange={(v) => set("carriedItems", v)} textarea rows={2} placeholder="Items currently held or carried…" /><Field label="State change / continuity notes" value={form.changeNotes} onChange={(v) => set("changeNotes", v)} textarea rows={3} placeholder="What changed from the prior logged state? Cite the story beat…" /><MultiSelectField label="Continuity evidence assets" value={form.assetIds || []} onChange={(v) => set("assetIds", v)} options={data.assets.map((asset) => ({ value: asset.id, label: asset.name }))} help="Attach image or document evidence supporting this exact state." /></>}
+
+      {kind === "episode" && <><Field label="World" value={form.worldId} onChange={(v) => set("worldId", v)} select options={data.worlds.map((w) => ({ value: w.id, label: w.name }))} required /><div className="form-grid"><Field label="Episode number" value={form.number} onChange={(v) => set("number", v)} type="number" required /><Field label="Target runtime" value={form.targetRuntime} onChange={(v) => set("targetRuntime", v)} placeholder="6–8 min" /></div><Field label="Episode title" value={form.title} onChange={(v) => set("title", v)} required placeholder="Episode title" /><Field label="Synopsis" value={form.synopsis} onChange={(v) => set("synopsis", v)} textarea rows={4} placeholder="Episode-level dramatic movement" /><Field label="Production status" value={form.status} onChange={(v) => set("status", v)} select options={["Seed", "Writing", "In production", "Review", "Approved", "On hold"]} /></>}
+      {kind === "panel" && <><Field label="Episode" value={form.episodeId} onChange={(v) => set("episodeId", v)} select options={data.episodes.map((e) => ({ value: e.id, label: "E" + String(e.number).padStart(2, "0") + " · " + e.title }))} required /><div className="form-grid"><Field label="Panel number" value={form.number} onChange={(v) => set("number", v)} type="number" required /><Field label="Production status" value={form.status} onChange={(v) => set("status", v)} select options={["Planned", "In progress", "Ready for review", "Approved", "Blocked"]} /></div><Field label="Panel title" value={form.title} onChange={(v) => set("title", v)} required placeholder="A clear dramatic beat" /><Field label="Story beat" value={form.beat} onChange={(v) => set("beat", v)} textarea rows={3} placeholder="What changes in this panel?" /><Field label="Camera / staging direction" value={form.shot} onChange={(v) => set("shot", v)} textarea rows={3} placeholder="Framing, movement, blocking, performance…" /><Field label="Sound / music direction" value={form.audio} onChange={(v) => set("audio", v)} textarea rows={3} placeholder="Ambience, score, dialogue space, transitions…" /></>}
+      {kind === "cue" && <><Field label="Cue title" value={form.title} onChange={(v) => set("title", v)} required placeholder="Harbor ambience / theme / dialogue…" /><Field label="Category" value={form.category} onChange={(v) => set("category", v)} select options={["Ambience", "Score", "Dialogue", "Foley", "Transition"]} /><Field label="Episode" value={form.episodeId} onChange={(v) => { set("episodeId", v); set("panelId", ""); }} select options={data.episodes.map((e) => ({ value: e.id, label: "E" + String(e.number).padStart(2, "0") + " · " + e.title }))} /><Field label="Panel" value={form.panelId} onChange={(v) => set("panelId", v)} select options={[{ value: "", label: "Not panel-specific" }, ...data.panels.filter((p) => !form.episodeId || p.episodeId === form.episodeId).map((p) => ({ value: p.id, label: "P" + String(p.number).padStart(3, "0") + " · " + p.title }))]} /><div className="form-divider"><span>TIMING / MIX INTENT</span></div><div className="form-grid three-fields"><Field label="Start (seconds)" value={form.startSeconds ?? 0} onChange={(v) => set("startSeconds", v)} type="number" min="0" step="1" /><Field label="Duration (seconds)" value={form.durationSeconds ?? 60} onChange={(v) => set("durationSeconds", v)} type="number" min="1" step="1" /><Field label="Gain (dB)" value={form.gainDb ?? -18} onChange={(v) => set("gainDb", v)} type="number" min="-60" max="12" step="0.5" /></div><div className="form-grid two-fields"><Field label="Fade in (seconds)" value={form.fadeInSeconds ?? 0} onChange={(v) => set("fadeInSeconds", v)} type="number" min="0" step="0.5" /><Field label="Fade out (seconds)" value={form.fadeOutSeconds ?? 0} onChange={(v) => set("fadeOutSeconds", v)} type="number" min="0" step="0.5" /></div><div className="form-toggle-row"><label><input type="checkbox" checked={Boolean(form.loop)} onChange={(e) => set("loop", e.target.checked)} /><span>Loop to fill the cue duration</span></label><label><input type="checkbox" checked={Boolean(form.duckUnderDialogue)} onChange={(e) => set("duckUnderDialogue", e.target.checked)} /><span>Duck under dialogue</span></label></div><Field label="Production notes" value={form.notes} onChange={(v) => set("notes", v)} textarea rows={4} placeholder="Describe tone, dynamics, entrances, ducking, and transitions…" /><Field label="Linked audio asset" value={form.assetId} onChange={(v) => set("assetId", v)} select options={[{ value: "", label: "No file linked" }, ...data.assets.filter((a) => a.kind === "Audio").map((a) => ({ value: a.id, label: a.name }))]} /><Field label="Cue status" value={form.status} onChange={(v) => set("status", v)} select options={["Briefed", "Asset linked", "In edit", "Ready for mix", "Approved"]} /></>}
+      {error && <div className="form-error">{error}</div>}
+      <div className="modal-actions"><button type="button" className="button-secondary" onClick={onClose}>Cancel</button><button type="submit" className="button-primary" disabled={busy}>{busy ? "Saving…" : "Save record"}</button></div>
+    </form>
+  </section></div>;
+}
+
+function getInitialForm(kind, record, data) {
+  if (record) return { ...record };
+  if (kind === "world") return { name: "", genre: "", logline: "", canon: "", canonRules: "", status: "Draft" };
+  if (kind === "character") return { name: "", role: "", identity: "", canonicalAppearance: "", voice: "", abilities: "", relationships: "", referenceAssetIds: [], baselineWardrobe: "", baselineEquipment: "", notes: "", status: "Draft" };
+  if (kind === "characterState") return { characterId: data.characters[0]?.id || "", episodeId: data.episodes[0]?.id || "", panelId: "", wardrobe: "", bodyCondition: "", equipment: "", carriedItems: "", changeNotes: "", assetIds: [] };
+  if (kind === "episode") return { worldId: data.worlds[0]?.id || "", number: String(data.episodes.length + 1), title: "", synopsis: "", targetRuntime: "6–8 min", status: "Seed" };
+  if (kind === "panel") {
+    const episodeId = data.episodes[0]?.id || "";
+    const used = data.panels.filter((p) => p.episodeId === episodeId).map((p) => p.number);
+    return { episodeId, number: String(Math.max(0, ...used) + 1), title: "", beat: "", shot: "", audio: "", status: "Planned" };
+  }
+  return { title: "", category: "Ambience", episodeId: data.episodes[0]?.id || "", panelId: "", notes: "", assetId: "", startSeconds: "0", durationSeconds: "60", gainDb: "-18", fadeInSeconds: "2", fadeOutSeconds: "3", loop: false, duckUnderDialogue: true, status: "Briefed" };
+}
+
+function MultiSelectField({ label, value = [], onChange, options = [], help }) {
+  return <label className="form-field multi-select-field"><span>{label}</span>
+    <select multiple value={value} onChange={(event) => onChange(Array.from(event.target.selectedOptions, (option) => option.value))}>
+      {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+    </select>
+    {help && <small>{help}</small>}
+  </label>;
+}
+
+function Field({ label, value, onChange, placeholder, required, textarea, rows, select, options = [], type = "text", min, max, step }) {
+  return <label className="form-field"><span>{label}{required && <i> *</i>}</span>
+    {textarea ? <textarea rows={rows || 3} value={value ?? ""} onChange={(e) => onChange(e.target.value)} placeholder={placeholder || ""} required={required} />
+      : select ? <select value={value ?? ""} onChange={(e) => onChange(e.target.value)} required={required}>{options.map((option) => { const item = typeof option === "string" ? { value: option, label: option } : option; return <option key={item.value} value={item.value}>{item.label}</option>; })}</select>
+        : <input type={type} value={value ?? ""} onChange={(e) => onChange(e.target.value)} placeholder={placeholder || ""} required={required} min={min ?? (type === "number" ? "1" : undefined)} max={max} step={step} />}
+  </label>;
+}
+
+function PanelPreview({ panel, episode, asset, preview }) {
+  return <article className="panel-preview"><div className="panel-preview-art" style={preview ? { backgroundImage: "linear-gradient(0deg,#0a0b0e66,transparent 55%),url(" + preview + ")" } : undefined}>{!preview && <><span>{String(panel.number).padStart(3, "0")}</span><div className="preview-lines" /></>}{asset && <span className="panel-art-label">{asset.name}</span>}</div><div className="panel-preview-body"><div className="card-kicker">{episode?.title || "Unassigned episode"}</div><h3>{panel.title}</h3><p>{panel.beat}</p><span className={"status-label " + statusClass(panel.status)}>{panel.status}</span></div></article>;
+}
+
+function EmptyState({ title, body, action, onClick }) {
+  return <div className="empty-state"><div className="empty-mark">＋</div><h3>{title}</h3><p>{body}</p>{action && <button className="button-secondary" onClick={onClick}>{action}</button>}</div>;
+}
+
+function statusClass(status = "") {
+  return status.toLowerCase().replaceAll(" ", "-");
+}
+function runtimeCeilingSeconds(runtime = "") {
+  const values = String(runtime).match(/\d+/g) || [];
+  return values.length ? Number(values[values.length - 1]) * 60 : 480;
+}
+function formatClock(seconds = 0) {
+  const total = Math.max(0, Math.floor(Number(seconds) || 0));
+  const minutes = Math.floor(total / 60);
+  const remainder = total % 60;
+  return String(minutes).padStart(2, "0") + ":" + String(remainder).padStart(2, "0");
+}
+function formatBytes(bytes = 0) {
+  if (bytes < 1024) return bytes + " B";
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+  return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+}
+function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = name;
+  anchor.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function downloadText(text, name, type) {
+  const blob = new Blob([text], { type });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = name;
+  anchor.click();
+  URL.revokeObjectURL(url);
+}
+
+window.addEventListener("cs:navigate", (event) => {
+  const button = document.querySelector('[data-cs-page="' + event.detail + '"]');
+  if (button) button.click();
+  else {
+    const nav = [...document.querySelectorAll(".nav-item")].find((item) => item.textContent.includes(event.detail));
+    nav?.click();
+  }
+});
+
+createRoot(document.getElementById("root")).render(<App />);

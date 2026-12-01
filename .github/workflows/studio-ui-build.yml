@@ -1,0 +1,51 @@
+name: Studio UI build
+on:
+  push:
+    branches: [studio-2-0-architecture]
+    paths:
+      - 'studio-ui/**'
+      - 'supabase/**'
+      - 'vercel.json'
+      - '.github/workflows/studio-ui-build.yml'
+  pull_request:
+    paths:
+      - 'studio-ui/**'
+      - 'supabase/**'
+      - 'vercel.json'
+      - '.github/workflows/studio-ui-build.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: cinemaswarm_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d cinemaswarm_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cinemaswarm_test
+    defaults:
+      run:
+        working-directory: studio-ui
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Test workspace backup and restore
+        run: npm test
+      - name: Build production bundle
+        run: npm run build
