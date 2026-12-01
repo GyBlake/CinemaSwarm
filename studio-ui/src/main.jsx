@@ -211,7 +211,7 @@ function App() {
               {page === "Worlds" && <Worlds data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
               {page === "Episodes" && <Episodes data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
               {page === "Panel Board" && <PanelBoard data={data} onCreate={openCreate} onSave={commit} onDelete={remove} onExport={exportShotList} />}
-              {page === "Asset Library" && <AssetLibrary data={data} urls={assetUrls} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} />}
+              {page === "Asset Library" && <AssetLibrary data={data} urls={assetUrls} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} onSave={commit} />}
               {page === "Sound Studio" && <SoundStudio data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={importFiles} />}
               {page === "Review & Governance" && <ReviewGovernance data={data} onSave={commit} />}
               <footer className="app-footer"><span>CINEMASWARM STUDIO 2.0</span><span>LOCAL-FIRST PROTOTYPE</span><span>PROJECT DATA STAYS IN THIS BROWSER</span></footer>
@@ -340,7 +340,7 @@ function PanelRow({ panel, reviews, onEdit, onSave, onDelete }) {
   </article>;
 }
 
-function AssetLibrary({ data, urls, search, setSearch, filter, setFilter, onImport, onDelete }) {
+function AssetLibrary({ data, urls, search, setSearch, filter, setFilter, onImport, onDelete, onSave }) {
   const inputRef = React.useRef(null);
   const assets = data.assets.filter((asset) => {
     const text = [asset.name, asset.kind, asset.source, ...(asset.tags || [])].join(" ").toLowerCase();
@@ -350,18 +350,26 @@ function AssetLibrary({ data, urls, search, setSearch, filter, setFilter, onImpo
     <PageHeader eyebrow="MEDIA / REGISTRY" title="Asset library" description="Register source media once, then associate it with episodes, panels, and sound cues." actions={<><button className="button-secondary" onClick={() => downloadText(JSON.stringify(data.assets.map(({ blob, ...meta }) => ({ ...meta, binaryIncluded: false })), null, 2), "cinemaswarm-assets.json", "application/json")}>⇩ Export registry</button><button className="button-primary" onClick={() => inputRef.current?.click()}>＋ Import media</button></>} />
     <input ref={inputRef} type="file" multiple accept="image/*,audio/*,video/*,.pdf,.txt" hidden onChange={(e) => { onImport(e.target.files); e.target.value = ""; }} />
     <div className="asset-toolbar"><input className="search-input" placeholder="Search by name, type, or source…" value={search} onChange={(e) => setSearch(e.target.value)} /><select className="select-control" value={filter} onChange={(e) => setFilter(e.target.value)}><option>All</option><option>Image</option><option>Audio</option><option>Video</option><option>File</option></select><span className="asset-count">{assets.length} / {data.assets.length} ASSETS</span></div>
-    {assets.length ? <div className="asset-grid">{assets.map((asset) => <AssetCard key={asset.id} asset={asset} preview={urls[asset.id]} onDelete={() => onDelete("assets", asset.id)} />)}</div> : <EmptyState title={data.assets.length ? "No matching assets" : "The library is ready for media"} body="Import image, video, audio, or reference files. Media is saved in this browser's IndexedDB store." action="Import media" onClick={() => inputRef.current?.click()} />}
+    {assets.length ? <div className="asset-grid">{assets.map((asset) => <AssetCard key={asset.id} asset={asset} preview={urls[asset.id]} episodes={data.episodes} panels={data.panels} onSave={onSave} onDelete={() => onDelete("assets", asset.id)} />)}</div> : <EmptyState title={data.assets.length ? "No matching assets" : "The library is ready for media"} body="Import image, video, audio, or reference files. Media is saved in this browser's IndexedDB store." action="Import media" onClick={() => inputRef.current?.click()} />}
     <div className="storage-note"><span className="green-dot" /><div><b>Local-first media storage</b><p>Files are retained in this browser profile using IndexedDB. They are not yet synchronized across devices or collaborators. Exporting the registry creates a manifest, not a media backup.</p></div></div>
   </>;
 }
 
-function AssetCard({ asset, preview, onDelete }) {
+function AssetCard({ asset, preview, episodes, panels, onSave, onDelete }) {
+  const linkedPanels = panels.filter((panel) => !asset.episodeId || panel.episodeId === asset.episodeId);
   return <article className="asset-card">
     <div className={"asset-preview " + asset.kind.toLowerCase()}>
       {asset.kind === "Image" && preview ? <img src={preview} alt={asset.name} /> : asset.kind === "Video" && preview ? <video src={preview} controls /> : <span className="file-glyph">{asset.kind === "Audio" ? "♫" : asset.kind === "Video" ? "▷" : "▤"}</span>}
       <span className="asset-kind">{asset.kind}</span>
     </div>
-    <div className="asset-card-body"><h3 title={asset.name}>{asset.name}</h3><p>{formatBytes(asset.size)} · {asset.mime || "Unknown type"}</p><div className="asset-card-foot"><span>{asset.status || "Registered"}</span><button className="subtle-danger" onClick={onDelete}>Remove</button></div></div>
+    <div className="asset-card-body">
+      <h3 title={asset.name}>{asset.name}</h3><p>{formatBytes(asset.size)} · {asset.mime || "Unknown type"}</p>
+      <div className="asset-link-fields">
+        <label><span>EPISODE</span><select value={asset.episodeId || ""} onChange={(e) => onSave("assets", { ...asset, episodeId: e.target.value, panelId: "" }, "Asset episode link saved")}><option value="">Unassigned</option>{episodes.map((episode) => <option key={episode.id} value={episode.id}>{String(episode.number).padStart(2, "0")} · {episode.title}</option>)}</select></label>
+        <label><span>PANEL</span><select value={asset.panelId || ""} onChange={(e) => onSave("assets", { ...asset, panelId: e.target.value }, "Asset panel link saved")}><option value="">Unassigned</option>{linkedPanels.map((panel) => <option key={panel.id} value={panel.id}>P{String(panel.number).padStart(3, "0")} · {panel.title}</option>)}</select></label>
+      </div>
+      <div className="asset-card-foot"><span>{asset.status || "Registered"}</span><button className="subtle-danger" onClick={onDelete}>Remove</button></div>
+    </div>
   </article>;
 }
 
