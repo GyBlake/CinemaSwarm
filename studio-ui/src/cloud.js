@@ -119,12 +119,18 @@ function statusToReview(status) {
 
 async function upsertRows(supabase, table, projectId, rows) {
   if (!rows.length) return new Map();
-  const { data, error } = await supabase
-    .from(table)
-    .upsert(rows, { onConflict: "project_id,client_key" })
-    .select("id,client_key");
-  if (error) throw new Error(table + " sync failed: " + error.message);
-  return new Map((data || []).map((record) => [record.client_key, record.id]));
+  const result = new Map();
+  const batchSize = 100;
+  for (let offset = 0; offset < rows.length; offset += batchSize) {
+    const batch = rows.slice(offset, offset + batchSize);
+    const { data, error } = await supabase
+      .from(table)
+      .upsert(batch, { onConflict: "project_id,client_key" })
+      .select("id,client_key");
+    if (error) throw new Error(table + " sync failed in batch " + (Math.floor(offset / batchSize) + 1) + ": " + error.message);
+    for (const record of data || []) result.set(record.client_key, record.id);
+  }
+  return result;
 }
 
 export async function pushWorkspaceSnapshot(workspace, project, user, options = {}) {
