@@ -433,7 +433,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 
 create trigger review_decisions_bind_reviewer
 before insert or update on public.review_decisions
