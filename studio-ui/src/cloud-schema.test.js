@@ -32,6 +32,7 @@ test("cloud schema enables row-level security and private project-scoped media",
   assert.ok(sql.includes("project_members_protect_owner"));
   assert.ok(sql.includes("prevent_project_owner_change"));
   assert.equal((sql.match(/\$\$/g) || []).length % 2, 0, "PL/pgSQL dollar quote delimiters must be paired");
+  assert.ok(!/\\b(?:as|do)\\s+\\$(?!\\$)/i.test(sql), "PL/pgSQL blocks must use complete dollar-quote openers");
   assert.ok(!/^\s*\$;\s*$/m.test(sql), "single-dollar PL/pgSQL terminators are invalid");
 });
 
