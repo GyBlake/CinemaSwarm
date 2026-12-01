@@ -182,6 +182,7 @@ export async function replaceWorkspace(workspace) {
     for (const record of workspace[storeName]) objectStore.put(record);
   }
   tx.objectStore("meta").put({ id: "workspace-seeded-v1", initializedAt: new Date().toISOString(), restoredAt: new Date().toISOString() });
+  tx.objectStore("meta").put({ id: "score-bed-seed-v1", initializedAt: new Date().toISOString(), restoredAt: new Date().toISOString() });
   await new Promise((resolve, reject) => {
     tx.oncomplete = resolve;
     tx.onerror = () => reject(tx.error || new Error("Workspace restore failed."));
