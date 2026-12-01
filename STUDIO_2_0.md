@@ -1,33 +1,80 @@
-# CinemaSwarm Studio 2.0 — architecture and visual target
+# CinemaSwarm Studio 2.0
 
-This branch starts a cohesive Studio UI prototype while preserving the existing Python production-planning CLI.
+A local-first, multi-page production workspace prototype for CinemaSwarm. This branch is additive: it does not modify the existing production CLI or the repository's default branch.
 
-## Visual direction
-- Graphite dark surfaces, restrained brass accents, editorial typography and large cinematic imagery.
-- Global navigation, world/season context, production pulse, asset cards and connected workspace modules.
-- Responsive layout rather than separate page styles.
+## Product structure
 
-## Production architecture (target)
-Generation → durable storage → registration → narrative review → visual review → simulated authentication → creator approval → episode assembly.
+- **Overview:** workspace pulse, active world, current episode, sequence preview, and module navigation.
+- **Worlds:** create and edit world bibles with a premise, genre, canon, and invariants.
+- **Episodes:** create and track episodes against a world.
+- **Panel Board:** sequence panels with story beats, camera/staging direction, sound direction, and production status. Export a TSV shot list.
+- **Asset Library:** import image, audio, video, and reference files; search and filter the registry; remove media.
+- **Sound Studio:** create ambience, score, dialogue, foley, and transition cues; attach imported audio files and associate cues with panels.
+- **Review & Governance:** separate narrative and visual-continuity review records with status, notes, and explicit save actions.
 
-### Registry object
-- Stable asset ID, project/world/season/episode/panel, asset type, title and description.
-- Original media URI and derivative URIs, content hash, source scene/prompt, reference asset IDs.
-- Version lineage, status, separate narrative/visual review records, simulated authentication receipt, creator approval.
-- Storage: Git for manifests/canon/code; Git LFS or object storage for larger media; database for searchable registry and workflow state.
+## Continuity seed
 
-## Prototype
-The UI under studio-ui/ is a runnable Vite + React shell with a dark cinematic design system, navigation modules and image asset import. Browser-local storage is a prototype convenience, not canonical cross-device storage. The production registry/backend and real uploads are not yet wired.
+The initial local workspace includes the Jelani world seed and the three Episode 05 panel records visible in the current project context:
 
-## Run
+1. What His Family Sold
+2. The Smudge in the Deed
+3. Two Paddles, One Bid
+
+The episode title is marked as a working title. The seed does not claim that generated art, audio, automated review, independent agent review, or authentication has occurred. Sound records are production briefs, not finished audio.
+
+The world bible preserves these canon constraints: Jelani is a locally prominent sovereign, unlicensed Maroon sea captain; his ambition is high-seas trade, not flags or territorial rulership; the Crown brands him a pirate, a label he later reclaims as freedom rather than lawlessness; astral navigation develops through water, land, sky, celestial, dimensional, and destiny navigation; the Nexus System is private to Jelani and activates only at the established abyssal crossing. No other character knows about the System.
+
+## Data and persistence
+
+The browser stores structured records and imported media in IndexedDB (`cinemaswarm-studio`). Stores are versioned in `studio-ui/src/db.js`:
+
+- `worlds`
+- `episodes`
+- `panels`
+- `assets` (metadata plus the original `Blob`)
+- `cues`
+- `reviews`
+
+Deleting a world or episode removes its dependent panels, reviews, and sound cues. Deleting a panel removes its review records and panel-specific cues.
+
+The **Export workspace manifest** action exports the structured workspace as JSON. Media binary data is deliberately excluded, so this is not a complete media backup. The Asset Library can separately export an asset registry manifest.
+
+**Important:** IndexedDB is browser-profile-local. Data is not currently synchronized across devices, collaborators, or browsers. Clearing browser site data can remove locally stored project media. There is no server database, account system, cloud upload, permission model, or collaborative locking in this prototype.
+
+## Run locally
+
+Requirements: Node.js 22+ and npm.
+
 ```bash
 cd studio-ui
 npm install
 npm run dev
 ```
 
-## Planned modules
-Overview; Worlds; Episodes; Panel Board; Asset Library; Sound Studio; Review & Governance; sequence assembly.
+For a production bundle:
 
-## Important limitation
-The current deployed ChatGPT-hosted CinemaSwarm site is not linked to this repository in the available tooling. This branch therefore develops the repository-owned prototype, not a direct update to that deployed URL.
+```bash
+npm run build
+npm run preview
+```
+
+A GitHub Actions workflow builds the app on pushes and pull requests affecting `studio-ui/`.
+
+## Architecture path to production
+
+The next backend boundary is explicit:
+
+1. Keep source canon, application code, schemas, and review definitions versioned in Git.
+2. Move media binaries to durable object storage (Git LFS for selected canonical assets or an S3-compatible media store for production).
+3. Move searchable records and workflow state from browser IndexedDB to a database with stable IDs and version history.
+4. Add authentication, project/role permissions, audit receipts, and safe multi-user writes.
+5. Connect generation tools through job records with provenance, seed references, prompt/version receipts, and explicit artifact outputs.
+6. Keep narrative review, visual continuity review, creator approval, and any external authentication as distinct gates.
+
+## Current boundaries
+
+- The app is a working local-first prototype, not a production SaaS application.
+- No image, video, or soundtrack generation is triggered by the interface.
+- Imported media is stored in the current browser; it is not uploaded to a server.
+- The visual world artwork is abstract interface art, not a claim to be Jelani canon imagery.
+- The existing ChatGPT-hosted CinemaSwarm URL is not connected to this repository through the available editing path. This branch does not directly change that deployed site.
