@@ -9,6 +9,22 @@ npm run dev
 
 Open the local Vite address printed by the dev server.
 
+## Supabase cloud connection
+
+The **Cloud & Sync** workspace uses the Supabase JavaScript client with browser PKCE authentication.
+
+1. Create/confirm the Supabase project and apply `supabase/migrations/202612010001_studio_core.sql` in its SQL Editor. The migration must be applied to the intended project before using Cloud & Sync.
+2. Add the Project URL and public publishable key to `studio-ui/.env.local` using `.env.example` as the template. The root `.gitignore` excludes local `.env.*` files other than examples.
+3. In Supabase Authentication → URL Configuration, allow the local Studio origin and the deployed Studio origin as redirect URLs.
+4. Run or deploy the Studio app. Open **Cloud & Sync**, send yourself a magic link, and complete sign-in in the same browser.
+5. Create or select a cloud project, then explicitly push the local workspace snapshot.
+
+The browser uses only the public publishable key and relies on row-level security. Never put a service-role key in a browser environment variable. Media uploads go to the private `cinemaswarm-media` bucket under `<project-uuid>/<local-asset-id>/<filename>`.
+
+**Sync semantics:** the current integration is one-way, local-to-cloud. It upserts by each record's stable `client_key`, does not delete cloud-only records, and leaves the local workspace intact. It is retryable but not a cross-table database transaction; if an upload or row fails midway, correct the error and retry. Remote pull, conflict resolution, shared live editing, and remote media downloads are not implemented yet.
+
+The Supabase connection in ChatGPT and the Studio browser application's Supabase credentials are separate. The account connector does not inject project credentials into the deployed JavaScript bundle. The browser URL/publishable key must be configured in the Studio host environment.
+
 ## Production build
 
 ```bash
