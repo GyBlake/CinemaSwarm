@@ -158,6 +158,12 @@ test("Supabase migration executes on PostgreSQL and enforces project roles", { s
       [projectId, jobResult.rows[0].id, ids.asset]
     );
 
+    const ownerReview = await client.query(
+      "insert into public.review_decisions(project_id, client_key, panel_id, discipline, result, notes, reviewer_id) values ($1, 'owner-review-001', $2, 'narrative', 'PASS', 'Owner review', $3) returning id",
+      [projectId, panelId, ids.owner]
+    );
+    const ownerReviewId = ownerReview.rows[0].id;
+
     const objectName = projectId + "/" + ids.asset + "/panel-reference.png";
     await client.query(
       "insert into storage.objects(bucket_id, name) values ('cinemaswarm-media', $1)",
@@ -171,6 +177,25 @@ test("Supabase migration executes on PostgreSQL and enforces project roles", { s
       "insert into public.review_decisions(project_id, client_key, panel_id, discipline, result, notes) values ($1, 'review-001', $2, 'canon_integrity', 'PASS', 'Test review')",
       [projectId, panelId]
     );
+    const reviewerReceipt = await client.query(
+      "select reviewer_id from public.review_decisions where project_id = $1 and client_key = 'review-001'",
+      [projectId]
+    );
+    assert.equal(reviewerReceipt.rows[0].reviewer_id, ids.reviewer, "reviewer identity should be bound to auth.uid()");
+    await client.query(
+      "update public.review_decisions set reviewer_id = $1, notes = 'Reviewer edited own receipt' where project_id = $2 and client_key = 'review-001'",
+      [ids.owner, projectId]
+    );
+    const reviewerIdentityAfterEdit = await client.query(
+      "select reviewer_id from public.review_decisions where project_id = $1 and client_key = 'review-001'",
+      [projectId]
+    );
+    assert.equal(reviewerIdentityAfterEdit.rows[0].reviewer_id, ids.reviewer, "reviewer cannot spoof receipt author");
+    const foreignReviewUpdate = await client.query(
+      "update public.review_decisions set notes = 'Reviewer cannot edit owner receipt' where id = $1",
+      [ownerReviewId]
+    );
+    assert.equal(foreignReviewUpdate.rowCount, 0, "reviewer can only update their own review receipts");
     await assert.rejects(
       client.query("insert into public.worlds(project_id, client_key, name) values ($1, 'reviewer-forbidden-world', 'Reviewer cannot edit')", [projectId]),
       /row-level security/i
