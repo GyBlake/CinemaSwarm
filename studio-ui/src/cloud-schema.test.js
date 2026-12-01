@@ -25,7 +25,7 @@ test("cloud schema enables row-level security and private project-scoped media",
   assert.ok(sql.includes("project members can read media objects"));
   assert.ok(sql.includes("project editors can upload media objects"));
   assert.ok(sql.includes("split_part(name, '/', 1) ~*"));
-  assert.equal((sql.match(/\\{12\\}\$\x27/g) || []).length, 5, "all five storage UUID checks must be anchored and quoted");
+  assert.equal(sql.split("~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'").length - 1, 5, "all five storage UUID checks must be anchored and quoted");
   assert.ok(sql.includes("reviewers can record review decisions"));
   assert.ok(sql.includes("project admins can delete review decisions"));
   assert.ok(sql.includes("project_members_protect_owner"));
