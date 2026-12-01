@@ -5,22 +5,24 @@ A local-first, multi-page production workspace prototype for CinemaSwarm. This b
 ## Product structure
 
 - **Overview:** workspace pulse, active world, current episode, sequence preview, and module navigation.
-- **Worlds:** create and edit world bibles with a premise, genre, canon, and invariants.
+- **Worlds:** create and edit world bibles with a premise, genre, canon, and line-by-line guardrails.
+- **Characters:** store invariant identity, canonical appearance, voice/performance reference, abilities, relationships, and baseline wardrobe/equipment separately from mutable state.
+- **Character continuity:** log wardrobe, body condition, equipment, carried items, and change notes against an episode or exact panel.
 - **Episodes:** create and track episodes against a world.
 - **Panel Board:** sequence panels with story beats, camera/staging direction, sound direction, and production status. Export a TSV shot list.
 - **Asset Library:** import image, audio, video, and reference files; search and filter the registry; remove media.
-- **Sound Studio:** create ambience, score, dialogue, foley, and transition cues; attach imported audio files and associate cues with panels.
+- **Sound Studio:** arrange ambience, continuous score beds, dialogue, foley, and transitions on episode-scoped timelines; edit cue start/duration/gain/fades/looping/dialogue ducking; attach imported audio and export an editorial cue sheet.
 - **Review & Governance:** separate narrative, canon-integrity, and visual-continuity review records with status, evidence notes, and explicit save actions.
 
 ## Continuity seed
 
-The initial local workspace includes the Jelani world seed and the three Episode 05 panel records visible in the current project context:
+The initial local workspace includes the Jelani world seed, a conservative Jelani character profile, the three Episode 05 panel records visible in the current project context, and a continuous score-bed cue:
 
 1. What His Family Sold
 2. The Smudge in the Deed
 3. Two Paddles, One Bid
 
-The episode title is marked as a working title. The seed does not claim that generated art, audio, automated review, independent agent review, or authentication has occurred. Sound records are production briefs, not finished audio.
+The episode title is marked as a working title. Jelani's appearance and voice remain explicitly unestablished until approved reference assets are linked. Wardrobe and equipment baselines are not inferred. The seed does not claim that generated art, audio, automated review, independent agent review, or authentication has occurred. Sound records and timeline values are editorial production briefs, not finished audio or a rendered mix.
 
 The world bible preserves these canon constraints: Jelani is a locally prominent sovereign, unlicensed Maroon sea captain; his ambition is high-seas trade, not flags or territorial rulership; the Crown brands him a pirate, a label he later reclaims as freedom rather than lawlessness; astral navigation develops through water, land, sky, celestial, dimensional, and destiny navigation; the Nexus System is private to Jelani and activates only at the established abyssal crossing. No other character knows about the System.
 
@@ -29,15 +31,17 @@ The world bible preserves these canon constraints: Jelani is a locally prominent
 The browser stores structured records and imported media in IndexedDB (`cinemaswarm-studio`). Stores are versioned in `studio-ui/src/db.js`:
 
 - `worlds`
+- `characters`
 - `episodes`
 - `panels`
+- `characterStates`
 - `assets` (metadata plus the original `Blob`)
 - `cues`
 - `reviews`
 
 Deleting a world or episode removes its dependent panels, reviews, and sound cues. Deleting a panel removes its review records and panel-specific cues.
 
-The **Backup** action exports a ZIP archive containing all six structured registries plus original imported media binaries. **Restore** validates the archive manifest and media payloads, asks before replacing the current local workspace, then restores the registries in a single IndexedDB transaction. The JSON manifest and Asset Library registry exports remain available for inspection, but they do not contain media binaries.
+The **Backup** action exports a ZIP archive containing all eight structured registries plus original imported media binaries. Backup format version 2 also restores version 1 archives by initializing the character registries as empty. **Restore** validates the archive manifest and media payloads, asks before replacing the current local workspace, then restores the registries in a single IndexedDB transaction. The JSON manifest and Asset Library registry exports remain available for inspection, but they do not contain media binaries.
 
 **Important:** IndexedDB is browser-profile-local. Data is not currently synchronized across devices, collaborators, or browsers. Clearing browser site data can remove locally stored project media. There is no server database, account system, cloud upload, permission model, or collaborative locking in this prototype.
 
