@@ -1,5 +1,5 @@
 const DB_NAME = "cinemaswarm-studio";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const STORES = ["worlds", "episodes", "panels", "assets", "cues", "reviews"];
 
 const seed = {
