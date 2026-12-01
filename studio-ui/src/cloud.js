@@ -127,9 +127,10 @@ async function upsertRows(supabase, table, projectId, rows) {
   return new Map((data || []).map((record) => [record.client_key, record.id]));
 }
 
-export async function pushWorkspaceSnapshot(workspace, project, user) {
+export async function pushWorkspaceSnapshot(workspace, project, user, options = {}) {
   if (!project?.id || !user?.id) throw new Error("Select a cloud project and sign in before syncing.");
-  const supabase = getSupabaseClient();
+  const supabase = options.client || getSupabaseClient();
+  const bucket = options.bucket || getCloudConfig().bucket;
   const projectId = project.id;
   const userId = user.id;
   const counts = {};
@@ -151,6 +152,7 @@ export async function pushWorkspaceSnapshot(workspace, project, user) {
     status: String(item.status || "Draft").toLowerCase().replaceAll(" ", "_"),
     created_by: userId
   }));
+  if (worldRows.some((item) => !item.name)) throw new Error("Every world requires a name before cloud sync.");
   ids.worlds = await upsertRows(supabase, "worlds", projectId, worldRows);
   counts.worlds = worldRows.length;
 
@@ -168,6 +170,7 @@ export async function pushWorkspaceSnapshot(workspace, project, user) {
     status: String(item.status || "Draft").toLowerCase(),
     notes: item.notes || "", created_by: userId
   }));
+  if (characterRows.some((item) => !item.name)) throw new Error("Every character requires a name before cloud sync.");
   ids.characters = await upsertRows(supabase, "characters", projectId, characterRows);
   counts.characters = characterRows.length;
 
@@ -181,6 +184,8 @@ export async function pushWorkspaceSnapshot(workspace, project, user) {
     status: String(item.status || "Seed").toLowerCase().replaceAll(" ", "_"),
     created_by: userId
   }));
+  if (episodeRows.some((item) => !item.world_id)) throw new Error("An episode refers to a world that has not been synced. Fix the world link before continuing.");
+  if (episodeRows.some((item) => !item.title)) throw new Error("Every episode requires a title before cloud sync.");
   ids.episodes = await upsertRows(supabase, "episodes", projectId, episodeRows);
   counts.episodes = episodeRows.length;
 
@@ -218,13 +223,23 @@ export async function pushWorkspaceSnapshot(workspace, project, user) {
 
   const assetRows = [];
   const skippedAssets = [];
+  const skippedLinks = [];
+  const localAssetKeys = rows("assets").map((asset) => asset.id).filter(Boolean);
+  if (localAssetKeys.length) {
+    const { data: existingAssets, error: existingAssetError } = await supabase
+      .from("media_assets")
+      .select("id,client_key")
+      .eq("project_id", projectId)
+      .in("client_key", localAssetKeys);
+    if (existingAssetError) throw new Error("Could not resolve existing cloud media references: " + existingAssetError.message);
+    for (const item of existingAssets || []) ids.assets.set(item.client_key, item.id);
+  }
   for (const asset of rows("assets")) {
     if (!(asset.blob instanceof Blob)) {
       skippedAssets.push({ id: asset.id, name: asset.name, reason: "No local media binary is attached." });
       continue;
     }
     const path = projectId + "/" + fileSlug(asset.id) + "/" + fileSlug(asset.name);
-    const bucket = getCloudConfig().bucket;
     const { error: uploadError } = await supabase.storage.from(bucket).upload(path, asset.blob, {
       contentType: asset.mime || asset.blob.type || "application/octet-stream",
       upsert: true,
@@ -246,9 +261,93 @@ export async function pushWorkspaceSnapshot(workspace, project, user) {
       created_by: userId
     });
   }
-  ids.assets = await upsertRows(supabase, "media_assets", projectId, assetRows);
+  const uploadedAssetIds = await upsertRows(supabase, "media_assets", projectId, assetRows);
+  for (const [key, value] of uploadedAssetIds) ids.assets.set(key, value);
   counts.assets = assetRows.length;
   counts.skippedAssets = skippedAssets;
+
+  async function replaceLinks(table, parentColumn, parentIds, linkRows, label) {
+    const uniqueParentIds = [...new Set(parentIds.filter(Boolean))];
+    if (uniqueParentIds.length) {
+      const { error: deleteError } = await supabase.from(table)
+        .delete()
+        .eq("project_id", projectId)
+        .in(parentColumn, uniqueParentIds);
+      if (deleteError) throw new Error(label + " relationship cleanup failed: " + deleteError.message);
+    }
+    if (linkRows.length) {
+      const { error: insertError } = await supabase.from(table).insert(linkRows);
+      if (insertError) throw new Error(label + " relationship sync failed: " + insertError.message);
+    }
+  }
+
+  const localCharacterIds = [];
+  const characterReferenceRows = [];
+  for (const character of rows("characters")) {
+    const characterId = ids.characters.get(character.id);
+    if (!characterId) continue;
+    localCharacterIds.push(characterId);
+    for (const referenceAssetId of character.referenceAssetIds || []) {
+      const assetId = ids.assets.get(referenceAssetId);
+      if (!assetId) {
+        skippedLinks.push({ parent: character.name, assetId: referenceAssetId, reason: "Character reference asset is not registered in the cloud project." });
+        continue;
+      }
+      characterReferenceRows.push({
+        project_id: projectId,
+        character_id: characterId,
+        asset_id: assetId,
+        reference_role: "canonical",
+        sort_order: characterReferenceRows.length
+      });
+    }
+  }
+  await replaceLinks("character_reference_assets", "character_id", localCharacterIds, characterReferenceRows, "Character reference");
+
+  const localStateIds = [];
+  const characterStateAssetRows = [];
+  for (const state of rows("characterStates")) {
+    const stateId = ids.characterStates.get(state.id);
+    if (!stateId) continue;
+    localStateIds.push(stateId);
+    for (const localAssetId of state.assetIds || []) {
+      const assetId = ids.assets.get(localAssetId);
+      if (!assetId) {
+        skippedLinks.push({ parent: state.id, assetId: localAssetId, reason: "Continuity evidence asset is not registered in the cloud project." });
+        continue;
+      }
+      characterStateAssetRows.push({
+        project_id: projectId,
+        character_state_id: stateId,
+        asset_id: assetId,
+        purpose: "continuity_evidence"
+      });
+    }
+  }
+  await replaceLinks("character_state_assets", "character_state_id", localStateIds, characterStateAssetRows, "Character-state evidence");
+
+  const localAssetIds = [];
+  const mediaReferenceRows = [];
+  for (const asset of rows("assets")) {
+    const assetId = ids.assets.get(asset.id);
+    if (!assetId) continue;
+    localAssetIds.push(assetId);
+    for (const referenceLocalId of asset.referenceAssetIds || []) {
+      const referenceAssetId = ids.assets.get(referenceLocalId);
+      if (!referenceAssetId) {
+        skippedLinks.push({ parent: asset.name, assetId: referenceLocalId, reason: "Source/reference asset is not registered in the cloud project." });
+        continue;
+      }
+      if (referenceAssetId === assetId) continue;
+      mediaReferenceRows.push({
+        project_id: projectId,
+        asset_id: assetId,
+        reference_asset_id: referenceAssetId,
+        relationship: "derived_from"
+      });
+    }
+  }
+  await replaceLinks("media_asset_references", "asset_id", localAssetIds, mediaReferenceRows, "Media provenance");
 
   const cueRows = rows("cues").map((item) => ({
     project_id: projectId, client_key: item.id,
@@ -285,5 +384,8 @@ export async function pushWorkspaceSnapshot(workspace, project, user) {
   if (reviewRows.some((item) => !item.panel_id)) throw new Error("A review refers to a panel that has not been synced.");
   ids.reviews = await upsertRows(supabase, "review_decisions", projectId, reviewRows);
   counts.reviews = reviewRows.length;
-  return { counts, skippedAssets, syncedAt: new Date().toISOString() };
+  counts.characterReferences = characterReferenceRows.length;
+  counts.characterStateEvidence = characterStateAssetRows.length;
+  counts.mediaProvenance = mediaReferenceRows.length;
+  return { counts, skippedAssets, skippedLinks, syncedAt: new Date().toISOString() };
 }
