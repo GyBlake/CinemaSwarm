@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { initializeDatabase, listRecords, readWorkspace, removeRecord, saveRecord } from "./db.js";
+import { initializeDatabase, readWorkspace, removeRecord, replaceWorkspace, saveRecord } from "./db.js";
+import { createWorkspaceBackup } from "./backup.js";
 import "./style.css";
 
 const NAV = [
@@ -23,6 +24,7 @@ function App() {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
   const [assetUrls, setAssetUrls] = useState({});
+  const backupInputRef = useRef(null);
 
   async function refresh() {
     const next = await readWorkspace();
@@ -157,6 +159,33 @@ function App() {
     setToast("Workspace manifest exported");
   }
 
+  async function exportFullBackup() {
+    try {
+      const archiveBytes = await createWorkspaceBackup(data);
+      downloadBlob(new Blob([archiveBytes], { type: "application/zip" }), "cinemaswarm-studio-backup-" + new Date().toISOString().slice(0, 10) + ".zip");
+      setToast("Complete workspace backup exported");
+    } catch (err) {
+      setError(err.message || "Could not create workspace backup.");
+    }
+  }
+
+  async function restoreFullBackup(file) {
+    if (!file) return;
+    if (!window.confirm("Restore this backup and replace the current local workspace, including its media? Export a backup of the current workspace first if you need to keep it.")) {
+      if (backupInputRef.current) backupInputRef.current.value = "";
+      return;
+    }
+    try {
+      const result = await restoreWorkspaceBackup(file);
+      await refresh();
+      setToast("Workspace restored · " + result.assets + " media assets");
+    } catch (err) {
+      setError(err.message || "Could not restore workspace backup.");
+    } finally {
+      if (backupInputRef.current) backupInputRef.current.value = "";
+    }
+  }
+
   function exportShotList() {
     const rows = [["Episode", "Panel", "Title", "Beat", "Shot", "Audio", "Status"]];
     [...data.panels].sort((a, b) => a.number - b.number).forEach((panel) => {
@@ -210,7 +239,10 @@ function App() {
           <div className="breadcrumbs">CinemaSwarm <span>/</span> Jelani <span>/</span> {page}</div>
           <div className="topbar-actions">
             <span className="local-pill"><i /> Local workspace</span>
+            <button className="topbar-text-action" onClick={exportFullBackup}>Backup</button>
+            <button className="topbar-text-action" onClick={() => backupInputRef.current?.click()}>Restore</button>
             <button className="icon-button" title="Export shot list" onClick={exportShotList}>⇩</button>
+            <input ref={backupInputRef} type="file" accept=".zip,application/zip" hidden onChange={(e) => restoreFullBackup(e.target.files?.[0])} />
             <div className="user-chip">AP</div>
           </div>
         </header>
@@ -222,7 +254,7 @@ function App() {
               {page === "Overview" && <Overview data={data} counts={counts} onNavigate={setPage} onCreate={openCreate} />}
               {page === "Worlds" && <Worlds data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
               {page === "Episodes" && <Episodes data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
-              {page === "Panel Board" && <PanelBoard data={data} onCreate={openCreate} onSave={commit} onDelete={remove} onExport={exportShotList} />}
+              {page === "Panel Board" && <PanelBoard data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onExport={exportShotList} />}
               {page === "Asset Library" && <AssetLibrary data={data} urls={assetUrls} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} onSave={commit} />}
               {page === "Sound Studio" && <SoundStudio data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={importFiles} />}
               {page === "Review & Governance" && <ReviewGovernance data={data} onSave={commit} />}
@@ -302,7 +334,7 @@ function Worlds({ data, onCreate, onSave, onDelete }) {
     {data.worlds.length ? <div className="world-grid">{data.worlds.map((world, index) => <article className="world-card" key={world.id}>
       <div className="world-card-top"><span className="world-emblem">W{String(index + 1).padStart(2, "0")}</span><span className="status-label">{world.status || "Draft"}</span></div>
       <div className="eyebrow">WORLD SEED / {world.genre}</div><h2>{world.name}</h2><p className="world-logline">{world.logline}</p>
-      <div className="canon-box"><span>CANON & INVARIANTS</span><p>{world.canon || "No canon notes added yet."}</p></div>
+      <div className="canon-box"><span>CANON & INVARIANTS</span><p>{world.canon || "No canon notes added yet."}</p></div>{world.canonRules && <div className="canon-rules"><span>CHECK AGAINST THESE GUARDRAILS</span><ol>{world.canonRules.split("\\n").filter(Boolean).map((rule, index) => <li key={index}>{rule}</li>)}</ol></div>}
       <div className="card-actions"><button className="button-secondary" onClick={() => onCreate("world", world)}>Edit world bible</button><button className="subtle-danger" onClick={() => onDelete("worlds", world.id)}>Delete</button></div>
     </article>)}</div> : <EmptyState title="No worlds seeded" body="Start by defining the world's genre, premise, and rules. Episodes and assets can then inherit that context." action="Create world" onClick={() => onCreate("world")} />}
   </>;
@@ -327,7 +359,7 @@ function Episodes({ data, onCreate, onSave, onDelete }) {
   </>;
 }
 
-function PanelBoard({ data, onCreate, onSave, onDelete, onExport }) {
+function PanelBoard({ data, urls, onCreate, onSave, onDelete, onExport }) {
   const [episodeId, setEpisodeId] = useState(data.episodes[0]?.id || "");
   useEffect(() => { if (!data.episodes.some((item) => item.id === episodeId)) setEpisodeId(data.episodes[0]?.id || ""); }, [data.episodes, episodeId]);
   const panels = data.panels.filter((panel) => !episodeId || panel.episodeId === episodeId).sort((a, b) => a.number - b.number);
@@ -336,16 +368,16 @@ function PanelBoard({ data, onCreate, onSave, onDelete, onExport }) {
     <PageHeader eyebrow="STORY / SHOT DESIGN" title="Panel board" description="Build the sequence beat by beat. Keep narrative intent, camera direction, and sound notes attached to each panel." actions={<><button className="button-secondary" onClick={onExport}>⇩ Shot list</button><button className="button-primary" onClick={() => onCreate("panel")}>＋ Add panel</button></>} />
     <div className="board-toolbar"><div><span className="toolbar-label">SEQUENCE</span><select className="select-control" value={episodeId} onChange={(e) => setEpisodeId(e.target.value)}>{data.episodes.map((item) => <option key={item.id} value={item.id}>{String(item.number).padStart(2, "0")} · {item.title}</option>)}</select></div><div className="board-total"><b>{panels.length}</b><span>PANELS IN SEQUENCE</span></div></div>
     {episode && <div className="sequence-context"><div><span className="eyebrow">EPISODE {String(episode.number).padStart(2, "0")}</span><h2>{episode.title}</h2><p>{episode.synopsis}</p></div><div className="sequence-status">{episode.status}</div></div>}
-    {panels.length ? <div className="panel-list">{panels.map((panel) => <PanelRow key={panel.id} panel={panel} reviews={data.reviews.filter((review) => review.panelId === panel.id)} onEdit={() => onCreate("panel", panel)} onSave={onSave} onDelete={() => onDelete("panels", panel.id)} />)}</div> : <EmptyState title="No panels in this episode" body="Add a panel to define the first story beat and production direction." action="Add panel" onClick={() => onCreate("panel")} />}
+    {panels.length ? <div className="panel-list">{panels.map((panel) => <PanelRow key={panel.id} panel={panel} reviews={data.reviews.filter((review) => review.panelId === panel.id)} assets={data.assets.filter((asset) => asset.panelId === panel.id)} urls={urls} onEdit={() => onCreate("panel", panel)} onSave={onSave} onDelete={() => onDelete("panels", panel.id)} />)}</div> : <EmptyState title="No panels in this episode" body="Add a panel to define the first story beat and production direction." action="Add panel" onClick={() => onCreate("panel")} />}
   </>;
 }
 
-function PanelRow({ panel, reviews, onEdit, onSave, onDelete }) {
+function PanelRow({ panel, reviews, assets = [], urls = {}, onEdit, onSave, onDelete }) {
   const [expanded, setExpanded] = useState(false);
   const passCount = reviews.filter((item) => item.status === "Pass").length;
   return <article className={"panel-row " + (expanded ? "expanded" : "")}>
     <div className="panel-number">{String(panel.number).padStart(3, "0")}</div>
-    <div className="panel-main"><div className="panel-topline"><span className="card-kicker">PANEL {String(panel.number).padStart(3, "0")}</span><span className={"status-label " + statusClass(panel.status)}>{panel.status}</span></div><h3>{panel.title}</h3><p>{panel.beat}</p><div className="panel-quick-meta"><span>◉ {panel.shot ? "Shot notes added" : "Shot notes missing"}</span><span>♫ {panel.audio ? "Sound notes added" : "Sound notes missing"}</span><span>✓ {passCount}/{reviews.length || 2} reviews passed</span></div></div>
+    <div className="panel-main"><div className="panel-topline"><span className="card-kicker">PANEL {String(panel.number).padStart(3, "0")}</span><span className={"status-label " + statusClass(panel.status)}>{panel.status}</span></div><h3>{panel.title}</h3><p>{panel.beat}</p>{assets.length > 0 && <div className="panel-media-strip">{assets.map((asset) => <div className="panel-media-chip" key={asset.id}>{asset.kind === "Image" && urls[asset.id] ? <img src={urls[asset.id]} alt={asset.name} /> : <span>{asset.kind === "Audio" ? "♫" : asset.kind === "Video" ? "▷" : "▤"}</span>}<small>{asset.name}</small></div>)}</div>}<div className="panel-quick-meta"><span>◉ {panel.shot ? "Shot notes added" : "Shot notes missing"}</span><span>♫ {panel.audio ? "Sound notes added" : "Sound notes missing"}</span><span>✓ {passCount}/{reviews.length || 3} reviews passed</span></div></div>
     <div className="panel-actions"><button className="button-secondary" onClick={onEdit}>Edit panel</button><button className="icon-button" onClick={() => setExpanded(!expanded)}>{expanded ? "⌃" : "⌄"}</button><button className="subtle-danger" onClick={onDelete}>Delete</button></div>
     {expanded && <div className="panel-expanded"><div><span>CAMERA / STAGING</span><p>{panel.shot || "No camera direction recorded."}</p></div><div><span>SOUND / MUSIC</span><p>{panel.audio || "No sound direction recorded."}</p></div></div>}
     <div className="panel-status-control"><label>Production status</label><select className="select-control small-select" value={panel.status} onChange={(e) => onSave("panels", { ...panel, status: e.target.value, updatedAt: stamp() }, "Panel status updated")}><option>Planned</option><option>In progress</option><option>Ready for review</option><option>Approved</option><option>Blocked</option></select></div>
@@ -407,10 +439,10 @@ function ReviewGovernance({ data, onSave }) {
   const passed = data.reviews.filter((item) => item.status === "Pass").length;
   const failed = data.reviews.filter((item) => item.status === "Needs changes").length;
   return <>
-    <PageHeader eyebrow="QUALITY / REVIEW GATES" title="Review & governance" description="Narrative quality and visual continuity are separate decisions. A pass in one lane does not imply a pass in the other." />
+    <PageHeader eyebrow="QUALITY / REVIEW GATES" title="Review & governance" description="Narrative quality, canon integrity, and visual continuity are separate gates. Each requires its own evidence and explicit decision." />
     <div className="review-summary"><Metric label="REVIEW RECORDS" value={data.reviews.length} note="Across registered panels" /><Metric label="PASSED" value={passed} note="Explicit pass decisions" /><Metric label="NEEDS CHANGES" value={failed} note="Open remediation items" /><Metric label="NOT REVIEWED" value={data.reviews.filter((item) => item.status === "Not reviewed").length} note="No decision recorded" /></div>
     <div className="governance-key"><span><i className="key-pass" /> Pass</span><span><i className="key-fail" /> Needs changes</span><span><i className="key-open" /> Not reviewed</span><span><i className="key-block" /> Blocked</span></div>
-    {reviewsByPanel.length ? <div className="review-groups">{reviewsByPanel.map(({ panel, reviews }) => <section className="review-group" key={panel.id}><div className="review-panel-head"><span className="panel-number">{String(panel.number).padStart(3, "0")}</span><div><span className="card-kicker">PANEL {String(panel.number).padStart(3, "0")}</span><h3>{panel.title}</h3></div><span className="status-label">{reviews.every((item) => item.status === "Pass") ? "Both gates passed" : "Gate review open"}</span></div><div className="review-lanes">{reviews.map((review) => <ReviewLane key={review.id} review={review} onSave={onSave} />)}</div></section>)}</div> : <EmptyState title="No review records" body="Review records are created for a panel when it is first added. Add a panel to open the review gates." action="Go to panel board" onClick={() => window.dispatchEvent(new CustomEvent("cs:navigate", { detail: "Panel Board" }))} />}
+    {reviewsByPanel.length ? <div className="review-groups">{reviewsByPanel.map(({ panel, reviews }) => <section className="review-group" key={panel.id}><div className="review-panel-head"><span className="panel-number">{String(panel.number).padStart(3, "0")}</span><div><span className="card-kicker">PANEL {String(panel.number).padStart(3, "0")}</span><h3>{panel.title}</h3></div><span className="status-label">{reviews.length >= 3 && reviews.every((item) => item.status === "Pass") ? "All gates passed" : "Gate review open"}</span></div><div className="review-lanes">{reviews.map((review) => <ReviewLane key={review.id} review={review} onSave={onSave} />)}</div></section>)}</div> : <EmptyState title="No review records" body="Review records are created for a panel when it is first added. Add a panel to open the review gates." action="Go to panel board" onClick={() => window.dispatchEvent(new CustomEvent("cs:navigate", { detail: "Panel Board" }))} />}
     <div className="governance-footnote"><b>Governance boundary</b><p>These are creator-managed review records. The interface does not claim that independent agents, automated validators, or external authentication services have run. Record the reviewer, decision, and notes explicitly.</p></div>
   </>;
 }
@@ -438,7 +470,7 @@ function EditorModal({ modal, data, onClose, onCommit }) {
     const payload = { ...form, id: record?.id || uid(kind), createdAt: record?.createdAt || stamp(), updatedAt: stamp() };
     if (kind === "panel" && !record) {
       payload.number = Number(form.number || 1);
-      const reviews = ["Narrative", "Visual continuity"].map((discipline) => ({
+      const reviews = ["Narrative", "Canon integrity", "Visual continuity"].map((discipline) => ({
         id: uid("review"), panelId: payload.id, discipline,
         reviewer: discipline + " review", status: "Not reviewed", notes: "", updatedAt: stamp()
       }));
@@ -457,7 +489,7 @@ function EditorModal({ modal, data, onClose, onCommit }) {
   return <div className="modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}><section className="editor-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div className="modal-header"><div><span className="eyebrow">STUDIO REGISTRY</span><h2 id="modal-title">{titles[kind]}</h2></div><button className="icon-button" onClick={onClose} aria-label="Close">×</button></div>
     <form onSubmit={submit}>
-      {kind === "world" && <><Field label="World name" value={form.name} onChange={(v) => set("name", v)} required placeholder="e.g. Jelani" /><Field label="Genre / tonal identity" value={form.genre} onChange={(v) => set("genre", v)} placeholder="Genre, setting, and tone" /><Field label="World logline" value={form.logline} onChange={(v) => set("logline", v)} required textarea rows={2} placeholder="What is this world about?" /><Field label="Canon and invariants" value={form.canon} onChange={(v) => set("canon", v)} textarea rows={6} placeholder="Character truths, world rules, forbidden contradictions…" /><Field label="Status" value={form.status} onChange={(v) => set("status", v)} select options={["Draft", "Active", "On hold", "Archived"]} /></>}
+      {kind === "world" && <><Field label="World name" value={form.name} onChange={(v) => set("name", v)} required placeholder="e.g. Jelani" /><Field label="Genre / tonal identity" value={form.genre} onChange={(v) => set("genre", v)} placeholder="Genre, setting, and tone" /><Field label="World logline" value={form.logline} onChange={(v) => set("logline", v)} required textarea rows={2} placeholder="What is this world about?" /><Field label="Canon and invariants" value={form.canon} onChange={(v) => set("canon", v)} textarea rows={5} placeholder="Character truths, world rules, forbidden contradictions…" /><Field label="Canon guardrails (one per line)" value={form.canonRules || ""} onChange={(v) => set("canonRules", v)} textarea rows={5} placeholder="Rules that each panel must preserve…" /><Field label="Status" value={form.status} onChange={(v) => set("status", v)} select options={["Draft", "Active", "On hold", "Archived"]} /></>}
       {kind === "episode" && <><Field label="World" value={form.worldId} onChange={(v) => set("worldId", v)} select options={data.worlds.map((w) => ({ value: w.id, label: w.name }))} required /><div className="form-grid"><Field label="Episode number" value={form.number} onChange={(v) => set("number", v)} type="number" required /><Field label="Target runtime" value={form.targetRuntime} onChange={(v) => set("targetRuntime", v)} placeholder="6–8 min" /></div><Field label="Episode title" value={form.title} onChange={(v) => set("title", v)} required placeholder="Episode title" /><Field label="Synopsis" value={form.synopsis} onChange={(v) => set("synopsis", v)} textarea rows={4} placeholder="Episode-level dramatic movement" /><Field label="Production status" value={form.status} onChange={(v) => set("status", v)} select options={["Seed", "Writing", "In production", "Review", "Approved", "On hold"]} /></>}
       {kind === "panel" && <><Field label="Episode" value={form.episodeId} onChange={(v) => set("episodeId", v)} select options={data.episodes.map((e) => ({ value: e.id, label: "E" + String(e.number).padStart(2, "0") + " · " + e.title }))} required /><div className="form-grid"><Field label="Panel number" value={form.number} onChange={(v) => set("number", v)} type="number" required /><Field label="Production status" value={form.status} onChange={(v) => set("status", v)} select options={["Planned", "In progress", "Ready for review", "Approved", "Blocked"]} /></div><Field label="Panel title" value={form.title} onChange={(v) => set("title", v)} required placeholder="A clear dramatic beat" /><Field label="Story beat" value={form.beat} onChange={(v) => set("beat", v)} textarea rows={3} placeholder="What changes in this panel?" /><Field label="Camera / staging direction" value={form.shot} onChange={(v) => set("shot", v)} textarea rows={3} placeholder="Framing, movement, blocking, performance…" /><Field label="Sound / music direction" value={form.audio} onChange={(v) => set("audio", v)} textarea rows={3} placeholder="Ambience, score, dialogue space, transitions…" /></>}
       {kind === "cue" && <><Field label="Cue title" value={form.title} onChange={(v) => set("title", v)} required placeholder="Harbor ambience / theme / dialogue…" /><Field label="Category" value={form.category} onChange={(v) => set("category", v)} select options={["Ambience", "Score", "Dialogue", "Foley", "Transition"]} /><Field label="Episode" value={form.episodeId} onChange={(v) => { set("episodeId", v); set("panelId", ""); }} select options={data.episodes.map((e) => ({ value: e.id, label: "E" + String(e.number).padStart(2, "0") + " · " + e.title }))} /><Field label="Panel" value={form.panelId} onChange={(v) => set("panelId", v)} select options={[{ value: "", label: "Not panel-specific" }, ...data.panels.filter((p) => !form.episodeId || p.episodeId === form.episodeId).map((p) => ({ value: p.id, label: "P" + String(p.number).padStart(3, "0") + " · " + p.title }))]} /><Field label="Production notes" value={form.notes} onChange={(v) => set("notes", v)} textarea rows={4} placeholder="Describe the sound, dynamics, entrances, ducking, and transition…" /><Field label="Linked audio asset" value={form.assetId} onChange={(v) => set("assetId", v)} select options={[{ value: "", label: "No file linked" }, ...data.assets.filter((a) => a.kind === "Audio").map((a) => ({ value: a.id, label: a.name }))]} /><Field label="Cue status" value={form.status} onChange={(v) => set("status", v)} select options={["Briefed", "Asset linked", "In edit", "Ready for mix", "Approved"]} /></>}
@@ -469,7 +501,7 @@ function EditorModal({ modal, data, onClose, onCommit }) {
 
 function getInitialForm(kind, record, data) {
   if (record) return { ...record };
-  if (kind === "world") return { name: "", genre: "", logline: "", canon: "", status: "Draft" };
+  if (kind === "world") return { name: "", genre: "", logline: "", canon: "", canonRules: "", status: "Draft" };
   if (kind === "episode") return { worldId: data.worlds[0]?.id || "", number: String(data.episodes.length + 1), title: "", synopsis: "", targetRuntime: "6–8 min", status: "Seed" };
   if (kind === "panel") {
     const episodeId = data.episodes[0]?.id || "";
