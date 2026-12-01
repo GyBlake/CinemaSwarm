@@ -19,7 +19,7 @@ This folder contains the first shared-backend schema for CinemaSwarm Studio. The
 
 ## Migration
 
-Apply `migrations/202612010001_studio_core.sql` using the Supabase SQL editor or the Supabase CLI after linking the intended project. Review the SQL and the RLS/storage policies before applying. The migration creates the private media bucket and role-scoped project access policies. Media provenance uses project-scoped join tables (`character_reference_assets`, `character_state_assets`, `media_asset_references`, and `generation_job_assets`) rather than unchecked UUID arrays, so referenced records must belong to the same project.
+Apply `migrations/202612010001_studio_core.sql` using the Supabase SQL editor or the Supabase CLI after linking the intended project. Review the SQL and the RLS/storage policies before applying. The migration creates the private media bucket and role-scoped project access policies. Syncable registries carry a unique `(project_id, client_key)` pair. The browser uses the local IndexedDB record ID as `client_key`, so retrying a push updates the same remote record rather than creating duplicates. Media provenance uses project-scoped join tables (`character_reference_assets`, `character_state_assets`, `media_asset_references`, and `generation_job_assets`) rather than unchecked UUID arrays, so referenced records must belong to the same project.
 
 The migration uses PostgreSQL 15+ column-scoped `ON DELETE SET NULL` constraints to detach optional relationships without clearing the tenant/project key. It also prevents the owner membership from being removed or demoted and restricts role-helper function execution to authenticated/service roles.
 
@@ -52,15 +52,20 @@ Review decisions can be deleted only by project owners/admins. The project owner
 - The current local IndexedDB implementation remains the active data adapter until the Supabase client, auth flow, data sync, and storage upload path are implemented and tested. No automatic migration or synchronization occurs just by applying this SQL.
 - Backup ZIP files remain the supported export/import path for local workspace data. The current cloud migration does not yet import those archives.
 
+## Current browser connection
+
+The Studio UI now includes Supabase magic-link authentication, remote project creation/selection, and an explicit local-to-cloud push. Configure `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and `VITE_SUPABASE_STORAGE_BUCKET` in `studio-ui/.env.local` or the deployment environment. Allow the Studio origin in Supabase Auth redirect settings. The app uses the public publishable key; never place a service-role key in browser configuration.
+
+The push uploads local media to the private bucket and upserts structured records by `(project_id, client_key)` in dependency order. It is intentionally one-way and non-destructive: no cloud-only rows are deleted, local records are not changed, and partial failures can be retried. Pull, conflict resolution, collaborative locks, and bidirectional sync are not implemented yet.
+
 ## Next connection sequence
 
-1. Connect the intended Supabase project.
-2. Apply and test the schema/RLS migration in a development project first.
-3. Add the browser auth and database adapter, then test project isolation with two separate users.
-4. Implement Storage uploads, stable media paths, content hashes, and asset-version records.
-5. Connect Vercel to this repository and set the project root/build configuration from the root `vercel.json`.
-6. Configure only the public Supabase URL and anon/publishable key in the browser environment; keep secrets server-side.
-7. Deploy a private preview, run smoke tests, and only then consider promoting it to a production domain.
+1. Apply the migration to the intended Supabase project and validate Auth, RLS, and private Storage policies there.
+2. Configure the browser URL and publishable key, then complete magic-link sign-in from the Studio origin.
+3. Create a cloud project and push the local snapshot; verify projects and media as the signed-in user.
+4. Test project isolation with a second user who has no membership and one with viewer/reviewer/editor roles.
+5. Add remote pull, conflict resolution/version checks, and cross-device media retrieval before enabling shared editing.
+6. Connect Vercel to this repository when available, set the project build settings from the root `vercel.json`, and deploy a private preview before a production domain.
 
 ## CI validation
 
