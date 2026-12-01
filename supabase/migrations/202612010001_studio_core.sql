@@ -164,8 +164,8 @@ create table public.worlds (
   created_by uuid references auth.users(id) on delete set null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  unique (id, project_id)
-  unique (project_id, client_key),
+  unique (id, project_id),
+  unique (project_id, client_key)
 );
 
 create table public.characters (
