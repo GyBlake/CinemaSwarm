@@ -204,7 +204,7 @@ create table public.media_assets (
   updated_at timestamptz not null default now(),
   unique (id, project_id),
   unique (storage_bucket, storage_path),
-  foreign key (world_id, project_id) references public.worlds(id, project_id) on delete set null (foreign key (world_id, project_id) references public.worlds(id, project_id) on delete set null),
+  foreign key (world_id, project_id) references public.worlds(id, project_id) on delete set null (world_id),
   foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete set null (episode_id),
   foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null (panel_id)
 );
@@ -247,7 +247,7 @@ create table public.sound_cues (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete cascade,
-  foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null (foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null),
+  foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null (panel_id),
   foreign key (media_asset_id, project_id) references public.media_assets(id, project_id) on delete set null (media_asset_id)
 );
 
@@ -284,8 +284,8 @@ create table public.generation_jobs (
   created_at timestamptz not null default now(),
   started_at timestamptz,
   completed_at timestamptz,
-  foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete set null (foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete set null),
-  foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null (foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null)
+  foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete set null (episode_id),
+  foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null (panel_id)
 );
 
 create index worlds_project_idx on public.worlds(project_id);
