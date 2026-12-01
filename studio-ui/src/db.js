@@ -1,5 +1,5 @@
 const DB_NAME = "cinemaswarm-studio";
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 const STORES = ["worlds", "episodes", "panels", "assets", "cues", "reviews"];
 
 const seed = {
@@ -9,6 +9,7 @@ const seed = {
     genre: "Afro-Caribbean mythic sci-fi fantasy",
     logline: "A Maroon sea captain navigates a world where maritime power, cultivation, and the stars shape the high seas.",
     canon: "Jelani is a locally prominent sovereign, unlicensed Maroon sea captain. His ambition is to dominate high-seas trade, not to rule territory or restore a flag. The Crown brands him a pirate; he initially rejects the label and later reclaims it as freedom rather than lawlessness. His innate astral maritime navigation develops through water, land, sky, celestial, dimensional, and destiny navigation. The Nexus System is private to Jelani and activates only at the established abyssal crossing. No other character knows about it.",
+    canonRules: "Jelani seeks dominance in high-seas trade, not flags, territory, or rulership.\nHe does not initially identify as a pirate; he later reclaims the label as freedom rather than lawlessness.\nAstral navigation progression is water → land → sky → celestial → dimensional → destiny.\nThe private Nexus System activates only at the established abyssal crossing.\nNo NPC or other character knows about Jelani’s System or transmigration.",
     status: "Active",
     createdAt: "2026-12-01T00:00:00.000Z"
   }],
@@ -35,10 +36,13 @@ const seed = {
   reviews: [
     { id: "review-p001-narrative", panelId: "jelani-s01-e05-p001", discipline: "Narrative", reviewer: "Narrative review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
     { id: "review-p001-visual", panelId: "jelani-s01-e05-p001", discipline: "Visual continuity", reviewer: "Visual continuity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p001-canon", panelId: "jelani-s01-e05-p001", discipline: "Canon integrity", reviewer: "Canon integrity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
     { id: "review-p002-narrative", panelId: "jelani-s01-e05-p002", discipline: "Narrative", reviewer: "Narrative review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
     { id: "review-p002-visual", panelId: "jelani-s01-e05-p002", discipline: "Visual continuity", reviewer: "Visual continuity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p002-canon", panelId: "jelani-s01-e05-p002", discipline: "Canon integrity", reviewer: "Canon integrity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
     { id: "review-p003-narrative", panelId: "jelani-s01-e05-p003", discipline: "Narrative", reviewer: "Narrative review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
-    { id: "review-p003-visual", panelId: "jelani-s01-e05-p003", discipline: "Visual continuity", reviewer: "Visual continuity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" }
+    { id: "review-p003-visual", panelId: "jelani-s01-e05-p003", discipline: "Visual continuity", reviewer: "Visual continuity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p003-canon", panelId: "jelani-s01-e05-p003", discipline: "Canon integrity", reviewer: "Canon integrity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" }
   ]
 };
 
@@ -51,8 +55,8 @@ function openDatabase() {
       const db = request.result;
       for (const name of STORES) {
         if (!db.objectStoreNames.contains(name)) db.createObjectStore(name, { keyPath: "id" });
-      if (!db.objectStoreNames.contains("meta")) db.createObjectStore("meta", { keyPath: "id" });
       }
+      if (!db.objectStoreNames.contains("meta")) db.createObjectStore("meta", { keyPath: "id" });
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error || new Error("Could not open the Studio database."));
@@ -109,6 +113,28 @@ export async function initializeDatabase() {
       tx.onabort = () => reject(tx.error || new Error("Seed initialization interrupted."));
     });
   }
+  const panels = await listRecords("panels");
+  const reviews = await listRecords("reviews");
+  const missingCanonReviews = panels.filter((panel) => !reviews.some((review) => review.panelId === panel.id && review.discipline === "Canon integrity"));
+  if (missingCanonReviews.length) {
+    const tx = db.transaction("reviews", "readwrite");
+    for (const panel of missingCanonReviews) {
+      tx.objectStore("reviews").put({
+        id: "review-" + panel.id + "-canon",
+        panelId: panel.id,
+        discipline: "Canon integrity",
+        reviewer: "Canon integrity review",
+        status: "Not reviewed",
+        notes: "",
+        updatedAt: new Date().toISOString()
+      });
+    }
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error("Canon review migration interrupted."));
+    });
+  }
   return Object.fromEntries(await Promise.all(STORES.map(async name => [name, await listRecords(name)])));
 }
 
@@ -117,3 +143,32 @@ export async function readWorkspace() {
 }
 
 export const STORE_NAMES = STORES;
+
+export async function replaceWorkspace(workspace) {
+  for (const storeName of STORES) {
+    if (!Array.isArray(workspace?.[storeName])) {
+      throw new Error("Workspace backup is missing the " + storeName + " registry.");
+    }
+    const ids = new Set();
+    for (const record of workspace[storeName]) {
+      if (!record || typeof record.id !== "string" || !record.id.trim()) {
+        throw new Error("Invalid record in " + storeName + ".");
+      }
+      if (ids.has(record.id)) throw new Error("Duplicate record ID in " + storeName + ": " + record.id);
+      ids.add(record.id);
+    }
+  }
+  const db = await openDatabase();
+  const tx = db.transaction([...STORES, "meta"], "readwrite");
+  for (const storeName of STORES) {
+    const objectStore = tx.objectStore(storeName);
+    objectStore.clear();
+    for (const record of workspace[storeName]) objectStore.put(record);
+  }
+  tx.objectStore("meta").put({ id: "workspace-seeded-v1", initializedAt: new Date().toISOString(), restoredAt: new Date().toISOString() });
+  await new Promise((resolve, reject) => {
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error || new Error("Workspace restore failed."));
+    tx.onabort = () => reject(tx.error || new Error("Workspace restore was interrupted."));
+  });
+}
