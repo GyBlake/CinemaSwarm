@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getCloudConfig, validateWorkspaceSnapshot } from "./cloud.js";
+import { getCloudConfig, pushWorkspaceSnapshot, validateWorkspaceSnapshot } from "./cloud.js";
 
 test("cloud configuration accepts the current Supabase publishable key", () => {
   const config = getCloudConfig({
@@ -31,7 +31,6 @@ test("cloud configuration remains disabled until both public values are present"
 });
 
 
-import { pushWorkspaceSnapshot, validateWorkspaceSnapshot } from "./cloud.js";
 
 const project = { id: "00000000-0000-4000-8000-000000000010", name: "CinemaSwarm" };
 const user = { id: "00000000-0000-4000-8000-000000000020" };
