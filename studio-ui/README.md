@@ -40,6 +40,10 @@ Use **Backup** to export a ZIP containing the structured workspace and original 
 
 Project records and original imported media are stored in IndexedDB in the current browser profile. The JSON workspace manifest export is for structured records only. It does not embed media binaries. The ZIP backup includes the original imported media.
 
-The Characters workspace stores stable identity and approved references separately from panel-level mutable-state logs. Sound Studio uses an episode-scoped timeline with cue timing and mix-intent metadata; it exports an editorial cue sheet but does not render the final mix.
+The Characters workspace stores stable identity and approved references separately from panel-level mutable-state logs. Sound Studio uses an episode-scoped timeline with cue timing and mix-intent metadata, can audition imported clips locally with fades and dialogue ducking, and exports an editorial cue sheet. It does not render or master a final mix.
+
+## Supabase connection
+
+The **Cloud & Sync** page supports Supabase magic-link sign-in, project creation/selection, and an explicit local-to-cloud push. Configure the public project URL and publishable key using `studio-ui/.env.local` for local development or hosting-provider environment variables for deployment. Never use a service-role key in browser code. The cloud migration must be applied to the intended Supabase project before the app can create projects or sync records. Sync is one-way from the local browser to the selected cloud project; cloud-to-local pull, concurrency resolution, and real-time collaboration are not implemented yet.
 
 See [STUDIO_2_0.md](../STUDIO_2_0.md) for the module map, continuity seed, data boundaries, and production architecture path.
