@@ -13,6 +13,7 @@ A local-first, multi-page production workspace prototype for CinemaSwarm. This b
 - **Asset Library:** import image, audio, video, and reference files; search and filter the registry; remove media.
 - **Sound Studio:** arrange ambience, continuous score beds, dialogue, foley, and transitions on episode-scoped timelines; edit cue start/duration/gain/fades/looping/dialogue ducking; attach imported audio and export an editorial cue sheet.
 - **Review & Governance:** separate narrative, canon-integrity, and visual-continuity review records with status, evidence notes, and explicit save actions.
+- **Cloud & Sync:** Supabase magic-link authentication, remote project registry, and explicit local-to-cloud workspace push with private binary-media upload.
 
 ## Continuity seed
 
@@ -63,6 +64,12 @@ npm run preview
 ```
 
 A GitHub Actions workflow runs the backup/restore archive tests and builds the app on pushes and pull requests affecting `studio-ui/`.
+
+## Supabase application connection
+
+The Studio UI has a browser-side Supabase client using PKCE magic-link authentication, project creation/selection, project-scoped upserts using stable `client_key` values, and uploads into the private media bucket. Configure `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and `VITE_SUPABASE_STORAGE_BUCKET` in `studio-ui/.env.local` or the deployment environment after applying the SQL migration. The `Cloud & Sync` page performs an explicit local-to-cloud push. It does not yet pull remote changes or reconcile concurrent edits. A retry uses the same local client keys and updates matching rows without deleting cloud-only records. Storage uploads are retryable to deterministic project/asset paths.
+
+The Supabase account connection in ChatGPT is separate from the JavaScript client running in the browser. The project URL and public publishable key must be configured for the app. The service-role key must never be included in browser code or a `VITE_` variable.
 
 ## Architecture path to production
 
