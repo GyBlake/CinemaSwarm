@@ -1,0 +1,59 @@
+# CinemaSwarm Studio cloud foundation
+
+This folder contains the first shared-backend schema for CinemaSwarm Studio. The migration is staged in Git only. It has **not** been applied to a Supabase project, and the Studio UI is not yet connected to this backend.
+
+## Target architecture
+
+- Vercel: private preview/production deployment of the Studio UI.
+- Supabase Postgres: shared project, world, character, episode, panel, state, media, sound, and review records.
+- Supabase Auth: account identity and project membership.
+- Supabase Storage: private media bucket `cinemaswarm-media`.
+- Git: canon source, migration history, application code, and workflow definitions.
+
+## Apply prerequisites
+
+- A Supabase project owned by the user.
+- PostgreSQL 15 or newer. The migration uses column-scoped `ON DELETE SET NULL (column_name)` actions for composite foreign keys so nullable relationship IDs can be cleared without nulling the required `project_id`.
+- A reviewed backup of any existing local browser workspace before any future local-to-cloud migration.
+
+## Migration
+
+Apply `migrations/202612010001_studio_core.sql` using the Supabase SQL editor or the Supabase CLI after linking the intended project. Review the SQL and the RLS/storage policies before applying. The migration creates the private media bucket and role-scoped project access policies.
+
+The migration assumes an object storage path of:
+
+```
+<project-uuid>/<asset-uuid>/<filename>
+```
+
+Every uploaded object is checked against the first path segment, which must be a valid project UUID. The caller must be a member of that project; writes require editor-level access or above.
+
+## Role model
+
+- `owner`: owns the project and can manage membership.
+- `admin`: manages project membership and project settings.
+- `producer`, `editor`: create and update production records and media.
+- `reviewer`, `viewer`: read project records. Review decisions are currently editable by project editors; a separate reviewer-write policy should be introduced when assigning review-only permissions.
+
+## Important security notes
+
+- Do not put a Supabase service-role key in browser code or a Vercel `VITE_*` variable. The service-role key bypasses row-level security and belongs only in trusted server-side secrets.
+- The browser client should use the project URL and public anon/publishable key; authorization must be enforced by RLS.
+- The `studio_projects` insert policy requires the authenticated user to set themselves as `owner_id`; an after-insert trigger creates the owner membership.
+- Do not make the media bucket public. Use authenticated Storage requests or short-lived signed URLs after project access has been verified.
+- The current local IndexedDB implementation remains the active data adapter until the Supabase client, auth flow, data sync, and storage upload path are implemented and tested. No automatic migration or synchronization occurs just by applying this SQL.
+- Backup ZIP files remain the supported export/import path for local workspace data. The current cloud migration does not yet import those archives.
+
+## Next connection sequence
+
+1. Connect the intended Supabase project.
+2. Apply and test the schema/RLS migration in a development project first.
+3. Add the browser auth and database adapter, then test project isolation with two separate users.
+4. Implement Storage uploads, stable media paths, content hashes, and asset-version records.
+5. Connect Vercel to this repository and set the project root/build configuration from the root `vercel.json`.
+6. Configure only the public Supabase URL and anon/publishable key in the browser environment; keep secrets server-side.
+7. Deploy a private preview, run smoke tests, and only then consider promoting it to a production domain.
+
+## Migration state
+
+`202612010001_studio_core.sql` is a source-controlled schema proposal. It has not been executed against any real Supabase project.
