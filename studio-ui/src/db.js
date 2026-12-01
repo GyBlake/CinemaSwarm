@@ -16,8 +16,8 @@ const seed = {
     id: "jelani-s01-e05",
     worldId: "world-jelani",
     number: 5,
-    title: "The Price of Passage",
-    synopsis: "The Breakwater auction exposes what the family has risked, while the registry and the bidding floor tighten the pressure around Jelani.",
+    title: "Episode 05 · Working title",
+    synopsis: "Current production records cover the Breakwater auction, the registry loft, and the auction-platform bidding sequence.",
     status: "In production",
     targetRuntime: "6–8 min",
     createdAt: "2026-12-01T00:00:00.000Z"
