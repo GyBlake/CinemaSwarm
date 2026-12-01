@@ -12,19 +12,19 @@ test("cloud schema includes all core production registries", async () => {
     "episodes", "panels", "character_states", "media_assets",
     "asset_versions", "sound_cues", "review_decisions", "generation_jobs"
   ]) {
-    assert.match(sql, new RegExp("create table public\\." + table + "\\b", "i"), table + " table missing");
+    assert.ok(sql.toLowerCase().includes("create table public." + table), table + " table missing");
   }
 });
 
-test("cloud schema enables row-level security on project data and media storage", async () => {
+test("cloud schema enables row-level security and private project-scoped media", async () => {
   const sql = await readFile(migrationUrl, "utf8");
-  assert.match(sql, /enable row level security/i);
-  assert.match(sql, /can_access_project\\(project_id\\)/i);
-  assert.match(sql, /can_edit_project\\(project_id\\)/i);
-  assert.match(sql, /values \\('cinemaswarm-media', 'cinemaswarm-media', false/i);
-  assert.match(sql, /project members can read media objects/i);
-  assert.match(sql, /project editors can upload media objects/i);
-  assert.match(sql, /split_part\\(name, '\/', 1\\) ~\\*/i);
+  assert.ok(sql.toLowerCase().includes("enable row level security"));
+  assert.ok(sql.includes("can_access_project(project_id)"));
+  assert.ok(sql.includes("can_edit_project(project_id)"));
+  assert.ok(sql.includes("values ('cinemaswarm-media', 'cinemaswarm-media', false"));
+  assert.ok(sql.includes("project members can read media objects"));
+  assert.ok(sql.includes("project editors can upload media objects"));
+  assert.ok(sql.includes("split_part(name, '/', 1) ~*"));
 });
 
 test("composite optional foreign keys only null the optional relationship column", async () => {
