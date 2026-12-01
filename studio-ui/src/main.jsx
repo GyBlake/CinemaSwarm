@@ -419,13 +419,21 @@ function AssetCard({ asset, preview, episodes, panels, onSave, onDelete }) {
 
 function SoundStudio({ data, urls, onCreate, onSave, onDelete, onImport }) {
   const audioAssets = data.assets.filter((asset) => asset.kind === "Audio");
-  const duration = Math.max(480, ...data.cues.map((cue) => Number(cue.startSeconds || 0) + Number(cue.durationSeconds || 60)));
+  const [episodeId, setEpisodeId] = useState(data.episodes[0]?.id || "");
+  useEffect(() => {
+    if (!data.episodes.some((episode) => episode.id === episodeId)) setEpisodeId(data.episodes[0]?.id || "");
+  }, [data.episodes, episodeId]);
+  const activeEpisode = data.episodes.find((episode) => episode.id === episodeId);
+  const episodeCues = data.cues.filter((cue) => !episodeId || cue.episodeId === episodeId);
+  const duration = Math.max(runtimeCeilingSeconds(activeEpisode?.targetRuntime), ...episodeCues.map((cue) => Number(cue.startSeconds || 0) + Number(cue.durationSeconds || 60)));
   function exportCueSheet() {
-    const rows = [...data.cues].sort((a, b) => Number(a.startSeconds || 0) - Number(b.startSeconds || 0));
+    const rows = [...episodeCues].sort((a, b) => Number(a.startSeconds || 0) - Number(b.startSeconds || 0));
     downloadText(JSON.stringify({
       format: "cinemaswarm-sound-cue-sheet",
       version: 1,
       exportedAt: stamp(),
+      episodeId,
+      episodeTitle: activeEpisode?.title || "All episodes",
       note: "This is an editorial cue arrangement, not a rendered mix.",
       timelineSeconds: duration,
       cues: rows.map((cue) => ({
@@ -446,9 +454,9 @@ function SoundStudio({ data, urls, onCreate, onSave, onDelete, onImport }) {
   return <>
     <PageHeader eyebrow="AUDIO / SCORE / MIX" title="Sound studio" description="Arrange ambience, score, dialogue, foley, and transitions against a shared episode timeline." actions={<><label className="button-secondary file-button">Import audio<input type="file" accept="audio/*" multiple hidden onChange={(e) => { onImport(e.target.files); e.target.value = ""; }} /></label><button className="button-secondary" onClick={exportCueSheet}>⇩ Export cue sheet</button><button className="button-primary" onClick={() => onCreate("cue")}>＋ Add sound cue</button></>} />
     <div className="sound-principle"><span className="sound-wave">♫</span><div><b>Music is a continuous story layer</b><p>The seed includes a sustained score bed and scene-specific movement. Cue timing, gain, fades, looping, and dialogue ducking are editable. Imported audio can be previewed, but the arrangement still requires a real mix/render stage.</p></div></div>
-    <div className="sound-summary"><Metric label="CUES" value={data.cues.length} note="Timed sound intentions" /><Metric label="AUDIO FILES" value={audioAssets.length} note="Imported source media" /><Metric label="LINKED CUES" value={data.cues.filter((cue) => cue.assetId).length} note="Cues with an audio asset" /></div>
-    <section className="timeline-section"><div className="timeline-heading"><div><span className="eyebrow">SEQUENCE ARRANGEMENT</span><h2>Episode sound timeline</h2></div><span className="timeline-length">{formatClock(duration)} total view</span></div><SoundTimeline cues={data.cues} duration={duration} onEdit={(cue) => onCreate("cue", cue)} /></section>
-    {data.cues.length ? <div className="cue-list">{data.cues.map((cue) => {
+    <div className="sound-summary"><Metric label="CUES" value={episodeCues.length} note="Timed cues in this episode" /><Metric label="AUDIO FILES" value={audioAssets.length} note="Imported source media" /><Metric label="LINKED CUES" value={data.cues.filter((cue) => cue.assetId).length} note="Cues with an audio asset" /></div>
+    <section className="timeline-section"><div className="timeline-heading"><div><span className="eyebrow">SEQUENCE ARRANGEMENT</span><h2>Episode sound timeline</h2></div><div className="timeline-controls"><select className="select-control" value={episodeId} onChange={(e) => setEpisodeId(e.target.value)}><option value="">All episodes</option>{data.episodes.map((episode) => <option key={episode.id} value={episode.id}>E{String(episode.number).padStart(2, "0")} · {episode.title}</option>)}</select><span className="timeline-length">{formatClock(duration)} view</span></div></div><SoundTimeline cues={episodeCues} duration={duration} onEdit={(cue) => onCreate("cue", cue)} /></section>
+    {episodeCues.length ? <div className="cue-list">{episodeCues.map((cue) => {
       const asset = audioAssets.find((item) => item.id === cue.assetId);
       const episode = data.episodes.find((item) => item.id === cue.episodeId);
       const panel = data.panels.find((item) => item.id === cue.panelId);
@@ -580,7 +588,7 @@ function EmptyState({ title, body, action, onClick }) {
 function statusClass(status = "") {
   return status.toLowerCase().replaceAll(" ", "-");
 }
-function formatClock(seconds = 0) {
+function runtimeCeilingSeconds(runtime = "") {\n  const values = String(runtime).match(/\\d+/g) || [];\n  return values.length ? Number(values[values.length - 1]) * 60 : 480;\n}\nfunction formatClock(seconds = 0) {
   const total = Math.max(0, Math.floor(Number(seconds) || 0));
   const minutes = Math.floor(total / 60);
   const remainder = total % 60;
