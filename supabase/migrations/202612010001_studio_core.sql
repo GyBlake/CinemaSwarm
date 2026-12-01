@@ -98,7 +98,7 @@ create or replace function public.prevent_project_owner_change()
 returns trigger
 language plpgsql
 set search_path = public
-as $
+as $$
 begin
   if new.owner_id is distinct from old.owner_id then
     raise exception 'Project ownership is immutable in this schema; use a reviewed ownership-transfer workflow.';
@@ -116,7 +116,7 @@ returns trigger
 language plpgsql security definer
 set search_path = public
 set row_security = off
-as $
+as $$
 declare
   project_owner uuid;
 begin
