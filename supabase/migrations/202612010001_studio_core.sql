@@ -154,6 +154,7 @@ for each row execute function public.protect_owner_membership();
 create table public.worlds (
   id uuid primary key default gen_random_uuid(),
   project_id uuid not null references public.studio_projects(id) on delete cascade,
+  client_key text not null,
   name text not null,
   genre text,
   logline text,
@@ -164,11 +165,13 @@ create table public.worlds (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   unique (id, project_id)
+  unique (project_id, client_key),
 );
 
 create table public.characters (
   id uuid primary key default gen_random_uuid(),
   project_id uuid not null references public.studio_projects(id) on delete cascade,
+  client_key text not null,
   world_id uuid,
   name text not null,
   role text not null default '',
@@ -185,12 +188,14 @@ create table public.characters (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   unique (id, project_id),
+  unique (project_id, client_key),
   foreign key (world_id, project_id) references public.worlds(id, project_id) on delete set null (world_id)
 );
 
 create table public.episodes (
   id uuid primary key default gen_random_uuid(),
   project_id uuid not null references public.studio_projects(id) on delete cascade,
+  client_key text not null,
   world_id uuid not null,
   season_number integer not null default 1 check (season_number > 0),
   episode_number integer not null check (episode_number > 0),
@@ -203,12 +208,14 @@ create table public.episodes (
   updated_at timestamptz not null default now(),
   unique (id, project_id),
   unique (world_id, season_number, episode_number),
+  unique (project_id, client_key),
   foreign key (world_id, project_id) references public.worlds(id, project_id) on delete cascade
 );
 
 create table public.panels (
   id uuid primary key default gen_random_uuid(),
   project_id uuid not null references public.studio_projects(id) on delete cascade,
+  client_key text not null,
   episode_id uuid not null,
   panel_number integer not null check (panel_number > 0),
   title text not null,
@@ -223,12 +230,14 @@ create table public.panels (
   updated_at timestamptz not null default now(),
   unique (id, project_id),
   unique (episode_id, panel_number),
+  unique (project_id, client_key),
   foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete cascade
 );
 
 create table public.character_states (
   id uuid primary key default gen_random_uuid(),
   project_id uuid not null references public.studio_projects(id) on delete cascade,
+  client_key text not null,
   character_id uuid not null,
   episode_id uuid not null,
   panel_id uuid,
@@ -241,6 +250,7 @@ create table public.character_states (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   unique (id, project_id),
+  unique (project_id, client_key),
   foreign key (character_id, project_id) references public.characters(id, project_id) on delete cascade,
   foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete cascade,
   foreign key (panel_id, project_id) references public.panels(id, project_id) on delete cascade
@@ -249,6 +259,7 @@ create table public.character_states (
 create table public.media_assets (
   id uuid primary key default gen_random_uuid(),
   project_id uuid not null references public.studio_projects(id) on delete cascade,
+  client_key text not null,
   world_id uuid,
   episode_id uuid,
   panel_id uuid,
@@ -269,6 +280,7 @@ create table public.media_assets (
   updated_at timestamptz not null default now(),
   unique (id, project_id),
   unique (storage_bucket, storage_path),
+  unique (project_id, client_key),
   foreign key (world_id, project_id) references public.worlds(id, project_id) on delete set null (world_id),
   foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete set null (episode_id),
   foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null (panel_id)
@@ -329,6 +341,7 @@ create table public.asset_versions (
 create table public.sound_cues (
   id uuid primary key default gen_random_uuid(),
   project_id uuid not null references public.studio_projects(id) on delete cascade,
+  client_key text not null,
   episode_id uuid not null,
   panel_id uuid,
   media_asset_id uuid,
@@ -346,6 +359,7 @@ create table public.sound_cues (
   created_by uuid references auth.users(id) on delete set null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
+  unique (project_id, client_key),
   foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete cascade,
   foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null (panel_id),
   foreign key (media_asset_id, project_id) references public.media_assets(id, project_id) on delete set null (media_asset_id)
@@ -354,6 +368,7 @@ create table public.sound_cues (
 create table public.review_decisions (
   id uuid primary key default gen_random_uuid(),
   project_id uuid not null references public.studio_projects(id) on delete cascade,
+  client_key text not null,
   panel_id uuid not null,
   discipline text not null check (discipline in ('narrative','canon_integrity','visual_continuity')),
   result public.veridex_result not null default 'UNMEASURED',
@@ -363,12 +378,14 @@ create table public.review_decisions (
   reviewed_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
+  unique (project_id, client_key),
   foreign key (panel_id, project_id) references public.panels(id, project_id) on delete cascade
 );
 
 create table public.generation_jobs (
   id uuid primary key default gen_random_uuid(),
   project_id uuid not null references public.studio_projects(id) on delete cascade,
+  client_key text not null,
   episode_id uuid,
   panel_id uuid,
   job_type text not null check (job_type in ('image','video','audio','text','other')),
@@ -385,6 +402,7 @@ create table public.generation_jobs (
   started_at timestamptz,
   completed_at timestamptz,
   unique (id, project_id),
+  unique (project_id, client_key),
   foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete set null (episode_id),
   foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null (panel_id)
 );
