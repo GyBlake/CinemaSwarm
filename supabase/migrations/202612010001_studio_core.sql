@@ -31,7 +31,7 @@ create table public.project_members (
 create or replace function private.has_project_role(target_project uuid, allowed_roles text[])
 returns boolean
 language sql stable security definer
-set search_path = public
+set search_path = pg_catalog, public
 set row_security = off
 as $$
   select exists (
@@ -46,7 +46,7 @@ $$;
 create or replace function private.can_access_project(target_project uuid)
 returns boolean
 language sql stable security definer
-set search_path = public
+set search_path = pg_catalog, public
 set row_security = off
 as $$
   select private.has_project_role(target_project, array['owner','admin','producer','editor','reviewer','viewer']);
@@ -55,7 +55,7 @@ $$;
 create or replace function private.can_edit_project(target_project uuid)
 returns boolean
 language sql stable security definer
-set search_path = public
+set search_path = pg_catalog, public
 set row_security = off
 as $$
   select private.has_project_role(target_project, array['owner','admin','producer','editor']);
@@ -64,7 +64,7 @@ $$;
 create or replace function private.can_admin_project(target_project uuid)
 returns boolean
 language sql stable security definer
-set search_path = public
+set search_path = pg_catalog, public
 set row_security = off
 as $$
   select private.has_project_role(target_project, array['owner','admin']);
@@ -73,7 +73,7 @@ $$;
 create or replace function private.add_project_owner_membership()
 returns trigger
 language plpgsql security definer
-set search_path = public
+set search_path = pg_catalog, public
 set row_security = off
 as $$
 begin
@@ -113,7 +113,7 @@ grant execute on function private.touch_updated_at() to authenticated, service_r
 create or replace function private.prevent_project_owner_change()
 returns trigger
 language plpgsql
-set search_path = public
+set search_path = pg_catalog, public
 as $$
 begin
   if new.owner_id is distinct from old.owner_id then
@@ -130,7 +130,7 @@ for each row execute function private.prevent_project_owner_change();
 create or replace function private.protect_owner_membership()
 returns trigger
 language plpgsql security definer
-set search_path = public
+set search_path = pg_catalog, public
 set row_security = off
 as $$
 declare
@@ -437,7 +437,7 @@ create table public.generation_job_assets (
 create or replace function private.bind_review_decision_identity()
 returns trigger
 language plpgsql
-set search_path = public
+set search_path = pg_catalog, public
 as $$
 begin
   if tg_op = 'INSERT' then
@@ -471,7 +471,7 @@ create index generation_job_assets_job_idx on public.generation_job_assets(proje
 
 create or replace function private.touch_updated_at()
 returns trigger language plpgsql
-set search_path = public
+set search_path = pg_catalog, public
 as $$
 begin
   new.updated_at = now();
