@@ -84,6 +84,72 @@ create trigger studio_projects_add_owner
 after insert on public.studio_projects
 for each row execute function public.add_project_owner_membership();
 
+-- Role predicates are used by authenticated RLS policies, not exposed to anonymous clients.
+revoke all on function public.has_project_role(uuid, text[]) from public, anon;
+revoke all on function public.can_access_project(uuid) from public, anon;
+revoke all on function public.can_edit_project(uuid) from public, anon;
+revoke all on function public.can_admin_project(uuid) from public, anon;
+grant execute on function public.has_project_role(uuid, text[]) to authenticated, service_role;
+grant execute on function public.can_access_project(uuid) to authenticated, service_role;
+grant execute on function public.can_edit_project(uuid) to authenticated, service_role;
+grant execute on function public.can_admin_project(uuid) to authenticated, service_role;
+
+create or replace function public.prevent_project_owner_change()
+returns trigger
+language plpgsql
+set search_path = public
+as $
+begin
+  if new.owner_id is distinct from old.owner_id then
+    raise exception 'Project ownership is immutable in this schema; use a reviewed ownership-transfer workflow.';
+  end if;
+  return new;
+end;
+$;
+
+create trigger studio_projects_owner_immutable
+before update of owner_id on public.studio_projects
+for each row execute function public.prevent_project_owner_change();
+
+create or replace function public.protect_owner_membership()
+returns trigger
+language plpgsql security definer
+set search_path = public
+set row_security = off
+as $
+declare
+  project_owner uuid;
+begin
+  if tg_op = 'DELETE' then
+    if old.role = 'owner' then
+      raise exception 'The project owner membership cannot be removed.';
+    end if;
+    return old;
+  end if;
+
+  select owner_id into project_owner
+  from public.studio_projects
+  where id = new.project_id;
+
+  if new.role = 'owner' and new.user_id is distinct from project_owner then
+    raise exception 'Only the immutable project owner may hold the owner role.';
+  end if;
+
+  if tg_op = 'UPDATE' and old.role = 'owner'
+     and (new.role is distinct from 'owner'
+       or new.user_id is distinct from old.user_id
+       or new.project_id is distinct from old.project_id) then
+    raise exception 'The project owner membership is immutable.';
+  end if;
+
+  return new;
+end;
+$;
+
+create trigger project_members_protect_owner
+before insert or update or delete on public.project_members
+for each row execute function public.protect_owner_membership();
+
 create table public.worlds (
   id uuid primary key default gen_random_uuid(),
   project_id uuid not null references public.studio_projects(id) on delete cascade,
