@@ -91,6 +91,16 @@ test("Supabase migration executes on PostgreSQL and enforces project roles", { s
       [projectId]
     );
     const worldId = worldResult.rows[0].id;
+    const repeatedWorld = await client.query(
+      "insert into public.worlds(project_id, client_key, name, genre, logline) values ($1, 'world-jelani', 'Jelani updated', 'Afro-Caribbean mythic sci-fi fantasy', 'Trade ambition persists') on conflict (project_id, client_key) do update set logline = excluded.logline returning id",
+      [projectId]
+    );
+    assert.equal(repeatedWorld.rows[0].id, worldId, "repeated local snapshot pushes should update the existing cloud row");
+    const duplicateWorldCount = await client.query(
+      "select count(*)::int as count from public.worlds where project_id = $1 and client_key = 'world-jelani'",
+      [projectId]
+    );
+    assert.equal(duplicateWorldCount.rows[0].count, 1, "stable client keys must prevent duplicate cloud records");
     const characterResult = await client.query(
       "insert into public.characters(project_id, client_key, world_id, name, invariant_identity) values ($1, 'character-jelani', $2, 'Jelani', 'Unlicensed Maroon sea captain; trade ambition, not rulership') returning id",
       [projectId, worldId]
