@@ -497,6 +497,28 @@ create policy "project admins can delete review decisions"
   on public.review_decisions for delete
   using (public.can_admin_project(project_id));
 
+-- PostgREST requires table privileges in addition to RLS policies.
+-- No application table privileges are granted to anon.
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update, delete on
+  public.studio_projects,
+  public.project_members,
+  public.worlds,
+  public.characters,
+  public.episodes,
+  public.panels,
+  public.character_states,
+  public.media_assets,
+  public.character_reference_assets,
+  public.character_state_assets,
+  public.media_asset_references,
+  public.asset_versions,
+  public.sound_cues,
+  public.review_decisions,
+  public.generation_jobs,
+  public.generation_job_assets
+to authenticated, service_role;
+
 insert into storage.buckets (id, name, public, file_size_limit)
 values ('cinemaswarm-media', 'cinemaswarm-media', false, 524288000)
 on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit;
