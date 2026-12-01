@@ -79,8 +79,10 @@ export async function restoreWorkspaceBackup(file) {
   await replaceWorkspace(restored);
   return {
     worlds: restored.worlds.length,
+    characters: restored.characters.length,
     episodes: restored.episodes.length,
     panels: restored.panels.length,
+    characterStates: restored.characterStates.length,
     assets: restored.assets.length,
     cues: restored.cues.length,
     reviews: restored.reviews.length
