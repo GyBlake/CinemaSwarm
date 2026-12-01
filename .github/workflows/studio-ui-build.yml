@@ -10,6 +10,8 @@ on:
   pull_request:
     paths:
       - 'studio-ui/**'
+      - 'supabase/**'
+      - 'vercel.json'
       - '.github/workflows/studio-ui-build.yml'
   workflow_dispatch:
 jobs:
