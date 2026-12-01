@@ -4,6 +4,8 @@ on:
     branches: [studio-2-0-architecture]
     paths:
       - 'studio-ui/**'
+      - 'supabase/**'
+      - 'vercel.json'
       - '.github/workflows/studio-ui-build.yml'
   pull_request:
     paths:
