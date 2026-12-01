@@ -419,18 +419,59 @@ function AssetCard({ asset, preview, episodes, panels, onSave, onDelete }) {
 
 function SoundStudio({ data, urls, onCreate, onSave, onDelete, onImport }) {
   const audioAssets = data.assets.filter((asset) => asset.kind === "Audio");
+  const duration = Math.max(480, ...data.cues.map((cue) => Number(cue.startSeconds || 0) + Number(cue.durationSeconds || 60)));
+  function exportCueSheet() {
+    const rows = [...data.cues].sort((a, b) => Number(a.startSeconds || 0) - Number(b.startSeconds || 0));
+    downloadText(JSON.stringify({
+      format: "cinemaswarm-sound-cue-sheet",
+      version: 1,
+      exportedAt: stamp(),
+      note: "This is an editorial cue arrangement, not a rendered mix.",
+      timelineSeconds: duration,
+      cues: rows.map((cue) => ({
+        id: cue.id, title: cue.title, category: cue.category,
+        episodeId: cue.episodeId, panelId: cue.panelId,
+        startSeconds: Number(cue.startSeconds || 0),
+        durationSeconds: Number(cue.durationSeconds || 60),
+        gainDb: Number(cue.gainDb ?? -18),
+        fadeInSeconds: Number(cue.fadeInSeconds || 0),
+        fadeOutSeconds: Number(cue.fadeOutSeconds || 0),
+        loop: Boolean(cue.loop),
+        duckUnderDialogue: Boolean(cue.duckUnderDialogue),
+        assetId: cue.assetId || null,
+        notes: cue.notes || ""
+      }))
+    }, null, 2), "cinemaswarm-sound-cue-sheet.json", "application/json");
+  }
   return <>
-    <PageHeader eyebrow="AUDIO / SCORE / MIX" title="Sound studio" description="Music is a story layer. Track ambience, score, dialogue, and transitions against exact episode beats." actions={<><label className="button-secondary file-button">Import audio<input type="file" accept="audio/*" multiple hidden onChange={(e) => { onImport(e.target.files); e.target.value = ""; }} /></label><button className="button-primary" onClick={() => onCreate("cue")}>＋ Add sound cue</button></>} />
-    <div className="sound-principle"><span className="sound-wave">♫</span><div><b>Soundtrack-first production</b><p>Every panel can carry an ambience bed, score movement, dialogue space, and transition note. The cue sheet is a production brief, not a generated or mixed soundtrack.</p></div></div>
-    <div className="sound-summary"><Metric label="CUES" value={data.cues.length} note="Registered sound intentions" /><Metric label="AUDIO FILES" value={audioAssets.length} note="Imported source media" /><Metric label="LINKED CUES" value={data.cues.filter((cue) => cue.assetId).length} note="Cues with an audio asset" /></div>
+    <PageHeader eyebrow="AUDIO / SCORE / MIX" title="Sound studio" description="Arrange ambience, score, dialogue, foley, and transitions against a shared episode timeline." actions={<><label className="button-secondary file-button">Import audio<input type="file" accept="audio/*" multiple hidden onChange={(e) => { onImport(e.target.files); e.target.value = ""; }} /></label><button className="button-secondary" onClick={exportCueSheet}>⇩ Export cue sheet</button><button className="button-primary" onClick={() => onCreate("cue")}>＋ Add sound cue</button></>} />
+    <div className="sound-principle"><span className="sound-wave">♫</span><div><b>Music is a continuous story layer</b><p>The seed includes a sustained score bed and scene-specific movement. Cue timing, gain, fades, looping, and dialogue ducking are editable. Imported audio can be previewed, but the arrangement still requires a real mix/render stage.</p></div></div>
+    <div className="sound-summary"><Metric label="CUES" value={data.cues.length} note="Timed sound intentions" /><Metric label="AUDIO FILES" value={audioAssets.length} note="Imported source media" /><Metric label="LINKED CUES" value={data.cues.filter((cue) => cue.assetId).length} note="Cues with an audio asset" /></div>
+    <section className="timeline-section"><div className="timeline-heading"><div><span className="eyebrow">SEQUENCE ARRANGEMENT</span><h2>Episode sound timeline</h2></div><span className="timeline-length">{formatClock(duration)} total view</span></div><SoundTimeline cues={data.cues} duration={duration} onEdit={(cue) => onCreate("cue", cue)} /></section>
     {data.cues.length ? <div className="cue-list">{data.cues.map((cue) => {
       const asset = audioAssets.find((item) => item.id === cue.assetId);
       const episode = data.episodes.find((item) => item.id === cue.episodeId);
       const panel = data.panels.find((item) => item.id === cue.panelId);
-      return <article className="cue-card" key={cue.id}><div className="cue-symbol">{cue.category === "Score" ? "♫" : cue.category === "Dialogue" ? "◌" : "≈"}</div><div className="cue-main"><div className="card-kicker">{cue.category} / {episode?.title || "Unassigned episode"}{panel ? " / P" + String(panel.number).padStart(3, "0") : ""}</div><h3>{cue.title}</h3><p>{cue.notes}</p>{asset && urls[asset.id] && <audio controls src={urls[asset.id]} />}{!asset && <span className="cue-unlinked">No audio file linked · brief only</span>}</div><div className="cue-actions"><span className="status-label">{cue.status}</span><button className="button-secondary" onClick={() => onCreate("cue", cue)}>Edit cue</button><button className="subtle-danger" onClick={() => onDelete("cues", cue.id)}>Delete</button></div></article>;
+      return <article className="cue-card" key={cue.id}><div className="cue-symbol">{cue.category === "Score" ? "♫" : cue.category === "Dialogue" ? "◌" : "≈"}</div><div className="cue-main"><div className="card-kicker">{cue.category} / {episode?.title || "Unassigned episode"}{panel ? " / P" + String(panel.number).padStart(3, "0") : ""}</div><h3>{cue.title}</h3><div className="cue-timing">{formatClock(Number(cue.startSeconds || 0))} start · {formatClock(Number(cue.durationSeconds || 60))} duration · {Number(cue.gainDb ?? -18)} dB{cue.loop ? " · loop" : ""}{cue.duckUnderDialogue ? " · dialogue ducking" : ""}</div><p>{cue.notes}</p>{asset && urls[asset.id] && <audio controls src={urls[asset.id]} />}{!asset && <span className="cue-unlinked">No audio file linked · brief only</span>}</div><div className="cue-actions"><span className="status-label">{cue.status}</span><button className="button-secondary" onClick={() => onCreate("cue", cue)}>Edit cue</button><button className="subtle-danger" onClick={() => onDelete("cues", cue.id)}>Delete</button></div></article>;
     })}</div> : <EmptyState title="No sound cues yet" body="Create an ambience, score, dialogue, or transition cue and connect it to a panel." action="Add sound cue" onClick={() => onCreate("cue")} />}
     {!audioAssets.length && <div className="inline-notice">No audio files are registered yet. Import audio to attach playable source media to a cue.</div>}
   </>;
+}
+
+function SoundTimeline({ cues, duration, onEdit }) {
+  const categories = ["Ambience", "Score", "Dialogue", "Foley", "Transition"];
+  const marks = Array.from({ length: 9 }, (_, index) => index / 8 * duration);
+  return <div className="sound-timeline">
+    <div className="timeline-ruler"><div className="timeline-track-name">TRACK</div><div className="timeline-track-area">{marks.map((mark) => <span key={mark}>{formatClock(mark)}</span>)}</div></div>
+    {categories.map((category) => {
+      const trackCues = cues.filter((cue) => cue.category === category).sort((a, b) => Number(a.startSeconds || 0) - Number(b.startSeconds || 0));
+      return <div className="timeline-track" key={category}><div className="timeline-track-name">{category}</div><div className="timeline-track-area">{trackCues.map((cue) => {
+        const start = Math.max(0, Number(cue.startSeconds || 0));
+        const span = Math.max(1, Number(cue.durationSeconds || 60));
+        return <button key={cue.id} className={"timeline-cue " + category.toLowerCase()} title={cue.title + " · " + formatClock(start) + " to " + formatClock(start + span)} style={{ left: (start / duration * 100) + "%", width: Math.max(2, span / duration * 100) + "%" }} onClick={() => onEdit(cue)}>{cue.title}</button>;
+      })}</div></div>;
+    })}
+  </div>;
 }
 
 function ReviewGovernance({ data, onSave }) {
@@ -468,6 +509,15 @@ function EditorModal({ modal, data, onClose, onCommit }) {
     setError("");
     const store = { world: "worlds", episode: "episodes", panel: "panels", cue: "cues" }[kind];
     const payload = { ...form, id: record?.id || uid(kind), createdAt: record?.createdAt || stamp(), updatedAt: stamp() };
+    if (kind === "cue") {
+      payload.startSeconds = Math.max(0, Number(form.startSeconds || 0));
+      payload.durationSeconds = Math.max(1, Number(form.durationSeconds || 60));
+      payload.gainDb = Math.min(12, Math.max(-60, Number(form.gainDb ?? -18)));
+      payload.fadeInSeconds = Math.max(0, Number(form.fadeInSeconds || 0));
+      payload.fadeOutSeconds = Math.max(0, Number(form.fadeOutSeconds || 0));
+      payload.loop = Boolean(form.loop);
+      payload.duckUnderDialogue = Boolean(form.duckUnderDialogue);
+    }
     if (kind === "panel" && !record) {
       payload.number = Number(form.number || 1);
       const reviews = ["Narrative", "Canon integrity", "Visual continuity"].map((discipline) => ({
@@ -492,7 +542,7 @@ function EditorModal({ modal, data, onClose, onCommit }) {
       {kind === "world" && <><Field label="World name" value={form.name} onChange={(v) => set("name", v)} required placeholder="e.g. Jelani" /><Field label="Genre / tonal identity" value={form.genre} onChange={(v) => set("genre", v)} placeholder="Genre, setting, and tone" /><Field label="World logline" value={form.logline} onChange={(v) => set("logline", v)} required textarea rows={2} placeholder="What is this world about?" /><Field label="Canon and invariants" value={form.canon} onChange={(v) => set("canon", v)} textarea rows={5} placeholder="Character truths, world rules, forbidden contradictions…" /><Field label="Canon guardrails (one per line)" value={form.canonRules || ""} onChange={(v) => set("canonRules", v)} textarea rows={5} placeholder="Rules that each panel must preserve…" /><Field label="Status" value={form.status} onChange={(v) => set("status", v)} select options={["Draft", "Active", "On hold", "Archived"]} /></>}
       {kind === "episode" && <><Field label="World" value={form.worldId} onChange={(v) => set("worldId", v)} select options={data.worlds.map((w) => ({ value: w.id, label: w.name }))} required /><div className="form-grid"><Field label="Episode number" value={form.number} onChange={(v) => set("number", v)} type="number" required /><Field label="Target runtime" value={form.targetRuntime} onChange={(v) => set("targetRuntime", v)} placeholder="6–8 min" /></div><Field label="Episode title" value={form.title} onChange={(v) => set("title", v)} required placeholder="Episode title" /><Field label="Synopsis" value={form.synopsis} onChange={(v) => set("synopsis", v)} textarea rows={4} placeholder="Episode-level dramatic movement" /><Field label="Production status" value={form.status} onChange={(v) => set("status", v)} select options={["Seed", "Writing", "In production", "Review", "Approved", "On hold"]} /></>}
       {kind === "panel" && <><Field label="Episode" value={form.episodeId} onChange={(v) => set("episodeId", v)} select options={data.episodes.map((e) => ({ value: e.id, label: "E" + String(e.number).padStart(2, "0") + " · " + e.title }))} required /><div className="form-grid"><Field label="Panel number" value={form.number} onChange={(v) => set("number", v)} type="number" required /><Field label="Production status" value={form.status} onChange={(v) => set("status", v)} select options={["Planned", "In progress", "Ready for review", "Approved", "Blocked"]} /></div><Field label="Panel title" value={form.title} onChange={(v) => set("title", v)} required placeholder="A clear dramatic beat" /><Field label="Story beat" value={form.beat} onChange={(v) => set("beat", v)} textarea rows={3} placeholder="What changes in this panel?" /><Field label="Camera / staging direction" value={form.shot} onChange={(v) => set("shot", v)} textarea rows={3} placeholder="Framing, movement, blocking, performance…" /><Field label="Sound / music direction" value={form.audio} onChange={(v) => set("audio", v)} textarea rows={3} placeholder="Ambience, score, dialogue space, transitions…" /></>}
-      {kind === "cue" && <><Field label="Cue title" value={form.title} onChange={(v) => set("title", v)} required placeholder="Harbor ambience / theme / dialogue…" /><Field label="Category" value={form.category} onChange={(v) => set("category", v)} select options={["Ambience", "Score", "Dialogue", "Foley", "Transition"]} /><Field label="Episode" value={form.episodeId} onChange={(v) => { set("episodeId", v); set("panelId", ""); }} select options={data.episodes.map((e) => ({ value: e.id, label: "E" + String(e.number).padStart(2, "0") + " · " + e.title }))} /><Field label="Panel" value={form.panelId} onChange={(v) => set("panelId", v)} select options={[{ value: "", label: "Not panel-specific" }, ...data.panels.filter((p) => !form.episodeId || p.episodeId === form.episodeId).map((p) => ({ value: p.id, label: "P" + String(p.number).padStart(3, "0") + " · " + p.title }))]} /><Field label="Production notes" value={form.notes} onChange={(v) => set("notes", v)} textarea rows={4} placeholder="Describe the sound, dynamics, entrances, ducking, and transition…" /><Field label="Linked audio asset" value={form.assetId} onChange={(v) => set("assetId", v)} select options={[{ value: "", label: "No file linked" }, ...data.assets.filter((a) => a.kind === "Audio").map((a) => ({ value: a.id, label: a.name }))]} /><Field label="Cue status" value={form.status} onChange={(v) => set("status", v)} select options={["Briefed", "Asset linked", "In edit", "Ready for mix", "Approved"]} /></>}
+      {kind === "cue" && <><Field label="Cue title" value={form.title} onChange={(v) => set("title", v)} required placeholder="Harbor ambience / theme / dialogue…" /><Field label="Category" value={form.category} onChange={(v) => set("category", v)} select options={["Ambience", "Score", "Dialogue", "Foley", "Transition"]} /><Field label="Episode" value={form.episodeId} onChange={(v) => { set("episodeId", v); set("panelId", ""); }} select options={data.episodes.map((e) => ({ value: e.id, label: "E" + String(e.number).padStart(2, "0") + " · " + e.title }))} /><Field label="Panel" value={form.panelId} onChange={(v) => set("panelId", v)} select options={[{ value: "", label: "Not panel-specific" }, ...data.panels.filter((p) => !form.episodeId || p.episodeId === form.episodeId).map((p) => ({ value: p.id, label: "P" + String(p.number).padStart(3, "0") + " · " + p.title }))]} /><div className="form-divider"><span>TIMING / MIX INTENT</span></div><div className="form-grid three-fields"><Field label="Start (seconds)" value={form.startSeconds ?? 0} onChange={(v) => set("startSeconds", v)} type="number" min="0" step="1" /><Field label="Duration (seconds)" value={form.durationSeconds ?? 60} onChange={(v) => set("durationSeconds", v)} type="number" min="1" step="1" /><Field label="Gain (dB)" value={form.gainDb ?? -18} onChange={(v) => set("gainDb", v)} type="number" min="-60" max="12" step="0.5" /></div><div className="form-grid two-fields"><Field label="Fade in (seconds)" value={form.fadeInSeconds ?? 0} onChange={(v) => set("fadeInSeconds", v)} type="number" min="0" step="0.5" /><Field label="Fade out (seconds)" value={form.fadeOutSeconds ?? 0} onChange={(v) => set("fadeOutSeconds", v)} type="number" min="0" step="0.5" /></div><div className="form-toggle-row"><label><input type="checkbox" checked={Boolean(form.loop)} onChange={(e) => set("loop", e.target.checked)} /><span>Loop to fill the cue duration</span></label><label><input type="checkbox" checked={Boolean(form.duckUnderDialogue)} onChange={(e) => set("duckUnderDialogue", e.target.checked)} /><span>Duck under dialogue</span></label></div><Field label="Production notes" value={form.notes} onChange={(v) => set("notes", v)} textarea rows={4} placeholder="Describe tone, dynamics, entrances, ducking, and transitions…" /><Field label="Linked audio asset" value={form.assetId} onChange={(v) => set("assetId", v)} select options={[{ value: "", label: "No file linked" }, ...data.assets.filter((a) => a.kind === "Audio").map((a) => ({ value: a.id, label: a.name }))]} /><Field label="Cue status" value={form.status} onChange={(v) => set("status", v)} select options={["Briefed", "Asset linked", "In edit", "Ready for mix", "Approved"]} /></>}
       {error && <div className="form-error">{error}</div>}
       <div className="modal-actions"><button type="button" className="button-secondary" onClick={onClose}>Cancel</button><button type="submit" className="button-primary" disabled={busy}>{busy ? "Saving…" : "Save record"}</button></div>
     </form>
@@ -508,14 +558,14 @@ function getInitialForm(kind, record, data) {
     const used = data.panels.filter((p) => p.episodeId === episodeId).map((p) => p.number);
     return { episodeId, number: String(Math.max(0, ...used) + 1), title: "", beat: "", shot: "", audio: "", status: "Planned" };
   }
-  return { title: "", category: "Ambience", episodeId: data.episodes[0]?.id || "", panelId: "", notes: "", assetId: "", status: "Briefed" };
+  return { title: "", category: "Ambience", episodeId: data.episodes[0]?.id || "", panelId: "", notes: "", assetId: "", startSeconds: "0", durationSeconds: "60", gainDb: "-18", fadeInSeconds: "2", fadeOutSeconds: "3", loop: false, duckUnderDialogue: true, status: "Briefed" };
 }
 
-function Field({ label, value, onChange, placeholder, required, textarea, rows, select, options = [], type = "text" }) {
+function Field({ label, value, onChange, placeholder, required, textarea, rows, select, options = [], type = "text", min, max, step }) {
   return <label className="form-field"><span>{label}{required && <i> *</i>}</span>
     {textarea ? <textarea rows={rows || 3} value={value ?? ""} onChange={(e) => onChange(e.target.value)} placeholder={placeholder || ""} required={required} />
       : select ? <select value={value ?? ""} onChange={(e) => onChange(e.target.value)} required={required}>{options.map((option) => { const item = typeof option === "string" ? { value: option, label: option } : option; return <option key={item.value} value={item.value}>{item.label}</option>; })}</select>
-        : <input type={type} value={value ?? ""} onChange={(e) => onChange(e.target.value)} placeholder={placeholder || ""} required={required} min={type === "number" ? "1" : undefined} />}
+        : <input type={type} value={value ?? ""} onChange={(e) => onChange(e.target.value)} placeholder={placeholder || ""} required={required} min={min ?? (type === "number" ? "1" : undefined)} max={max} step={step} />}
   </label>;
 }
 
@@ -529,6 +579,12 @@ function EmptyState({ title, body, action, onClick }) {
 
 function statusClass(status = "") {
   return status.toLowerCase().replaceAll(" ", "-");
+}
+function formatClock(seconds = 0) {
+  const total = Math.max(0, Math.floor(Number(seconds) || 0));
+  const minutes = Math.floor(total / 60);
+  const remainder = total % 60;
+  return String(minutes).padStart(2, "0") + ":" + String(remainder).padStart(2, "0");
 }
 function formatBytes(bytes = 0) {
   if (bytes < 1024) return bytes + " B";
