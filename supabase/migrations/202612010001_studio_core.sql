@@ -1,0 +1,402 @@
+-- CinemaSwarm Studio cloud foundation
+-- Apply only after creating a Supabase project and reviewing access policies.
+create extension if not exists pgcrypto;
+
+do $$ begin
+  create type public.veridex_result as enum ('PASS', 'FAIL', 'UNMEASURED', 'BLOCKED', 'INCONCLUSIVE');
+exception when duplicate_object then null; end $$;
+
+create table public.studio_projects (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  slug text not null unique,
+  owner_id uuid not null references auth.users(id) on delete restrict,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table public.project_members (
+  id uuid primary key default gen_random_uuid(),
+  project_id uuid not null references public.studio_projects(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  role text not null check (role in ('owner','admin','producer','editor','reviewer','viewer')),
+  created_at timestamptz not null default now(),
+  unique (project_id, user_id)
+);
+
+create or replace function public.has_project_role(target_project uuid, allowed_roles text[])
+returns boolean
+language sql stable security definer
+set search_path = public
+set row_security = off
+as $$
+  select exists (
+    select 1
+    from public.project_members pm
+    where pm.project_id = target_project
+      and pm.user_id = auth.uid()
+      and pm.role = any(allowed_roles)
+  );
+$$;
+
+create or replace function public.can_access_project(target_project uuid)
+returns boolean
+language sql stable security definer
+set search_path = public
+set row_security = off
+as $$
+  select public.has_project_role(target_project, array['owner','admin','producer','editor','reviewer','viewer']);
+$$;
+
+create or replace function public.can_edit_project(target_project uuid)
+returns boolean
+language sql stable security definer
+set search_path = public
+set row_security = off
+as $$
+  select public.has_project_role(target_project, array['owner','admin','producer','editor']);
+$$;
+
+create or replace function public.can_admin_project(target_project uuid)
+returns boolean
+language sql stable security definer
+set search_path = public
+set row_security = off
+as $$
+  select public.has_project_role(target_project, array['owner','admin']);
+$$;
+
+create or replace function public.add_project_owner_membership()
+returns trigger
+language plpgsql security definer
+set search_path = public
+set row_security = off
+as $$
+begin
+  insert into public.project_members(project_id, user_id, role)
+  values (new.id, new.owner_id, 'owner')
+  on conflict (project_id, user_id) do nothing;
+  return new;
+end;
+$$;
+
+create trigger studio_projects_add_owner
+after insert on public.studio_projects
+for each row execute function public.add_project_owner_membership();
+
+create table public.worlds (
+  id uuid primary key default gen_random_uuid(),
+  project_id uuid not null references public.studio_projects(id) on delete cascade,
+  name text not null,
+  genre text,
+  logline text,
+  canon_text text not null default '',
+  canon_rules jsonb not null default '[]'::jsonb,
+  status text not null default 'draft',
+  created_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (id, project_id)
+);
+
+create table public.characters (
+  id uuid primary key default gen_random_uuid(),
+  project_id uuid not null references public.studio_projects(id) on delete cascade,
+  world_id uuid,
+  name text not null,
+  role text not null default '',
+  invariant_identity text not null default '',
+  canonical_appearance text not null default '',
+  voice_reference text not null default '',
+  abilities text not null default '',
+  relationships jsonb not null default '[]'::jsonb,
+  baseline_wardrobe text not null default '',
+  baseline_equipment text not null default '',
+  reference_asset_ids uuid[] not null default '{}',
+  status text not null default 'draft',
+  notes text not null default '',
+  created_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (id, project_id),
+  foreign key (world_id, project_id) references public.worlds(id, project_id) on delete set null
+);
+
+create table public.episodes (
+  id uuid primary key default gen_random_uuid(),
+  project_id uuid not null references public.studio_projects(id) on delete cascade,
+  world_id uuid not null,
+  season_number integer not null default 1 check (season_number > 0),
+  episode_number integer not null check (episode_number > 0),
+  title text not null,
+  synopsis text not null default '',
+  target_runtime_seconds integer check (target_runtime_seconds is null or target_runtime_seconds > 0),
+  status text not null default 'seed',
+  created_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (id, project_id),
+  unique (world_id, season_number, episode_number),
+  foreign key (world_id, project_id) references public.worlds(id, project_id) on delete cascade
+);
+
+create table public.panels (
+  id uuid primary key default gen_random_uuid(),
+  project_id uuid not null references public.studio_projects(id) on delete cascade,
+  episode_id uuid not null,
+  panel_number integer not null check (panel_number > 0),
+  title text not null,
+  story_beat text not null default '',
+  camera_staging text not null default '',
+  sound_direction text not null default '',
+  status text not null default 'planned',
+  duration_seconds numeric(8,2) check (duration_seconds is null or duration_seconds >= 0),
+  continuity_notes text not null default '',
+  created_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (id, project_id),
+  unique (episode_id, panel_number),
+  foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete cascade
+);
+
+create table public.character_states (
+  id uuid primary key default gen_random_uuid(),
+  project_id uuid not null references public.studio_projects(id) on delete cascade,
+  character_id uuid not null,
+  episode_id uuid not null,
+  panel_id uuid,
+  wardrobe text not null default '',
+  body_condition text not null default '',
+  equipment text not null default '',
+  carried_items text not null default '',
+  change_notes text not null default '',
+  source_asset_ids uuid[] not null default '{}',
+  created_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  foreign key (character_id, project_id) references public.characters(id, project_id) on delete cascade,
+  foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete cascade,
+  foreign key (panel_id, project_id) references public.panels(id, project_id) on delete cascade
+);
+
+create table public.media_assets (
+  id uuid primary key default gen_random_uuid(),
+  project_id uuid not null references public.studio_projects(id) on delete cascade,
+  world_id uuid,
+  episode_id uuid,
+  panel_id uuid,
+  asset_type text not null check (asset_type in ('image','video','audio','document','reference','other')),
+  display_name text not null,
+  storage_bucket text not null default 'cinemaswarm-media',
+  storage_path text not null,
+  mime_type text not null,
+  byte_size bigint not null default 0 check (byte_size >= 0),
+  sha256 text,
+  source_kind text not null default 'import',
+  source_prompt text,
+  provider text,
+  model text,
+  reference_asset_ids uuid[] not null default '{}',
+  metadata jsonb not null default '{}'::jsonb,
+  created_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (id, project_id),
+  unique (storage_bucket, storage_path),
+  foreign key (world_id, project_id) references public.worlds(id, project_id) on delete set null,
+  foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete set null,
+  foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null
+);
+
+create table public.asset_versions (
+  id uuid primary key default gen_random_uuid(),
+  project_id uuid not null references public.studio_projects(id) on delete cascade,
+  asset_id uuid not null,
+  version_number integer not null check (version_number > 0),
+  storage_path text not null,
+  sha256 text,
+  source_prompt text,
+  provider text,
+  model text,
+  provenance jsonb not null default '{}'::jsonb,
+  created_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  unique (asset_id, version_number),
+  foreign key (asset_id, project_id) references public.media_assets(id, project_id) on delete cascade
+);
+
+create table public.sound_cues (
+  id uuid primary key default gen_random_uuid(),
+  project_id uuid not null references public.studio_projects(id) on delete cascade,
+  episode_id uuid not null,
+  panel_id uuid,
+  media_asset_id uuid,
+  title text not null,
+  category text not null check (category in ('ambience','score','dialogue','foley','transition')),
+  start_ms bigint not null default 0 check (start_ms >= 0),
+  duration_ms bigint not null default 60000 check (duration_ms > 0),
+  gain_db numeric(6,2) not null default -18 check (gain_db between -60 and 12),
+  fade_in_ms bigint not null default 0 check (fade_in_ms >= 0),
+  fade_out_ms bigint not null default 0 check (fade_out_ms >= 0),
+  loop_to_duration boolean not null default false,
+  duck_under_dialogue boolean not null default true,
+  notes text not null default '',
+  status text not null default 'briefed',
+  created_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete cascade,
+  foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null,
+  foreign key (media_asset_id, project_id) references public.media_assets(id, project_id) on delete set null
+);
+
+create table public.review_decisions (
+  id uuid primary key default gen_random_uuid(),
+  project_id uuid not null references public.studio_projects(id) on delete cascade,
+  panel_id uuid not null,
+  discipline text not null check (discipline in ('narrative','canon_integrity','visual_continuity')),
+  result public.veridex_result not null default 'UNMEASURED',
+  reviewer_id uuid references auth.users(id) on delete set null,
+  notes text not null default '',
+  evidence jsonb not null default '[]'::jsonb,
+  reviewed_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  foreign key (panel_id, project_id) references public.panels(id, project_id) on delete cascade
+);
+
+create table public.generation_jobs (
+  id uuid primary key default gen_random_uuid(),
+  project_id uuid not null references public.studio_projects(id) on delete cascade,
+  episode_id uuid,
+  panel_id uuid,
+  job_type text not null check (job_type in ('image','video','audio','text','other')),
+  provider text,
+  model text,
+  prompt_text text not null default '',
+  parameters jsonb not null default '{}'::jsonb,
+  seed_asset_ids uuid[] not null default '{}',
+  status text not null default 'queued' check (status in ('queued','running','succeeded','failed','cancelled')),
+  output_asset_ids uuid[] not null default '{}',
+  error_summary text,
+  created_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  started_at timestamptz,
+  completed_at timestamptz,
+  foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete set null,
+  foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null
+);
+
+create index worlds_project_idx on public.worlds(project_id);
+create index characters_project_world_idx on public.characters(project_id, world_id);
+create index episodes_project_world_idx on public.episodes(project_id, world_id, season_number, episode_number);
+create index panels_episode_order_idx on public.panels(project_id, episode_id, panel_number);
+create index character_states_character_time_idx on public.character_states(project_id, character_id, created_at desc);
+create index media_assets_panel_idx on public.media_assets(project_id, panel_id);
+create index sound_cues_episode_time_idx on public.sound_cues(project_id, episode_id, start_ms);
+create index review_decisions_panel_idx on public.review_decisions(project_id, panel_id);
+create index generation_jobs_status_idx on public.generation_jobs(project_id, status, created_at desc);
+
+create or replace function public.touch_updated_at()
+returns trigger language plpgsql
+set search_path = public
+as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
+do $$
+declare
+  table_name text;
+begin
+  foreach table_name in array array[
+    'studio_projects','worlds','characters','episodes','panels',
+    'character_states','media_assets','sound_cues','review_decisions'
+  ] loop
+    execute format('create trigger %I_touch_updated_at before update on public.%I for each row execute function public.touch_updated_at()', table_name, table_name);
+  end loop;
+end;
+$$;
+
+alter table public.studio_projects enable row level security;
+create policy "project owner and members can read project"
+  on public.studio_projects for select
+  using (owner_id = auth.uid() or public.can_access_project(id));
+create policy "authenticated users can create owned project"
+  on public.studio_projects for insert
+  with check (owner_id = auth.uid());
+create policy "project admins can update project"
+  on public.studio_projects for update
+  using (public.can_admin_project(id))
+  with check (public.can_admin_project(id));
+create policy "project owner can delete project"
+  on public.studio_projects for delete
+  using (owner_id = auth.uid());
+
+alter table public.project_members enable row level security;
+create policy "project members can read membership"
+  on public.project_members for select
+  using (public.can_access_project(project_id));
+create policy "project admins can add membership"
+  on public.project_members for insert
+  with check (public.can_admin_project(project_id));
+create policy "project admins can update membership"
+  on public.project_members for update
+  using (public.can_admin_project(project_id))
+  with check (public.can_admin_project(project_id));
+create policy "project admins can remove membership"
+  on public.project_members for delete
+  using (public.can_admin_project(project_id));
+
+do $$
+declare
+  table_name text;
+begin
+  foreach table_name in array array[
+    'worlds','characters','episodes','panels','character_states',
+    'media_assets','asset_versions','sound_cues','review_decisions','generation_jobs'
+  ] loop
+    execute format('alter table public.%I enable row level security', table_name);
+    execute format('create policy %I on public.%I for select using (public.can_access_project(project_id))', table_name || '_members_read', table_name);
+    execute format('create policy %I on public.%I for insert with check (public.can_edit_project(project_id))', table_name || '_editors_insert', table_name);
+    execute format('create policy %I on public.%I for update using (public.can_edit_project(project_id)) with check (public.can_edit_project(project_id))', table_name || '_editors_update', table_name);
+    execute format('create policy %I on public.%I for delete using (public.can_edit_project(project_id))', table_name || '_editors_delete', table_name);
+  end loop;
+end;
+$$;
+
+insert into storage.buckets (id, name, public, file_size_limit)
+values ('cinemaswarm-media', 'cinemaswarm-media', false, 524288000)
+on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit;
+
+create policy "project members can read media objects"
+  on storage.objects for select
+  using (
+    bucket_id = 'cinemaswarm-media'
+    and public.can_access_project((split_part(name, '/', 1))::uuid)
+  );
+create policy "project editors can upload media objects"
+  on storage.objects for insert
+  with check (
+    bucket_id = 'cinemaswarm-media'
+    and public.can_edit_project((split_part(name, '/', 1))::uuid)
+  );
+create policy "project editors can update media objects"
+  on storage.objects for update
+  using (
+    bucket_id = 'cinemaswarm-media'
+    and public.can_edit_project((split_part(name, '/', 1))::uuid)
+  )
+  with check (
+    bucket_id = 'cinemaswarm-media'
+    and public.can_edit_project((split_part(name, '/', 1))::uuid)
+  );
+create policy "project editors can delete media objects"
+  on storage.objects for delete
+  using (
+    bucket_id = 'cinemaswarm-media'
+    and public.can_edit_project((split_part(name, '/', 1))::uuid)
+  );
