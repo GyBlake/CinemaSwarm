@@ -199,7 +199,7 @@ test("Supabase migration executes on PostgreSQL and enforces project roles", { s
 
     await assume(ids.editor);
     await client.query(
-      "insert into public.panels(project_id, episode_id, panel_number, title) values ($1, $2, 2, 'Editor-created panel')",
+      "insert into public.panels(project_id, client_key, episode_id, panel_number, title) values ($1, 'editor-panel-002', $2, 2, 'Editor-created panel')",
       [projectId, episodeId]
     );
     await client.query(
