@@ -204,7 +204,7 @@ create table public.media_assets (
   updated_at timestamptz not null default now(),
   unique (id, project_id),
   unique (storage_bucket, storage_path),
-  foreign key (world_id, project_id) references public.worlds(id, project_id) on delete set null,
+  foreign key (world_id, project_id) references public.worlds(id, project_id) on delete set null (foreign key (world_id, project_id) references public.worlds(id, project_id) on delete set null),
   foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete set null (episode_id),
   foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null (panel_id)
 );
@@ -247,7 +247,7 @@ create table public.sound_cues (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete cascade,
-  foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null,
+  foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null (foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null),
   foreign key (media_asset_id, project_id) references public.media_assets(id, project_id) on delete set null (media_asset_id)
 );
 
@@ -284,8 +284,8 @@ create table public.generation_jobs (
   created_at timestamptz not null default now(),
   started_at timestamptz,
   completed_at timestamptz,
-  foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete set null,
-  foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null
+  foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete set null (foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete set null),
+  foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null (foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null)
 );
 
 create index worlds_project_idx on public.worlds(project_id);
@@ -357,7 +357,7 @@ declare
 begin
   foreach table_name in array array[
     'worlds','characters','episodes','panels','character_states',
-    'media_assets','asset_versions','sound_cues','review_decisions','generation_jobs'
+    'media_assets','asset_versions','sound_cues','generation_jobs'
   ] loop
     execute format('alter table public.%I enable row level security', table_name);
     execute format('create policy %I on public.%I for select using (public.can_access_project(project_id))', table_name || '_members_read', table_name);
@@ -366,7 +366,22 @@ begin
     execute format('create policy %I on public.%I for delete using (public.can_edit_project(project_id))', table_name || '_editors_delete', table_name);
   end loop;
 end;
-$$;
+$;
+
+alter table public.review_decisions enable row level security;
+create policy "project members can read review decisions"
+  on public.review_decisions for select
+  using (public.can_access_project(project_id));
+create policy "reviewers can record review decisions"
+  on public.review_decisions for insert
+  with check (public.has_project_role(project_id, array['owner','admin','producer','editor','reviewer']));
+create policy "reviewers can update review decisions"
+  on public.review_decisions for update
+  using (public.has_project_role(project_id, array['owner','admin','producer','editor','reviewer']))
+  with check (public.has_project_role(project_id, array['owner','admin','producer','editor','reviewer']));
+create policy "project admins can delete review decisions"
+  on public.review_decisions for delete
+  using (public.can_admin_project(project_id));
 
 insert into storage.buckets (id, name, public, file_size_limit)
 values ('cinemaswarm-media', 'cinemaswarm-media', false, 524288000)
