@@ -178,7 +178,6 @@ create table public.characters (
   relationships jsonb not null default '[]'::jsonb,
   baseline_wardrobe text not null default '',
   baseline_equipment text not null default '',
-  reference_asset_ids uuid[] not null default '{}',
   status text not null default 'draft',
   notes text not null default '',
   created_by uuid references auth.users(id) on delete set null,
@@ -237,7 +236,6 @@ create table public.character_states (
   equipment text not null default '',
   carried_items text not null default '',
   change_notes text not null default '',
-  source_asset_ids uuid[] not null default '{}',
   created_by uuid references auth.users(id) on delete set null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
@@ -263,7 +261,6 @@ create table public.media_assets (
   source_prompt text,
   provider text,
   model text,
-  reference_asset_ids uuid[] not null default '{}',
   metadata jsonb not null default '{}'::jsonb,
   created_by uuid references auth.users(id) on delete set null,
   created_at timestamptz not null default now(),
@@ -273,6 +270,41 @@ create table public.media_assets (
   foreign key (world_id, project_id) references public.worlds(id, project_id) on delete set null (world_id),
   foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete set null (episode_id),
   foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null (panel_id)
+);
+
+create table public.character_reference_assets (
+  project_id uuid not null references public.studio_projects(id) on delete cascade,
+  character_id uuid not null,
+  asset_id uuid not null,
+  reference_role text not null default 'canonical',
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now(),
+  primary key (project_id, character_id, asset_id),
+  foreign key (character_id, project_id) references public.characters(id, project_id) on delete cascade,
+  foreign key (asset_id, project_id) references public.media_assets(id, project_id) on delete cascade
+);
+
+create table public.character_state_assets (
+  project_id uuid not null references public.studio_projects(id) on delete cascade,
+  character_state_id uuid not null,
+  asset_id uuid not null,
+  purpose text not null default 'continuity_evidence',
+  created_at timestamptz not null default now(),
+  primary key (project_id, character_state_id, asset_id),
+  foreign key (character_state_id, project_id) references public.character_states(id, project_id) on delete cascade,
+  foreign key (asset_id, project_id) references public.media_assets(id, project_id) on delete cascade
+);
+
+create table public.media_asset_references (
+  project_id uuid not null references public.studio_projects(id) on delete cascade,
+  asset_id uuid not null,
+  reference_asset_id uuid not null,
+  relationship text not null check (relationship in ('reference','derived_from','variation','composite_source')),
+  created_at timestamptz not null default now(),
+  primary key (project_id, asset_id, reference_asset_id, relationship),
+  check (asset_id <> reference_asset_id),
+  foreign key (asset_id, project_id) references public.media_assets(id, project_id) on delete cascade,
+  foreign key (reference_asset_id, project_id) references public.media_assets(id, project_id) on delete cascade
 );
 
 create table public.asset_versions (
@@ -354,6 +386,17 @@ create table public.generation_jobs (
   foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null (panel_id)
 );
 
+create table public.generation_job_assets (
+  project_id uuid not null references public.studio_projects(id) on delete cascade,
+  generation_job_id uuid not null,
+  asset_id uuid not null,
+  role text not null check (role in ('input','seed','reference','output')),
+  created_at timestamptz not null default now(),
+  primary key (project_id, generation_job_id, asset_id, role),
+  foreign key (generation_job_id, project_id) references public.generation_jobs(id, project_id) on delete cascade,
+  foreign key (asset_id, project_id) references public.media_assets(id, project_id) on delete cascade
+);
+
 create index worlds_project_idx on public.worlds(project_id);
 create index characters_project_world_idx on public.characters(project_id, world_id);
 create index episodes_project_world_idx on public.episodes(project_id, world_id, season_number, episode_number);
@@ -363,6 +406,10 @@ create index media_assets_panel_idx on public.media_assets(project_id, panel_id)
 create index sound_cues_episode_time_idx on public.sound_cues(project_id, episode_id, start_ms);
 create index review_decisions_panel_idx on public.review_decisions(project_id, panel_id);
 create index generation_jobs_status_idx on public.generation_jobs(project_id, status, created_at desc);
+create index character_reference_assets_character_idx on public.character_reference_assets(project_id, character_id, sort_order);
+create index character_state_assets_state_idx on public.character_state_assets(project_id, character_state_id);
+create index media_asset_references_source_idx on public.media_asset_references(project_id, asset_id);
+create index generation_job_assets_job_idx on public.generation_job_assets(project_id, generation_job_id);
 
 create or replace function public.touch_updated_at()
 returns trigger language plpgsql
@@ -423,7 +470,8 @@ declare
 begin
   foreach table_name in array array[
     'worlds','characters','episodes','panels','character_states',
-    'media_assets','asset_versions','sound_cues','generation_jobs'
+    'media_assets','character_reference_assets','character_state_assets',
+    'media_asset_references','asset_versions','sound_cues','generation_jobs','generation_job_assets'
   ] loop
     execute format('alter table public.%I enable row level security', table_name);
     execute format('create policy %I on public.%I for select using (public.can_access_project(project_id))', table_name || '_members_read', table_name);
