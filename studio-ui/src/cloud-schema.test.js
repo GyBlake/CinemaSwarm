@@ -36,6 +36,21 @@ test("cloud schema enables row-level security and private project-scoped media",
   assert.ok(!/^\s*\$;\s*$/m.test(sql), "single-dollar PL/pgSQL terminators are invalid");
 });
 
+test("syncable registries expose stable unique project-scoped client keys", async () => {
+  const sql = await readFile(migrationUrl, "utf8");
+  for (const table of [
+    "worlds", "characters", "episodes", "panels", "character_states",
+    "media_assets", "sound_cues", "review_decisions", "generation_jobs"
+  ]) {
+    const start = sql.indexOf("create table public." + table + " (");
+    const end = sql.indexOf("\\n);", start);
+    assert.ok(start >= 0 && end > start, "could not locate " + table);
+    const definition = sql.slice(start, end);
+    assert.ok(definition.includes("client_key text not null"), table + " requires a stable client key");
+    assert.ok(definition.includes("unique (project_id, client_key)"), table + " requires a project-scoped client-key constraint");
+  }
+});
+
 test("composite optional foreign keys only null the optional relationship column", async () => {
   const sql = await readFile(migrationUrl, "utf8");
   for (const action of [
