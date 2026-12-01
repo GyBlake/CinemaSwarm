@@ -603,7 +603,7 @@ function CloudWorkspace({
           </div>
           <button className="button-primary cloud-push-button" onClick={onPush} disabled={busy || !activeProjectId}>{busy ? "Sync in progress…" : "⇧ Push local snapshot to cloud"}</button>
           {!activeProjectId && <small className="cloud-inline-help">Create or select a cloud project to enable sync.</small>}
-          {lastSync && <div className="cloud-last-sync"><span className="green-dot" /><div><b>Last successful push</b><small>{new Date(lastSync.syncedAt).toLocaleString()} · {lastSync.counts.worlds} worlds · {lastSync.counts.panels} panels · {lastSync.counts.assets} media files</small>{lastSync.skippedAssets?.length > 0 && <small>{lastSync.skippedAssets.length} assets skipped because local binary data was unavailable.</small>}</div></div>}
+          {lastSync && <div className="cloud-last-sync"><span className="green-dot" /><div><b>Last successful push</b><small>{new Date(lastSync.syncedAt).toLocaleString()} · {lastSync.counts.worlds} worlds · {lastSync.counts.panels} panels · {lastSync.counts.assets} media files</small>{lastSync.skippedAssets?.length > 0 && <small>{lastSync.skippedAssets.length} assets skipped because local binary data was unavailable.</small>}{lastSync.skippedLinks?.length > 0 && <small>{lastSync.skippedLinks.length} asset relationships skipped because a referenced item was not registered in the cloud project.</small>}</div></div>}
         </section>
       </div>
     </>}
@@ -665,13 +665,14 @@ function AssetLibrary({ data, urls, search, setSearch, filter, setFilter, onImpo
     <PageHeader eyebrow="MEDIA / REGISTRY" title="Asset library" description="Register source media once, then associate it with episodes, panels, and sound cues." actions={<><button className="button-secondary" onClick={() => downloadText(JSON.stringify(data.assets.map(({ blob, ...meta }) => ({ ...meta, binaryIncluded: false })), null, 2), "cinemaswarm-assets.json", "application/json")}>⇩ Export registry</button><button className="button-primary" onClick={() => inputRef.current?.click()}>＋ Import media</button></>} />
     <input ref={inputRef} type="file" multiple accept="image/*,audio/*,video/*,.pdf,.txt" hidden onChange={(e) => { onImport(e.target.files); e.target.value = ""; }} />
     <div className="asset-toolbar"><input className="search-input" placeholder="Search by name, type, or source…" value={search} onChange={(e) => setSearch(e.target.value)} /><select className="select-control" value={filter} onChange={(e) => setFilter(e.target.value)}><option>All</option><option>Image</option><option>Audio</option><option>Video</option><option>File</option></select><span className="asset-count">{assets.length} / {data.assets.length} ASSETS</span></div>
-    {assets.length ? <div className="asset-grid">{assets.map((asset) => <AssetCard key={asset.id} asset={asset} preview={urls[asset.id]} episodes={data.episodes} panels={data.panels} onSave={onSave} onDelete={() => onDelete("assets", asset.id)} />)}</div> : <EmptyState title={data.assets.length ? "No matching assets" : "The library is ready for media"} body="Import image, video, audio, or reference files. Media is saved in this browser's IndexedDB store." action="Import media" onClick={() => inputRef.current?.click()} />}
+    {assets.length ? <div className="asset-grid">{assets.map((asset) => <AssetCard key={asset.id} asset={asset} preview={urls[asset.id]} episodes={data.episodes} panels={data.panels} allAssets={data.assets} onSave={onSave} onDelete={() => onDelete("assets", asset.id)} />)}</div> : <EmptyState title={data.assets.length ? "No matching assets" : "The library is ready for media"} body="Import image, video, audio, or reference files. Media is saved in this browser's IndexedDB store." action="Import media" onClick={() => inputRef.current?.click()} />}
     <div className="storage-note"><span className="green-dot" /><div><b>Local-first media storage</b><p>Files are retained in this browser profile using IndexedDB. They are not yet synchronized across devices or collaborators. Exporting the registry creates a manifest, not a media backup.</p></div></div>
   </>;
 }
 
-function AssetCard({ asset, preview, episodes, panels, onSave, onDelete }) {
+function AssetCard({ asset, preview, episodes, panels, allAssets, onSave, onDelete }) {
   const linkedPanels = panels.filter((panel) => !asset.episodeId || panel.episodeId === asset.episodeId);
+  const referenceAssets = allAssets.filter((item) => item.id !== asset.id);
   return <article className="asset-card">
     <div className={"asset-preview " + asset.kind.toLowerCase()}>
       {asset.kind === "Image" && preview ? <img src={preview} alt={asset.name} /> : asset.kind === "Video" && preview ? <video src={preview} controls /> : <span className="file-glyph">{asset.kind === "Audio" ? "♫" : asset.kind === "Video" ? "▷" : "▤"}</span>}
@@ -682,6 +683,7 @@ function AssetCard({ asset, preview, episodes, panels, onSave, onDelete }) {
       <div className="asset-link-fields">
         <label><span>EPISODE</span><select value={asset.episodeId || ""} onChange={(e) => onSave("assets", { ...asset, episodeId: e.target.value, panelId: "" }, "Asset episode link saved")}><option value="">Unassigned</option>{episodes.map((episode) => <option key={episode.id} value={episode.id}>{String(episode.number).padStart(2, "0")} · {episode.title}</option>)}</select></label>
         <label><span>PANEL</span><select value={asset.panelId || ""} onChange={(e) => onSave("assets", { ...asset, panelId: e.target.value }, "Asset panel link saved")}><option value="">Unassigned</option>{linkedPanels.map((panel) => <option key={panel.id} value={panel.id}>P{String(panel.number).padStart(3, "0")} · {panel.title}</option>)}</select></label>
+        <label className="asset-reference-select"><span>DERIVED FROM / REFERENCES</span><select multiple value={asset.referenceAssetIds || []} onChange={(e) => onSave("assets", { ...asset, referenceAssetIds: Array.from(e.target.selectedOptions, (option) => option.value) }, "Asset provenance links saved")}>{referenceAssets.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
       </div>
       <div className="asset-card-foot"><span>{asset.status || "Registered"}</span><button className="subtle-danger" onClick={onDelete}>Remove</button></div>
     </div>
