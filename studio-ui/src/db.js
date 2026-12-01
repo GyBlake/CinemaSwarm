@@ -1,6 +1,6 @@
 const DB_NAME = "cinemaswarm-studio";
-const DB_VERSION = 3;
-const STORES = ["worlds", "episodes", "panels", "assets", "cues", "reviews"];
+const DB_VERSION = 4;
+const STORES = ["worlds", "characters", "episodes", "panels", "characterStates", "assets", "cues", "reviews"];
 
 const seed = {
   worlds: [{
@@ -10,6 +10,21 @@ const seed = {
     logline: "A Maroon sea captain navigates a world where maritime power, cultivation, and the stars shape the high seas.",
     canon: "Jelani is a locally prominent sovereign, unlicensed Maroon sea captain. His ambition is to dominate high-seas trade, not to rule territory or restore a flag. The Crown brands him a pirate; he initially rejects the label and later reclaims it as freedom rather than lawlessness. His innate astral maritime navigation develops through water, land, sky, celestial, dimensional, and destiny navigation. The Nexus System is private to Jelani and activates only at the established abyssal crossing. No other character knows about it.",
     canonRules: "Jelani seeks dominance in high-seas trade, not flags, territory, or rulership.\nHe does not initially identify as a pirate; he later reclaims the label as freedom rather than lawlessness.\nAstral navigation progression is water → land → sky → celestial → dimensional → destiny.\nThe private Nexus System activates only at the established abyssal crossing.\nNo NPC or other character knows about Jelani’s System or transmigration.",
+    status: "Active",
+    createdAt: "2026-12-01T00:00:00.000Z"
+  }],
+  characters: [{
+    id: "character-jelani",
+    name: "Jelani",
+    role: "Maroon sea captain",
+    identity: "A locally prominent sovereign, unlicensed Maroon sea captain. His ambition is to dominate high-seas trade, not flags, territory, or rulership. The Crown brands him a pirate; he initially rejects the label and later reclaims it as freedom rather than lawlessness.",
+    canonicalAppearance: "Not established in this seed. Attach an approved canonical reference before locking appearance details. Do not invent facial, body, wardrobe, or equipment specifics.",
+    voice: "Not yet canonized. Link an approved voice reference when one is selected.",
+    abilities: "Astral maritime navigation progresses through water, land, sky, celestial, dimensional, and destiny navigation.",
+    relationships: "Record only explicitly established relationships and their current state. No relationship details are inferred by this seed.",
+    baselineWardrobe: "Not established in this seed.",
+    baselineEquipment: "Not established in this seed.",
+    notes: "The Nexus System is private to Jelani and activates only at the established abyssal crossing. No other character knows about Jelani's System or transmigration.",
     status: "Active",
     createdAt: "2026-12-01T00:00:00.000Z"
   }],
@@ -23,6 +38,7 @@ const seed = {
     targetRuntime: "6–8 min",
     createdAt: "2026-12-01T00:00:00.000Z"
   }],
+  characterStates: [],
   panels: [
     { id: "jelani-s01-e05-p001", episodeId: "jelani-s01-e05", number: 1, title: "What His Family Sold", beat: "Breakwater auction. The cost of the family's choice becomes visible.", shot: "Wide establishing frame, then a slow push toward the object on the block.", audio: "Low harbor wind, rope strain, distant auction murmur; score held beneath dialogue.", status: "In progress", createdAt: "2026-12-01T00:00:00.000Z" },
     { id: "jelani-s01-e05-p002", episodeId: "jelani-s01-e05", number: 2, title: "The Smudge in the Deed", beat: "Registry loft. A small irregularity changes the meaning of the document.", shot: "Insert on the smudge, rack focus to the observer.", audio: "Paper friction, timber creak, restrained pulse in the low strings.", status: "In progress", createdAt: "2026-12-01T00:00:00.000Z" },
@@ -134,6 +150,24 @@ export async function initializeDatabase() {
       tx.oncomplete = resolve;
       tx.onerror = () => reject(tx.error);
       tx.onabort = () => reject(tx.error || new Error("Canon review migration interrupted."));
+    });
+  }
+  const charactersSeeded = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("character-seed-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read character seed metadata."));
+  });
+  if (!charactersSeeded) {
+    const tx = db.transaction(["characters", "meta"], "readwrite");
+    const existing = await listRecords("characters");
+    if (!existing.some((character) => character.id === "character-jelani")) {
+      tx.objectStore("characters").put(seed.characters[0]);
+    }
+    tx.objectStore("meta").put({ id: "character-seed-v1", initializedAt: new Date().toISOString() });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error("Character seed migration interrupted."));
     });
   }
   const scoreSeeded = await new Promise((resolve, reject) => {
