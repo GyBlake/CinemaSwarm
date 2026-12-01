@@ -1,49 +1,65 @@
 # CinemaSwarm Studio UI
 
-## Local setup
+CinemaSwarm Studio is a local-first production workspace for worldbuilding, character continuity, episodic storyboards, media provenance, sound planning, and production review.
+
+## Run locally
+
+Requirements: Node.js 22+ and npm.
 
 ```bash
+cd studio-ui
 npm install
 npm run dev
 ```
 
-Open the local Vite address printed by the dev server.
-
-## Supabase cloud connection
-
-The **Cloud & Sync** workspace uses the Supabase JavaScript client with browser PKCE authentication.
-
-1. Create/confirm the Supabase project and apply `supabase/migrations/202612010001_studio_core.sql` in its SQL Editor. The migration must be applied to the intended project before using Cloud & Sync.
-2. Add the Project URL and public publishable key to `studio-ui/.env.local` using `.env.example` as the template. The root `.gitignore` excludes local `.env.*` files other than examples.
-3. In Supabase Authentication → URL Configuration, allow the local Studio origin and the deployed Studio origin as redirect URLs.
-4. Run or deploy the Studio app. Open **Cloud & Sync**, send yourself a magic link, and complete sign-in in the same browser.
-5. Create or select a cloud project, then explicitly push the local workspace snapshot.
-
-The browser uses only the public publishable key and relies on row-level security. Never put a service-role key in a browser environment variable. Media uploads go to the private `cinemaswarm-media` bucket under `<project-uuid>/<local-asset-id>/<filename>`.
-
-**Sync semantics:** the current integration is one-way, local-to-cloud. It upserts by each record's stable `client_key`, does not delete cloud-only records, and leaves the local workspace intact. It is retryable but not a cross-table database transaction; if an upload or row fails midway, correct the error and retry. Remote pull, conflict resolution, shared live editing, and remote media downloads are not implemented yet.
-
-The Supabase connection in ChatGPT and the Studio browser application's Supabase credentials are separate. The account connector does not inject project credentials into the deployed JavaScript bundle. The browser URL/publishable key must be configured in the Studio host environment.
-
-## Production build
+For a production build:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Backups and browser storage
+## Workspace modules
 
-Use **Backup** to export a ZIP containing the structured workspace and original imported media. Use **Restore** to replace the current local workspace from a validated CinemaSwarm ZIP backup. Keep the ZIP in a separate safe location.
+- **Overview:** current world, episode, production status, and workspace navigation.
+- **Worlds:** premise, genre, canon, and explicit guardrails.
+- **Characters:** stable identity, canonical appearance, voice/performance references, abilities, relationships, and baseline state.
+- **Episodes and Panel Board:** episode structure, story beats, camera/staging, sound direction, panel media, and shot-list export.
+- **Character continuity:** episode- and panel-scoped wardrobe, body condition, equipment, carried items, and evidence.
+- **Asset Library:** image, audio, video, and document imports with episode/panel links and provenance.
+- **Sound Studio:** episode timelines for ambience, continuous score, dialogue, foley, and transitions; cue timing, gain, fades, looping, dialogue ducking, local audition, and cue-sheet export.
+- **Review & Governance:** separate narrative, canon-integrity, and visual-continuity decisions.
+- **Cloud & Sync:** Supabase magic-link sign-in, cloud project selection/creation, and explicit local-to-cloud snapshot push.
 
+## Local storage and backups
 
+Structured records and original imported media are stored in IndexedDB in the current browser profile. They are not automatically shared between browsers or devices. Clearing browser site data can remove local records and media.
 
-Project records and original imported media are stored in IndexedDB in the current browser profile. The JSON workspace manifest export is for structured records only. It does not embed media binaries. The ZIP backup includes the original imported media.
+Use **Backup** to export a ZIP containing the structured workspace and original imported media. **Restore** validates the ZIP and asks before replacing the current local workspace. The JSON manifest export is for structured records and does not contain original media binaries.
 
-The Characters workspace stores stable identity and approved references separately from panel-level mutable-state logs. Sound Studio uses an episode-scoped timeline with cue timing and mix-intent metadata, can audition imported clips locally with fades and dialogue ducking, and exports an editorial cue sheet. It does not render or master a final mix.
+## Supabase setup
 
-## Supabase connection
+The browser app uses the public Supabase publishable key and relies on row-level security. Never put a service-role key in browser code or a `VITE_` environment variable.
 
-The **Cloud & Sync** page supports Supabase magic-link sign-in, project creation/selection, and an explicit local-to-cloud push. Configure the public project URL and publishable key using `studio-ui/.env.local` for local development or hosting-provider environment variables for deployment. Never use a service-role key in browser code. The cloud migration must be applied to the intended Supabase project before the app can create projects or sync records. Sync is one-way from the local browser to the selected cloud project; cloud-to-local pull, concurrency resolution, and real-time collaboration are not implemented yet.
+1. Apply `supabase/migrations/202612010001_studio_core.sql` to the intended Supabase project.
+2. Copy `.env.example` to `.env.local` in `studio-ui/`.
+3. Set `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and optionally `VITE_SUPABASE_STORAGE_BUCKET`.
+4. In Supabase Authentication URL Configuration, allow the local Studio origin and the deployed Studio origin.
+5. Open **Cloud & Sync**, sign in through the magic link, and select or create a cloud project.
+6. Review the project selection and explicitly confirm the local workspace push.
 
-See [STUDIO_2_0.md](../STUDIO_2_0.md) for the module map, continuity seed, data boundaries, and production architecture path.
+The ChatGPT Supabase account connection is separate from the Supabase JavaScript client in this app. Connecting the account in ChatGPT does not inject credentials into the browser bundle.
+
+### Current sync boundary
+
+Cloud sync currently pushes local records and original media to Supabase. It uses stable per-project client keys for retryable upserts and preflights local relationships before writing. It does **not** yet pull remote changes, reconcile concurrent edits, provide real-time collaboration, or delete cloud-only records. A failed multi-table push can be retried, but the entire push is not one database transaction. Keep a ZIP backup before major migrations or sync operations.
+
+## Deployment
+
+The repository root `vercel.json` builds the Vite app from `studio-ui/` and serves the SPA through `index.html`. The Vercel project must be connected to this GitHub repository and configured with the three public environment variables above. No Vercel deployment is created by this repository change alone.
+
+## Jelani continuity seed
+
+The initial workspace includes the established Jelani world seed and conservative character profile, Episode 05 working-title record, three existing panel records, and editorial ambience/score cues. The seed does not invent Jelani's canonical appearance, voice, wardrobe, equipment, or unestablished relationships. Sound cues are production briefs, not generated audio or a mastered soundtrack.
+
+See [STUDIO_2_0.md](../STUDIO_2_0.md) for the architecture, continuity boundary, and remaining production work.
