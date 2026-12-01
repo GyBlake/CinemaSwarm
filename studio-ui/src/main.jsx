@@ -260,7 +260,7 @@ function App() {
           {!ready ? <div className="loading-state"><div className="loader" /><span>Opening production workspace…</span></div> : (
             <>
               {error && <div className="error-banner"><span>{error}</span><button onClick={() => setError("")}>Dismiss</button></div>}
-              {page === "Overview" && <Overview data={data} counts={counts} onNavigate={setPage} onCreate={openCreate} />}
+              {page === "Overview" && <Overview data={data} urls={assetUrls} counts={counts} onNavigate={setPage} onCreate={openCreate} />}
               {page === "Worlds" && <Worlds data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
               {page === "Characters" && <Characters data={data} onCreate={openCreate} onDelete={remove} />}
               {page === "Episodes" && <Episodes data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
@@ -287,7 +287,7 @@ function PageHeader({ eyebrow, title, description, actions }) {
   </div>;
 }
 
-function Overview({ data, counts, onNavigate, onCreate }) {
+function Overview({ data, urls, counts, onNavigate, onCreate }) {
   const world = data.worlds[0];
   const episode = [...data.episodes].sort((a, b) => b.number - a.number)[0];
   const latestPanels = [...data.panels].sort((a, b) => a.number - b.number).slice(0, 3);
@@ -321,7 +321,7 @@ function Overview({ data, counts, onNavigate, onCreate }) {
       <button className="button-secondary" onClick={() => onNavigate("Panel Board")}>Open sequence →</button>
     </div> : <EmptyState title="No episode has been created" body="Create an episode to begin the production pipeline." action="Create episode" onClick={() => onCreate("episode")} />}
     <div className="section-heading"><div><span className="eyebrow">STORYBOARD / LATEST BEATS</span><h2>Panel sequence</h2></div><button className="inline-link" onClick={() => onNavigate("Panel Board")}>Open panel board ↗</button></div>
-    {latestPanels.length ? <div className="panel-preview-grid">{latestPanels.map((panel) => <PanelPreview key={panel.id} panel={panel} episode={data.episodes.find((item) => item.id === panel.episodeId)} />)}</div> : <EmptyState title="The storyboard is empty" body="Add the first beat to establish the visual sequence." action="Add panel" onClick={() => onCreate("panel")} />}
+    {latestPanels.length ? <div className="panel-preview-grid">{latestPanels.map((panel) => <PanelPreview key={panel.id} panel={panel} episode={data.episodes.find((item) => item.id === panel.episodeId)} asset={data.assets.find((asset) => asset.panelId === panel.id && asset.kind === "Image")} preview={urls[data.assets.find((asset) => asset.panelId === panel.id && asset.kind === "Image")?.id]} />)}</div> : <EmptyState title="The storyboard is empty" body="Add the first beat to establish the visual sequence." action="Add panel" onClick={() => onCreate("panel")} />}
     <div className="section-heading"><div><span className="eyebrow">CONNECTED TOOLS</span><h2>Production modules</h2></div></div>
     <div className="module-grid">
       {[
@@ -629,8 +629,8 @@ function Field({ label, value, onChange, placeholder, required, textarea, rows, 
   </label>;
 }
 
-function PanelPreview({ panel, episode }) {
-  return <article className="panel-preview"><div className="panel-preview-art"><span>{String(panel.number).padStart(3, "0")}</span><div className="preview-lines" /></div><div className="panel-preview-body"><div className="card-kicker">{episode?.title || "Unassigned episode"}</div><h3>{panel.title}</h3><p>{panel.beat}</p><span className={"status-label " + statusClass(panel.status)}>{panel.status}</span></div></article>;
+function PanelPreview({ panel, episode, asset, preview }) {
+  return <article className="panel-preview"><div className="panel-preview-art" style={preview ? { backgroundImage: "linear-gradient(0deg,#0a0b0e66,transparent 55%),url(" + preview + ")" } : undefined}>{!preview && <><span>{String(panel.number).padStart(3, "0")}</span><div className="preview-lines" /></>}{asset && <span className="panel-art-label">{asset.name}</span>}</div><div className="panel-preview-body"><div className="card-kicker">{episode?.title || "Unassigned episode"}</div><h3>{panel.title}</h3><p>{panel.beat}</p><span className={"status-label " + statusClass(panel.status)}>{panel.status}</span></div></article>;
 }
 
 function EmptyState({ title, body, action, onClick }) {
