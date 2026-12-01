@@ -67,11 +67,35 @@ function App() {
   }
 
   async function remove(store, id) {
-    if (!window.confirm("Delete this record? This cannot be undone.")) return;
+    if (!window.confirm("Delete this record and its dependent production records? This cannot be undone.")) return;
     try {
+      if (store === "worlds") {
+        const episodeIds = data.episodes.filter((item) => item.worldId === id).map((item) => item.id);
+        for (const episodeId of episodeIds) {
+          const panelIds = data.panels.filter((item) => item.episodeId === episodeId).map((item) => item.id);
+          for (const panelId of panelIds) {
+            for (const review of data.reviews.filter((item) => item.panelId === panelId)) await removeRecord("reviews", review.id);
+            for (const cue of data.cues.filter((item) => item.panelId === panelId)) await removeRecord("cues", cue.id);
+            await removeRecord("panels", panelId);
+          }
+          for (const cue of data.cues.filter((item) => item.episodeId === episodeId)) await removeRecord("cues", cue.id);
+          await removeRecord("episodes", episodeId);
+        }
+      } else if (store === "episodes") {
+        const panelIds = data.panels.filter((item) => item.episodeId === id).map((item) => item.id);
+        for (const panelId of panelIds) {
+          for (const review of data.reviews.filter((item) => item.panelId === panelId)) await removeRecord("reviews", review.id);
+          for (const cue of data.cues.filter((item) => item.panelId === panelId)) await removeRecord("cues", cue.id);
+          await removeRecord("panels", panelId);
+        }
+        for (const cue of data.cues.filter((item) => item.episodeId === id)) await removeRecord("cues", cue.id);
+      } else if (store === "panels") {
+        for (const review of data.reviews.filter((item) => item.panelId === id)) await removeRecord("reviews", review.id);
+        for (const cue of data.cues.filter((item) => item.panelId === id)) await removeRecord("cues", cue.id);
+      }
       await removeRecord(store, id);
       await refresh();
-      setToast("Record deleted");
+      setToast("Record and dependent items deleted");
     } catch (err) {
       setError(err.message || "The record could not be deleted.");
     }
@@ -400,7 +424,7 @@ function EditorModal({ modal, data, onClose, onCommit }) {
       }));
       const ok = await onCommit(store, payload, "Panel added to sequence");
       if (ok) {
-        for (const review of reviews) await saveRecord("reviews", review);
+        for (const review of reviews) await onCommit("reviews", review, "Review gate initialized");
         onClose();
       } else setError("The panel could not be saved.");
     } else {
