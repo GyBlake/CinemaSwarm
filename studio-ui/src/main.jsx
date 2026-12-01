@@ -1,13 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { initializeDatabase, readWorkspace, removeRecord, replaceWorkspace, saveRecord } from "./db.js";
+import { getWorkspacePreference, initializeDatabase, readWorkspace, removeRecord, saveRecord, setWorkspacePreference } from "./db.js";
 import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
+import { createCloudProject, getCloudConfig, getCloudSession, listCloudProjects, pushWorkspaceSnapshot, sendMagicLink, signOutCloud, subscribeToCloudAuth } from "./cloud.js";
 import "./style.css";
 
 const NAV = [
   ["Overview", "◈"], ["Worlds", "◎"], ["Characters", "♙"], ["Episodes", "▤"],
   ["Panel Board", "▦"], ["Asset Library", "▧"], ["Sound Studio", "♫"],
-  ["Review & Governance", "✓"]
+  ["Review & Governance", "✓"], ["Cloud & Sync", "☁"]
 ];
 const EMPTY = { worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: [] };
 const uid = (prefix) => prefix + "-" + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2));
@@ -25,6 +26,14 @@ function App() {
   const [filter, setFilter] = useState("All");
   const [assetUrls, setAssetUrls] = useState({});
   const backupInputRef = useRef(null);
+  const cloudConfig = getCloudConfig();
+  const [cloudSession, setCloudSession] = useState(null);
+  const [cloudProjects, setCloudProjects] = useState([]);
+  const [activeCloudProjectId, setActiveCloudProjectId] = useState("");
+  const [cloudBusy, setCloudBusy] = useState(false);
+  const [cloudError, setCloudError] = useState("");
+  const [cloudNotice, setCloudNotice] = useState("");
+  const [lastCloudSync, setLastCloudSync] = useState(null);
 
   async function refresh() {
     const next = await readWorkspace();
@@ -42,6 +51,50 @@ function App() {
   }, []);
 
   useEffect(() => {
+    if (!cloudConfig.configured) return;
+    let mounted = true;
+    getCloudSession().then((session) => {
+      if (mounted) setCloudSession(session);
+    }).catch((err) => {
+      if (mounted) setCloudError(err.message || "Could not read Supabase session.");
+    });
+    let unsubscribe = () => {};
+    try {
+      unsubscribe = subscribeToCloudAuth((session) => {
+        if (mounted) setCloudSession(session);
+      });
+    } catch (err) {
+      setCloudError(err.message || "Supabase authentication could not initialize.");
+    }
+    return () => {
+      mounted = false;
+      unsubscribe();
+    };
+  }, [cloudConfig.configured]);
+
+  useEffect(() => {
+    if (!cloudSession?.user?.id) {
+      setCloudProjects([]);
+      setActiveCloudProjectId("");
+      return;
+    }
+    let mounted = true;
+    setCloudBusy(true);
+    listCloudProjects().then(async (projects) => {
+      if (!mounted) return;
+      setCloudProjects(projects);
+      const savedProjectId = await getWorkspacePreference("activeCloudProjectId");
+      const preferred = projects.find((project) => project.id === savedProjectId) || projects[0] || null;
+      setActiveCloudProjectId(preferred?.id || "");
+    }).catch((err) => {
+      if (mounted) setCloudError(err.message || "Could not load cloud projects.");
+    }).finally(() => {
+      if (mounted) setCloudBusy(false);
+    });
+    return () => { mounted = false; };
+  }, [cloudSession?.user?.id]);
+
+  useEffect(() => {
     const urls = {};
     data.assets.forEach((asset) => {
       if (asset.blob instanceof Blob) urls[asset.id] = URL.createObjectURL(asset.blob);
@@ -55,6 +108,85 @@ function App() {
     const timer = window.setTimeout(() => setToast(""), 3200);
     return () => window.clearTimeout(timer);
   }, [toast]);
+
+  async function handleCloudSignIn(email) {
+    setCloudError("");
+    setCloudNotice("");
+    try {
+      setCloudBusy(true);
+      await sendMagicLink(email);
+      setCloudNotice("A sign-in link has been sent to " + email.trim() + ". Open it in this browser to complete sign-in.");
+    } catch (err) {
+      setCloudError(err.message || "Could not send a sign-in link.");
+    } finally {
+      setCloudBusy(false);
+    }
+  }
+
+  async function handleCloudSignOut() {
+    try {
+      setCloudBusy(true);
+      await signOutCloud();
+      setCloudSession(null);
+      setCloudProjects([]);
+      setActiveCloudProjectId("");
+      await setWorkspacePreference("activeCloudProjectId", "");
+      setCloudNotice("Signed out of the CinemaSwarm cloud workspace.");
+    } catch (err) {
+      setCloudError(err.message || "Could not sign out.");
+    } finally {
+      setCloudBusy(false);
+    }
+  }
+
+  async function handleCreateCloudProject(name) {
+    if (!cloudSession?.user) return;
+    try {
+      setCloudBusy(true);
+      setCloudError("");
+      const project = await createCloudProject(name, cloudSession.user.id);
+      setCloudProjects((current) => [project, ...current]);
+      setActiveCloudProjectId(project.id);
+      await setWorkspacePreference("activeCloudProjectId", project.id);
+      setCloudNotice("Cloud project created. It is separate from your local workspace until you push a snapshot.");
+    } catch (err) {
+      setCloudError(err.message || "Could not create cloud project.");
+    } finally {
+      setCloudBusy(false);
+    }
+  }
+
+  async function handleSelectCloudProject(projectId) {
+    setActiveCloudProjectId(projectId);
+    try {
+      await setWorkspacePreference("activeCloudProjectId", projectId);
+      setCloudNotice("");
+    } catch (err) {
+      setCloudError(err.message || "Could not save the selected cloud project.");
+    }
+  }
+
+  async function handlePushWorkspace() {
+    const project = cloudProjects.find((item) => item.id === activeCloudProjectId);
+    if (!project || !cloudSession?.user) {
+      setCloudError("Sign in and select a cloud project before pushing the workspace.");
+      return;
+    }
+    const confirmed = window.confirm("Push the current local workspace into “" + project.name + "”? Existing cloud records with matching local IDs will be updated. Cloud-only records will not be deleted. Local data remains unchanged.");
+    if (!confirmed) return;
+    try {
+      setCloudBusy(true);
+      setCloudError("");
+      setCloudNotice("");
+      const result = await pushWorkspaceSnapshot(data, project, cloudSession.user);
+      setLastCloudSync(result);
+      setCloudNotice("Workspace snapshot pushed successfully at " + new Date(result.syncedAt).toLocaleString() + ".");
+    } catch (err) {
+      setCloudError(err.message || "Workspace sync failed.");
+    } finally {
+      setCloudBusy(false);
+    }
+  }
 
   async function commit(store, record, message = "Changes saved") {
     try {
@@ -268,6 +400,24 @@ function App() {
               {page === "Asset Library" && <AssetLibrary data={data} urls={assetUrls} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} onSave={commit} />}
               {page === "Sound Studio" && <SoundStudio data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={importFiles} />}
               {page === "Review & Governance" && <ReviewGovernance data={data} onSave={commit} />}
+              {page === "Cloud & Sync" && <CloudWorkspace
+                config={cloudConfig}
+                session={cloudSession}
+                projects={cloudProjects}
+                activeProjectId={activeCloudProjectId}
+                busy={cloudBusy}
+                error={cloudError}
+                notice={cloudNotice}
+                lastSync={lastCloudSync}
+                localCounts={counts}
+                onSignIn={handleCloudSignIn}
+                onSignOut={handleCloudSignOut}
+                onCreateProject={handleCreateCloudProject}
+                onSelectProject={handleSelectCloudProject}
+                onPush={handlePushWorkspace}
+                onDismissError={() => setCloudError("")}
+                onDismissNotice={() => setCloudNotice("")}
+              />}
               <footer className="app-footer"><span>CINEMASWARM STUDIO 2.0</span><span>LOCAL-FIRST PROTOTYPE</span><span>PROJECT DATA STAYS IN THIS BROWSER</span></footer>
             </>
           )}
