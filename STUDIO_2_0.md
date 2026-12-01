@@ -10,7 +10,7 @@ A local-first, multi-page production workspace prototype for CinemaSwarm. This b
 - **Panel Board:** sequence panels with story beats, camera/staging direction, sound direction, and production status. Export a TSV shot list.
 - **Asset Library:** import image, audio, video, and reference files; search and filter the registry; remove media.
 - **Sound Studio:** create ambience, score, dialogue, foley, and transition cues; attach imported audio files and associate cues with panels.
-- **Review & Governance:** separate narrative and visual-continuity review records with status, notes, and explicit save actions.
+- **Review & Governance:** separate narrative, canon-integrity, and visual-continuity review records with status, evidence notes, and explicit save actions.
 
 ## Continuity seed
 
@@ -37,7 +37,7 @@ The browser stores structured records and imported media in IndexedDB (`cinemasw
 
 Deleting a world or episode removes its dependent panels, reviews, and sound cues. Deleting a panel removes its review records and panel-specific cues.
 
-The **Export workspace manifest** action exports the structured workspace as JSON. Media binary data is deliberately excluded, so this is not a complete media backup. The Asset Library can separately export an asset registry manifest.
+The **Backup** action exports a ZIP archive containing all six structured registries plus original imported media binaries. **Restore** validates the archive manifest and media payloads, asks before replacing the current local workspace, then restores the registries in a single IndexedDB transaction. The JSON manifest and Asset Library registry exports remain available for inspection, but they do not contain media binaries.
 
 **Important:** IndexedDB is browser-profile-local. Data is not currently synchronized across devices, collaborators, or browsers. Clearing browser site data can remove locally stored project media. There is no server database, account system, cloud upload, permission model, or collaborative locking in this prototype.
 
@@ -58,7 +58,7 @@ npm run build
 npm run preview
 ```
 
-A GitHub Actions workflow builds the app on pushes and pull requests affecting `studio-ui/`.
+A GitHub Actions workflow runs the backup/restore archive tests and builds the app on pushes and pull requests affecting `studio-ui/`.
 
 ## Architecture path to production
 
