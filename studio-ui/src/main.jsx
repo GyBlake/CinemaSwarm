@@ -229,6 +229,9 @@ function App() {
           for (const cue of data.cues.filter((item) => item.episodeId === episodeId)) await removeRecord("cues", cue.id);
           await removeRecord("episodes", episodeId);
         }
+        for (const character of data.characters.filter((item) => item.worldId === id)) {
+          await saveRecord("characters", { ...character, worldId: "" });
+        }
       } else if (store === "episodes") {
         await clearAssetLinks(id, null);
         const panelIds = data.panels.filter((item) => item.episodeId === id).map((item) => item.id);
@@ -243,9 +246,31 @@ function App() {
         await clearAssetLinks(null, id);
         await clearCharacterStates((state) => state.panelId === id);
         for (const review of data.reviews.filter((item) => item.panelId === id)) await removeRecord("reviews", review.id);
+        for (const cue of data.cues.filter((item) => item.panelId === id)) await removeRecord("cues", cue.id);
       } else if (store === "characters") {
         await clearCharacterStates((state) => state.characterId === id);
-        for (const cue of data.cues.filter((item) => item.panelId === id)) await removeRecord("cues", cue.id);
+      } else if (store === "assets") {
+        for (const character of data.characters.filter((item) => (item.referenceAssetIds || []).includes(id))) {
+          await saveRecord("characters", {
+            ...character,
+            referenceAssetIds: character.referenceAssetIds.filter((assetId) => assetId !== id)
+          });
+        }
+        for (const state of data.characterStates.filter((item) => (item.assetIds || []).includes(id))) {
+          await saveRecord("characterStates", {
+            ...state,
+            assetIds: state.assetIds.filter((assetId) => assetId !== id)
+          });
+        }
+        for (const cue of data.cues.filter((item) => item.assetId === id)) {
+          await saveRecord("cues", { ...cue, assetId: null });
+        }
+        for (const asset of data.assets.filter((item) => (item.referenceAssetIds || []).includes(id))) {
+          await saveRecord("assets", {
+            ...asset,
+            referenceAssetIds: asset.referenceAssetIds.filter((assetId) => assetId !== id)
+          });
+        }
       }
       await removeRecord(store, id);
       await refresh();
