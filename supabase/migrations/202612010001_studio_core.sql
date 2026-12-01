@@ -384,6 +384,7 @@ create table public.generation_jobs (
   created_at timestamptz not null default now(),
   started_at timestamptz,
   completed_at timestamptz,
+  unique (id, project_id),
   foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete set null (episode_id),
   foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null (panel_id)
 );
