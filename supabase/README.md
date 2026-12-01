@@ -20,6 +20,8 @@ This folder contains the first shared-backend schema for CinemaSwarm Studio. The
 
 Apply `migrations/202612010001_studio_core.sql` using the Supabase SQL editor or the Supabase CLI after linking the intended project. Review the SQL and the RLS/storage policies before applying. The migration creates the private media bucket and role-scoped project access policies.
 
+The migration uses PostgreSQL 15+ column-scoped `ON DELETE SET NULL` constraints to detach optional relationships without clearing the tenant/project key. It also prevents the owner membership from being removed or demoted and restricts role-helper function execution to authenticated/service roles.
+
 The migration assumes an object storage path of:
 
 ```
@@ -33,12 +35,15 @@ Every uploaded object is checked against the first path segment, which must be a
 - `owner`: owns the project and can manage membership.
 - `admin`: manages project membership and project settings.
 - `producer`, `editor`: create and update production records and media.
-- `reviewer`, `viewer`: read project records. Review decisions are currently editable by project editors; a separate reviewer-write policy should be introduced when assigning review-only permissions.
+- `reviewer`: read project records and create/update review decisions, but cannot edit production content.
+- `viewer`: read-only project access.
+
+Review decisions can be deleted only by project owners/admins. The project owner membership and `owner_id` are immutable in this initial schema. A deliberate ownership-transfer workflow must be designed before transfers are supported.
 
 ## Important security notes
 
 - Do not put a Supabase service-role key in browser code or a Vercel `VITE_*` variable. The service-role key bypasses row-level security and belongs only in trusted server-side secrets.
-- The browser client should use the project URL and public anon/publishable key; authorization must be enforced by RLS.
+- The browser client should use the project URL and public anon/publishable key; authorization must be enforced by RLS. `studio-ui/.env.example` lists the reserved variable names, but the frontend is not wired to them yet.
 - The `studio_projects` insert policy requires the authenticated user to set themselves as `owner_id`; an after-insert trigger creates the owner membership.
 - Do not make the media bucket public. Use authenticated Storage requests or short-lived signed URLs after project access has been verified.
 - The current local IndexedDB implementation remains the active data adapter until the Supabase client, auth flow, data sync, and storage upload path are implemented and tested. No automatic migration or synchronization occurs just by applying this SQL.
