@@ -747,6 +747,7 @@ function SoundPreview({ cues, assets, enabled }) {
   const [message, setMessage] = useState("");
   const playback = useRef({ context: null, sources: [] });
   const playable = cues.filter((cue) => assets.some((asset) => asset.id === cue.assetId && asset.blob instanceof Blob));
+  const cueSignature = cues.map((cue) => [cue.id, cue.updatedAt || "", cue.startSeconds || 0, cue.durationSeconds || 0, cue.assetId || ""].join(":")).join("|");
 
   async function stopPlayback(showMessage = false) {
     const active = playback.current;
@@ -768,6 +769,10 @@ function SoundPreview({ cues, assets, enabled }) {
     }
     if (active.context && active.context.state !== "closed") active.context.close().catch(() => {});
   }, []);
+
+  useEffect(() => {
+    stopPlayback();
+  }, [enabled, cueSignature]);
 
   async function startPlayback() {
     if (!enabled) {
