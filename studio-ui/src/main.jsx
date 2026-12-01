@@ -726,7 +726,8 @@ function SoundStudio({ data, urls, onCreate, onSave, onDelete, onImport }) {
   }
   return <>
     <PageHeader eyebrow="AUDIO / SCORE / MIX" title="Sound studio" description="Arrange ambience, score, dialogue, foley, and transitions against a shared episode timeline." actions={<><label className="button-secondary file-button">Import audio<input type="file" accept="audio/*" multiple hidden onChange={(e) => { onImport(e.target.files); e.target.value = ""; }} /></label><button className="button-secondary" onClick={exportCueSheet}>⇩ Export cue sheet</button><button className="button-primary" onClick={() => onCreate("cue")}>＋ Add sound cue</button></>} />
-    <div className="sound-principle"><span className="sound-wave">♫</span><div><b>Music is a continuous story layer</b><p>The seed includes a sustained score bed and scene-specific movement. Cue timing, gain, fades, looping, and dialogue ducking are editable. Imported audio can be previewed, but the arrangement still requires a real mix/render stage.</p></div></div>
+    <div className="sound-principle"><span className="sound-wave">♫</span><div><b>Music is a continuous story layer</b><p>Preview an episode's imported clips in sequence with cue timing, gain, fades, looping, and dialogue ducking. This is a local audition mix, not a final mastered soundtrack.</p></div></div>
+    <SoundPreview cues={episodeId ? episodeCues : []} assets={audioAssets} enabled={Boolean(episodeId)} />
     <div className="sound-summary"><Metric label="CUES" value={episodeCues.length} note="Timed cues in this episode" /><Metric label="AUDIO FILES" value={audioAssets.length} note="Imported source media" /><Metric label="LINKED CUES" value={data.cues.filter((cue) => cue.assetId).length} note="Cues with an audio asset" /></div>
     <section className="timeline-section"><div className="timeline-heading"><div><span className="eyebrow">SEQUENCE ARRANGEMENT</span><h2>Episode sound timeline</h2></div><div className="timeline-controls"><select className="select-control" value={episodeId} onChange={(e) => setEpisodeId(e.target.value)}><option value="">All episodes</option>{data.episodes.map((episode) => <option key={episode.id} value={episode.id}>E{String(episode.number).padStart(2, "0")} · {episode.title}</option>)}</select><span className="timeline-length">{formatClock(duration)} view</span></div></div><SoundTimeline cues={episodeCues} duration={duration} onEdit={(cue) => onCreate("cue", cue)} /></section>
     {episodeCues.length ? <div className="cue-list">{episodeCues.map((cue) => {
@@ -737,6 +738,168 @@ function SoundStudio({ data, urls, onCreate, onSave, onDelete, onImport }) {
     })}</div> : <EmptyState title="No sound cues yet" body="Create an ambience, score, dialogue, or transition cue and connect it to a panel." action="Add sound cue" onClick={() => onCreate("cue")} />}
     {!audioAssets.length && <div className="inline-notice">No audio files are registered yet. Import audio to attach playable source media to a cue.</div>}
   </>;
+}
+
+
+function SoundPreview({ cues, assets, enabled }) {
+  const [playing, setPlaying] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const playback = useRef({ context: null, sources: [] });
+  const playable = cues.filter((cue) => assets.some((asset) => asset.id === cue.assetId && asset.blob instanceof Blob));
+
+  async function stopPlayback(showMessage = false) {
+    const active = playback.current;
+    playback.current = { context: null, sources: [] };
+    for (const source of active.sources) {
+      try { source.stop(); } catch {}
+    }
+    if (active.context && active.context.state !== "closed") {
+      try { await active.context.close(); } catch {}
+    }
+    setPlaying(false);
+    if (showMessage) setMessage("Local soundtrack preview stopped.");
+  }
+
+  useEffect(() => () => {
+    const active = playback.current;
+    for (const source of active.sources) {
+      try { source.stop(); } catch {}
+    }
+    if (active.context && active.context.state !== "closed") active.context.close().catch(() => {});
+  }, []);
+
+  async function startPlayback() {
+    if (!enabled) {
+      setMessage("Choose one episode to preview its soundtrack timeline.");
+      return;
+    }
+    if (!playable.length) {
+      setMessage("No cue has an imported audio file attached yet. Attach an audio asset to a cue to audition the arrangement.");
+      return;
+    }
+    await stopPlayback();
+    setMessage("");
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) {
+      setMessage("This browser does not support local multi-track audio preview.");
+      return;
+    }
+    setBusy(true);
+    const context = new AudioContextClass();
+    playback.current = { context, sources: [] };
+    try {
+      await context.resume();
+      const decoded = [];
+      for (const cue of playable) {
+        const asset = assets.find((item) => item.id === cue.assetId);
+        try {
+          const bytes = await asset.blob.arrayBuffer();
+          decoded.push({ cue, buffer: await context.decodeAudioData(bytes), asset });
+        } catch (error) {
+          setMessage((current) => current || ("Could not decode " + asset.name + ": " + (error.message || "unsupported audio format")));
+        }
+      }
+      if (!decoded.length) throw new Error("None of the linked audio files could be decoded by this browser.");
+
+      const intervals = cues
+        .filter((cue) => String(cue.category).toLowerCase() === "dialogue")
+        .map((cue) => ({
+          start: Math.max(0, Number(cue.startSeconds || 0)),
+          end: Math.max(0, Number(cue.startSeconds || 0)) + Math.max(0.1, Number(cue.durationSeconds || 60))
+        }))
+        .sort((a, b) => a.start - b.start);
+      const dialogueWindows = [];
+      for (const interval of intervals) {
+        const previous = dialogueWindows[dialogueWindows.length - 1];
+        if (previous && interval.start <= previous.end) previous.end = Math.max(previous.end, interval.end);
+        else dialogueWindows.push({ ...interval });
+      }
+
+      const timelineStart = context.currentTime + 0.2;
+      const sources = [];
+      for (const item of decoded) {
+        const cue = item.cue;
+        const offset = Math.max(0, Number(cue.startSeconds || 0));
+        const durationSeconds = Math.max(0.1, Number(cue.durationSeconds || 60));
+        const endOffset = offset + durationSeconds;
+        const startAt = timelineStart + offset;
+        const endAt = timelineStart + endOffset;
+        const amplitude = Math.pow(10, Number(cue.gainDb ?? -18) / 20);
+        const fadeIn = Math.min(durationSeconds, Math.max(0, Number(cue.fadeInSeconds || 0)));
+        const fadeOut = Math.min(durationSeconds, Math.max(0, Number(cue.fadeOutSeconds || 0)));
+
+        const source = context.createBufferSource();
+        const envelope = context.createGain();
+        const duck = context.createGain();
+        source.buffer = item.buffer;
+        source.loop = Boolean(cue.loop);
+        source.connect(envelope);
+        envelope.connect(duck);
+        duck.connect(context.destination);
+
+        envelope.gain.setValueAtTime(fadeIn > 0 ? 0 : amplitude, startAt);
+        if (fadeIn > 0) envelope.gain.linearRampToValueAtTime(amplitude, startAt + fadeIn);
+        if (fadeOut > 0) {
+          const fadeOutAt = Math.max(startAt, endAt - fadeOut);
+          envelope.gain.setValueAtTime(amplitude, fadeOutAt);
+          envelope.gain.linearRampToValueAtTime(0, endAt);
+        } else {
+          envelope.gain.setValueAtTime(0, endAt);
+        }
+
+        duck.gain.setValueAtTime(1, startAt);
+        if (cue.duckUnderDialogue && String(cue.category).toLowerCase() !== "dialogue") {
+          for (const window of dialogueWindows) {
+            const overlapStart = Math.max(offset, window.start);
+            const overlapEnd = Math.min(endOffset, window.end);
+            if (overlapEnd <= overlapStart) continue;
+            const attackAt = timelineStart + overlapStart;
+            const releaseAt = timelineStart + overlapEnd;
+            const attack = Math.min(0.12, (overlapEnd - overlapStart) / 3);
+            const release = Math.min(0.16, (overlapEnd - overlapStart) / 3);
+            duck.gain.setValueAtTime(1, attackAt);
+            duck.gain.linearRampToValueAtTime(0.28, attackAt + attack);
+            duck.gain.setValueAtTime(0.28, Math.max(attackAt + attack, releaseAt - release));
+            duck.gain.linearRampToValueAtTime(1, releaseAt);
+          }
+        }
+
+        source.start(startAt);
+        source.stop(endAt);
+        sources.push(source);
+      }
+      playback.current.sources = sources;
+      for (const source of sources) {
+        source.onended = () => {
+          const active = playback.current;
+          if (active.context !== context) return;
+          active.sources = active.sources.filter((candidate) => candidate !== source);
+          if (active.sources.length === 0) {
+            playback.current = { context: null, sources: [] };
+            context.close().catch(() => {});
+            setPlaying(false);
+            setMessage("Local soundtrack preview finished.");
+          }
+        };
+      }
+      setPlaying(true);
+      if (decoded.length !== playable.length) setMessage((current) => current || (playable.length - decoded.length) + " linked audio file(s) could not be decoded and were skipped.");
+      else setMessage("Previewing this episode's local soundtrack arrangement.");
+    } catch (error) {
+      await stopPlayback();
+      setMessage(error.message || "The local soundtrack preview could not start.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <div className="sound-preview-control">
+    <button className={playing ? "button-secondary" : "button-primary"} disabled={busy || (!enabled && !playing)} onClick={() => playing ? stopPlayback(true) : startPlayback()}>
+      {busy ? "Preparing audio…" : playing ? "■ Stop soundtrack preview" : "▶ Play episode soundtrack"}
+    </button>
+    {message && <span role="status">{message}</span>}
+  </div>;
 }
 
 function SoundTimeline({ cues, duration, onEdit }) {
