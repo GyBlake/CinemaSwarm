@@ -172,7 +172,7 @@ test("Supabase migration executes on PostgreSQL and enforces project roles", { s
       [projectId, panelId]
     );
     await assert.rejects(
-      client.query("insert into public.worlds(project_id, name) values ($1, 'Reviewer cannot edit')", [projectId]),
+      client.query("insert into public.worlds(project_id, client_key, name) values ($1, 'reviewer-forbidden-world', 'Reviewer cannot edit')", [projectId]),
       /row-level security/i
     );
     await assert.rejects(
@@ -186,7 +186,7 @@ test("Supabase migration executes on PostgreSQL and enforces project roles", { s
     const viewerCanRead = await client.query("select count(*)::int as count from public.panels where project_id = $1", [projectId]);
     assert.equal(viewerCanRead.rows[0].count, 1);
     await assert.rejects(
-      client.query("insert into public.review_decisions(project_id, panel_id, discipline, result) values ($1, $2, 'narrative', 'PASS')", [projectId, panelId]),
+      client.query("insert into public.review_decisions(project_id, client_key, panel_id, discipline, result) values ($1, 'viewer-forbidden-review', $2, 'narrative', 'PASS')", [projectId, panelId]),
       /row-level security/i
     );
     const viewerUpdate = await client.query(
@@ -213,7 +213,7 @@ test("Supabase migration executes on PostgreSQL and enforces project roles", { s
     const outsiderWorld = await client.query("select count(*)::int as count from public.worlds where project_id = $1", [projectId]);
     assert.equal(outsiderWorld.rows[0].count, 0);
     await assert.rejects(
-      client.query("insert into public.panels(project_id, episode_id, panel_number, title) values ($1, $2, 9, 'Outsider panel')", [projectId, episodeId]),
+      client.query("insert into public.panels(project_id, client_key, episode_id, panel_number, title) values ($1, 'outsider-forbidden-panel', $2, 9, 'Outsider panel')", [projectId, episodeId]),
       /row-level security/i
     );
 
