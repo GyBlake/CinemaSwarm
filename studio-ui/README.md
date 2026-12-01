@@ -16,8 +16,12 @@ npm run build
 npm run preview
 ```
 
-## Browser storage
+## Backups and browser storage
 
-Project records and original imported media are stored in IndexedDB in the current browser profile. Use the workspace manifest export for structured records; it does not embed media binaries. Keep separate copies of source media until a durable server-side media store is connected.
+Use **Backup** to export a ZIP containing the structured workspace and original imported media. Use **Restore** to replace the current local workspace from a validated CinemaSwarm ZIP backup. Keep the ZIP in a separate safe location.
+
+
+
+Project records and original imported media are stored in IndexedDB in the current browser profile. The JSON workspace manifest export is for structured records only. It does not embed media binaries. The ZIP backup includes the original imported media.
 
 See [STUDIO_2_0.md](../STUDIO_2_0.md) for the module map, continuity seed, data boundaries, and production architecture path.
