@@ -158,8 +158,8 @@ export async function initializeDatabase() {
     request.onerror = () => reject(request.error || new Error("Could not read character seed metadata."));
   });
   if (!charactersSeeded) {
-    const tx = db.transaction(["characters", "meta"], "readwrite");
     const existing = await listRecords("characters");
+    const tx = db.transaction(["characters", "meta"], "readwrite");
     if (!existing.some((character) => character.id === "character-jelani")) {
       tx.objectStore("characters").put(seed.characters[0]);
     }
@@ -217,6 +217,7 @@ export async function replaceWorkspace(workspace) {
   }
   tx.objectStore("meta").put({ id: "workspace-seeded-v1", initializedAt: new Date().toISOString(), restoredAt: new Date().toISOString() });
   tx.objectStore("meta").put({ id: "score-bed-seed-v1", initializedAt: new Date().toISOString(), restoredAt: new Date().toISOString() });
+  tx.objectStore("meta").put({ id: "character-seed-v1", initializedAt: new Date().toISOString(), restoredAt: new Date().toISOString() });
   await new Promise((resolve, reject) => {
     tx.oncomplete = resolve;
     tx.onerror = () => reject(tx.error || new Error("Workspace restore failed."));
