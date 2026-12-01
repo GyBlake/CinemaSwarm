@@ -43,7 +43,7 @@ test("syncable registries expose stable unique project-scoped client keys", asyn
     "media_assets", "sound_cues", "review_decisions", "generation_jobs"
   ]) {
     const start = sql.indexOf("create table public." + table + " (");
-    const end = sql.indexOf("\\n);", start);
+    const end = sql.indexOf("\n);", start);
     assert.ok(start >= 0 && end > start, "could not locate " + table);
     const definition = sql.slice(start, end);
     assert.ok(definition.includes("client_key text not null"), table + " requires a stable client key");
