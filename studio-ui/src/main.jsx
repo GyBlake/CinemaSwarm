@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { initializeDatabase, readWorkspace, removeRecord, replaceWorkspace, saveRecord } from "./db.js";
-import { createWorkspaceBackup } from "./backup.js";
+import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
 import "./style.css";
 
 const NAV = [
@@ -334,7 +334,7 @@ function Worlds({ data, onCreate, onSave, onDelete }) {
     {data.worlds.length ? <div className="world-grid">{data.worlds.map((world, index) => <article className="world-card" key={world.id}>
       <div className="world-card-top"><span className="world-emblem">W{String(index + 1).padStart(2, "0")}</span><span className="status-label">{world.status || "Draft"}</span></div>
       <div className="eyebrow">WORLD SEED / {world.genre}</div><h2>{world.name}</h2><p className="world-logline">{world.logline}</p>
-      <div className="canon-box"><span>CANON & INVARIANTS</span><p>{world.canon || "No canon notes added yet."}</p></div>{world.canonRules && <div className="canon-rules"><span>CHECK AGAINST THESE GUARDRAILS</span><ol>{world.canonRules.split("\\n").filter(Boolean).map((rule, index) => <li key={index}>{rule}</li>)}</ol></div>}
+      <div className="canon-box"><span>CANON & INVARIANTS</span><p>{world.canon || "No canon notes added yet."}</p></div>{world.canonRules && <div className="canon-rules"><span>CHECK AGAINST THESE GUARDRAILS</span><ol>{world.canonRules.split(/\r?\n/).filter(Boolean).map((rule, index) => <li key={index}>{rule}</li>)}</ol></div>}
       <div className="card-actions"><button className="button-secondary" onClick={() => onCreate("world", world)}>Edit world bible</button><button className="subtle-danger" onClick={() => onDelete("worlds", world.id)}>Delete</button></div>
     </article>)}</div> : <EmptyState title="No worlds seeded" body="Start by defining the world's genre, premise, and rules. Episodes and assets can then inherit that context." action="Create world" onClick={() => onCreate("world")} />}
   </>;
@@ -535,6 +535,15 @@ function formatBytes(bytes = 0) {
   if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
   return (bytes / (1024 * 1024)).toFixed(1) + " MB";
 }
+function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = name;
+  anchor.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function downloadText(text, name, type) {
   const blob = new Blob([text], { type });
   const url = URL.createObjectURL(blob);
