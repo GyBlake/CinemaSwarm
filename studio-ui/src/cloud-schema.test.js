@@ -34,6 +34,8 @@ test("cloud schema enables row-level security and private project-scoped media",
   assert.ok(sql.includes("create schema if not exists private"));
   assert.ok(sql.includes("function private.has_project_role"));
   assert.ok(sql.includes("function private.can_access_project"));
+  assert.ok(sql.includes("set search_path = pg_catalog, public"), "private helper functions must use a trusted search path");
+  assert.ok(sql.includes("grant usage on schema private to authenticated, service_role"));
   assert.ok(sql.includes("revoke all on function private.add_project_owner_membership()"));
   assert.ok(sql.includes("revoke all on function private.protect_owner_membership()"));
   assert.ok(!/create or replace function public\\.[\\s\\S]{0,200}security definer/i.test(sql), "SECURITY DEFINER routines must not be exposed in public");
