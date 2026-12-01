@@ -588,7 +588,11 @@ function EmptyState({ title, body, action, onClick }) {
 function statusClass(status = "") {
   return status.toLowerCase().replaceAll(" ", "-");
 }
-function runtimeCeilingSeconds(runtime = "") {\n  const values = String(runtime).match(/\\d+/g) || [];\n  return values.length ? Number(values[values.length - 1]) * 60 : 480;\n}\nfunction formatClock(seconds = 0) {
+function runtimeCeilingSeconds(runtime = "") {
+  const values = String(runtime).match(/\d+/g) || [];
+  return values.length ? Number(values[values.length - 1]) * 60 : 480;
+}
+function formatClock(seconds = 0) {
   const total = Math.max(0, Math.floor(Number(seconds) || 0));
   const minutes = Math.floor(total / 60);
   const remainder = total % 60;
