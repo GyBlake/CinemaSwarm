@@ -245,6 +245,15 @@ test("Supabase migration executes on PostgreSQL and enforces project roles", { s
     );
 
     await assume(ids.owner);
+    await client.query(
+      "update public.review_decisions set notes = 'Admin reviewed the receipt' where id = $1",
+      [ownerReviewId]
+    );
+    const ownerReceiptAfterEdit = await client.query(
+      "select reviewer_id from public.review_decisions where id = $1",
+      [ownerReviewId]
+    );
+    assert.equal(ownerReceiptAfterEdit.rows[0].reviewer_id, ids.owner, "admin edits must preserve the original reviewer identity");
     await assert.rejects(
       client.query("delete from public.project_members where project_id = $1 and user_id = $2", [projectId, ids.owner]),
       /owner membership cannot be removed/i
