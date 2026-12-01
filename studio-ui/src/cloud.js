@@ -133,8 +133,77 @@ async function upsertRows(supabase, table, projectId, rows) {
   return result;
 }
 
+export function validateWorkspaceSnapshot(workspace) {
+  const stores = ["worlds", "characters", "episodes", "panels", "characterStates", "assets", "cues", "reviews"];
+  const data = Object.fromEntries(stores.map((store) => [store, Array.isArray(workspace?.[store]) ? workspace[store] : []]));
+  const maps = {};
+  for (const store of stores) {
+    maps[store] = new Map();
+    for (const record of data[store]) {
+      if (!record?.id || typeof record.id !== "string") throw new Error("Every " + store + " record needs a stable local ID.");
+      if (maps[store].has(record.id)) throw new Error("Duplicate local ID in " + store + ": " + record.id);
+      maps[store].set(record.id, record);
+    }
+  }
+  for (const episode of data.episodes) {
+    if (!episode.title?.trim()) throw new Error("Every episode requires a title before cloud sync.");
+    if (!maps.worlds.has(episode.worldId)) throw new Error("Episode “" + episode.title + "” refers to a missing world.");
+  }
+  for (const panel of data.panels) {
+    if (!panel.title?.trim()) throw new Error("Every panel requires a title before cloud sync.");
+    if (!maps.episodes.has(panel.episodeId)) throw new Error("Panel “" + panel.title + "” refers to a missing episode.");
+  }
+  for (const state of data.characterStates) {
+    if (!maps.characters.has(state.characterId)) throw new Error("A character-state record refers to a missing character.");
+    if (!maps.episodes.has(state.episodeId)) throw new Error("A character-state record refers to a missing episode.");
+    if (state.panelId) {
+      const panel = maps.panels.get(state.panelId);
+      if (!panel) throw new Error("A character-state record refers to a missing panel.");
+      if (panel.episodeId !== state.episodeId) throw new Error("A character-state panel must belong to the selected episode.");
+    }
+  }
+  for (const asset of data.assets) {
+    if (asset.episodeId && !maps.episodes.has(asset.episodeId)) throw new Error("Asset “" + asset.name + "” refers to a missing episode.");
+    if (asset.panelId) {
+      const panel = maps.panels.get(asset.panelId);
+      if (!panel) throw new Error("Asset “" + asset.name + "” refers to a missing panel.");
+      if (asset.episodeId && panel.episodeId !== asset.episodeId) throw new Error("Asset “" + asset.name + "” is linked to a panel outside its selected episode.");
+    }
+    for (const referenceId of asset.referenceAssetIds || []) {
+      if (!maps.assets.has(referenceId)) throw new Error("Asset “" + asset.name + "” references a missing source asset.");
+      if (referenceId === asset.id) throw new Error("An asset cannot reference itself as a source.");
+    }
+  }
+  for (const character of data.characters) {
+    if (!character.name?.trim()) throw new Error("Every character requires a name before cloud sync.");
+    if (character.worldId && !maps.worlds.has(character.worldId)) throw new Error("Character “" + character.name + "” refers to a missing world.");
+    for (const assetId of character.referenceAssetIds || []) {
+      if (!maps.assets.has(assetId)) throw new Error("Character “" + character.name + "” references a missing canonical asset.");
+    }
+  }
+  for (const state of data.characterStates) {
+    for (const assetId of state.assetIds || []) {
+      if (!maps.assets.has(assetId)) throw new Error("A character-state record references a missing evidence asset.");
+    }
+  }
+  for (const cue of data.cues) {
+    if (!maps.episodes.has(cue.episodeId)) throw new Error("Sound cue “" + cue.title + "” refers to a missing episode.");
+    if (cue.panelId) {
+      const panel = maps.panels.get(cue.panelId);
+      if (!panel) throw new Error("Sound cue “" + cue.title + "” refers to a missing panel.");
+      if (panel.episodeId !== cue.episodeId) throw new Error("Sound cue “" + cue.title + "” is linked to a panel outside its selected episode.");
+    }
+    if (cue.assetId && !maps.assets.has(cue.assetId)) throw new Error("Sound cue “" + cue.title + "” refers to a missing audio asset.");
+  }
+  for (const review of data.reviews) {
+    if (!maps.panels.has(review.panelId)) throw new Error("A review record refers to a missing panel.");
+  }
+  return { valid: true, counts: Object.fromEntries(stores.map((store) => [store, data[store].length])) };
+}
+
 export async function pushWorkspaceSnapshot(workspace, project, user, options = {}) {
   if (!project?.id || !user?.id) throw new Error("Select a cloud project and sign in before syncing.");
+  validateWorkspaceSnapshot(workspace);
   const supabase = options.client || getSupabaseClient();
   const bucket = options.bucket || getCloudConfig().bucket;
   const projectId = project.id;
