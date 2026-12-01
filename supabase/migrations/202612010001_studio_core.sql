@@ -105,7 +105,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 
 create trigger studio_projects_owner_immutable
 before update of owner_id on public.studio_projects
@@ -121,8 +121,9 @@ declare
   project_owner uuid;
 begin
   if tg_op = 'DELETE' then
-    if old.role = 'owner' then
-      raise exception 'The project owner membership cannot be removed.';
+    if old.role = 'owner'
+       and exists (select 1 from public.studio_projects p where p.id = old.project_id) then
+      raise exception 'The project owner membership cannot be removed directly.';
     end if;
     return old;
   end if;
@@ -144,7 +145,7 @@ begin
 
   return new;
 end;
-$;
+$$;
 
 create trigger project_members_protect_owner
 before insert or update or delete on public.project_members
@@ -480,7 +481,7 @@ begin
     execute format('create policy %I on public.%I for delete using (public.can_edit_project(project_id))', table_name || '_editors_delete', table_name);
   end loop;
 end;
-$;
+$$;
 
 alter table public.review_decisions enable row level security;
 create policy "project members can read review decisions"
