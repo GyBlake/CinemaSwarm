@@ -536,6 +536,78 @@ function ProfileFact({ label, value }) {
   return <div className="profile-fact"><span>{label}</span><p>{value || "Not established yet."}</p></div>;
 }
 
+function CloudWorkspace({
+  config, session, projects, activeProjectId, busy, error, notice, lastSync, localCounts,
+  onSignIn, onSignOut, onCreateProject, onSelectProject, onPush, onDismissError, onDismissNotice
+}) {
+  const [email, setEmail] = useState("");
+  const [projectName, setProjectName] = useState("CinemaSwarm · Jelani");
+  const activeProject = projects.find((project) => project.id === activeProjectId);
+  return <>
+    <PageHeader
+      eyebrow="CLOUD / IDENTITY / SHARED WORKSPACE"
+      title="Cloud & sync"
+      description="Authenticate with Supabase, choose a cloud project, and explicitly push a local workspace snapshot."
+      actions={<span className={"cloud-state-pill " + (session ? "connected" : config.configured ? "available" : "unconfigured")}><i />{session ? "AUTHENTICATED" : config.configured ? "CONFIGURED / SIGN IN" : "CONFIGURATION REQUIRED"}</span>}
+    />
+    {error && <div className="error-banner"><span>{error}</span><button onClick={onDismissError}>Dismiss</button></div>}
+    {notice && <div className="cloud-notice"><span>{notice}</span><button onClick={onDismissNotice}>Dismiss</button></div>}
+    {!config.configured && <section className="cloud-setup-card">
+      <div className="cloud-setup-symbol">☁</div>
+      <div className="eyebrow">ONE-TIME APP CONFIGURATION</div>
+      <h2>Connect this Studio build to your Supabase project</h2>
+      <p>The Supabase account connection in ChatGPT does not automatically configure the browser application. Add the project's public URL and publishable key to the Studio environment, then restart the dev server or redeploy.</p>
+      <div className="setup-step"><b>1. Open your Supabase project</b><span>Find the Project URL and publishable key in Project Settings → API Keys.</span></div>
+      <div className="setup-step"><b>2. Create <code>studio-ui/.env.local</code></b><span>Keep this local file out of Git. It is intentionally ignored by the repository.</span></div>
+      <pre className="env-sample">{["VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co","VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_SB_PUBLISHABLE_KEY","VITE_SUPABASE_STORAGE_BUCKET=cinemaswarm-media"].join("\n")}</pre>
+      <div className="setup-step"><b>3. Configure Auth redirect URLs</b><span>Allow your local development origin and the final deployed Studio domain in Supabase Authentication → URL Configuration.</span></div>
+      <div className="cloud-security-note"><b>Key safety</b><p>Use only the public publishable key in the browser. Never put a service-role or secret API key in a VITE_ variable, commit, or client bundle.</p></div>
+    </section>}
+    {config.configured && !session && <section className="cloud-auth-card">
+      <div className="cloud-auth-art"><span>CS</span><div className="auth-orbit" /></div>
+      <div className="cloud-auth-form"><div className="eyebrow">SUPABASE AUTHENTICATION</div><h2>Sign in to your Studio</h2><p>Use a one-time email link. The session is stored by Supabase Auth in this browser.</p>
+        <form onSubmit={(event) => { event.preventDefault(); onSignIn(email); }}>
+          <label className="form-field"><span>Email address</span><input type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" /></label>
+          <button className="button-primary" type="submit" disabled={busy}>{busy ? "Sending…" : "Send sign-in link"}</button>
+        </form>
+        <small>New accounts can be created if your Supabase Auth settings permit sign-up.</small>
+      </div>
+    </section>}
+    {config.configured && session && <>
+      <section className="cloud-account-card">
+        <div className="cloud-account-avatar">{String(session.user?.email || "CS").slice(0,1).toUpperCase()}</div>
+        <div className="cloud-account-copy"><span className="eyebrow">SIGNED IN ACCOUNT</span><b>{session.user?.email || "Authenticated user"}</b><small>Supabase user ID · {session.user?.id}</small></div>
+        <button className="button-secondary" onClick={onSignOut} disabled={busy}>Sign out</button>
+      </section>
+      <div className="cloud-workspace-grid">
+        <section className="cloud-project-card">
+          <div className="eyebrow">REMOTE PROJECT REGISTRY</div><h2>Choose a project</h2><p>Cloud projects are isolated by Supabase Row Level Security and project membership.</p>
+          {projects.length > 0 ? <label className="form-field"><span>ACTIVE CLOUD PROJECT</span><select value={activeProjectId} onChange={(event) => onSelectProject(event.target.value)}><option value="">Choose a project</option>{projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}</select></label> : <div className="cloud-empty-projects">No projects are visible to this account yet.</div>}
+          <form className="cloud-create-form" onSubmit={(event) => { event.preventDefault(); onCreateProject(projectName); }}>
+            <label className="form-field"><span>NEW PROJECT NAME</span><input value={projectName} onChange={(event) => setProjectName(event.target.value)} required minLength={2} maxLength={80} /></label>
+            <button className="button-secondary" type="submit" disabled={busy}>{busy ? "Working…" : "＋ Create cloud project"}</button>
+          </form>
+        </section>
+        <section className="cloud-sync-card">
+          <div className="eyebrow">LOCAL → CLOUD</div><h2>Push workspace snapshot</h2><p>This operation uploads the current local data and binary media into the selected project. Records with matching local IDs are updated. It never deletes cloud-only rows.</p>
+          <div className="cloud-counts">
+            <Metric label="WORLDS" value={localCounts.worlds} note="Local records" />
+            <Metric label="CHARACTERS" value={localCounts.characters} note="Local records" />
+            <Metric label="EPISODES" value={localCounts.episodes} note="Local records" />
+            <Metric label="PANELS" value={localCounts.panels} note="Local records" />
+            <Metric label="MEDIA" value={localCounts.assets} note="Local records" />
+            <Metric label="SOUND CUES" value={localCounts.cues} note="Local records" />
+          </div>
+          <button className="button-primary cloud-push-button" onClick={onPush} disabled={busy || !activeProjectId}>{busy ? "Sync in progress…" : "⇧ Push local snapshot to cloud"}</button>
+          {!activeProjectId && <small className="cloud-inline-help">Create or select a cloud project to enable sync.</small>}
+          {lastSync && <div className="cloud-last-sync"><span className="green-dot" /><div><b>Last successful push</b><small>{new Date(lastSync.syncedAt).toLocaleString()} · {lastSync.counts.worlds} worlds · {lastSync.counts.panels} panels · {lastSync.counts.assets} media files</small>{lastSync.skippedAssets?.length > 0 && <small>{lastSync.skippedAssets.length} assets skipped because local binary data was unavailable.</small>}</div></div>}
+        </section>
+      </div>
+    </>}
+    <div className="cloud-boundary-note"><b>Sync boundary</b><p>This first connection is deliberately one-way: local records are pushed to a selected cloud project. It does not yet pull remote changes, reconcile concurrent edits, or delete remote records. Keep the ZIP backup before migrating important work.</p></div>
+  </>;
+}
+
 function Episodes({ data, onCreate, onSave, onDelete }) {
   const [worldFilter, setWorldFilter] = useState("All");
   const episodes = data.episodes.filter((item) => worldFilter === "All" || item.worldId === worldFilter).sort((a, b) => a.number - b.number);
