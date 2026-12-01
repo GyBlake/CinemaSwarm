@@ -422,7 +422,7 @@ create or replace function public.bind_review_decision_identity()
 returns trigger
 language plpgsql
 set search_path = public
-as $
+as $$
 begin
   if tg_op = 'INSERT' then
     if auth.uid() is not null then
