@@ -16,7 +16,8 @@
   },
   "devDependencies": {
     "vite": "^6.0.0",
-    "fake-indexeddb": "^6.2.2"
+    "fake-indexeddb": "^6.2.2",
+    "pg": "^8.16.3"
   },
   "description": "Local-first cinematic production workspace for CinemaSwarm"
 }
