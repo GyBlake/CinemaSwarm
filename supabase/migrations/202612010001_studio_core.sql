@@ -119,7 +119,7 @@ create table public.characters (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   unique (id, project_id),
-  foreign key (world_id, project_id) references public.worlds(id, project_id) on delete set null
+  foreign key (world_id, project_id) references public.worlds(id, project_id) on delete set null (world_id)
 );
 
 create table public.episodes (
@@ -205,8 +205,8 @@ create table public.media_assets (
   unique (id, project_id),
   unique (storage_bucket, storage_path),
   foreign key (world_id, project_id) references public.worlds(id, project_id) on delete set null,
-  foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete set null,
-  foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null
+  foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete set null (episode_id),
+  foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null (panel_id)
 );
 
 create table public.asset_versions (
@@ -248,7 +248,7 @@ create table public.sound_cues (
   updated_at timestamptz not null default now(),
   foreign key (episode_id, project_id) references public.episodes(id, project_id) on delete cascade,
   foreign key (panel_id, project_id) references public.panels(id, project_id) on delete set null,
-  foreign key (media_asset_id, project_id) references public.media_assets(id, project_id) on delete set null
+  foreign key (media_asset_id, project_id) references public.media_assets(id, project_id) on delete set null (media_asset_id)
 );
 
 create table public.review_decisions (
@@ -372,31 +372,43 @@ insert into storage.buckets (id, name, public, file_size_limit)
 values ('cinemaswarm-media', 'cinemaswarm-media', false, 524288000)
 on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit;
 
+-- Object paths must be <project-uuid>/<asset-id>/<filename>.
+-- Regex guards the cast so malformed object names fail closed instead of raising a UUID cast error.
 create policy "project members can read media objects"
   on storage.objects for select
   using (
     bucket_id = 'cinemaswarm-media'
+    and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
+
     and public.can_access_project((split_part(name, '/', 1))::uuid)
   );
 create policy "project editors can upload media objects"
   on storage.objects for insert
   with check (
     bucket_id = 'cinemaswarm-media'
+    and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
+
     and public.can_edit_project((split_part(name, '/', 1))::uuid)
   );
 create policy "project editors can update media objects"
   on storage.objects for update
   using (
     bucket_id = 'cinemaswarm-media'
+    and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
+
     and public.can_edit_project((split_part(name, '/', 1))::uuid)
   )
   with check (
     bucket_id = 'cinemaswarm-media'
+    and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
+
     and public.can_edit_project((split_part(name, '/', 1))::uuid)
   );
 create policy "project editors can delete media objects"
   on storage.objects for delete
   using (
     bucket_id = 'cinemaswarm-media'
+    and split_part(name, '/', 1) ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
+
     and public.can_edit_project((split_part(name, '/', 1))::uuid)
   );
