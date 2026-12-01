@@ -69,9 +69,19 @@ function App() {
   async function remove(store, id) {
     if (!window.confirm("Delete this record and its dependent production records? This cannot be undone.")) return;
     try {
+      const clearAssetLinks = async (episodeId, panelId) => {
+        for (const asset of data.assets) {
+          const next = { ...asset };
+          let changed = false;
+          if (episodeId && next.episodeId === episodeId) { next.episodeId = ""; next.panelId = ""; changed = true; }
+          else if (panelId && next.panelId === panelId) { next.panelId = ""; changed = true; }
+          if (changed) await saveRecord("assets", next);
+        }
+      };
       if (store === "worlds") {
         const episodeIds = data.episodes.filter((item) => item.worldId === id).map((item) => item.id);
         for (const episodeId of episodeIds) {
+          await clearAssetLinks(episodeId, null);
           const panelIds = data.panels.filter((item) => item.episodeId === episodeId).map((item) => item.id);
           for (const panelId of panelIds) {
             for (const review of data.reviews.filter((item) => item.panelId === panelId)) await removeRecord("reviews", review.id);
@@ -82,6 +92,7 @@ function App() {
           await removeRecord("episodes", episodeId);
         }
       } else if (store === "episodes") {
+        await clearAssetLinks(id, null);
         const panelIds = data.panels.filter((item) => item.episodeId === id).map((item) => item.id);
         for (const panelId of panelIds) {
           for (const review of data.reviews.filter((item) => item.panelId === panelId)) await removeRecord("reviews", review.id);
@@ -90,6 +101,7 @@ function App() {
         }
         for (const cue of data.cues.filter((item) => item.episodeId === id)) await removeRecord("cues", cue.id);
       } else if (store === "panels") {
+        await clearAssetLinks(null, id);
         for (const review of data.reviews.filter((item) => item.panelId === id)) await removeRecord("reviews", review.id);
         for (const cue of data.cues.filter((item) => item.panelId === id)) await removeRecord("cues", cue.id);
       }
