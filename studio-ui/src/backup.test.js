@@ -8,7 +8,7 @@ import { readWorkspace } from "./db.js";
 globalThis.indexedDB = indexedDB;
 
 const emptyWorkspace = {
-  worlds: [], episodes: [], panels: [], assets: [], cues: [], reviews: []
+  worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: []
 };
 
 test("backup archive contains every workspace registry and original media bytes", async () => {
@@ -23,7 +23,7 @@ test("backup archive contains every workspace registry and original media bytes"
   assert.ok(archive["manifest.json"]);
   const manifest = JSON.parse(strFromU8(archive["manifest.json"]));
   assert.equal(manifest.format, "cinemaswarm-studio-backup");
-  assert.equal(manifest.version, 1);
+  assert.equal(manifest.version, 2);
   assert.equal(manifest.workspace.worlds[0].name, "Test world");
   assert.equal(manifest.mediaCount, 1);
   const mediaPath = manifest.workspace.assets[0].blobPath;
@@ -61,8 +61,10 @@ test("restore replaces local registries and restores original media", async () =
   const source = new Blob(["restore-me"], { type: "audio/mpeg" });
   const workspace = {
     worlds: [{ id: "restored-world", name: "Restored world" }],
+    characters: [{ id: "restored-character", name: "Jelani" }],
     episodes: [{ id: "restored-episode", worldId: "restored-world", number: 1, title: "One" }],
     panels: [{ id: "restored-panel", episodeId: "restored-episode", number: 1, title: "One" }],
+    characterStates: [{ id: "restored-state", characterId: "restored-character", panelId: "restored-panel", wardrobe: "Test costume" }],
     assets: [{ id: "restored-asset", name: "track.mp3", mime: "audio/mpeg", size: source.size, blob: source }],
     cues: [{ id: "restored-cue", title: "Theme", assetId: "restored-asset" }],
     reviews: [{ id: "restored-review", panelId: "restored-panel", discipline: "Canon integrity", status: "Not reviewed" }]
@@ -72,9 +74,27 @@ test("restore replaces local registries and restores original media", async () =
   assert.equal(result.assets, 1);
   const restored = await readWorkspace();
   assert.equal(restored.worlds[0].name, "Restored world");
+  assert.equal(restored.characters[0].name, "Jelani");
   assert.equal(restored.episodes[0].title, "One");
+  assert.equal(restored.characterStates[0].wardrobe, "Test costume");
   assert.equal(restored.panels[0].id, "restored-panel");
   assert.equal(restored.cues[0].assetId, "restored-asset");
   assert.equal(restored.reviews[0].discipline, "Canon integrity");
   assert.equal(await restored.assets[0].blob.text(), "restore-me");
+});
+
+test("version 1 backup migrates forward with empty character registries", async () => {
+  const { zipSync, strToU8 } = await import("fflate");
+  const v1 = {
+    format: "cinemaswarm-studio-backup",
+    version: 1,
+    workspace: {
+      worlds: [], episodes: [], panels: [], assets: [], cues: [], reviews: []
+    }
+  };
+  const bytes = zipSync({ "manifest.json": strToU8(JSON.stringify(v1)) });
+  await assert.rejects(
+    restoreWorkspaceBackup(new Blob([bytes])),
+    /IndexedDB is not defined/
+  );
 });
