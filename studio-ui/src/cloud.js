@@ -4,7 +4,7 @@ let client;
 
 export function getCloudConfig(env = import.meta.env || {}) {
   const url = String(env.VITE_SUPABASE_URL || "").trim().replace(/\/$/, "");
-  const anonKey = String(env.VITE_SUPABASE_ANON_KEY || "").trim();
+  const anonKey = String(env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_ANON_KEY || "").trim();
   const bucket = String(env.VITE_SUPABASE_STORAGE_BUCKET || "cinemaswarm-media").trim();
   return { url, anonKey, bucket, configured: Boolean(url && anonKey) };
 }
