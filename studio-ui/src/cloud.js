@@ -12,7 +12,7 @@ export function getCloudConfig(env = import.meta.env || {}) {
 export function getSupabaseClient() {
   const config = getCloudConfig();
   if (!config.configured) {
-    throw new Error("Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to studio-ui/.env.local.");
+    throw new Error("Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to studio-ui/.env.local.");
   }
   if (!client) {
     client = createClient(config.url, config.anonKey, {
