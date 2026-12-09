@@ -6,7 +6,7 @@ import { createCloudProject, getCloudConfig, getCloudSession, listCloudProjects,
 import "./style.css";
 
 const NAV = [
-  ["Overview", "◈"], ["Worlds", "◎"], ["Characters", "♙"], ["Episodes", "▤"],
+  ["Overview", "◈"], ["Worlds", "◎"], ["Characters", "♙"], ["Episodes", "▤"], ["Script", "✎"],
   ["Panel Board", "▦"], ["Asset Library", "▧"], ["Sound Studio", "♫"],
   ["Review & Governance", "✓"], ["Cloud & Sync", "☁"]
 ];
@@ -421,6 +421,7 @@ function App() {
               {page === "Worlds" && <Worlds data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
               {page === "Characters" && <Characters data={data} urls={assetUrls} onCreate={openCreate} onDelete={remove} />}
               {page === "Episodes" && <Episodes data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
+              {page === "Script" && <Screenplay data={data} onSave={commit} />}
               {page === "Panel Board" && <PanelBoard data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onExport={exportShotList} />}
               {page === "Asset Library" && <AssetLibrary data={data} urls={assetUrls} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} onSave={commit} />}
               {page === "Sound Studio" && <SoundStudio data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={importFiles} />}
@@ -493,7 +494,7 @@ function Overview({ data, urls, counts, onNavigate, onCreate }) {
     {episode ? <div className="episode-feature">
       <div className="episode-number">EP<br /><b>{String(episode.number).padStart(2, "0")}</b></div>
       <div className="episode-info"><div className="card-kicker">{world?.name || "World"} / SEASON 01</div><h3>{episode.title}</h3><p>{episode.synopsis}</p><div className="episode-meta"><span>{episode.status}</span><span>{episode.targetRuntime || "Runtime unset"}</span><span>{data.panels.filter((p) => p.episodeId === episode.id).length} panels</span></div></div>
-      <button className="button-secondary" onClick={() => onNavigate("Panel Board")}>Open sequence →</button>
+      <div className="episode-feature-actions"><button className="button-secondary" onClick={() => onNavigate("Script")}>Open screenplay →</button><button className="button-secondary" onClick={() => onNavigate("Panel Board")}>Open sequence →</button></div>
     </div> : <EmptyState title="No episode has been created" body="Create an episode to begin the production pipeline." action="Create episode" onClick={() => onCreate("episode")} />}
     <div className="section-heading"><div><span className="eyebrow">STORYBOARD / LATEST BEATS</span><h2>Panel sequence</h2></div><button className="inline-link" onClick={() => onNavigate("Panel Board")}>Open panel board ↗</button></div>
     {latestPanels.length ? <div className="panel-preview-grid">{latestPanels.map((panel) => <PanelPreview key={panel.id} panel={panel} episode={data.episodes.find((item) => item.id === panel.episodeId)} asset={data.assets.find((asset) => asset.panelId === panel.id && asset.kind === "Image")} preview={urls[data.assets.find((asset) => asset.panelId === panel.id && asset.kind === "Image")?.id]} />)}</div> : <EmptyState title="The storyboard is empty" body="Add the first beat to establish the visual sequence." action="Add panel" onClick={() => onCreate("panel")} />}
@@ -501,7 +502,8 @@ function Overview({ data, urls, counts, onNavigate, onCreate }) {
     <div className="module-grid">
       {[
         ["▤","Worlds & canon","World bible, premise, invariant rules","Worlds"],
-        ["♙","Character continuity","Invariant identity and changing state","Characters"],
+        ["♙","Character continuity","Invariant identity, approved references and changing state","Characters"],
+        ["✎","Screenplay & direction","Scene action, dialogue, performance and camera plans","Script"],
         ["▦","Episodes & panels","Sequence planning and shot direction","Panel Board"],
         ["▧","Asset library","Media registration and source tracking","Asset Library"],
         ["♫","Sound studio","Score, ambience, dialogue, and stems","Sound Studio"],
@@ -530,7 +532,7 @@ function Worlds({ data, onCreate, onSave, onDelete }) {
 }
 
 function WorldSeedDossier({ seed }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   if (!seed) return null;
   return <section className="seed-dossier">
     <button className="seed-dossier-toggle" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
@@ -621,9 +623,18 @@ function Characters({ data, urls, onCreate, onDelete }) {
     {data.characters.length ? <div className="character-grid">{data.characters.map((character) => {
       const states = data.characterStates.filter((state) => state.characterId === character.id).sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
       const referenceAssets = data.assets.filter((asset) => (character.referenceAssetIds || []).includes(asset.id));
+      const primaryReference = referenceAssets.find((asset) => asset.id === character.visualIdentityLock?.referenceAssetId || asset.approvalStatus === "APPROVED PRIMARY CASTING IDENTITY");
       return <article className="character-card" key={character.id}>
         <div className="character-card-head"><div className="character-avatar">♙</div><div className="character-title"><span className="eyebrow">CHARACTER / CANON PROFILE</span><h2>{character.name}</h2><p>{character.role || "Role not yet specified"}</p></div><span className="status-label">{character.status || "Draft"}</span></div>
         <div className="character-identity"><span>INVARIANT IDENTITY</span><p>{character.identity || "Identity not yet recorded."}</p></div>
+        {character.visualIdentityLock ? <div className="approved-casting-card">
+          {primaryReference && urls[primaryReference.id] && <img src={urls[primaryReference.id]} alt="Approved Jelani casting identity reference" />}
+          <div><span>APPROVED PRIMARY CASTING IDENTITY</span><b>{primaryReference?.name || "Jelani casting reference"}</b>
+            <p>Use as the face and actor-identity anchor. Preserve recognizable facial proportions, skin tone, eyes, loc pattern and glasses. Wardrobe is not invariant.</p>
+            <small>Original SHA-256 · {character.visualIdentityLock.originalSha256}</small>
+            <small>Wardrobe scope · royal-vision image only; not opening fisherman clothing.</small>
+          </div>
+        </div> : <div className="visual-reference-pending"><b>VISUAL IDENTITY REFERENCE NOT APPROVED</b><span>No creator-approved casting image is linked to this profile yet. Do not invent a canonical face or reuse another character's reference.</span></div>}
         <div className="character-profile-grid">
           <ProfileFact label="CANONICAL APPEARANCE" value={character.canonicalAppearance} />
           <ProfileFact label="VOICE / PERFORMANCE" value={character.voice} />
@@ -633,7 +644,7 @@ function Characters({ data, urls, onCreate, onDelete }) {
           <ProfileFact label="BASELINE EQUIPMENT" value={character.baselineEquipment} />
         </div>
         {character.notes && <div className="character-notes"><span>CANON NOTES</span><p>{character.notes}</p></div>}
-        {referenceAssets.length > 0 && <div className="character-reference-assets"><span>APPROVED CHARACTER REFERENCES</span><div>{referenceAssets.map((asset) => <div className="character-reference-thumb" key={asset.id}>{urls[asset.id] && <img src={urls[asset.id]} alt={asset.name} /> }<small>{asset.name}</small></div>)}</div></div>}
+        {referenceAssets.length > 0 && <div className="character-reference-assets"><span>LINKED VISUAL REFERENCES</span><div>{referenceAssets.map((asset) => <div className="character-reference-thumb" key={asset.id}>{urls[asset.id] && <img src={urls[asset.id]} alt={asset.name} /> }<small>{asset.name}</small></div>)}</div></div>}
         <div className="character-action-row"><button className="button-secondary" onClick={() => onCreate("character", character)}>Edit character profile</button><button className="button-primary" onClick={() => onCreate("characterState", { characterId: character.id, episodeId: data.episodes[0]?.id || "", panelId: "" })}>＋ Log state</button></div>
         <div className="state-log-heading"><div><span className="eyebrow">MUTABLE STATE</span><h3>Continuity log</h3></div><span>{states.length} entries</span></div>
         {states.length ? <div className="state-log-list">{states.map((state) => {
@@ -742,6 +753,139 @@ function Episodes({ data, onCreate, onSave, onDelete }) {
   </>;
 }
 
+function Screenplay({ data, onSave }) {
+  const episode = data.episodes.find((item) => item.id === "jelani-s01-e01") || data.episodes.find((item) => item.screenplay);
+  const screenplay = episode?.screenplay;
+  const scenes = screenplay?.scenes || [];
+  const exportScript = () => {
+    if (!episode || !screenplay) return;
+    const lines = [episode.title.toUpperCase(), screenplay.status, screenplay.editorialNote, ""];
+    for (const scene of scenes) {
+      lines.push("SCENE " + String(scene.number).padStart(2, "0") + " — " + scene.title.toUpperCase());
+      lines.push(scene.slugline, "", scene.action, "");
+      for (const line of scene.dialogue || []) lines.push(line.speaker + "\\n" + line.line, "");
+      if (scene.internalThought) lines.push("JELANI (THOUGHT)", scene.internalThought, "");
+      lines.push("PERFORMANCE", scene.performance || "", "CAMERA", scene.camera?.sourceDirection || "");
+      for (const key of ["framing", "lens", "movement", "composition", "focus", "lighting"]) {
+        if (scene.camera?.[key]) lines.push(key.toUpperCase() + ": " + scene.camera[key]);
+      }
+      lines.push("SOUND", scene.sound || "", "CONTINUITY", scene.continuity || "", "", "");
+    }
+    downloadText(lines.join("\\n"), "Jelani_E01_The_Unclassified_Screenplay.txt", "text/plain");
+  };
+  return <>
+    <PageHeader eyebrow="WRITING ROOM / SCENE DESIGN / DIRECTOR OF PHOTOGRAPHY" title="Screenplay" description="A scene-by-scene working script, linked to Episode 01's storyboard panels and production camera plans." actions={<button className="button-primary" onClick={exportScript} disabled={!screenplay}>⇩ Export screenplay</button>} />
+    {screenplay ? <>
+      <section className="screenplay-manifest">
+        <div><span className="eyebrow">ACTIVE SCRIPT · {screenplay.revision}</span><h2>{episode.title}</h2><p>{screenplay.editorialNote}</p></div>
+        <div className="screenplay-stats"><b>{scenes.length}</b><span>SCENES</span><b>{screenplay.runtimeSeconds ? Math.floor(screenplay.runtimeSeconds / 60) + ":" + String(screenplay.runtimeSeconds % 60).padStart(2, "0") : "—"}</b><span>RUNTIME NOT SET</span><em>{screenplay.status}</em></div>
+      </section>
+      <div className="screenplay-source-boundary"><b>Source / approval boundary</b><span>Scene story events and the supplied dialogue come from World Seed 001. Lens, focus, lighting and coverage expansions are proposed DOP instructions. They remain editable and are not approved final shots.</span></div>
+      <div className="screenplay-scene-list">{scenes.map((scene) => {
+        const panelId = "jelani-s01-e01-p" + String(scene.number).padStart(3, "0");
+        const panel = data.panels.find((item) => item.id === panelId);
+        return <ScriptSceneCard key={scene.id} scene={scene} episode={episode} panel={panel} onSave={onSave} />;
+      })}</div>
+    </> : <EmptyState title="No screenplay has been seeded" body="Import a screenplay or create scene records for this episode. The World Seed 001 screenplay migration has not been applied to this browser workspace yet." />}
+  </>;
+}
+
+function ScriptSceneCard({ scene, episode, panel, onSave }) {
+  const makeDraft = (source) => ({
+    action: source.action || "",
+    dialogue: (source.dialogue || []).map((item) => item.speaker + ": " + item.line).join("\\n"),
+    internalThought: source.internalThought || "",
+    performance: source.performance || "",
+    sound: source.sound || "",
+    continuity: source.continuity || "",
+    camera: { ...(source.camera || {}) }
+  });
+  const [draft, setDraft] = useState(() => makeDraft(scene));
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState("");
+  useEffect(() => {
+    setDraft(makeDraft(scene));
+  }, [scene]);
+  const setField = (key, value) => setDraft((current) => ({ ...current, [key]: value }));
+  const setCamera = (key, value) => setDraft((current) => ({ ...current, camera: { ...current.camera, [key]: value } }));
+  const parseDialogue = (value) => value.split(/\\r?\\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
+    const split = line.indexOf(":");
+    return split > 0 ? { speaker: line.slice(0, split).trim(), line: line.slice(split + 1).trim() } : { speaker: "JELANI", line };
+  });
+  async function saveScene() {
+    setSaving(true);
+    setNotice("");
+    const dialogue = parseDialogue(draft.dialogue);
+    const updatedScene = {
+      ...scene,
+      action: draft.action,
+      dialogue,
+      internalThought: draft.internalThought,
+      performance: draft.performance,
+      sound: draft.sound,
+      continuity: draft.continuity,
+      camera: {
+        ...draft.camera,
+        coverage: typeof draft.camera.coverageText === "string"
+          ? draft.camera.coverageText.split(/\\r?\\n/).map((item) => item.trim()).filter(Boolean)
+          : draft.camera.coverage || []
+      }
+    };
+    delete updatedScene.camera.coverageText;
+    const nextScreenplay = {
+      ...episode.screenplay,
+      scenes: episode.screenplay.scenes.map((item) => item.id === scene.id ? updatedScene : item)
+    };
+    const episodeSaved = await onSave("episodes", { ...episode, screenplay: nextScreenplay, updatedAt: stamp() }, "Screenplay scene saved");
+    if (episodeSaved && panel) {
+      await onSave("panels", {
+        ...panel,
+        beat: updatedScene.action,
+        dialogue: dialogue.map((item) => item.speaker + ": " + item.line).join("\\n"),
+        internalThought: updatedScene.internalThought,
+        performance: updatedScene.performance,
+        audio: updatedScene.sound,
+        shot: updatedScene.camera.sourceDirection || panel.shot,
+        cameraPlan: updatedScene.camera,
+        updatedAt: stamp()
+      }, "Storyboard direction synchronized");
+    }
+    setNotice(episodeSaved ? "Scene saved" : "Scene could not be saved");
+    setSaving(false);
+  }
+  const cameraFields = [
+    ["sourceDirection", "SOURCE SHOT DIRECTION"],
+    ["framing", "FRAMING"],
+    ["lens", "LENS / FOCAL INTENT"],
+    ["movement", "MOVEMENT"],
+    ["composition", "COMPOSITION"],
+    ["focus", "FOCUS / DEPTH"],
+    ["lighting", "LIGHTING"],
+  ];
+  return <article className="script-scene-card">
+    <div className="script-scene-heading">
+      <div><span className="eyebrow">SCENE {String(scene.number).padStart(2, "0")} · PANEL {String(scene.number).padStart(3, "0")}</span><h2>{scene.title}</h2><b>{scene.slugline}</b></div>
+      <div className="script-scene-status">{panel?.status || "Not linked"}<small>{panel ? "Storyboard linked" : "Panel missing"}</small></div>
+    </div>
+    <label className="script-field"><span>SCREENPLAY / ACTION</span><textarea rows="5" value={draft.action} onChange={(event) => setField("action", event.target.value)} /></label>
+    <label className="script-field"><span>DIALOGUE · ONE SPEAKER PER LINE</span><textarea rows="3" value={draft.dialogue} onChange={(event) => setField("dialogue", event.target.value)} placeholder="SPEAKER: Dialogue..." /></label>
+    <label className="script-field"><span>PROTAGONIST INTERIORITY / THOUGHT</span><textarea rows="2" value={draft.internalThought} onChange={(event) => setField("internalThought", event.target.value)} placeholder="Leave blank when no internal thought is scripted." /></label>
+    <div className="script-pair-grid">
+      <label className="script-field"><span>PERFORMANCE / BLOCKING</span><textarea rows="3" value={draft.performance} onChange={(event) => setField("performance", event.target.value)} /></label>
+      <label className="script-field"><span>SOUND / MUSIC</span><textarea rows="3" value={draft.sound} onChange={(event) => setField("sound", event.target.value)} /></label>
+    </div>
+    <div className="script-camera-heading"><div><span className="eyebrow">DIRECTOR OF PHOTOGRAPHY</span><h3>Camera & staging instructions</h3></div><span className="status-label">PROPOSED · EDITABLE</span></div>
+    <div className="script-camera-grid">{cameraFields.map(([key, label]) => <label className="script-field" key={key}><span>{label}</span><textarea rows={key === "sourceDirection" || key === "composition" ? 3 : 2} value={draft.camera[key] || ""} onChange={(event) => setCamera(key, event.target.value)} /></label>)}</div>
+    <label className="script-field"><span>SHOT COVERAGE LIST · ONE ITEM PER LINE</span><textarea rows="3" value={(draft.camera.coverage || []).join("\\n")} onChange={(event) => setCamera("coverageText", event.target.value)} /></label>
+    <label className="script-field"><span>CANON / CONTINUITY CONTRACT</span><textarea rows="2" value={draft.continuity} onChange={(event) => setField("continuity", event.target.value)} /></label>
+    <div className="script-save-row"><span>{notice || (screenplayStatus(scene))}</span><button className="button-primary" disabled={saving} onClick={saveScene}>{saving ? "Saving…" : "Save scene + sync panel"}</button></div>
+  </article>;
+}
+
+function screenplayStatus(scene) {
+  return scene.status || "Working draft · approval pending";
+}
+
 function PanelBoard({ data, urls, onCreate, onSave, onDelete, onExport }) {
   const [episodeId, setEpisodeId] = useState(data.episodes[0]?.id || "");
   useEffect(() => { if (!data.episodes.some((item) => item.id === episodeId)) setEpisodeId(data.episodes[0]?.id || ""); }, [data.episodes, episodeId]);
@@ -764,6 +908,14 @@ function PanelRow({ panel, reviews, assets = [], urls = {}, onEdit, onSave, onDe
     <div className="panel-actions"><button className="button-secondary" onClick={onEdit}>Edit panel</button><button className="icon-button" onClick={() => setExpanded(!expanded)}>{expanded ? "⌃" : "⌄"}</button><button className="subtle-danger" onClick={onDelete}>Delete</button></div>
     {expanded && <div className="panel-expanded">
       <div><span>CAMERA / STAGING</span><p>{panel.shot || "No camera direction recorded."}</p></div>
+      {panel.cameraPlan && <div className="panel-camera-breakdown"><span>DOP BREAKDOWN · PROPOSED CAMERA PLAN</span>
+        <div className="panel-camera-grid">{[
+          ["FRAMING", panel.cameraPlan.framing], ["LENS / FOCAL INTENT", panel.cameraPlan.lens],
+          ["MOVEMENT", panel.cameraPlan.movement], ["COMPOSITION", panel.cameraPlan.composition],
+          ["FOCUS", panel.cameraPlan.focus], ["LIGHTING", panel.cameraPlan.lighting]
+        ].filter((item) => item[1]).map(([label, value]) => <div key={label}><b>{label}</b><p>{value}</p></div>)}</div>
+        {panel.cameraPlan.coverage?.length > 0 && <p className="panel-coverage">Coverage: {panel.cameraPlan.coverage.join(" · ")}</p>}
+      </div>}
       <div><span>SOUND / MUSIC</span><p>{panel.audio || "No sound direction recorded."}</p></div>
       {panel.dialogue && <div><span>DIALOGUE</span><p>{panel.dialogue}</p></div>}
       {panel.performance && <div><span>PERFORMANCE DIRECTION</span><p>{panel.performance}</p></div>}
