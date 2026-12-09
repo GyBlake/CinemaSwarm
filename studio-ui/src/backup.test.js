@@ -19,7 +19,8 @@ test("fresh workspace imports Jelani World Seed 001 without replacing legacy pro
   assert.equal(world.seedVersion, "1.0");
   assert.equal(world.seedData.domains.length, 7);
   assert.equal(world.seedData.registry.protagonistResult, "CLASSIFICATION: UNDETERMINED.");
-  assert.equal(world.seedData.longFormNarrative.sceneDetailNotes.length, 26);
+  assert.equal(world.seedData.longFormNarrative.sceneDetailNotes.length, 27);
+  assert.ok(world.seedData.longFormNarrative.sceneDetailNotes.some((beat) => beat.title === "The Return to the World"));
   assert.equal(world.seedData.franchiseExpansion.length, 7);
   assert.equal(workspace.characters.length, 17);
   assert.ok(workspace.characters.some((character) => character.id === "character-old-marrow"));
