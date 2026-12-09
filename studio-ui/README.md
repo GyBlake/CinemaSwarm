@@ -56,11 +56,9 @@ Cloud sync currently pushes local records and original media to Supabase. It use
 
 ## Vercel deployment
 
-This repository contains two applications: the original Python CLI at the repository root and the Vite Studio UI in this directory. Create a separate Vercel project for Studio and set its **Root Directory** to `studio-ui`. This prevents Vercel from treating the repository's root-level Python requirements as the Studio application.
+This repository contains two applications: the original Python CLI at the repository root and the Vite Studio UI in this directory. The recommended Vercel setup uses the repository root as the project root (`./`) with the root `package.json` npm workspace and root `vercel.json`. The workspace installs the `studio-ui` dependencies and delegates the build to the Studio package; Vercel serves `studio-ui/dist`. This avoids depending on a dashboard Root Directory override.
 
-The `studio-ui/vercel.json` file selects the Vite framework, runs `npm install --no-audit --no-fund` and `npm run build`, serves the `dist` output, and rewrites client-side routes to `index.html`.
-
-In Vercel, connect `GyBlake/CinemaSwarm`, set the Production Branch to `main` (or keep it as configured), and deploy `studio-2-0-architecture` as a Preview deployment. Keep this separate from the existing CinemaSwarm site. The Studio can be previewed without Supabase credentials; Cloud & Sync remains disabled until its public Supabase URL and publishable key are configured.
+A second configuration remains in `studio-ui/vercel.json` for a Vercel project whose Root Directory is explicitly set to `studio-ui`. Use one configuration path at a time. For the current recovery, set Root Directory back to `./` (or clear the override), let the root `vercel.json` control install/build/output, and remove any conflicting dashboard Install Command or Build Command overrides. Keep the Vercel project separate from the existing CinemaSwarm site. The Studio can be previewed without Supabase credentials; Cloud & Sync remains disabled until its public Supabase URL and publishable key are configured.
 
 ## Jelani continuity seed
 
