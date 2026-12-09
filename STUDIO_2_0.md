@@ -65,6 +65,12 @@ npm run preview
 
 A GitHub Actions workflow runs the backup/restore archive tests and builds the app on pushes and pull requests affecting `studio-ui/`.
 
+## Vercel deployment
+
+This repository is a two-application layout: the original Python CLI lives at the repository root, while the Studio 2.0 Vite application lives in `studio-ui/`. The Vercel project that hosts Studio must set its **Root Directory** to `studio-ui`. Its framework configuration is stored in `studio-ui/vercel.json`, with Vite, `npm run build`, and the `dist` output directory. Do not deploy the repository root as the Studio frontend, because that directory contains the Python CLI requirements and causes framework auto-detection to select Python.
+
+Use a separate Vercel project and deploy the `studio-2-0-architecture` branch as a Preview. This does not replace the existing ChatGPT-hosted CinemaSwarm site.
+
 ## Supabase application connection
 
 The Studio UI has a browser-side Supabase client using PKCE magic-link authentication, project creation/selection, project-scoped upserts using stable `client_key` values, and uploads into the private media bucket. Configure `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and `VITE_SUPABASE_STORAGE_BUCKET` in `studio-ui/.env.local` or the deployment environment after applying the SQL migration. The `Cloud & Sync` page performs an explicit local-to-cloud push. It does not yet pull remote changes or reconcile concurrent edits. A retry uses the same local client keys and updates matching rows without deleting cloud-only records. Storage uploads are retryable to deterministic project/asset paths.
