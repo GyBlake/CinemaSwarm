@@ -4,6 +4,8 @@ import { readFile } from "node:fs/promises";
 
 const migrationUrl = new URL("../../supabase/migrations/202612010001_studio_core.sql", import.meta.url);
 const vercelUrl = new URL("../../vercel.json", import.meta.url);
+const rootPackageUrl = new URL("../../package.json", import.meta.url);
+const studioVercelUrl = new URL("../vercel.json", import.meta.url);
 
 test("cloud schema includes all core production registries", async () => {
   const sql = await readFile(migrationUrl, "utf8");
@@ -71,9 +73,22 @@ test("composite optional foreign keys only null the optional relationship column
   }
 });
 
-test("Vercel serves the Studio Vite bundle with SPA route fallback", async () => {
+test("root Vercel workspace serves the Studio Vite bundle with SPA route fallback", async () => {
   const config = JSON.parse(await readFile(vercelUrl, "utf8"));
-  assert.equal(config.buildCommand, "npm --prefix studio-ui run build");
+  const workspace = JSON.parse(await readFile(rootPackageUrl, "utf8"));
+  assert.equal(config.framework, "vite");
+  assert.equal(config.installCommand, "npm install --no-audit --no-fund");
+  assert.equal(config.buildCommand, "npm run build");
   assert.equal(config.outputDirectory, "studio-ui/dist");
+  assert.deepEqual(config.rewrites, [{ source: "/(.*)", destination: "/index.html" }]);
+  assert.ok(workspace.workspaces.includes("studio-ui"));
+  assert.equal(workspace.scripts.build, "npm --workspace cinemaswarm-studio-ui run build");
+});
+
+test("nested Vercel config also supports Studio as the explicit project root", async () => {
+  const config = JSON.parse(await readFile(studioVercelUrl, "utf8"));
+  assert.equal(config.framework, "vite");
+  assert.equal(config.buildCommand, "npm run build");
+  assert.equal(config.outputDirectory, "dist");
   assert.deepEqual(config.rewrites, [{ source: "/(.*)", destination: "/index.html" }]);
 });
