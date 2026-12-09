@@ -101,3 +101,18 @@ The next backend boundary is explicit:
 - In local-only mode, imported media stays in the current browser. An explicit Supabase push can upload original media to the private project bucket.
 - The visual world artwork is abstract interface art, not a claim to be Jelani canon imagery.
 - The existing ChatGPT-hosted CinemaSwarm URL is not connected to this repository through the available editing path. This branch does not directly change that deployed site.
+
+
+## Screenplay, casting reference, and opening camera coverage
+
+The current Studio has a dedicated **Script** workspace. Episode 01, *The Unclassified*, is loaded as an eight-scene screenplay draft aligned one-to-one with the eight opening storyboard panels. Scene editing covers action, dialogue, internal thought, performance/blocking, sound/music, continuity, and camera/staging. It exports to text and synchronizes changed scene content and camera plans back to the matching Panel Board record. The scene-level camera fields include source direction, framing, lens/focal intent, movement, composition, focus/depth, lighting, and shot coverage.
+
+This is an opening-scene draft and camera plan, not an invented final runtime. The original World Seed 001 does not assign Episode 01 a final runtime or exact timecodes. Proposed lens and coverage detail is explicitly labeled **Proposed · editable** until reviewed.
+
+Cross-chat continuity recovery identified Jelani_Season_1_Studio.json (November 26, 2026). Its approved-cast SHA-256, 1e6851457f1944c7c024e896d89a2622e144492dbbfcf14c3837433eda37f9d4, exactly matches the recovered primary casting reference. A display-sized WebP rendition is bundled in the app's local seed and attached to Jelani's profile. The full-resolution PNG and supporting turnaround files are included in the separate **CinemaSwarm Jelani Authorized Reference Pack** archive.
+
+The primary reference's costume is a royal-vision look. It is approved as Jelani's actor/face identity anchor only; it must not be copied as the opening fisherman wardrobe. Six other recovered turnaround studies are marked candidate/unapproved until individually reviewed. The seventh file in that set is byte-identical to the approved primary image, not a separate angle approval.
+
+The newer December 9 World Seed 001 governs the active screenplay. The older November script remains archived because it contains superseded age/opening/occupation and story-event details. Current opening canon remains: Jelani is eighteen, a fisherman's apprentice, receives CLASSIFICATION: UNDETERMINED, and has not awakened Nexus in Episode 01. Nexus activates only at the established near-death abyssal crossing after the hurricane.
+
+The production migration is additive and repair-capable: it backfills missing world/cast/Episode 01/storyboard/review/casting-preview records even when older migration markers already exist. It preserves customized records and the prior Episode 05 work; it does not clear the browser database. Supporting-cast visual approvals, voice identity, final sound assets, and full-resolution app upload still require their respective production steps.
