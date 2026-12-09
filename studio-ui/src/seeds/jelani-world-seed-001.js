@@ -531,7 +531,7 @@ export const JELANI_WORLD_SEED_001 = {
       beat: "Show innate maritime perception without explaining it as cultivation or revealing a system. Jelani notices movement beneath apparently empty water.",
       shot: "Medium close-up. Jelani looks toward a patch of apparently empty water. The older fisherman remains in frame or reaction coverage to register skepticism.",
       audio: "Natural sea and vessel sound. Keep music low enough for dialogue and the quiet confidence of the performance.",
-      dialogue: "JELANI: "Turn us east. They're moving beneath the current."",
+      dialogue: `JELANI: \"Turn us east. They're moving beneath the current.\"`,
       performance: "Quiet confidence, not arrogance. The older fisherman looks at him skeptically.",
       continuityNotes: "This is innate perception, not a Nexus notification, formal ability unlock, or visible cultivation effect.",
       status: "Planned"
