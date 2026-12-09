@@ -517,14 +517,91 @@ function Metric({ label, value, note }) {
 
 function Worlds({ data, onCreate, onSave, onDelete }) {
   return <>
-    <PageHeader eyebrow="FOUNDATION / CONTINUITY" title="Worlds" description="The world bible is the source of truth for setting, premise, and canon." actions={<button className="button-primary" onClick={() => onCreate("world")}>＋ Create world</button>} />
+    <PageHeader eyebrow="FOUNDATION / CONTINUITY" title="Worlds" description="The world bible is the source of truth for setting, premise, institutions, progression, and canon." actions={<button className="button-primary" onClick={() => onCreate("world")}>＋ Create world</button>} />
     {data.worlds.length ? <div className="world-grid">{data.worlds.map((world, index) => <article className="world-card" key={world.id}>
       <div className="world-card-top"><span className="world-emblem">W{String(index + 1).padStart(2, "0")}</span><span className="status-label">{world.status || "Draft"}</span></div>
-      <div className="eyebrow">WORLD SEED / {world.genre}</div><h2>{world.name}</h2><p className="world-logline">{world.logline}</p>
-      <div className="canon-box"><span>CANON & INVARIANTS</span><p>{world.canon || "No canon notes added yet."}</p></div>{world.canonRules && <div className="canon-rules"><span>CHECK AGAINST THESE GUARDRAILS</span><ol>{world.canonRules.split(/\r?\n/).filter(Boolean).map((rule, index) => <li key={index}>{rule}</li>)}</ol></div>}
+      <div className="eyebrow">WORLD SEED / {world.genre}</div><h2>{world.displayTitle || world.name}</h2><p className="world-logline">{world.logline}</p>
+      <div className="canon-box"><span>CANON & INVARIANTS</span><p>{world.canon || "No canon notes added yet."}</p></div>
+      {world.canonRules && <div className="canon-rules"><span>CHECK AGAINST THESE GUARDRAILS</span><ol>{world.canonRules.split(/\r?\n/).filter(Boolean).map((rule, ruleIndex) => <li key={ruleIndex}>{rule}</li>)}</ol></div>}
+      {world.seedData && <WorldSeedDossier seed={world.seedData} />}
       <div className="card-actions"><button className="button-secondary" onClick={() => onCreate("world", world)}>Edit world bible</button><button className="subtle-danger" onClick={() => onDelete("worlds", world.id)}>Delete</button></div>
     </article>)}</div> : <EmptyState title="No worlds seeded" body="Start by defining the world's genre, premise, and rules. Episodes and assets can then inherit that context." action="Create world" onClick={() => onCreate("world")} />}
   </>;
+}
+
+function WorldSeedDossier({ seed }) {
+  const [open, setOpen] = useState(false);
+  if (!seed) return null;
+  return <section className="seed-dossier">
+    <button className="seed-dossier-toggle" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+      <span><small>CANONICAL PRODUCTION MANIFEST · {seed.source?.manifest || "WORLD SEED"}</small><b>{open ? "Close full world dossier" : "Open full world dossier"}</b></span>
+      <span className="seed-dossier-mark">{open ? "−" : "+"}</span>
+    </button>
+    {open && <div className="seed-dossier-body">
+      <div className="seed-source-note"><b>{seed.source?.title}</b><span>{seed.source?.ingestion}</span><small>Visual references: {seed.source?.visualReferenceStatus}</small></div>
+      <section className="seed-section">
+        <div className="seed-section-heading"><span className="eyebrow">WORLD ARCHITECTURE</span><h3>The Seven Maritime Domains</h3></div>
+        <div className="seed-domain-grid">{(seed.domains || []).map((domain) => <article className="seed-domain-card" key={domain.order}><span>0{domain.order}</span><h4>{domain.name}</h4><p>{domain.description}</p><small>{domain.storyFunction}</small></article>)}</div>
+      </section>
+      <section className="seed-section">
+        <div className="seed-section-heading"><span className="eyebrow">INSTITUTION / ACCESS / PRIVILEGE</span><h3>{seed.registry?.name}</h3></div>
+        <p>{seed.registry?.purpose}</p>
+        <div className="seed-chip-list">{(seed.registry?.measuredAttributes || []).map((item) => <span key={item}>{item}</span>)}</div>
+        <div className="seed-two-column"><div><b>Institutional consequences</b><p>{seed.registry?.consequences}</p></div><div><b>Why the model fails</b><p>{seed.registry?.structuralCritique}</p><strong>{seed.registry?.protagonistResult}</strong></div></div>
+        <p className="seed-note">{seed.registry?.anomaly}</p>
+      </section>
+      <section className="seed-section">
+        <div className="seed-section-heading"><span className="eyebrow">PROGRESSION SYSTEMS</span><h3>Astral Maritime Navigation</h3></div>
+        <div className="seed-progression-list">{(seed.navigationEvolution || []).map((stage) => <article key={stage.order}><span>{String(stage.order).padStart(2, "0")}</span><div><b>{stage.name}</b><p>{stage.capability}</p></div>{stage.stage && <small>{stage.stage}</small>}</article>)}</div>
+        <h4>Seven cultivation ranks</h4>
+        <div className="seed-rank-grid">{(seed.cultivation?.ranks || []).map((rank) => <article key={rank.rank}><span>RANK {rank.rank}</span><b>{rank.name}</b><p>{rank.manifestation}</p></article>)}</div>
+        <div className="seed-two-column"><div><b>Abyss Body</b><p>{seed.cultivation?.abyssBody?.definition}</p><small>Traits: {(seed.cultivation?.abyssBody?.traits || []).join(" · ")}</small></div><div><b>Assimilation costs</b><p>{(seed.cultivation?.abyssBody?.costs || []).join(" · ")}</p><small>{seed.cultivation?.abyssBody?.note || seed.cultivation?.abyssBody?.costNote || "Advancement requires control, not only energy."}</small></div></div>
+        <h4>Beast-core bestiary</h4>
+        <div className="seed-beast-grid">{(seed.cultivation?.beastCores || []).map((beast) => <article key={beast.name}><b>{beast.name}</b><p>{beast.effects}</p></article>)}</div>
+        <p className="seed-note">{seed.cultivation?.nonlethalPrinciple}</p>
+        <div className="seed-progression-loop">{(seed.cultivation?.progressionLoop || []).map((item, i) => <span key={item}><b>{String(i + 1).padStart(2, "0")}</b>{item}</span>)}</div>
+      </section>
+      <section className="seed-section seed-nexus">
+        <div className="seed-section-heading"><span className="eyebrow">PRIVATE PROTAGONIST INTERFACE</span><h3>Nexus / Abyssal Interface</h3></div>
+        <div className="seed-two-column"><div><b>Activation boundary</b><p>{seed.nexus?.activation}</p><b>Visibility</b><p>{seed.nexus?.visibility}</p></div><div><b>Function</b><p>{seed.nexus?.function}</p><b>Limits</b><p>{seed.nexus?.limits}</p></div></div>
+        <div className="seed-system-readout"><span>{seed.nexus?.initialReadout?.header}</span><b>{seed.nexus?.initialReadout?.status}</b><strong>{seed.nexus?.initialReadout?.newFunction}</strong><small>SUBJECT: {seed.nexus?.initialReadout?.subject} · BODY: {seed.nexus?.initialReadout?.body} · OFFICIAL RANK: {seed.nexus?.initialReadout?.officialRank}</small>
+          <small>INTERNAL STATUS: {seed.nexus?.initialReadout?.internalStatus} · NAVIGATION: {seed.nexus?.initialReadout?.navigationAffinity} · COORDINATES: {seed.nexus?.initialReadout?.worldCoordinates}</small>
+        </div>
+      </section>
+      <section className="seed-section">
+        <div className="seed-section-heading"><span className="eyebrow">SEASON ONE / STORY ENGINE</span><h3>{seed.seasonOne?.title}</h3></div>
+        <div className="seed-movement-grid">{(seed.seasonOne?.movements || []).map((movement) => <article key={movement.order}><span>MOVEMENT 0{movement.order}</span><b>{movement.title}</b><p>{movement.summary}</p></article>)}</div>
+        <h4>Scene roadmap</h4>
+        <ol className="seed-scene-roadmap">{(seed.seasonOne?.sceneRoadmap || []).map((scene) => <li key={scene.number}><span>{String(scene.number).padStart(2, "0")}</span><div><b>{scene.title}</b>{scene.note && <small>{scene.note}</small>}</div><em>{seed.seasonOne.movements.find((movement) => movement.order === scene.movement)?.title || ""}</em></li>)}</ol>
+        <p className="seed-note">{seed.seasonOne?.endState}</p>
+      </section>
+      <section className="seed-section">
+        <div className="seed-section-heading"><span className="eyebrow">POLITICAL ORDER</span><h3>The Crown's hidden architecture</h3></div>
+        <p>{seed.politicalOrder?.empress}</p>
+        <div className="seed-court-grid">{(seed.politicalOrder?.court || []).map((official) => <article key={official.name}><span>{official.institution}</span><b>{official.name}</b><p>{official.control}</p>{official.ideology && <small>{official.ideology}</small>}{official.conflict && <small>{official.conflict}</small>}</article>)}</div>
+        <h4>Campaign against the court</h4>
+        <ol className="seed-ordered-list">{(seed.politicalOrder?.campaignOrder || []).map((item) => <li key={item}>{item}</li>)}</ol>
+        <h4>New imperial philosophy</h4>
+        <div className="seed-reform-grid">{(seed.politicalOrder?.reforms || []).map((item) => <p key={item}>{item}</p>)}</div>
+      </section>
+      <section className="seed-section">
+        <div className="seed-section-heading"><span className="eyebrow">PRODUCTION GOVERNANCE</span><h3>Continuity and film crew</h3></div>
+        <div className="seed-two-column"><div><b>Character continuity contracts</b><ul>{(seed.production?.characterContinuity || []).map((item) => <li key={item}>{item}</li>)}</ul></div><div><b>Scene production contract</b>{Object.entries(seed.production?.sceneContract || {}).map(([discipline, items]) => <p key={discipline}><strong>{discipline}:</strong> {items.join(" · ")}</p>)}</div></div>
+        <div className="seed-crew-grid">{(seed.production?.crew || []).map((member) => <article key={member.role}><b>{member.role}</b><p>{member.responsibility}</p></article>)}</div>
+        <div className="seed-pipeline">{(seed.production?.pipeline || []).map((step, i) => <span key={step}><b>{String(i + 1).padStart(2, "0")}</b>{step}</span>)}</div>
+        <h4>Music identity by environment</h4>
+        <div className="seed-music-grid">{(seed.production?.musicIdentity || []).map((cue) => <article key={cue.environment}><b>{cue.environment}</b><p>{cue.sound}</p></article>)}</div>
+        <h4>Production rules</h4>
+        <ol className="seed-ordered-list">{(seed.production?.productionRules || []).map((rule) => <li key={rule}>{rule}</li>)}</ol>
+      </section>
+      <section className="seed-section">
+        <div className="seed-section-heading"><span className="eyebrow">FRANCHISE HORIZON</span><h3>Beyond Season One</h3></div>
+        <div className="seed-franchise-grid">{(seed.franchiseExpansion || []).map((item) => <article key={item.season}><span>SEASON 0{item.season}</span><b>{item.title}</b><p>{item.development}</p></article>)}</div>
+        <blockquote className="seed-thesis">“{seed.thesis}”</blockquote>
+        <div className="seed-open-locks"><b>Reference / approval queue</b>{(seed.source?.openLocks || []).map((item) => <span key={item}>{item}</span>)}</div>
+      </section>
+    </div>}
+  </section>;
 }
 
 function Characters({ data, urls, onCreate, onDelete }) {
