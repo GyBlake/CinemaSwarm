@@ -274,24 +274,26 @@ export async function initializeDatabase() {
     request.onerror = () => reject(request.error || new Error("Could not read Jelani production seed metadata."));
   });
   if (!productionSeedApplied) {
-    const [characters, episodes, panels, assets] = await Promise.all([
-      listRecords("characters"), listRecords("episodes"), listRecords("panels"), listRecords("assets")
+    const [worlds, characters, episodes, panels, assets, reviews, characterStates] = await Promise.all([
+      listRecords("worlds"), listRecords("characters"), listRecords("episodes"),
+      listRecords("panels"), listRecords("assets"), listRecords("reviews"), listRecords("characterStates")
     ]);
     const now = new Date().toISOString();
     let castingAsset = assets.find((item) => item.id === JELANI_CASTING_REFERENCE.assetId);
-    if (!castingAsset) {
+    if (!castingAsset || !(castingAsset.blob instanceof Blob)) {
       const imageResponse = await fetch(JELANI_CASTING_REFERENCE.dataUri);
       if (!imageResponse.ok) throw new Error("The approved Jelani casting reference preview could not be decoded.");
       const blob = await imageResponse.blob();
       castingAsset = {
+        ...(castingAsset || {}),
         id: JELANI_CASTING_REFERENCE.assetId,
         name: JELANI_CASTING_REFERENCE.name,
         kind: JELANI_CASTING_REFERENCE.kind,
         mime: JELANI_CASTING_REFERENCE.mime,
         size: blob.size,
         blob,
-        episodeId: "",
-        panelId: "",
+        episodeId: castingAsset?.episodeId || "",
+        panelId: castingAsset?.panelId || "",
         tags: ["Jelani", "character-reference", "approved-casting", "identity-anchor"],
         source: JELANI_CASTING_REFERENCE.sourceManifest,
         status: "Approved casting identity · display preview",
@@ -300,12 +302,23 @@ export async function initializeDatabase() {
         originalSha256: JELANI_CASTING_REFERENCE.originalSha256,
         previewOnly: true,
         wardrobeScope: "Royal-vision wardrobe only; not an opening-scene costume reference.",
-        createdAt: now,
+        createdAt: castingAsset?.createdAt || now,
         updatedAt: now
       };
     }
 
-    const sourceJelani = characters.find((item) => item.id === "character-jelani")
+    const currentWorld = worlds.find((item) => item.id === JELANI_WORLD_SEED_001.world.id) || worlds[0];
+    const worldRecord = currentWorld ? {
+      ...JELANI_WORLD_SEED_001.world,
+      ...currentWorld,
+      seedData: currentWorld.seedData || JELANI_WORLD_SEED_001.world.seedData,
+      displayTitle: currentWorld.displayTitle || JELANI_WORLD_SEED_001.world.displayTitle,
+      canonRules: currentWorld.canonRules || JELANI_WORLD_SEED_001.world.canonRules,
+      updatedAt: currentWorld.updatedAt || now
+    } : { ...JELANI_WORLD_SEED_001.world, createdAt: now, updatedAt: now };
+
+    const characterMap = new Map(characters.map((item) => [item.id, item]));
+    const sourceJelani = characterMap.get("character-jelani")
       || JELANI_WORLD_SEED_001.characters.find((item) => item.id === "character-jelani");
     if (!sourceJelani) throw new Error("Jelani's character profile is missing; production seed cannot attach the approved reference.");
     const referenceAssetIds = Array.from(new Set([...(sourceJelani.referenceAssetIds || []), JELANI_CASTING_REFERENCE.assetId]));
@@ -324,33 +337,67 @@ export async function initializeDatabase() {
       updatedAt: now
     };
 
-    const seededEpisode = episodes.find((item) => item.id === JELANI_E01_SCREENPLAY.id.replace("-screenplay-v1", ""))
-      || episodes.find((item) => item.id === JELANI_WORLD_SEED_001.episode.id)
+    const seededEpisode = episodes.find((item) => item.id === JELANI_WORLD_SEED_001.episode.id)
       || JELANI_WORLD_SEED_001.episode;
     const episodeRecord = {
       ...seededEpisode,
-      screenplay: JELANI_E01_SCREENPLAY,
-      screenplayStatus: JELANI_E01_SCREENPLAY.status,
+      screenplay: seededEpisode.screenplay || JELANI_E01_SCREENPLAY,
+      screenplayStatus: seededEpisode.screenplayStatus || JELANI_E01_SCREENPLAY.status,
       updatedAt: now
     };
+    const screenplay = episodeRecord.screenplay;
+    const episodeScenes = screenplay?.scenes || JELANI_E01_SCREENPLAY.scenes;
 
     const panelMap = new Map(panels.map((item) => [item.id, item]));
-    const tx = db.transaction(["assets", "characters", "episodes", "panels", "meta"], "readwrite");
-    tx.objectStore("assets").put(castingAsset);
+    const reviewIds = new Set(reviews.map((item) => item.id));
+    const tx = db.transaction(["worlds", "characters", "episodes", "panels", "assets", "reviews", "characterStates", "meta"], "readwrite");
+    tx.objectStore("worlds").put(worldRecord);
+    for (const profile of JELANI_WORLD_SEED_001.characters) {
+      if (!characterMap.has(profile.id)) {
+        tx.objectStore("characters").put({ ...profile, createdAt: now, updatedAt: now, referenceAssetIds: [] });
+      }
+    }
     tx.objectStore("characters").put(jelaniRecord);
     tx.objectStore("episodes").put(episodeRecord);
-    for (const scene of JELANI_E01_SCREENPLAY.scenes) {
+    tx.objectStore("assets").put(castingAsset);
+
+    for (const scene of episodeScenes) {
       const panelId = "jelani-s01-e01-p" + String(scene.number).padStart(3, "0");
-      const existingPanel = panelMap.get(panelId) || JELANI_WORLD_SEED_001.panels.find((item) => item.id === panelId);
-      if (existingPanel) {
-        tx.objectStore("panels").put({
-          ...existingPanel,
-          scriptSceneId: scene.id,
-          cameraPlan: scene.camera,
-          screenplayRevision: JELANI_E01_SCREENPLAY.revision,
-          updatedAt: now
-        });
+      const existingPanel = panelMap.get(panelId)
+        || JELANI_WORLD_SEED_001.panels.find((item) => item.id === panelId);
+      if (!existingPanel) continue;
+      tx.objectStore("panels").put({
+        ...existingPanel,
+        scriptSceneId: scene.id,
+        cameraPlan: existingPanel.cameraPlan || scene.camera,
+        screenplayRevision: screenplay.revision || JELANI_E01_SCREENPLAY.revision,
+        createdAt: existingPanel.createdAt || now,
+        updatedAt: now
+      });
+      for (const discipline of ["Narrative", "Canon integrity", "Visual continuity"]) {
+        const reviewId = "review-" + panelId + "-" + discipline.toLowerCase().replaceAll(" ", "-");
+        if (!reviewIds.has(reviewId)) {
+          tx.objectStore("reviews").put({
+            id: reviewId,
+            panelId,
+            discipline,
+            reviewer: discipline + " review",
+            status: "Not reviewed",
+            notes: "Production seed repair added this missing review gate; no review has been performed.",
+            createdAt: now,
+            updatedAt: now
+          });
+          reviewIds.add(reviewId);
+        }
       }
+    }
+    if (!characterStates.some((item) => item.id === JELANI_WORLD_SEED_001.initialCharacterState.id)) {
+      tx.objectStore("characterStates").put({
+        ...JELANI_WORLD_SEED_001.initialCharacterState,
+        createdAt: now,
+        updatedAt: now,
+        assetIds: []
+      });
     }
     tx.objectStore("meta").put({
       id: "jelani-production-v2",
