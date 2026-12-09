@@ -474,7 +474,7 @@ function Overview({ data, urls, counts, onNavigate, onCreate }) {
       <div className="hero-copy">
         <div className="status-kicker"><span className="live-dot" /> ACTIVE WORLD</div>
         <div className="hero-overline">WORLD / SEASON 01</div>
-        <h2>{world?.name || "Create your first world"}</h2>
+        <h2>{world?.displayTitle || world?.name || "Create your first world"}</h2>
         <p>{world?.genre || "Set the genre, premise, and continuity rules for your production."}</p>
         <div className="hero-logline">{world?.logline || "A world seed becomes the source of truth for every scene and asset."}</div>
         <button className="button-light" onClick={() => onNavigate("Worlds")}>World bible <span>↗</span></button>
@@ -573,6 +573,8 @@ function WorldSeedDossier({ seed }) {
         <div className="seed-movement-grid">{(seed.seasonOne?.movements || []).map((movement) => <article key={movement.order}><span>MOVEMENT 0{movement.order}</span><b>{movement.title}</b><p>{movement.summary}</p></article>)}</div>
         <h4>Scene roadmap</h4>
         <ol className="seed-scene-roadmap">{(seed.seasonOne?.sceneRoadmap || []).map((scene) => <li key={scene.number}><span>{String(scene.number).padStart(2, "0")}</span><div><b>{scene.title}</b>{scene.note && <small>{scene.note}</small>}</div><em>{seed.seasonOne.movements.find((movement) => movement.order === scene.movement)?.title || ""}</em></li>)}</ol>
+        <h4>Detailed story beats</h4>
+        <div className="seed-detail-list">{(seed.longFormNarrative?.sceneDetailNotes || []).map((scene) => <details key={scene.scene}><summary><span>{String(scene.scene).padStart(2, "0")}</span><b>{scene.title}</b></summary><p>{scene.detail}</p></details>)}</div>
         <p className="seed-note">{seed.seasonOne?.endState}</p>
       </section>
       <section className="seed-section">
@@ -581,8 +583,16 @@ function WorldSeedDossier({ seed }) {
         <div className="seed-court-grid">{(seed.politicalOrder?.court || []).map((official) => <article key={official.name}><span>{official.institution}</span><b>{official.name}</b><p>{official.control}</p>{official.ideology && <small>{official.ideology}</small>}{official.conflict && <small>{official.conflict}</small>}</article>)}</div>
         <h4>Campaign against the court</h4>
         <ol className="seed-ordered-list">{(seed.politicalOrder?.campaignOrder || []).map((item) => <li key={item}>{item}</li>)}</ol>
+        <div className="seed-detail-grid">{(seed.longFormNarrative?.imperialCampaignDetails || []).map((target) => <article key={target.target}><b>{target.target}</b><p>{target.mechanism}</p></article>)}</div>
         <h4>New imperial philosophy</h4>
         <div className="seed-reform-grid">{(seed.politicalOrder?.reforms || []).map((item) => <p key={item}>{item}</p>)}</div>
+      </section>
+      <section className="seed-section">
+        <div className="seed-section-heading"><span className="eyebrow">CHARACTER DEVELOPMENT / LONG ARC</span><h3>The transformation beyond power</h3></div>
+        <div className="seed-progression-list">{(seed.longFormNarrative?.psychologicalProgression || []).map((stage) => <article key={stage.order}><span>{String(stage.order).padStart(2, "0")}</span><div><b>{stage.stage}</b><p>{stage.shift}</p></div></article>)}</div>
+        <div className="seed-two-column"><div><b>Jelani's internal evolution</b><ul>{(seed.longFormNarrative?.protagonistStages || []).map((item) => <li key={item}>{item}</li>)}</ul></div><div><b>Supporting cast trajectories</b>{(seed.longFormNarrative?.supportingCastTrajectories || []).map((arc) => <p key={arc.character}><strong>{arc.character}:</strong> {arc.seasonOne} <small>{arc.future}</small></p>)}</div></div>
+        <div className="seed-two-column"><div><b>Coronation and new imperial compact</b><p>{seed.longFormNarrative?.coronationAndFinalVoyage?.coronation}</p><strong>{seed.longFormNarrative?.coronationAndFinalVoyage?.title}</strong></div><div><b>The final voyage</b><p>{seed.longFormNarrative?.coronationAndFinalVoyage?.finalVoyage}</p></div></div>
+        <div className="seed-open-locks"><b>Source-specific production notes</b>{(seed.longFormNarrative?.sourceNotes || []).map((item) => <span key={item}>{item}</span>)}</div>
       </section>
       <section className="seed-section">
         <div className="seed-section-heading"><span className="eyebrow">PRODUCTION GOVERNANCE</span><h3>Continuity and film crew</h3></div>
