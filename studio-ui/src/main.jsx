@@ -763,7 +763,7 @@ function Screenplay({ data, onSave }) {
     for (const scene of scenes) {
       lines.push("SCENE " + String(scene.number).padStart(2, "0") + " — " + scene.title.toUpperCase());
       lines.push(scene.slugline, "", scene.action, "");
-      for (const line of scene.dialogue || []) lines.push(line.speaker + "\\n" + line.line, "");
+      for (const line of scene.dialogue || []) lines.push(line.speaker + "\n" + line.line, "");
       if (scene.internalThought) lines.push("JELANI (THOUGHT)", scene.internalThought, "");
       lines.push("PERFORMANCE", scene.performance || "", "CAMERA", scene.camera?.sourceDirection || "");
       for (const key of ["framing", "lens", "movement", "composition", "focus", "lighting"]) {
@@ -771,7 +771,7 @@ function Screenplay({ data, onSave }) {
       }
       lines.push("SOUND", scene.sound || "", "CONTINUITY", scene.continuity || "", "", "");
     }
-    downloadText(lines.join("\\n"), "Jelani_E01_The_Unclassified_Screenplay.txt", "text/plain");
+    downloadText(lines.join("\n"), "Jelani_E01_The_Unclassified_Screenplay.txt", "text/plain");
   };
   return <>
     <PageHeader eyebrow="WRITING ROOM / SCENE DESIGN / DIRECTOR OF PHOTOGRAPHY" title="Screenplay" description="A scene-by-scene working script, linked to Episode 01's storyboard panels and production camera plans." actions={<button className="button-primary" onClick={exportScript} disabled={!screenplay}>⇩ Export screenplay</button>} />
@@ -793,7 +793,7 @@ function Screenplay({ data, onSave }) {
 function ScriptSceneCard({ scene, episode, panel, onSave }) {
   const makeDraft = (source) => ({
     action: source.action || "",
-    dialogue: (source.dialogue || []).map((item) => item.speaker + ": " + item.line).join("\\n"),
+    dialogue: (source.dialogue || []).map((item) => item.speaker + ": " + item.line).join("\n"),
     internalThought: source.internalThought || "",
     performance: source.performance || "",
     sound: source.sound || "",
@@ -808,7 +808,7 @@ function ScriptSceneCard({ scene, episode, panel, onSave }) {
   }, [scene]);
   const setField = (key, value) => setDraft((current) => ({ ...current, [key]: value }));
   const setCamera = (key, value) => setDraft((current) => ({ ...current, camera: { ...current.camera, [key]: value } }));
-  const parseDialogue = (value) => value.split(/\\r?\\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
+  const parseDialogue = (value) => value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
     const split = line.indexOf(":");
     return split > 0 ? { speaker: line.slice(0, split).trim(), line: line.slice(split + 1).trim() } : { speaker: "JELANI", line };
   });
@@ -827,7 +827,7 @@ function ScriptSceneCard({ scene, episode, panel, onSave }) {
       camera: {
         ...draft.camera,
         coverage: typeof draft.camera.coverageText === "string"
-          ? draft.camera.coverageText.split(/\\r?\\n/).map((item) => item.trim()).filter(Boolean)
+          ? draft.camera.coverageText.split(/\r?\n/).map((item) => item.trim()).filter(Boolean)
           : draft.camera.coverage || []
       }
     };
@@ -841,7 +841,7 @@ function ScriptSceneCard({ scene, episode, panel, onSave }) {
       await onSave("panels", {
         ...panel,
         beat: updatedScene.action,
-        dialogue: dialogue.map((item) => item.speaker + ": " + item.line).join("\\n"),
+        dialogue: dialogue.map((item) => item.speaker + ": " + item.line).join("\n"),
         internalThought: updatedScene.internalThought,
         performance: updatedScene.performance,
         audio: updatedScene.sound,
@@ -876,7 +876,7 @@ function ScriptSceneCard({ scene, episode, panel, onSave }) {
     </div>
     <div className="script-camera-heading"><div><span className="eyebrow">DIRECTOR OF PHOTOGRAPHY</span><h3>Camera & staging instructions</h3></div><span className="status-label">PROPOSED · EDITABLE</span></div>
     <div className="script-camera-grid">{cameraFields.map(([key, label]) => <label className="script-field" key={key}><span>{label}</span><textarea rows={key === "sourceDirection" || key === "composition" ? 3 : 2} value={draft.camera[key] || ""} onChange={(event) => setCamera(key, event.target.value)} /></label>)}</div>
-    <label className="script-field"><span>SHOT COVERAGE LIST · ONE ITEM PER LINE</span><textarea rows="3" value={(draft.camera.coverage || []).join("\\n")} onChange={(event) => setCamera("coverageText", event.target.value)} /></label>
+    <label className="script-field"><span>SHOT COVERAGE LIST · ONE ITEM PER LINE</span><textarea rows="3" value={typeof draft.camera.coverageText === "string" ? draft.camera.coverageText : (draft.camera.coverage || []).join("\n")} onChange={(event) => setCamera("coverageText", event.target.value)} /></label>
     <label className="script-field"><span>CANON / CONTINUITY CONTRACT</span><textarea rows="2" value={draft.continuity} onChange={(event) => setField("continuity", event.target.value)} /></label>
     <div className="script-save-row"><span>{notice || (screenplayStatus(scene))}</span><button className="button-primary" disabled={saving} onClick={saveScene}>{saving ? "Saving…" : "Save scene + sync panel"}</button></div>
   </article>;
