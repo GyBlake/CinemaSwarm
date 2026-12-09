@@ -21,6 +21,7 @@ test("cloud schema includes all core production registries", async () => {
 
 test("cloud schema enables row-level security and private project-scoped media", async () => {
   const sql = await readFile(migrationUrl, "utf8");
+  assert.ok(sql.includes("seed_data jsonb not null default '{}'::jsonb"), "the full structured world seed must be persisted with its world record");
   assert.ok(sql.toLowerCase().includes("enable row level security"));
   assert.ok(sql.includes("can_access_project(project_id)"));
   assert.ok(sql.includes("can_edit_project(project_id)"));
