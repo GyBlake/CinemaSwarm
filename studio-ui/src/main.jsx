@@ -762,7 +762,14 @@ function PanelRow({ panel, reviews, assets = [], urls = {}, onEdit, onSave, onDe
     <div className="panel-number">{String(panel.number).padStart(3, "0")}</div>
     <div className="panel-main"><div className="panel-topline"><span className="card-kicker">PANEL {String(panel.number).padStart(3, "0")}</span><span className={"status-label " + statusClass(panel.status)}>{panel.status}</span></div><h3>{panel.title}</h3><p>{panel.beat}</p>{assets.length > 0 && <div className="panel-media-strip">{assets.map((asset) => <div className="panel-media-chip" key={asset.id}>{asset.kind === "Image" && urls[asset.id] ? <img src={urls[asset.id]} alt={asset.name} /> : <span>{asset.kind === "Audio" ? "♫" : asset.kind === "Video" ? "▷" : "▤"}</span>}<small>{asset.name}</small></div>)}</div>}<div className="panel-quick-meta"><span>◉ {panel.shot ? "Shot notes added" : "Shot notes missing"}</span><span>♫ {panel.audio ? "Sound notes added" : "Sound notes missing"}</span><span>✓ {passCount}/{reviews.length || 3} reviews passed</span></div></div>
     <div className="panel-actions"><button className="button-secondary" onClick={onEdit}>Edit panel</button><button className="icon-button" onClick={() => setExpanded(!expanded)}>{expanded ? "⌃" : "⌄"}</button><button className="subtle-danger" onClick={onDelete}>Delete</button></div>
-    {expanded && <div className="panel-expanded"><div><span>CAMERA / STAGING</span><p>{panel.shot || "No camera direction recorded."}</p></div><div><span>SOUND / MUSIC</span><p>{panel.audio || "No sound direction recorded."}</p></div></div>}
+    {expanded && <div className="panel-expanded">
+      <div><span>CAMERA / STAGING</span><p>{panel.shot || "No camera direction recorded."}</p></div>
+      <div><span>SOUND / MUSIC</span><p>{panel.audio || "No sound direction recorded."}</p></div>
+      {panel.dialogue && <div><span>DIALOGUE</span><p>{panel.dialogue}</p></div>}
+      {panel.performance && <div><span>PERFORMANCE DIRECTION</span><p>{panel.performance}</p></div>}
+      {panel.internalThought && <div><span>PROTAGONIST INTERIORITY</span><p>{panel.internalThought}</p></div>}
+      {panel.continuityNotes && <div><span>CONTINUITY / CANON</span><p>{panel.continuityNotes}</p></div>}
+    </div>}
     <div className="panel-status-control"><label>Production status</label><select className="select-control small-select" value={panel.status} onChange={(e) => onSave("panels", { ...panel, status: e.target.value, updatedAt: stamp() }, "Panel status updated")}><option>Planned</option><option>In progress</option><option>Ready for review</option><option>Approved</option><option>Blocked</option></select></div>
   </article>;
 }
