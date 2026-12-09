@@ -54,9 +54,13 @@ The ChatGPT Supabase account connection is separate from the Supabase JavaScript
 
 Cloud sync currently pushes local records and original media to Supabase. It uses stable per-project client keys for retryable upserts and preflights local relationships before writing. It does **not** yet pull remote changes, reconcile concurrent edits, provide real-time collaboration, or delete cloud-only records. A failed multi-table push can be retried, but the entire push is not one database transaction. Keep a ZIP backup before major migrations or sync operations.
 
-## Deployment
+## Vercel deployment
 
-The repository root `vercel.json` builds the Vite app from `studio-ui/` and serves the SPA through `index.html`. The Vercel project must be connected to this GitHub repository and configured with the three public environment variables above. No Vercel deployment is created by this repository change alone.
+This repository contains two applications: the original Python CLI at the repository root and the Vite Studio UI in this directory. Create a separate Vercel project for Studio and set its **Root Directory** to `studio-ui`. This prevents Vercel from treating the repository's root-level Python requirements as the Studio application.
+
+The `studio-ui/vercel.json` file selects the Vite framework, runs `npm install --no-audit --no-fund` and `npm run build`, serves the `dist` output, and rewrites client-side routes to `index.html`.
+
+In Vercel, connect `GyBlake/CinemaSwarm`, set the Production Branch to `main` (or keep it as configured), and deploy `studio-2-0-architecture` as a Preview deployment. Keep this separate from the existing CinemaSwarm site. The Studio can be previewed without Supabase credentials; Cloud & Sync remains disabled until its public Supabase URL and publishable key are configured.
 
 ## Jelani continuity seed
 
