@@ -38,7 +38,7 @@ const user = { id: "00000000-0000-4000-8000-000000000020" };
 function validWorkspace() {
   const image = new Blob(["art"], { type: "image/png" });
   return {
-    worlds: [{ id: "world-jelani", name: "Jelani", genre: "Afro-Caribbean mythic sci-fi fantasy", canon: "Trade, not rulership." }],
+    worlds: [{ id: "world-jelani", name: "Jelani", genre: "Afro-Caribbean mythic sci-fi fantasy", canon: "Trade, not rulership.", seedData: { domains: [{ name: "The Littoral" }], thesis: "The Registry asks what rank he deserves. The ocean asks what he can become." } }],
     characters: [{ id: "character-jelani", worldId: "world-jelani", name: "Jelani", identity: "Unlicensed Maroon sea captain", referenceAssetIds: ["asset-jelani-reference"] }],
     episodes: [{ id: "episode-01", worldId: "world-jelani", number: 1, title: "Episode 01", targetRuntime: "6–8 min" }],
     panels: [{ id: "panel-001", episodeId: "episode-01", number: 1, title: "First panel", beat: "The auction opens.", shot: "Wide establishing frame.", audio: "Harbor ambience." }],
@@ -95,6 +95,8 @@ test("preflight accepts a coherent local production graph", () => {
   const result = validateWorkspaceSnapshot(validWorkspace());
   assert.equal(result.valid, true);
   assert.equal(result.counts.worlds, 1);
+  const worldUpsert = client.calls.find((call) => call.table === "worlds" && call.mode === "upsert");
+  assert.deepEqual(worldUpsert.rows[0].seed_data, workspace.worlds[0].seedData);
   assert.equal(result.counts.characters, 1);
   assert.equal(result.counts.characterStates, 1);
   assert.equal(result.counts.reviews, 3);
