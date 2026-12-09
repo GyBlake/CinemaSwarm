@@ -60,8 +60,12 @@ This repository contains two applications: the original Python CLI at the reposi
 
 A second configuration remains in `studio-ui/vercel.json` for a Vercel project whose Root Directory is explicitly set to `studio-ui`. Use one configuration path at a time. For the current recovery, set Root Directory back to `./` (or clear the override), let the root `vercel.json` control install/build/output, and remove any conflicting dashboard Install Command or Build Command overrides. Keep the Vercel project separate from the existing CinemaSwarm site. The Studio can be previewed without Supabase credentials; Cloud & Sync remains disabled until its public Supabase URL and publishable key are configured.
 
-## Jelani continuity seed
+## Jelani: The Abyssal Sovereign · World Seed 001
 
-The initial workspace includes the established Jelani world seed and conservative character profile, Episode 05 working-title record, three existing panel records, and editorial ambience/score cues. The seed does not invent Jelani's canonical appearance, voice, wardrobe, equipment, or unestablished relationships. Sound cues are production briefs, not generated audio or a mastered soundtrack.
+The Studio imports the uploaded World Seed 001 through an additive, versioned IndexedDB migration. On the first load after this update, the migration adds the full world dossier, 17 character profiles, Season One narrative structure, 27 ordered story beats, Episode 01's eight-panel opening storyboard, Jelani's opening continuity state, and three separate review gates for each new panel. It preserves the prior Episode 05 record and its three panels, existing media, and review records. The migration uses a metadata marker and is idempotent: reopening the app does not duplicate the seeded content.
+
+The World Bible dossier includes the seven maritime domains, Ascension Registry, seven cultivation ranks, Abyss Body traits and costs, beast-core bestiary, private Nexus activation/visibility rules, navigation progression, political court, reform campaign, character arcs, film-crew roles, scene-production contract, music identity by environment, and franchise expansion.
+
+The source does not lock Episode 01's final runtime or detailed cue timings. Panel sound directions and environment music briefs are populated, but exact Sound Studio timing must be set against an edited cut. The linked images in the source are unapproved visual direction only. Jelani's final identity image, voice, exact wardrobe/equipment, and supporting-cast reference images remain approval locks. No character images, voice tracks, generated audio, or mastered soundtrack are claimed as completed.
 
 See [STUDIO_2_0.md](../STUDIO_2_0.md) for the architecture, continuity boundary, and remaining production work.
