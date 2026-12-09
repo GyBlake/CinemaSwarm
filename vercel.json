@@ -1,9 +1,0 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm --prefix studio-ui install --no-audit --no-fund",
-  "buildCommand": "npm --prefix studio-ui run build",
-  "outputDirectory": "studio-ui/dist",
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
-}
