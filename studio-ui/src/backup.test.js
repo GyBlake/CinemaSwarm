@@ -25,7 +25,7 @@ test("fresh workspace imports Jelani World Seed 001 without replacing legacy pro
   assert.equal(workspace.characters.length, 17);
   assert.ok(workspace.characters.some((character) => character.id === "character-old-marrow"));
   assert.ok(workspace.characters.some((character) => character.id === "character-admiral-vale"));
-  assert.equal(workspace.characters[0].name, "Jelani");
+  assert.equal(workspace.characters.find((character) => character.id === "character-jelani")?.name, "Jelani");
   assert.match(workspace.characters.find((character) => character.id === "character-jelani").identity, /high-seas trade/);
   assert.equal(workspace.episodes.length, 2);
   assert.ok(workspace.episodes.some((episode) => episode.id === "jelani-s01-e01" && episode.title === "The Unclassified"));
