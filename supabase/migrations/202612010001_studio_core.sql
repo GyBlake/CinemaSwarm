@@ -166,6 +166,7 @@ create table public.worlds (
   logline text,
   canon_text text not null default '',
   canon_rules jsonb not null default '[]'::jsonb,
+  seed_data jsonb not null default '{}'::jsonb,
   status text not null default 'draft',
   created_by uuid references auth.users(id) on delete set null,
   created_at timestamptz not null default now(),
