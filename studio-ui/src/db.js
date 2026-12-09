@@ -1,3 +1,5 @@
+import { JELANI_WORLD_SEED_001 } from "./seeds/jelani-world-seed-001.js";
+
 const DB_NAME = "cinemaswarm-studio";
 const DB_VERSION = 4;
 const STORES = ["worlds", "characters", "episodes", "panels", "characterStates", "assets", "cues", "reviews"];
@@ -170,6 +172,101 @@ export async function initializeDatabase() {
       tx.onabort = () => reject(tx.error || new Error("Character seed migration interrupted."));
     });
   }
+  const worldSeedApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("world-seed-001-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read world seed import metadata."));
+  });
+  if (!worldSeedApplied) {
+    const [worlds, characters, episodes, panels, reviews, characterStates] = await Promise.all([
+      listRecords("worlds"), listRecords("characters"), listRecords("episodes"),
+      listRecords("panels"), listRecords("reviews"), listRecords("characterStates")
+    ]);
+    const now = new Date().toISOString();
+    const oldWorld = worlds.find((item) => item.id === JELANI_WORLD_SEED_001.world.id);
+    const oldLegacyCanon = oldWorld?.canon && !oldWorld.canon.includes(JELANI_WORLD_SEED_001.world.canon)
+      ? oldWorld.canon : "";
+    const mergedRules = Array.from(new Set([
+      ...(oldWorld?.canonRules || "").split(/\r?\n/).filter(Boolean),
+      ...JELANI_WORLD_SEED_001.world.canonRules
+    ]));
+    const worldRecord = {
+      ...(oldWorld || {}),
+      ...JELANI_WORLD_SEED_001.world,
+      id: oldWorld?.id || JELANI_WORLD_SEED_001.world.id,
+      name: oldWorld?.name && oldWorld.name !== "Jelani" ? oldWorld.name : JELANI_WORLD_SEED_001.world.name,
+      displayTitle: JELANI_WORLD_SEED_001.world.displayTitle,
+      canon: [oldLegacyCanon, JELANI_WORLD_SEED_001.world.canon].filter(Boolean).join("\n\n"),
+      canonRules: mergedRules.join("\n"),
+      seedData: JELANI_WORLD_SEED_001.world.seedData,
+      seedVersion: JELANI_WORLD_SEED_001.version,
+      createdAt: oldWorld?.createdAt || now,
+      updatedAt: now
+    };
+
+    const characterMap = new Map(characters.map((item) => [item.id, item]));
+    const tx = db.transaction([...STORES, "meta"], "readwrite");
+    tx.objectStore("worlds").put(worldRecord);
+    for (const profile of JELANI_WORLD_SEED_001.characters) {
+      const existing = characterMap.get(profile.id);
+      const merged = existing ? {
+        ...existing,
+        ...profile,
+        id: profile.id,
+        createdAt: existing.createdAt || now,
+        updatedAt: now,
+        referenceAssetIds: existing.referenceAssetIds || [],
+        canonicalAppearance: existing.canonicalAppearance && !existing.canonicalAppearance.startsWith("Not established in this seed")
+          ? existing.canonicalAppearance : profile.canonicalAppearance,
+        voice: existing.voice && !existing.voice.startsWith("Not yet canonized")
+          ? existing.voice : profile.voice,
+        baselineWardrobe: existing.baselineWardrobe && !existing.baselineWardrobe.startsWith("Not established")
+          ? existing.baselineWardrobe : profile.baselineWardrobe,
+        baselineEquipment: existing.baselineEquipment && !existing.baselineEquipment.startsWith("Not established")
+          ? existing.baselineEquipment : profile.baselineEquipment
+      } : { ...profile, createdAt: now, updatedAt: now, referenceAssetIds: [] };
+      tx.objectStore("characters").put(merged);
+    }
+    const episodeMap = new Map(episodes.map((item) => [item.id, item]));
+    if (!episodeMap.has(JELANI_WORLD_SEED_001.episode.id)) {
+      tx.objectStore("episodes").put({ ...JELANI_WORLD_SEED_001.episode, createdAt: now, updatedAt: now });
+    }
+    const panelMap = new Map(panels.map((item) => [item.id, item]));
+    const reviewMap = new Map(reviews.map((item) => [item.id, item]));
+    for (const panel of JELANI_WORLD_SEED_001.panels) {
+      if (!panelMap.has(panel.id)) {
+        tx.objectStore("panels").put({ ...panel, createdAt: now, updatedAt: now });
+      }
+      for (const discipline of ["Narrative", "Canon integrity", "Visual continuity"]) {
+        const reviewId = "review-" + panel.id + "-" + discipline.toLowerCase().replaceAll(" ", "-");
+        if (!reviewMap.has(reviewId)) {
+          tx.objectStore("reviews").put({
+            id: reviewId, panelId: panel.id, discipline,
+            reviewer: discipline + " review", status: "Not reviewed",
+            notes: "Seed record created; no review has been performed.", updatedAt: now
+          });
+        }
+      }
+    }
+    if (!characterStates.some((item) => item.id === JELANI_WORLD_SEED_001.initialCharacterState.id)) {
+      tx.objectStore("characterStates").put({
+        ...JELANI_WORLD_SEED_001.initialCharacterState,
+        createdAt: now, updatedAt: now, assetIds: []
+      });
+    }
+    tx.objectStore("meta").put({
+      id: "world-seed-001-v1",
+      version: JELANI_WORLD_SEED_001.version,
+      sourceTitle: JELANI_WORLD_SEED_001.sourceTitle,
+      importedAt: now
+    });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("World Seed 001 import failed."));
+      tx.onabort = () => reject(tx.error || new Error("World Seed 001 import was interrupted."));
+    });
+  }
+
   const scoreSeeded = await new Promise((resolve, reject) => {
     const request = db.transaction("meta", "readonly").objectStore("meta").get("score-bed-seed-v1");
     request.onsuccess = () => resolve(Boolean(request.result));
