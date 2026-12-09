@@ -69,3 +69,27 @@ The World Bible dossier includes the seven maritime domains, Ascension Registry,
 The source does not lock Episode 01's final runtime or detailed cue timings. Panel sound directions and environment music briefs are populated, but exact Sound Studio timing must be set against an edited cut. The linked images in the source are unapproved visual direction only. Jelani's final identity image, voice, exact wardrobe/equipment, and supporting-cast reference images remain approval locks. No character images, voice tracks, generated audio, or mastered soundtrack are claimed as completed.
 
 See [STUDIO_2_0.md](../STUDIO_2_0.md) for the architecture, continuity boundary, and remaining production work.
+
+
+## Script room and Episode 01 production seed
+
+The Script workspace contains an eight-scene draft of Episode 01, **The Unclassified**, corresponding to the eight opening storyboard beats in the current World Seed 001. It exposes scene action, supplied dialogue, protagonist interiority, performance/blocking, sound direction, continuity, and editable Director of Photography fields. Saving a scene updates the matching Episode 01 panel so the script and board remain connected. The screenplay can be exported as text.
+
+The active draft deliberately does not import the older November 2026 pilot screenplay verbatim: that document contains a superseded version of Jelani's age, opening situation, smuggler identity, and story events. Its provenance remains in the archived Library artifact. World Seed 001 (uploaded December 9, 2026) governs the current opening. Episode 01's runtime remains unassigned because the current source does not specify one.
+
+## Authorized Jelani casting reference
+
+Cross-chat production records recovered the November 26, 2026 Jelani_Season_1_Studio.json manifest. Its approved_cast_sha256 matches the recovered primary casting image exactly: 1e6851457f1944c7c024e896d89a2622e144492dbbfcf14c3837433eda37f9d4.
+
+The app carries a small WebP display rendition of that approved master in the local Asset Library and links it to Jelani's visual identity lock. The full-resolution PNG and the six supporting turnaround studies are supplied separately in the CinemaSwarm Jelani Authorized Reference Pack. The six additional angle studies are candidates, not independently approval-locked; one low-angle file is byte-identical to the approved primary reference. The approved portrait is a royal-vision wardrobe image, so it locks recognizable actor/face identity only. It does not lock Jelani's fisherman-era clothing, equipment, voice, or progression costumes.
+
+The migration is additive and repair-capable. It backfills missing world data, character dossiers, Episode 01, storyboard camera plans, review gates, and the casting preview even when an earlier Studio version has already recorded its initial-seed marker. It preserves customized records and existing Episode 05 work; it does not clear the browser database.
+
+## Approval boundaries
+
+- Jelani: one approved primary casting identity reference is linked. Six other turnaround studies remain candidate references until reviewed.
+- Supporting cast: profiles are present, but approved visual references are not supplied by the recovered manifest.
+- Voice: no approved voice identity or final dialogue takes have been supplied.
+- Camera instructions: per-scene lens, framing, movement, focus, lighting and coverage are proposed DOP elaborations, editable and awaiting creator/director review. They are not falsely marked approved.
+- Script: the app has an eight-scene opening draft, not a completed full episode script or complete Season One screenplay.
+- Sound: directions are briefs; no final rendered music, dialogue, Foley or mastered mix is claimed.
