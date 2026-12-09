@@ -95,8 +95,6 @@ test("preflight accepts a coherent local production graph", () => {
   const result = validateWorkspaceSnapshot(validWorkspace());
   assert.equal(result.valid, true);
   assert.equal(result.counts.worlds, 1);
-  const worldUpsert = client.calls.find((call) => call.table === "worlds" && call.mode === "upsert");
-  assert.deepEqual(worldUpsert.rows[0].seed_data, workspace.worlds[0].seedData);
   assert.equal(result.counts.characters, 1);
   assert.equal(result.counts.characterStates, 1);
   assert.equal(result.counts.reviews, 3);
@@ -120,6 +118,8 @@ test("cloud snapshot pushes media and project-scoped continuity relationships", 
   const client = createMockSupabase();
   const result = await pushWorkspaceSnapshot(workspace, project, user, { client, bucket: "test-private-media" });
   assert.equal(result.counts.worlds, 1);
+  const worldUpsert = client.calls.find((call) => call.table === "worlds" && call.mode === "upsert");
+  assert.deepEqual(worldUpsert.rows[0].seed_data, workspace.worlds[0].seedData);
   assert.equal(result.counts.characters, 1);
   assert.equal(result.counts.episodes, 1);
   assert.equal(result.counts.panels, 1);
