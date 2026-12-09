@@ -15,17 +15,17 @@ A local-first, multi-page production workspace prototype for CinemaSwarm. This b
 - **Review & Governance:** separate narrative, canon-integrity, and visual-continuity review records with status, evidence notes, and explicit save actions.
 - **Cloud & Sync:** Supabase magic-link authentication, remote project registry, and explicit local-to-cloud workspace push with private binary-media upload.
 
-## Continuity seed
+## Canonical continuity seed: Jelani · The Abyssal Sovereign
 
-The initial local workspace includes the Jelani world seed, a conservative Jelani character profile, the three Episode 05 panel records visible in the current project context, and a continuous score-bed cue:
+The Studio imports the uploaded **CINEMASWARM // WORLD SEED 001** through an additive, versioned IndexedDB migration. The first app load after this commit adds the structured world dossier, 17 character profiles, the six Season One narrative movements, 27 ordered story beats, Episode 01's eight-shot opening storyboard, Jelani's opening character-state record, and three distinct review gates for every seeded Episode 01 panel.
 
-1. What His Family Sold
-2. The Smudge in the Deed
-3. Two Paddles, One Bid
+The migration preserves the existing Episode 05 working-title record, its three panels, its score/ambience briefs, any existing local assets, and existing reviews. It does not clear local workspace data. A migration marker makes the import idempotent, so reopening the Studio does not duplicate the seed, characters, panels, states, or review records.
 
-The episode title is marked as a working title. Jelani's appearance and voice remain explicitly unestablished until approved reference assets are linked. Wardrobe and equipment baselines are not inferred. The seed does not claim that generated art, audio, automated review, independent agent review, or authentication has occurred. Sound records and timeline values are editorial production briefs, not finished audio or a rendered mix.
+The expandable World Bible dossier includes the seven maritime domains, Ascension Registry and its measurements, the seven cultivation ranks, Abyss Body characteristics and risks, beast-core bestiary and non-lethal progression principle, Astral Maritime Navigation stages, Nexus readout and protagonist-only visibility, detailed Season One story sequence, political court and reform campaign, Jelani's psychological progression, supporting-cast trajectories, coronation/new imperial compact, final voyage, continuity contracts, film-crew structure, scene-production contract, music identity by environment, and seven-season franchise horizon.
 
-The world bible preserves these canon constraints: Jelani is a locally prominent sovereign, unlicensed Maroon sea captain; his ambition is high-seas trade, not flags or territorial rulership; the Crown brands him a pirate, a label he later reclaims as freedom rather than lawlessness; astral navigation develops through water, land, sky, celestial, dimensional, and destiny navigation; the Nexus System is private to Jelani and activates only at the established abyssal crossing. No other character knows about the System.
+**Canon boundaries:** Jelani begins at eighteen in a poor outer-archipelago fishing settlement. His Registry result is exactly `CLASSIFICATION: UNDETERMINED`. His original ambition is high-seas trade and maritime independence, not territorial rulership. The Crown brands him a pirate; he initially insists he is a trader and later reclaims pirate as maritime freedom, not lawlessness. The extended solar eclipse enables his prison escape but does not awaken the Nexus. The Nexus and Abyss Body activate only at his near-death abyssal crossing after the hurricane. The interface is perceptible to Jelani alone. Navigation progresses Water → Land → Sky → Celestial → Dimensional → Destiny.
+
+**Approval and production boundaries:** Source-linked images are unapproved visual direction only. Jelani's approved primary identity image, voice, exact wardrobe/equipment, and supporting-cast visual references remain open approval locks. Episode 01 has no locked final runtime or exact cue timings in the source. Its panel-level sound direction and the environment music map are populated as editorial briefs; the Sound Studio timeline still needs timing against an edited cut. No generated character images, voice tracks, audio, mastered mix, or completed episode are claimed.
 
 ## Data and persistence
 
