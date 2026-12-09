@@ -557,7 +557,7 @@ export const JELANI_WORLD_SEED_001 = {
       beat: "The Registry freezes. The official cannot provide a recognized placement. Jelani moves from confusion into restrained disbelief.",
       shot: "Hold on the frozen display, then the official's changed expression. Frame Jelani's reaction after the result is spoken.",
       audio: "A brief drop in score; leave space for the official's words and Jelani's response.",
-      dialogue: "OFFICIAL: "The classification cannot be resolved." JELANI: "What does that mean?" OFFICIAL: "It means there is no recognized placement for you."",
+      dialogue: `OFFICIAL: \"The classification cannot be resolved.\" JELANI: \"What does that mean?\" OFFICIAL: \"It means there is no recognized placement for you.\"`,
       performance: "Jelani's confusion turns into restrained disbelief. Avoid melodramatic collapse; the humiliation is public and quiet.",
       continuityNotes: "Official result must read exactly CLASSIFICATION: UNDETERMINED. This is not an indication of weakness and does not reveal the Nexus.",
       status: "Planned"
