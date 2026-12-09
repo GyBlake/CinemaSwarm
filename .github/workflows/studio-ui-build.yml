@@ -6,12 +6,14 @@ on:
       - 'studio-ui/**'
       - 'supabase/**'
       - 'vercel.json'
+      - 'package.json'
       - '.github/workflows/studio-ui-build.yml'
   pull_request:
     paths:
       - 'studio-ui/**'
       - 'supabase/**'
       - 'vercel.json'
+      - 'package.json'
       - '.github/workflows/studio-ui-build.yml'
   workflow_dispatch:
 jobs:
@@ -33,9 +35,6 @@ jobs:
           --health-retries 10
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cinemaswarm_test
-    defaults:
-      run:
-        working-directory: studio-ui
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -43,9 +42,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install dependencies
+          cache: npm
+          cache-dependency-path: |
+            package.json
+            studio-ui/package.json
+      - name: Install root npm workspace
         run: npm install --no-audit --no-fund
       - name: Test workspace backup and restore
         run: npm test
-      - name: Build production bundle
+      - name: Build Studio through root workspace
         run: npm run build
