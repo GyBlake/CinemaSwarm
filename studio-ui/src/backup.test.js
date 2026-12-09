@@ -11,18 +11,37 @@ const emptyWorkspace = {
   worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: []
 };
 
-test("fresh workspace seeds the Jelani character, canon reviews, and score bed", async () => {
+test("fresh workspace imports Jelani World Seed 001 without replacing legacy production records", async () => {
   const workspace = await initializeDatabase();
   assert.equal(workspace.worlds.length, 1);
-  assert.equal(workspace.characters.length, 1);
+  const world = workspace.worlds[0];
+  assert.equal(world.displayTitle, "Jelani: The Abyssal Sovereign");
+  assert.equal(world.seedVersion, "1.0");
+  assert.equal(world.seedData.domains.length, 7);
+  assert.equal(world.seedData.registry.protagonistResult, "CLASSIFICATION: UNDETERMINED.");
+  assert.equal(world.seedData.longFormNarrative.sceneDetailNotes.length, 26);
+  assert.equal(world.seedData.franchiseExpansion.length, 7);
+  assert.equal(workspace.characters.length, 17);
+  assert.ok(workspace.characters.some((character) => character.id === "character-old-marrow"));
+  assert.ok(workspace.characters.some((character) => character.id === "character-admiral-vale"));
   assert.equal(workspace.characters[0].name, "Jelani");
-  assert.match(workspace.characters[0].identity, /high-seas trade/);
-  assert.equal(workspace.episodes.length, 1);
-  assert.equal(workspace.panels.length, 3);
-  assert.equal(workspace.characterStates.length, 0);
-  assert.equal(workspace.reviews.length, 9);
+  assert.match(workspace.characters.find((character) => character.id === "character-jelani").identity, /high-seas trade/);
+  assert.equal(workspace.episodes.length, 2);
+  assert.ok(workspace.episodes.some((episode) => episode.id === "jelani-s01-e01" && episode.title === "The Unclassified"));
+  assert.ok(workspace.episodes.some((episode) => episode.id === "jelani-s01-e05"));
+  assert.equal(workspace.panels.length, 11);
+  assert.equal(workspace.panels.filter((panel) => panel.episodeId === "jelani-s01-e01").length, 8);
+  assert.equal(workspace.panels.filter((panel) => panel.episodeId === "jelani-s01-e05").length, 3);
+  assert.equal(workspace.characterStates.length, 1);
+  assert.equal(workspace.characterStates[0].panelId, "jelani-s01-e01-p002");
+  assert.equal(workspace.reviews.length, 33);
   assert.ok(workspace.reviews.every((review) => ["Narrative", "Canon integrity", "Visual continuity"].includes(review.discipline)));
   assert.ok(workspace.cues.some((cue) => cue.title === "Breakwater score bed" && cue.durationSeconds === 480));
+
+  const repeated = await initializeDatabase();
+  assert.equal(repeated.characters.length, 17, "world seed import must be idempotent");
+  assert.equal(repeated.panels.length, 11, "re-opening the Studio must not duplicate panels");
+  assert.equal(repeated.reviews.length, 33, "re-opening the Studio must not duplicate review gates");
 });
 
 test("backup archive contains every workspace registry and original media bytes", async () => {
