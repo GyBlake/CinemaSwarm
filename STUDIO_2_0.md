@@ -67,9 +67,9 @@ A GitHub Actions workflow runs the backup/restore archive tests and builds the a
 
 ## Vercel deployment
 
-This repository is a two-application layout: the original Python CLI lives at the repository root, while the Studio 2.0 Vite application lives in `studio-ui/`. The Vercel project that hosts Studio must set its **Root Directory** to `studio-ui`. Its framework configuration is stored in `studio-ui/vercel.json`, with Vite, `npm run build`, and the `dist` output directory. Do not deploy the repository root as the Studio frontend, because that directory contains the Python CLI requirements and causes framework auto-detection to select Python.
+This repository contains two applications: the original Python CLI at the repository root and the Studio 2.0 Vite application in `studio-ui/`. The recommended Vercel configuration now supports deploying from the repository root (`./`): a root npm workspace exposes the Studio build script, and root `vercel.json` explicitly selects Vite, installs the `studio-ui` workspace, and publishes `studio-ui/dist`. This prevents Vercel from attempting to identify the Python CLI as the frontend. For a project whose Root Directory is explicitly set to `studio-ui`, a matching nested `studio-ui/vercel.json` is also present.
 
-Use a separate Vercel project and deploy the `studio-2-0-architecture` branch as a Preview. This does not replace the existing ChatGPT-hosted CinemaSwarm site.
+For the current recovery, use the repository root (`./`) and let the root `vercel.json` control install, build, and output settings. Remove conflicting dashboard Install Command and Build Command overrides. Use a separate Vercel project and deploy the `studio-2-0-architecture` branch as a Preview. This does not replace the existing ChatGPT-hosted CinemaSwarm site.
 
 ## Supabase application connection
 
