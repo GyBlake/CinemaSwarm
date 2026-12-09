@@ -224,6 +224,7 @@ export async function pushWorkspaceSnapshot(workspace, project, user, options = 
     name: item.name, genre: item.genre || null,
     logline: item.logline || "", canon_text: item.canon || "",
     canon_rules: String(item.canonRules || "").split(/\r?\n/).filter(Boolean),
+    seed_data: item.seedData || {},
     status: String(item.status || "Draft").toLowerCase().replaceAll(" ", "_"),
     created_by: userId
   }));
