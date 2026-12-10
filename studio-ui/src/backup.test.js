@@ -41,6 +41,10 @@ test("fresh workspace imports Jelani World Seed 001 without replacing legacy pro
   assert.equal(workspace.assets.length, 1);
   assert.equal(workspace.assets[0].id, "asset-jelani-casting-v1");
   assert.equal(workspace.assets[0].approvalStatus, "APPROVED PRIMARY CASTING IDENTITY");
+  assert.equal(workspace.assets[0].imageApprovalStatus, "Approved");
+  assert.equal(workspace.assets[0].assetRole, "Character reference");
+  assert.equal(workspace.assets[0].characterId, "character-jelani");
+  assert.ok(workspace.assets[0].imageApprovalHistory.some((entry) => entry.to === "Approved" && /display-sized preview derivative/.test(entry.notes)));
   assert.equal(workspace.assets[0].originalSha256, "1e6851457f1944c7c024e896d89a2622e144492dbbfcf14c3837433eda37f9d4");
   assert.equal(workspace.assets[0].blob.type, "image/webp");
   assert.ok(workspace.assets[0].size > 1000);
@@ -59,6 +63,8 @@ test("fresh workspace imports Jelani World Seed 001 without replacing legacy pro
   const repeated = await initializeDatabase();
   assert.equal(repeated.characters.length, 17, "world seed import must be idempotent");
   assert.equal(repeated.assets.length, 1, "approved casting preview must not duplicate");
+  assert.equal(repeated.assets[0].imageApprovalStatus, "Approved", "the casting reference must remain approved after repeat initialization");
+  assert.equal(repeated.assets[0].imageApprovalHistory.length, 1, "the approval migration must not duplicate history entries");
   assert.equal(repeated.episodes.find((episode) => episode.id === "jelani-s01-e01").screenplay.scenes.length, 8, "screenplay import must be idempotent");
   assert.equal(repeated.panels.length, 11, "re-opening the Studio must not duplicate panels");
   assert.equal(repeated.reviews.length, 33, "re-opening the Studio must not duplicate review gates");
@@ -152,4 +158,26 @@ test("version 1 backup migrates forward with empty character registries", async 
   const restored = await readWorkspace();
   assert.deepEqual(restored.characters, []);
   assert.deepEqual(restored.characterStates, []);
+});
+
+
+test("image approval migration preserves existing decisions and notes", async () => {
+  await initializeDatabase();
+  const { saveRecord } = await import("./db.js");
+  await saveRecord("assets", {
+    id: "asset-review-candidate",
+    name: "candidate-frame.png",
+    kind: "Image",
+    mime: "image/png",
+    size: 12,
+    blob: new Blob(["candidate"], { type: "image/png" }),
+    imageApprovalStatus: "Needs revision",
+    imageApprovalNotes: "Face continuity needs correction.",
+    imageApprovalHistory: [{ id: "existing-decision", from: "Pending review", to: "Needs revision", at: "2026-12-09T00:00:00.000Z", reviewer: "Creator", notes: "Face continuity needs correction." }]
+  });
+  const workspace = await readWorkspace();
+  const candidate = workspace.assets.find((asset) => asset.id === "asset-review-candidate");
+  assert.equal(candidate.imageApprovalStatus, "Needs revision");
+  assert.equal(candidate.imageApprovalNotes, "Face continuity needs correction.");
+  assert.equal(candidate.imageApprovalHistory.length, 1);
 });
