@@ -414,6 +414,54 @@ export async function initializeDatabase() {
     });
   }
 
+  const imageApprovalSeedApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("image-approval-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read image approval migration metadata."));
+  });
+  if (!imageApprovalSeedApplied) {
+    const assets = await listRecords("assets");
+    const now = new Date().toISOString();
+    const tx = db.transaction(["assets", "meta"], "readwrite");
+    for (const asset of assets) {
+      if (asset.kind !== "Image") continue;
+      const isApprovedCasting = asset.id === JELANI_CASTING_REFERENCE.assetId
+        || asset.approvalStatus === "APPROVED PRIMARY CASTING IDENTITY";
+      const imageApprovalStatus = asset.imageApprovalStatus
+        || (isApprovedCasting ? "Approved" : "Pending review");
+      const history = [...(asset.imageApprovalHistory || [])];
+      if (isApprovedCasting && history.length === 0) {
+        history.push({
+          id: "image-approval-casting-manifest-v1",
+          from: "Recovered",
+          to: "Approved",
+          at: asset.approvedAt || now,
+          reviewer: "Recovered approval manifest",
+          notes: "Primary casting identity approval recovered from " + JELANI_CASTING_REFERENCE.sourceManifest
+            + ". Original master SHA-256: " + JELANI_CASTING_REFERENCE.originalSha256
+            + ". This local asset is a display-sized preview derivative, not the full-resolution master."
+        });
+      }
+      tx.objectStore("assets").put({
+        ...asset,
+        imageApprovalStatus,
+        imageApprovalHistory: history,
+        imageApprovalUpdatedAt: asset.imageApprovalUpdatedAt || (history.length ? history[history.length - 1].at : ""),
+        approvedAt: imageApprovalStatus === "Approved" ? (asset.approvedAt || history[history.length - 1]?.at || now) : null,
+        ...(isApprovedCasting ? {
+          assetRole: asset.assetRole || "Character reference",
+          characterId: asset.characterId || "character-jelani"
+        } : {})
+      });
+    }
+    tx.objectStore("meta").put({ id: "image-approval-v1", version: 1, migratedAt: now });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("Image approval migration failed."));
+      tx.onabort = () => reject(tx.error || new Error("Image approval migration was interrupted."));
+    });
+  }
+
   const scoreSeeded = await new Promise((resolve, reject) => {
     const request = db.transaction("meta", "readonly").objectStore("meta").get("score-bed-seed-v1");
     request.onsuccess = () => resolve(Boolean(request.result));
