@@ -290,6 +290,7 @@ function App() {
         await saveRecord("assets", {
           id: uid("asset"), name: file.name, kind, mime: file.type || "application/octet-stream",
           size: file.size, blob: file, episodeId: "", panelId: "", tags: [],
+          ...(kind === "Image" ? { assetRole: "Storyboard frame", imageApprovalStatus: "Pending review", imageApprovalHistory: [] } : {}),
           source: "Local import", status: "Registered", createdAt: stamp()
         });
         count += 1;
@@ -423,7 +424,7 @@ function App() {
               {page === "Episodes" && <Episodes data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
               {page === "Script" && <Screenplay data={data} onSave={commit} />}
               {page === "Panel Board" && <PanelBoard data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onExport={exportShotList} />}
-              {page === "Asset Library" && <AssetLibrary data={data} urls={assetUrls} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} onSave={commit} />}
+              {page === "Asset Library" && <AssetLibrary data={data} urls={assetUrls} characters={data.characters} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} onSave={commit} />}
               {page === "Sound Studio" && <SoundStudio data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={importFiles} />}
               {page === "Review & Governance" && <ReviewGovernance data={data} onSave={commit} />}
               {page === "Cloud & Sync" && <CloudWorkspace
@@ -926,36 +927,144 @@ function PanelRow({ panel, reviews, assets = [], urls = {}, onEdit, onSave, onDe
   </article>;
 }
 
-function AssetLibrary({ data, urls, search, setSearch, filter, setFilter, onImport, onDelete, onSave }) {
+function AssetLibrary({ data, urls, characters, search, setSearch, filter, setFilter, onImport, onDelete, onSave }) {
   const inputRef = React.useRef(null);
   const assets = data.assets.filter((asset) => {
     const text = [asset.name, asset.kind, asset.source, ...(asset.tags || [])].join(" ").toLowerCase();
     return text.includes(search.toLowerCase()) && (filter === "All" || asset.kind === filter);
   }).sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+  const images = data.assets.filter((asset) => asset.kind === "Image");
+  const approved = images.filter((asset) => resolveImageApprovalStatus(asset) === "Approved").length;
+  const pending = images.filter((asset) => resolveImageApprovalStatus(asset) === "Pending review").length;
+  const needsRevision = images.filter((asset) => resolveImageApprovalStatus(asset) === "Needs revision").length;
+  const rejected = images.filter((asset) => resolveImageApprovalStatus(asset) === "Rejected").length;
   return <>
-    <PageHeader eyebrow="MEDIA / REGISTRY" title="Asset library" description="Register source media once, then associate it with episodes, panels, and sound cues." actions={<><button className="button-secondary" onClick={() => downloadText(JSON.stringify(data.assets.map(({ blob, ...meta }) => ({ ...meta, binaryIncluded: false })), null, 2), "cinemaswarm-assets.json", "application/json")}>⇩ Export registry</button><button className="button-primary" onClick={() => inputRef.current?.click()}>＋ Import media</button></>} />
+    <PageHeader eyebrow="MEDIA / REGISTRY" title="Asset library" description="Register source media once, then assign and approve individual images before they become production references." actions={<><button className="button-secondary" onClick={() => downloadText(JSON.stringify(data.assets.map(({ blob, ...meta }) => ({ ...meta, binaryIncluded: false })), null, 2), "cinemaswarm-assets.json", "application/json")}>⇩ Export registry</button><button className="button-primary" onClick={() => inputRef.current?.click()}>＋ Import media</button></>} />
     <input ref={inputRef} type="file" multiple accept="image/*,audio/*,video/*,.pdf,.txt" hidden onChange={(e) => { onImport(e.target.files); e.target.value = ""; }} />
     <div className="asset-toolbar"><input className="search-input" placeholder="Search by name, type, or source…" value={search} onChange={(e) => setSearch(e.target.value)} /><select className="select-control" value={filter} onChange={(e) => setFilter(e.target.value)}><option>All</option><option>Image</option><option>Audio</option><option>Video</option><option>File</option></select><span className="asset-count">{assets.length} / {data.assets.length} ASSETS</span></div>
-    {assets.length ? <div className="asset-grid">{assets.map((asset) => <AssetCard key={asset.id} asset={asset} preview={urls[asset.id]} episodes={data.episodes} panels={data.panels} allAssets={data.assets} onSave={onSave} onDelete={() => onDelete("assets", asset.id)} />)}</div> : <EmptyState title={data.assets.length ? "No matching assets" : "The library is ready for media"} body="Import image, video, audio, or reference files. Media is saved in this browser's IndexedDB store." action="Import media" onClick={() => inputRef.current?.click()} />}
-    <div className="storage-note"><span className="green-dot" /><div><b>Local-first media storage</b><p>Files are retained in this browser profile using IndexedDB. They are not yet synchronized across devices or collaborators. Exporting the registry creates a manifest, not a media backup.</p></div></div>
+    <div className="image-approval-summary" aria-label="Image approval totals">
+      <div><b>{images.length}</b><span>IMAGES</span></div>
+      <div><b>{approved}</b><span>APPROVED</span></div>
+      <div><b>{pending}</b><span>PENDING</span></div>
+      <div><b>{needsRevision}</b><span>REVISION</span></div>
+      <div><b>{rejected}</b><span>REJECTED</span></div>
+    </div>
+    {assets.length ? <div className="asset-grid">{assets.map((asset) => <AssetCard key={asset.id} asset={asset} preview={urls[asset.id]} episodes={data.episodes} panels={data.panels} characters={characters} allAssets={data.assets} onSave={onSave} onDelete={() => onDelete("assets", asset.id)} />)}</div> : <EmptyState title={data.assets.length ? "No matching assets" : "The library is ready for media"} body="Import image, video, audio, or reference files. Each image gets its own approval decision and audit trail." action="Import media" onClick={() => inputRef.current?.click()} />}
+    <div className="storage-note"><span className="green-dot" /><div><b>Local-first media storage</b><p>Files, assignments, approvals, notes, and approval history are retained in this browser's IndexedDB store and included in full workspace backups. They are not yet synchronized across devices or collaborators.</p></div></div>
   </>;
 }
 
-function AssetCard({ asset, preview, episodes, panels, allAssets, onSave, onDelete }) {
+const IMAGE_ASSET_ROLES = [
+  "Storyboard frame", "Character reference", "Turnaround study",
+  "Wardrobe reference", "Environment reference", "Prop reference", "Other"
+];
+const IMAGE_APPROVAL_STATUSES = ["Pending review", "Approved", "Needs revision", "Rejected"];
+
+function resolveImageApprovalStatus(asset) {
+  if (IMAGE_APPROVAL_STATUSES.includes(asset?.imageApprovalStatus)) return asset.imageApprovalStatus;
+  return asset?.approvalStatus === "APPROVED PRIMARY CASTING IDENTITY" ? "Approved" : "Pending review";
+}
+
+function AssetCard({ asset, preview, episodes, panels, characters, allAssets, onSave, onDelete }) {
   const linkedPanels = panels.filter((panel) => !asset.episodeId || panel.episodeId === asset.episodeId);
   const referenceAssets = allAssets.filter((item) => item.id !== asset.id);
+  const isImage = asset.kind === "Image";
+  const approvalStatus = isImage ? resolveImageApprovalStatus(asset) : "";
+  const [decision, setDecision] = useState(approvalStatus || "Pending review");
+  const [decisionNotes, setDecisionNotes] = useState(asset.imageApprovalNotes || "");
+  const [savingDecision, setSavingDecision] = useState(false);
+  const [savingCharacter, setSavingCharacter] = useState(false);
+  const [characterNotice, setCharacterNotice] = useState("");
+  useEffect(() => {
+    setDecision(resolveImageApprovalStatus(asset));
+    setDecisionNotes(asset.imageApprovalNotes || "");
+  }, [asset.imageApprovalStatus, asset.approvalStatus, asset.imageApprovalNotes]);
+  const approvalHistory = [...(asset.imageApprovalHistory || [])].reverse();
+
+  async function recordImageDecision() {
+    const at = stamp();
+    const nextHistory = [...(asset.imageApprovalHistory || []), {
+      id: uid("image-approval"),
+      from: approvalStatus,
+      to: decision,
+      at,
+      reviewer: "Creator",
+      notes: decisionNotes.trim()
+    }];
+    setSavingDecision(true);
+    const saved = await onSave("assets", {
+      ...asset,
+      imageApprovalStatus: decision,
+      imageApprovalNotes: decisionNotes.trim(),
+      imageApprovalHistory: nextHistory,
+      imageApprovalUpdatedAt: at,
+      approvedAt: decision === "Approved" ? (asset.approvedAt || at) : null
+    }, "Image approval decision recorded");
+    setSavingDecision(false);
+    if (saved) setDecisionNotes(decisionNotes.trim());
+  }
+
+  async function linkCharacter(nextCharacterId) {
+    const previousCharacterId = asset.characterId || "";
+    setSavingCharacter(true);
+    setCharacterNotice("");
+    const saved = await onSave("assets", {
+      ...asset,
+      characterId: nextCharacterId || "",
+      updatedAt: stamp()
+    }, "Image character link saved");
+    if (!saved) {
+      setSavingCharacter(false);
+      return;
+    }
+    if (previousCharacterId && previousCharacterId !== nextCharacterId) {
+      const previous = characters.find((item) => item.id === previousCharacterId);
+      if (previous) {
+        const stillLinked = allAssets.some((item) => item.id !== asset.id && item.characterId === previousCharacterId);
+        const referenceAssetIds = (previous.referenceAssetIds || []).filter((id) => id !== asset.id);
+        if (stillLinked) {
+          const otherLinks = allAssets.filter((item) => item.id !== asset.id && item.characterId === previousCharacterId).map((item) => item.id);
+          for (const id of otherLinks) if (!referenceAssetIds.includes(id)) referenceAssetIds.push(id);
+        }
+        await onSave("characters", { ...previous, referenceAssetIds, updatedAt: stamp() }, "Previous character reference link updated");
+      }
+    }
+    if (nextCharacterId) {
+      const nextCharacter = characters.find((item) => item.id === nextCharacterId);
+      if (nextCharacter) {
+        const referenceAssetIds = Array.from(new Set([...(nextCharacter.referenceAssetIds || []), asset.id]));
+        await onSave("characters", { ...nextCharacter, referenceAssetIds, updatedAt: stamp() }, "Character reference link updated");
+      }
+    }
+    setCharacterNotice("Character reference link saved");
+    setSavingCharacter(false);
+  }
+
   return <article className="asset-card">
     <div className={"asset-preview " + asset.kind.toLowerCase()}>
       {asset.kind === "Image" && preview ? <img src={preview} alt={asset.name} /> : asset.kind === "Video" && preview ? <video src={preview} controls /> : <span className="file-glyph">{asset.kind === "Audio" ? "♫" : asset.kind === "Video" ? "▷" : "▤"}</span>}
       <span className="asset-kind">{asset.kind}</span>
+      {isImage && <span className={"image-approval-badge " + approvalStatus.toLowerCase().replaceAll(" ", "-")}>{approvalStatus.toUpperCase()}</span>}
     </div>
     <div className="asset-card-body">
       <h3 title={asset.name}>{asset.name}</h3><p>{formatBytes(asset.size)} · {asset.mime || "Unknown type"}</p>
       <div className="asset-link-fields">
         <label><span>EPISODE</span><select value={asset.episodeId || ""} onChange={(e) => onSave("assets", { ...asset, episodeId: e.target.value, panelId: "" }, "Asset episode link saved")}><option value="">Unassigned</option>{episodes.map((episode) => <option key={episode.id} value={episode.id}>{String(episode.number).padStart(2, "0")} · {episode.title}</option>)}</select></label>
         <label><span>PANEL</span><select value={asset.panelId || ""} onChange={(e) => onSave("assets", { ...asset, panelId: e.target.value }, "Asset panel link saved")}><option value="">Unassigned</option>{linkedPanels.map((panel) => <option key={panel.id} value={panel.id}>P{String(panel.number).padStart(3, "0")} · {panel.title}</option>)}</select></label>
+        {isImage && <label><span>CHARACTER REFERENCE</span><select disabled={savingCharacter} value={asset.characterId || ""} onChange={(e) => linkCharacter(e.target.value)}><option value="">Not character-linked</option>{characters.map((character) => <option key={character.id} value={character.id}>{character.name}</option>)}</select></label>}
         <label className="asset-reference-select"><span>DERIVED FROM / REFERENCES</span><select multiple value={asset.referenceAssetIds || []} onChange={(e) => onSave("assets", { ...asset, referenceAssetIds: Array.from(e.target.selectedOptions, (option) => option.value) }, "Asset provenance links saved")}>{referenceAssets.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
       </div>
+      {isImage && <section className="image-approval-panel" aria-label={"Image approval for " + asset.name}>
+        <div className="image-approval-heading"><div><span>IMAGE-LEVEL REVIEW</span><b>Approval decision</b></div><span className={"status-label " + (approvalStatus === "Approved" ? "status-approved" : approvalStatus === "Rejected" ? "status-rejected" : approvalStatus === "Needs revision" ? "status-revision" : "status-pending")}>{approvalStatus}</span></div>
+        <label className="image-approval-field"><span>ASSET ROLE</span><select value={asset.assetRole || "Storyboard frame"} onChange={(e) => onSave("assets", { ...asset, assetRole: e.target.value, updatedAt: stamp() }, "Image role saved")}>{IMAGE_ASSET_ROLES.map((role) => <option key={role}>{role}</option>)}</select></label>
+        <label className="image-approval-field"><span>DECISION</span><select value={decision} onChange={(e) => setDecision(e.target.value)}>{IMAGE_APPROVAL_STATUSES.map((status) => <option key={status}>{status}</option>)}</select></label>
+        <label className="image-approval-field"><span>REVIEW NOTES / EVIDENCE</span><textarea rows="2" value={decisionNotes} onChange={(e) => setDecisionNotes(e.target.value)} placeholder="What was approved, or what needs changing?" /></label>
+        <div className="image-approval-actions"><span>{asset.approvedAt ? "Last approved " + prettyDate(asset.approvedAt) : (asset.imageApprovalUpdatedAt ? "Decision updated " + prettyDate(asset.imageApprovalUpdatedAt) : "No image decision recorded")}</span><button className="button-primary" disabled={savingDecision || (decision === approvalStatus && decisionNotes.trim() === (asset.imageApprovalNotes || "") && Boolean(asset.imageApprovalHistory?.length))} onClick={recordImageDecision}>{savingDecision ? "Saving…" : "Record decision"}</button></div>
+        <details className="image-approval-history"><summary>Decision history ({(asset.imageApprovalHistory || []).length})</summary>
+          {approvalHistory.length ? <ol>{approvalHistory.map((entry) => <li key={entry.id || entry.at}><b>{entry.to}</b><span>{entry.reviewer || "Creator"} · {prettyDate(entry.at)}</span>{entry.notes && <p>{entry.notes}</p>}</li>)}</ol> : <p>No approval decisions have been recorded for this image.</p>}
+        </details>
+        {characterNotice && <small className="inline-notice">{characterNotice}</small>}
+      </section>}
       <div className="asset-card-foot"><span>{asset.status || "Registered"}</span><button className="subtle-danger" onClick={onDelete}>Remove</button></div>
     </div>
   </article>;
