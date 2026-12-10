@@ -93,3 +93,14 @@ The migration is additive and repair-capable. It backfills missing world data, c
 - Camera instructions: per-scene lens, framing, movement, focus, lighting and coverage are proposed DOP elaborations, editable and awaiting creator/director review. They are not falsely marked approved.
 - Script: the app has an eight-scene opening draft, not a completed full episode script or complete Season One screenplay.
 - Sound: directions are briefs; no final rendered music, dialogue, Foley or mastered mix is claimed.
+
+
+## Image approvals and visual-reference provenance
+
+Every image in the Asset Library has an independent decision: Pending review, Approved, Needs revision, or Rejected. Decisions are recorded explicitly and include a timestamp, reviewer label, notes, and append-only decision history. The asset itself is never modified by an approval decision.
+
+Image records can be assigned an asset role, an episode, a storyboard panel, and a character. Character assignment updates that character's referenceAssetIds relationship. This is separate from the panel's production status and from the Visual Continuity review gate.
+
+New image imports begin as Pending review. Existing image approvals are migrated additively. The recovered Jelani primary casting record remains approved based on its source manifest, with an explicit note that the in-app binary is a display-sized preview derivative rather than the full-resolution master. Existing candidate images remain pending unless they already carry a valid decision.
+
+Approval decisions, role, and linkage metadata are stored with the asset in IndexedDB and included in full workspace backups. They remain browser-local until a cloud project is configured and a snapshot is pushed.
