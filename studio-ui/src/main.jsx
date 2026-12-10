@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { getWorkspacePreference, initializeDatabase, readWorkspace, removeRecord, saveRecord, setWorkspacePreference } from "./db.js";
 import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
+import { unpackStudioAssetPack } from "./asset-pack.js";
 import { createCloudProject, getCloudConfig, getCloudSession, listCloudProjects, pushWorkspaceSnapshot, sendMagicLink, signOutCloud, subscribeToCloudAuth } from "./cloud.js";
 import "./style.css";
 
@@ -283,6 +284,61 @@ function App() {
   async function importFiles(fileList) {
     const files = Array.from(fileList || []);
     if (!files.length) return;
+
+    const zipFile = files.find((file) => /\\.zip$/i.test(file.name) || file.type === "application/zip");
+    if (zipFile) {
+      try {
+        const pack = await unpackStudioAssetPack(zipFile);
+        let count = 0;
+        for (const entry of pack.assets) {
+          const file = entry.file;
+          const metadata = entry.metadata || {};
+          const kind = file.type.startsWith("image/") ? "Image" : "File";
+          const approved = kind === "Image" && metadata.imageApprovalStatus === "Approved";
+          const now = stamp();
+          const approvalNote = typeof metadata.approvalNote === "string" ? metadata.approvalNote : "Approval metadata recovered from the source asset pack.";
+          const history = approved ? [{
+            id: uid("image-approval"),
+            from: "Recovered",
+            to: "Approved",
+            at: now,
+            reviewer: "Creator approval · recovered asset pack",
+            notes: approvalNote
+          }] : [];
+          await saveRecord("assets", {
+            id: uid("asset"),
+            name: file.name,
+            kind,
+            mime: file.type || metadata.mime || "application/octet-stream",
+            size: file.size,
+            blob: file,
+            episodeId: "",
+            panelId: "",
+            tags: Array.isArray(metadata.tags) ? metadata.tags.filter((tag) => typeof tag === "string").slice(0, 30) : [],
+            ...(kind === "Image" ? {
+              assetRole: typeof metadata.assetRole === "string" ? metadata.assetRole : "Storyboard frame",
+              characterId: typeof metadata.characterId === "string" ? metadata.characterId : "",
+              imageApprovalStatus: approved ? "Approved" : "Pending review",
+              imageApprovalNotes: approvalNote,
+              imageApprovalHistory: history,
+              approvedAt: approved ? now : null,
+              imageApprovalUpdatedAt: approved ? now : ""
+            } : {}),
+            source: typeof metadata.source === "string" ? metadata.source : pack.source,
+            sourceSha256: typeof metadata.sha256 === "string" ? metadata.sha256 : "",
+            status: "Registered",
+            createdAt: now
+          });
+          count += 1;
+        }
+        await refresh();
+        setToast(count + " recovered image" + (count === 1 ? "" : "s") + " imported · existing workspace preserved");
+      } catch (err) {
+        setError(err.message || "The asset pack could not be imported.");
+      }
+      return;
+    }
+
     let count = 0;
     for (const file of files) {
       const kind = file.type.startsWith("image/") ? "Image" : file.type.startsWith("audio/") ? "Audio" : file.type.startsWith("video/") ? "Video" : "File";
@@ -940,7 +996,7 @@ function AssetLibrary({ data, urls, characters, search, setSearch, filter, setFi
   const rejected = images.filter((asset) => resolveImageApprovalStatus(asset) === "Rejected").length;
   return <>
     <PageHeader eyebrow="MEDIA / REGISTRY" title="Asset library" description="Register source media once, then assign and approve individual images before they become production references." actions={<><button className="button-secondary" onClick={() => downloadText(JSON.stringify(data.assets.map(({ blob, ...meta }) => ({ ...meta, binaryIncluded: false })), null, 2), "cinemaswarm-assets.json", "application/json")}>⇩ Export registry</button><button className="button-primary" onClick={() => inputRef.current?.click()}>＋ Import media</button></>} />
-    <input ref={inputRef} type="file" multiple accept="image/*,audio/*,video/*,.pdf,.txt" hidden onChange={(e) => { onImport(e.target.files); e.target.value = ""; }} />
+    <input ref={inputRef} type="file" multiple accept="image/*,audio/*,video/*,.pdf,.txt,.zip,application/zip" hidden onChange={(e) => { onImport(e.target.files); e.target.value = ""; }} />
     <div className="asset-toolbar"><input className="search-input" placeholder="Search by name, type, or source…" value={search} onChange={(e) => setSearch(e.target.value)} /><select className="select-control" value={filter} onChange={(e) => setFilter(e.target.value)}><option>All</option><option>Image</option><option>Audio</option><option>Video</option><option>File</option></select><span className="asset-count">{assets.length} / {data.assets.length} ASSETS</span></div>
     <div className="image-approval-summary" aria-label="Image approval totals">
       <div><b>{images.length}</b><span>IMAGES</span></div>
