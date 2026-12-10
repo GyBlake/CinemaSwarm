@@ -116,3 +116,8 @@ The primary reference's costume is a royal-vision look. It is approved as Jelani
 The newer December 9 World Seed 001 governs the active screenplay. The older November script remains archived because it contains superseded age/opening/occupation and story-event details. Current opening canon remains: Jelani is eighteen, a fisherman's apprentice, receives CLASSIFICATION: UNDETERMINED, and has not awakened Nexus in Episode 01. Nexus activates only at the established near-death abyssal crossing after the hurricane.
 
 The production migration is additive and repair-capable: it backfills missing world/cast/Episode 01/storyboard/review/casting-preview records even when older migration markers already exist. It preserves customized records and the prior Episode 05 work; it does not clear the browser database. Supporting-cast visual approvals, voice identity, final sound assets, and full-resolution app upload still require their respective production steps.
+
+
+## Image approval workflow
+
+Image decisions live on each image card in the Asset Library, not on the panel's general production status. The creator can mark an image as Pending review, Approved, Needs revision, or Rejected; add review evidence; assign the image role; and link it to an episode, panel, and character. Each recorded decision appends an audit-history entry. Character links are mirrored into the character dossier's referenceAssetIds list. New image imports default to Pending review; older records are migrated without replacing existing decisions or binaries. Approval data is stored in the same local asset record and therefore travels with full workspace backups.
