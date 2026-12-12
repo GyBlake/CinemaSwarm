@@ -43,7 +43,9 @@ export function buildMediaBrief(input, workspace) {
       characterId: character.id,
       name: character.name,
       identity: character.identity || character.description || "",
-      appearance: character.appearance || character.visualDescription || "",
+      appearance: character.canonicalAppearance || character.appearance || character.visualDescription || "",
+      wardrobe: character.baselineWardrobe || "",
+      equipment: character.baselineEquipment || "",
       voice: character.voice || character.voiceDescription || "",
       approvedReferenceAssetIds: (character.referenceAssetIds || []).filter((id) =>
         selectedAssets.some((asset) => asset.assetId === id && asset.approval === "Approved")
@@ -106,6 +108,8 @@ export function formatHiggsfieldHandoff(brief) {
       character.name,
       character.identity,
       character.appearance,
+      character.wardrobe ? "Baseline wardrobe: " + character.wardrobe : "",
+      character.equipment ? "Baseline equipment: " + character.equipment : "",
       character.voice,
       "Approved linked references: " + (character.approvedReferenceAssetIds.join(", ") || "none")
     ].filter(Boolean).join("\n")),
