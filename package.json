@@ -1,0 +1,13 @@
+{
+  "name": "cinemaswarm-workspace",
+  "version": "2.0.0",
+  "private": true,
+  "packageManager": "npm@10.9.2",
+  "workspaces": [
+    "studio-ui"
+  ],
+  "scripts": {
+    "build": "npm --workspace cinemaswarm-studio-ui run build",
+    "test": "npm --workspace cinemaswarm-studio-ui test"
+  }
+}
