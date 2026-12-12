@@ -3,12 +3,13 @@ import { createRoot } from "react-dom/client";
 import { getWorkspacePreference, initializeDatabase, readWorkspace, removeRecord, saveRecord, setWorkspacePreference } from "./db.js";
 import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
 import { unpackStudioAssetPack } from "./asset-pack.js";
+import { MEDIA_TASKS, buildMediaBrief, formatHiggsfieldHandoff } from "./media-engine.js";
 import { createCloudProject, getCloudConfig, getCloudSession, listCloudProjects, pushWorkspaceSnapshot, sendMagicLink, signOutCloud, subscribeToCloudAuth } from "./cloud.js";
 import "./style.css";
 
 const NAV = [
   ["Overview", "◈"], ["Worlds", "◎"], ["Characters", "♙"], ["Episodes", "▤"], ["Script", "✎"],
-  ["Panel Board", "▦"], ["Asset Library", "▧"], ["Sound Studio", "♫"],
+  ["Panel Board", "▦"], ["Generation Desk", "✧"], ["Asset Library", "▧"], ["Sound Studio", "♫"],
   ["Review & Governance", "✓"], ["Cloud & Sync", "☁"]
 ];
 const EMPTY = { worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: [] };
@@ -480,6 +481,7 @@ function App() {
               {page === "Episodes" && <Episodes data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
               {page === "Script" && <Screenplay data={data} onSave={commit} />}
               {page === "Panel Board" && <PanelBoard data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onExport={exportShotList} />}
+              {page === "Generation Desk" && <GenerationDesk data={data} onSave={commit} />}
               {page === "Asset Library" && <AssetLibrary data={data} urls={assetUrls} characters={data.characters} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} onSave={commit} />}
               {page === "Sound Studio" && <SoundStudio data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={importFiles} />}
               {page === "Review & Governance" && <ReviewGovernance data={data} onSave={commit} />}
@@ -981,6 +983,102 @@ function PanelRow({ panel, reviews, assets = [], urls = {}, onEdit, onSave, onDe
     </div>}
     <div className="panel-status-control"><label>Production status</label><select className="select-control small-select" value={panel.status} onChange={(e) => onSave("panels", { ...panel, status: e.target.value, updatedAt: stamp() }, "Panel status updated")}><option>Planned</option><option>In progress</option><option>Ready for review</option><option>Approved</option><option>Blocked</option></select></div>
   </article>;
+}
+
+
+function GenerationDesk({ data, onSave }) {
+  const [task, setTask] = useState("video");
+  const [episodeId, setEpisodeId] = useState(data.episodes[0]?.id || "");
+  const [panelId, setPanelId] = useState("");
+  const [characterIds, setCharacterIds] = useState([]);
+  const [referenceAssetIds, setReferenceAssetIds] = useState([]);
+  const [prompt, setPrompt] = useState("");
+  const [continuity, setContinuity] = useState("Preserve approved character identity, face, body proportions, wardrobe and prop continuity. Keep all unrequested elements unchanged.");
+  const [negative, setNegative] = useState("");
+  const [aspectRatio, setAspectRatio] = useState("16:9");
+  const [durationSeconds, setDurationSeconds] = useState("8");
+  const [resolution, setResolution] = useState("Provider default; choose from the live model catalog.");
+  const [project, setProject] = useState("CinemaSwarm");
+  const [brief, setBrief] = useState(null);
+  const [notice, setNotice] = useState("");
+  const panels = data.panels.filter((panel) => !episodeId || panel.episodeId === episodeId);
+  const selectedTask = MEDIA_TASKS.find((item) => item.id === task);
+  const selectedReferences = data.assets.filter((asset) => referenceAssetIds.includes(asset.id));
+  const selectedCharacters = data.characters.filter((character) => characterIds.includes(character.id));
+
+  useEffect(() => {
+    if (!panels.some((panel) => panel.id === panelId)) setPanelId("");
+  }, [episodeId, data.panels]);
+
+  async function compile() {
+    try {
+      const next = buildMediaBrief({
+        task, episodeId, panelId, characterIds, referenceAssetIds, prompt,
+        continuity, negative, aspectRatio, durationSeconds, resolution, project
+      }, data);
+      setBrief(next);
+      setNotice("Brief compiled. No provider job has been submitted.");
+      const blob = new Blob([JSON.stringify(next, null, 2)], { type: "application/json" });
+      await onSave("assets", {
+        id: uid("generation-brief"),
+        name: "Higgsfield " + task + " brief · " + new Date().toISOString().slice(0, 10) + ".json",
+        kind: "File", mime: "application/json", size: blob.size, blob,
+        episodeId, panelId, tags: ["generation-brief", "higgsfield", task],
+        generationBrief: next, source: "CinemaSwarm Generation Desk",
+        status: "Compiled · awaiting provider execution", createdAt: stamp()
+      }, "Generation brief saved to Asset Library");
+    } catch (error) {
+      setNotice(error.message || "The brief could not be compiled.");
+    }
+  }
+
+  function downloadBrief() {
+    if (!brief) return;
+    downloadText(JSON.stringify(brief, null, 2), "cinemaswarm-higgsfield-brief.json", "application/json");
+  }
+  function copyHandoff() {
+    if (!brief) return;
+    navigator.clipboard?.writeText(formatHiggsfieldHandoff(brief))
+      .then(() => setNotice("Provider handoff copied. Add the source files in Higgsfield before generating."))
+      .catch(() => setNotice("Clipboard access is unavailable. Download the JSON brief instead."));
+  }
+
+  return <>
+    <PageHeader eyebrow="MEDIA GENERATION / SINGLE PROVIDER" title="Generation desk" description="Compile image, video, music, voice, sound, 3D and finishing briefs from the same world, cast, shot and asset records." actions={<span className="provider-lockup">✧ HIGGSFIELD · PRIMARY MEDIA ENGINE</span>} />
+    <div className="engine-banner">
+      <div><span className="eyebrow">ONE MEDIA WORKSPACE</span><h2>One creative control plane. One generation platform.</h2><p>CinemaSwarm owns story, canon, continuity and approvals. Higgsfield executes the media jobs. Finished outputs return to the Asset Library for review.</p></div>
+      <div className="engine-capabilities"><span>IMAGE</span><span>VIDEO</span><span>MUSIC</span><span>VOICE</span><span>SFX</span><span>3D</span><span>EDIT</span></div>
+    </div>
+    <div className="engine-layout">
+      <section className="engine-form">
+        <div className="section-heading"><div><span className="eyebrow">01 / BUILD THE REQUEST</span><h2>Production brief</h2></div><span className="status-label">No spend until execution</span></div>
+        <div className="engine-task-grid">
+          {MEDIA_TASKS.map((item) => <button key={item.id} className={"engine-task " + (task === item.id ? "selected" : "")} onClick={() => { setTask(item.id); setBrief(null); }}><b>{item.label}</b><small>{item.output.toUpperCase()}</small></button>)}
+        </div>
+        <div className="form-grid">
+          <Field label="Project / production" value={project} onChange={setProject} />
+          <Field label="Episode" value={episodeId} onChange={setEpisodeId} select options={[{value:"",label:"No episode"} , ...data.episodes.map((item) => ({value:item.id,label:"E"+String(item.number).padStart(2,"0")+" · "+item.title}))]} />
+          <Field label="Panel / shot" value={panelId} onChange={setPanelId} select options={[{value:"",label:"No panel"} , ...panels.map((item) => ({value:item.id,label:"P"+String(item.number).padStart(3,"0")+" · "+item.title}))]} />
+          <Field label="Aspect ratio" value={aspectRatio} onChange={setAspectRatio} select options={["16:9","9:16","1:1","4:3","3:2","21:9"]} />
+          <Field label="Duration (seconds, if applicable)" value={durationSeconds} onChange={setDurationSeconds} type="number" min="1" max="600" />
+          <Field label="Resolution / quality" value={resolution} onChange={setResolution} placeholder="Choose from the live provider catalog" />
+        </div>
+        <MultiSelectField label="Cast / character identity" value={characterIds} onChange={setCharacterIds} options={data.characters.map((item) => ({value:item.id,label:item.name}))} help="Only selected character dossiers enter this handoff." />
+        <MultiSelectField label="Source references" value={referenceAssetIds} onChange={setReferenceAssetIds} options={data.assets.filter((item) => ["Image","Audio","Video","File"].includes(item.kind)).map((item) => ({value:item.id,label:item.name+" · "+item.kind+(item.kind === "Image" ? " · "+resolveImageApprovalStatus(item) : "")}))} help="Reference assets are local provenance records. They must be uploaded to Higgsfield separately before they can be used there." />
+        <Field label="Creative / production prompt" value={prompt} onChange={setPrompt} textarea rows={6} placeholder={"Describe the image, shot, composition, camera movement, acting, score, voice performance, soundscape or 3D asset…"} required />
+        <Field label="Continuity contract" value={continuity} onChange={setContinuity} textarea rows={3} />
+        <Field label="Negative constraints" value={negative} onChange={setNegative} textarea rows={2} placeholder="What must not change or appear?" />
+        <div className="engine-actions"><button className="button-primary" onClick={compile}>✧ Compile Higgsfield brief</button><span>Compilation is local and does not spend credits.</span></div>
+        {notice && <div className="inline-notice" role="status">{notice}</div>}
+      </section>
+      <aside className="engine-side">
+        <div className="section-heading"><div><span className="eyebrow">02 / EXECUTION ROUTE</span><h2>Handoff protocol</h2></div></div>
+        <ol className="engine-steps"><li><b>Compile here</b><span>Package story, cast, panel, references and continuity.</span></li><li><b>Open Higgsfield</b><span>Use the connected Higgsfield workspace in ChatGPT and select the live model for this task.</span></li><li><b>Upload references</b><span>Upload the chosen source files and bind provider media IDs. Local IDs do not transfer automatically.</span></li><li><b>Review the quote</b><span>Confirm model, settings and credit cost before submitting any paid job.</span></li><li><b>Import the result</b><span>Bring completed media back into this Studio's Asset Library, link it to the episode/panel and run review gates.</span></li></ol>
+        <div className="engine-boundary"><b>Connection boundary</b><p>The ChatGPT Higgsfield connector is available here, but a private connector cannot be called directly by this browser app. This desk creates an auditable provider handoff rather than pretending to run a render from the Studio.</p></div>
+        {brief && <div className="engine-compiled"><span className="eyebrow">03 / COMPILED</span><b>{selectedTask?.label} · {brief.outputType.toUpperCase()}</b><p>{brief.episode?.title || "Unassigned episode"}{brief.panel ? " · "+brief.panel.title : ""}</p><div className="engine-compiled-meta"><span>{brief.characters.length} cast</span><span>{brief.references.length} refs</span><span>{brief.constraints.aspectRatio}</span></div><div className="engine-actions vertical"><button className="button-primary" onClick={copyHandoff}>Copy provider handoff</button><button className="button-secondary" onClick={downloadBrief}>Download JSON brief</button></div></div>}
+      </aside>
+    </div>
+  </>;
 }
 
 function AssetLibrary({ data, urls, characters, search, setSearch, filter, setFilter, onImport, onDelete, onSave }) {
