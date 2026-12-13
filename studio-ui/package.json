@@ -1,0 +1,24 @@
+{
+  "name": "cinemaswarm-studio-ui",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "fflate": "^0.8.2",
+    "@supabase/supabase-js": "^2.57.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "fake-indexeddb": "^6.2.2",
+    "pg": "^8.16.3"
+  },
+  "description": "Local-first cinematic production workspace for CinemaSwarm"
+}
