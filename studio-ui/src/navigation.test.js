@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, ROUTES, SITEMAP_SECTIONS, pageFromPath, pathForPage } from "./navigation.js";
+import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, ROUTES, SITEMAP_SECTIONS, PRODUCTION_MAP_STAGES, PRODUCTION_MAP_NODES, PRODUCTION_MAP_DEPENDENCIES, pageFromPath, pathForPage } from "./navigation.js";
 
 test("every workspace destination has one unique canonical route", () => {
   const labels = NAV.map(([label]) => label);
@@ -25,4 +25,35 @@ test("sitemap covers every navigation destination exactly once", () => {
   assert.deepEqual([...sitemapPages].sort(), NAV.map(([label]) => label).sort());
   assert.equal(new Set(sitemapPages).size, sitemapPages.length);
   assert.equal(NAV_GROUPS.length, SITEMAP_SECTIONS.length);
+});
+
+test("interactive production map covers all routes exactly once", () => {
+  const mapPages = PRODUCTION_MAP_STAGES.flatMap((stage) => stage.pages);
+  assert.deepEqual([...mapPages].sort(), NAV.map(([label]) => label).sort());
+  assert.equal(new Set(mapPages).size, mapPages.length);
+  for (const label of mapPages) {
+    assert.ok(PRODUCTION_MAP_NODES[label], "Missing production-map metadata for " + label);
+    assert.ok(PRODUCTION_MAP_NODES[label].input);
+    assert.ok(PRODUCTION_MAP_NODES[label].output);
+  }
+});
+
+test("production map dependency graph references only valid destinations", () => {
+  const labels = new Set(NAV.map(([label]) => label));
+  for (const [from, to] of PRODUCTION_MAP_DEPENDENCIES) {
+    assert.ok(labels.has(from), "Unknown dependency source: " + from);
+    assert.ok(labels.has(to), "Unknown dependency target: " + to);
+    assert.notEqual(from, to, "A module cannot depend on itself");
+  }
+  assert.ok(PRODUCTION_MAP_DEPENDENCIES.some(([from, to]) => from === "Worlds" && to === "Episodes"));
+  assert.ok(PRODUCTION_MAP_DEPENDENCIES.some(([from, to]) => from === "Panel Board" && to === "Sound Studio"));
+  assert.ok(PRODUCTION_MAP_DEPENDENCIES.some(([from, to]) => from === "Review & Governance" && to === "Cloud & Sync"));
+});
+
+test("production map stages define only supported reading directions", () => {
+  assert.equal(PRODUCTION_MAP_STAGES.length, 4);
+  for (const stage of PRODUCTION_MAP_STAGES) {
+    assert.ok(["forward", "reverse"].includes(stage.direction));
+    assert.ok(["PLAN", "CREATE", "MANAGE"].includes(stage.phase));
+  }
 });
