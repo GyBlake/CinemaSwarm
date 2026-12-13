@@ -4,7 +4,7 @@ import { getWorkspacePreference, initializeDatabase, readWorkspace, removeRecord
 import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
 import { unpackStudioAssetPack } from "./asset-pack.js";
 import { MEDIA_TASKS, buildMediaBrief, formatHiggsfieldHandoff } from "./media-engine.js";
-import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, SITEMAP_SECTIONS, pageFromPath, pathForPage } from "./navigation.js";
+import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, PRODUCTION_MAP_NODES, PRODUCTION_MAP_STAGES, pageFromPath, pathForPage } from "./navigation.js";
 import { createCloudProject, getCloudConfig, getCloudSession, listCloudProjects, pushWorkspaceSnapshot, sendMagicLink, signOutCloud, subscribeToCloudAuth } from "./cloud.js";
 import "./style.css";
 import "./skin.css";
@@ -534,7 +534,7 @@ function App() {
               {page === "Asset Library" && <AssetLibrary data={data} urls={assetUrls} characters={data.characters} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} onSave={commit} />}
               {page === "Sound Studio" && <SoundStudio data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={importFiles} />}
               {page === "Review & Governance" && <ReviewGovernance data={data} onSave={commit} />}
-              {page === "Sitemap" && <SiteMap onNavigate={navigate} counts={counts} />}
+              {page === "Sitemap" && <SiteMap onNavigate={navigate} counts={counts} page={page} data={data} />}
               {page === "Cloud & Sync" && <CloudWorkspace
                 config={cloudConfig}
                 session={cloudSession}
@@ -567,30 +567,148 @@ function App() {
 }
 
 
-function SiteMap({ onNavigate, counts }) {
+function SiteMap({ onNavigate, counts, page, data }) {
+  const [activePhase, setActivePhase] = useState("ALL");
+  const metrics = {
+    Worlds: { value: counts.worlds, unit: "worlds" },
+    Characters: { value: counts.characters, unit: "profiles" },
+    Episodes: { value: counts.episodes, unit: "episodes" },
+    "Panel Board": { value: counts.panels, unit: "panels" },
+    "Asset Library": { value: counts.assets, unit: "assets" },
+    "Sound Studio": { value: counts.cues, unit: "cues" },
+    "Review & Governance": { value: counts.reviewQueue, unit: "open reviews" }
+  };
+  const phases = [
+    { key: "ALL", label: "Full system" },
+    { key: "PLAN", label: "Plan" },
+    { key: "CREATE", label: "Create" },
+    { key: "MANAGE", label: "Manage" }
+  ];
+  const totalDestinations = PRODUCTION_MAP_STAGES.reduce((total, stage) => total + stage.pages.length, 0);
+  const totalDependencies = 12;
+  let nodeOrder = 0;
+
+  function nodeTelemetry(label) {
+    if (metrics[label]) return String(metrics[label].value).padStart(2, "0") + " " + metrics[label].unit;
+    if (label === "Overview") return counts.episodes + " active episode records";
+    if (label === "Script") return counts.episodes + " episode source records";
+    if (label === "Generation Desk") return "IMAGE · VIDEO · AUDIO · 3D";
+    if (label === "Cloud & Sync") return "LOCAL-FIRST · EXPLICIT PUSH";
+    return "WORKSPACE DIRECTORY";
+  }
+
   return <>
-    <PageHeader eyebrow="WORKSPACE DIRECTORY / INFORMATION ARCHITECTURE" title="Studio sitemap" description="Every production destination, arranged around the natural flow from planning to creation to delivery." />
-    <div className="sitemap-intro">
-      <span className="eyebrow">ONE WORKSPACE · THREE MOVEMENTS</span>
-      <p>Start with the world and its canon. Move into production. Finish by reviewing, protecting and syncing the work.</p>
+    <PageHeader
+      eyebrow="PRODUCTION SYSTEM / LIVE INFORMATION ARCHITECTURE"
+      title="The production map"
+      description="Follow the creative chain from a world seed to a finished, governed episode. Every node opens its real Studio module; the handoff labels show how the work connects."
+      actions={<button className="button-secondary" onClick={() => onNavigate("Overview")}>← Studio overview</button>}
+    />
+    <div className="production-map-summary">
+      <div><b>{totalDestinations}</b><span>connected destinations</span></div>
+      <i />
+      <div><b>{PRODUCTION_MAP_STAGES.length}</b><span>production stages</span></div>
+      <i />
+      <div><b>{totalDependencies}</b><span>cross-module handoffs</span></div>
+      <i />
+      <div><b>{counts.reviewQueue}</b><span>reviews awaiting decision</span></div>
     </div>
-    <div className="sitemap-grid">
-      {SITEMAP_SECTIONS.map((section, index) => (
-        <section className="sitemap-section" key={section.key}>
-          <div className="sitemap-section-head"><span className="sitemap-index">0{index + 1}</span><div><span className="eyebrow">{section.key}</span><h2>{section.title}</h2><p>{section.description}</p></div></div>
-          <div className="sitemap-links">
-            {section.pages.map((label) => <button className="sitemap-link" type="button" key={label} onClick={() => onNavigate(label)}>
-              <span className="sitemap-link-copy"><b>{label}</b><small>{PAGE_DESCRIPTIONS[label]}</small></span>
-              {label === "Worlds" && <span className="sitemap-count">{counts.worlds}</span>}
-              {label === "Characters" && <span className="sitemap-count">{counts.characters}</span>}
-              {label === "Episodes" && <span className="sitemap-count">{counts.episodes}</span>}
-              {label === "Panel Board" && <span className="sitemap-count">{counts.panels}</span>}
-              <span className="sitemap-arrow" aria-hidden="true">↗</span>
-            </button>)}
-          </div>
-        </section>
-      ))}
-    </div>
+
+    <section className="production-map-shell" aria-label="Interactive CinemaSwarm production map">
+      <div className="production-map-toolbar">
+        <div className="production-map-title">
+          <span className="eyebrow">ROUTE EXPLORER / 01—04</span>
+          <h2>One connected production system</h2>
+          <p>Choose a phase to emphasize it, or open any destination directly.</p>
+        </div>
+        <div className="production-map-filters" role="group" aria-label="Emphasize a production phase">
+          {phases.map((phase) => <button
+            type="button"
+            key={phase.key}
+            className={activePhase === phase.key ? "active" : ""}
+            aria-pressed={activePhase === phase.key}
+            onClick={() => setActivePhase(phase.key)}
+          >{phase.label}</button>)}
+        </div>
+      </div>
+
+      <div className="production-map-legend">
+        <span><i className="legend-flow" /> Primary production flow</span>
+        <span><i className="legend-branch" /> Cross-feed / shared dependency</span>
+        <span><i className="legend-current" /> Current destination</span>
+        <span className="map-legend-hint">Select a node to open its workspace ↗</span>
+      </div>
+
+      <div className="production-map-stages">
+        {PRODUCTION_MAP_STAGES.map((stage) => {
+          const stageIsActive = activePhase === "ALL" || activePhase === stage.phase;
+          return <section
+            className={"production-map-stage " + (stageIsActive ? "stage-emphasized" : "stage-muted")}
+            key={stage.id}
+            aria-labelledby={"map-stage-" + stage.id}
+          >
+            <div className="production-map-stage-heading">
+              <span className="production-map-stage-index">{stage.id}</span>
+              <div className="production-map-stage-copy">
+                <div className="production-map-stage-kicker">{stage.phase} / {stage.key}</div>
+                <h2 id={"map-stage-" + stage.id}>{stage.title}</h2>
+                <p>{stage.description}</p>
+              </div>
+              <span className="production-map-stage-count">{stage.pages.length} DESTINATIONS</span>
+            </div>
+            <div className={"production-map-node-row " + (stage.direction === "reverse" ? "is-reverse" : "is-forward")}>
+              {stage.pages.map((label, index) => {
+                nodeOrder += 1;
+                const details = PRODUCTION_MAP_NODES[label];
+                const isCurrent = page === label;
+                const flow = index === stage.pages.length - 1 ? "down" : stage.direction === "forward" ? "right" : "left";
+                const column = stage.direction === "forward" ? index + 1 : stage.pages.length - index;
+                return <button
+                  type="button"
+                  key={label}
+                  className={"production-map-node phase-" + stage.phase.toLowerCase() + (isCurrent ? " is-current" : "")}
+                  style={{ gridColumn: column }}
+                  data-flow={flow}
+                  aria-current={isCurrent ? "page" : undefined}
+                  aria-label={label + ". " + details.detail + " Open module."}
+                  onClick={() => onNavigate(label)}
+                >
+                  <span className="production-map-node-head">
+                    <span className="production-map-node-number">{String(nodeOrder).padStart(2, "0")}</span>
+                    <span className="production-map-node-phase">{stage.phase}</span>
+                    <span className="production-map-node-count">{nodeTelemetry(label)}</span>
+                  </span>
+                  <span className="production-map-node-main">
+                    <span className="production-map-node-icon" aria-hidden="true">{details.icon}</span>
+                    <span className="production-map-node-copy">
+                      <strong>{label}</strong>
+                      <small>{details.detail}</small>
+                    </span>
+                    <span className="production-map-node-arrow" aria-hidden="true">↗</span>
+                  </span>
+                  <span className="production-map-node-io">
+                    <span><small>INPUT</small><b>{details.input}</b></span>
+                    <i aria-hidden="true">→</i>
+                    <span><small>OUTPUT</small><b>{details.output}</b></span>
+                  </span>
+                  <span className={"production-map-node-current " + (isCurrent ? "visible" : "")}>{isCurrent ? "YOU ARE HERE" : "OPEN DESTINATION"}</span>
+                </button>;
+              })}
+            </div>
+            <div className="production-map-handoff">
+              <span className="production-map-handoff-label">HANDOFF / {stage.id}</span>
+              <p>{stage.handoff}</p>
+              <div className="production-map-crossfeed"><span>{stage.crossfeed}</span></div>
+            </div>
+          </section>;
+        })}
+      </div>
+
+      <div className="production-map-footer">
+        <div><span className="eyebrow">SYSTEM CONTRACT</span><strong>Plan → Create → Manage</strong><p>Canon remains upstream. Generated media remains linked to its episode and panel. Reviews stay explicit. Cloud sync remains user-initiated.</p></div>
+        <button type="button" className="button-primary" onClick={() => onNavigate("Overview")}>Return to production desk ↗</button>
+      </div>
+    </section>
   </>;
 }
 
