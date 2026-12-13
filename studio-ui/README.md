@@ -109,3 +109,29 @@ Approval decisions, role, and linkage metadata are stored with the asset in Inde
 ### Importing the recovered Jelani image pack
 
 Open **Asset Library → Import media** and select the supplied `CinemaSwarm_Jelani_Recovered_Images.zip`. The Studio recognizes the CinemaSwarm asset-pack manifest, validates each image's SHA-256 checksum, and appends the images to the current browser workspace without replacing existing worlds, scripts, panels, or media. The pack contains six individual Jelani turnaround studies and four storyboard images/sheets. It preserves composite sheets as-is; it does not invent crops or assign them to Episode 01 panel IDs. Each imported image carries its role, Jelani character link, source provenance, and recovered creator-confirmed approval record. The normal image-file import path continues to start new images as Pending review.
+
+## Routed navigation and information architecture
+
+The Studio uses canonical, deep-linkable browser routes under `/studio/`. Every primary destination is directly addressable, supports browser Back/Forward, and is represented in the in-app Sitemap directory.
+
+| Workspace group | Route |
+|---|---|
+| Plan · Overview | `/studio/overview` |
+| Plan · Worlds | `/studio/worlds` |
+| Plan · Characters | `/studio/characters` |
+| Plan · Episodes | `/studio/episodes` |
+| Plan · Script | `/studio/script` |
+| Plan · Panel Board | `/studio/panel-board` |
+| Create · Generation Desk | `/studio/generation-desk` |
+| Create · Asset Library | `/studio/asset-library` |
+| Create · Sound Studio | `/studio/sound-studio` |
+| Manage · Review & Governance | `/studio/review-governance` |
+| Manage · Cloud & Sync | `/studio/cloud-sync` |
+| Manage · Sitemap | `/studio/sitemap` |
+
+- The left navigation groups destinations by the production journey: Plan → Create → Manage.
+- The Sitemap page is the visual directory and workflow overview.
+- Quick navigation is available with **Ctrl+K** (Windows/Linux) or **⌘K** (macOS); Escape closes it.
+- Routes are managed centrally in `src/navigation.js` and covered by `src/navigation.test.js`.
+- Vercel's SPA rewrite serves the app shell for deep links. Route state remains in the URL, so refresh and shared links reopen the selected destination.
+- At narrow widths, navigation becomes a horizontally scrollable, touch-friendly destination rail.
