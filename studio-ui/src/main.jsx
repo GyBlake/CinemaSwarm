@@ -4,21 +4,20 @@ import { getWorkspacePreference, initializeDatabase, readWorkspace, removeRecord
 import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
 import { unpackStudioAssetPack } from "./asset-pack.js";
 import { MEDIA_TASKS, buildMediaBrief, formatHiggsfieldHandoff } from "./media-engine.js";
+import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, SITEMAP_SECTIONS, pageFromPath, pathForPage } from "./navigation.js";
 import { createCloudProject, getCloudConfig, getCloudSession, listCloudProjects, pushWorkspaceSnapshot, sendMagicLink, signOutCloud, subscribeToCloudAuth } from "./cloud.js";
 import "./style.css";
+import "./skin.css";
 
-const NAV = [
-  ["Overview", "◈"], ["Worlds", "◎"], ["Characters", "♙"], ["Episodes", "▤"], ["Script", "✎"],
-  ["Panel Board", "▦"], ["Generation Desk", "✧"], ["Asset Library", "▧"], ["Sound Studio", "♫"],
-  ["Review & Governance", "✓"], ["Cloud & Sync", "☁"]
-];
 const EMPTY = { worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: [] };
 const uid = (prefix) => prefix + "-" + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2));
 const stamp = () => new Date().toISOString();
 const prettyDate = (value) => value ? new Date(value).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "—";
 
 function App() {
-  const [page, setPage] = useState("Overview");
+  const [page, setPage] = useState(() => pageFromPath(window.location.pathname));
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [commandQuery, setCommandQuery] = useState("");
   const [data, setData] = useState(EMPTY);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
@@ -110,6 +109,48 @@ function App() {
     const timer = window.setTimeout(() => setToast(""), 3200);
     return () => window.clearTimeout(timer);
   }, [toast]);
+
+  useEffect(() => {
+    const canonicalPath = pathForPage(page);
+    if (window.location.pathname !== canonicalPath) {
+      window.history.replaceState({ cinemaSwarmPage: page }, "", canonicalPath);
+    }
+    const onPopState = () => {
+      setPage(pageFromPath(window.location.pathname));
+      setCommandOpen(false);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      const isCommand = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
+      if (isCommand) {
+        event.preventDefault();
+        setCommandOpen((open) => !open);
+        setCommandQuery("");
+      }
+      if (event.key === "Escape") setCommandOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  function navigate(nextPage, options = {}) {
+    if (!ROUTES[nextPage]) return;
+    setPage(nextPage);
+    setCommandOpen(false);
+    setCommandQuery("");
+    const nextPath = pathForPage(nextPage);
+    if (window.location.pathname !== nextPath) {
+      const method = options.replace ? "replaceState" : "pushState";
+      window.history[method]({ cinemaSwarmPage: nextPage }, "", nextPath);
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+
 
   async function handleCloudSignIn(email) {
     setCloudError("");
@@ -442,13 +483,20 @@ function App() {
         </div>
         <div className="workspace-switch"><span className="live-dot" /> JELANI · SEASON 01 <span className="chevron">⌄</span></div>
         <div className="nav-caption">PRODUCTION WORKSPACE</div>
-        <nav className="primary-nav" aria-label="Studio navigation">
-          {NAV.map(([label, glyph]) => (
-            <button key={label} className={"nav-item " + (page === label ? "selected" : "")} onClick={() => setPage(label)}>
-              <span className="nav-glyph">{glyph}</span><span>{label}</span>
-              {label === "Characters" && counts.characters > 0 && <span className="nav-count">{counts.characters}</span>}
-              {label === "Review & Governance" && counts.reviewQueue > 0 && <span className="nav-count">{counts.reviewQueue}</span>}
-            </button>
+        <nav className="studio-navigation" aria-label="Studio navigation">
+          {NAV_GROUPS.map((group) => (
+            <section className="nav-group" key={group.label}>
+              <div className="nav-group-label">{group.label}</div>
+              <div className="primary-nav">
+                {group.items.map(([label, glyph]) => (
+                  <button key={label} type="button" aria-current={page === label ? "page" : undefined} className={"nav-item " + (page === label ? "selected" : "")} onClick={() => navigate(label)}>
+                    <span className="nav-glyph" aria-hidden="true">{glyph}</span><span>{label}</span>
+                    {label === "Characters" && counts.characters > 0 && <span className="nav-count">{counts.characters}</span>}
+                    {label === "Review & Governance" && counts.reviewQueue > 0 && <span className="nav-count">{counts.reviewQueue}</span>}
+                  </button>
+                ))}
+              </div>
+            </section>
           ))}
         </nav>
         <div className="sidebar-bottom">
@@ -460,8 +508,9 @@ function App() {
 
       <main className="main-area">
         <header className="topbar">
-          <div className="breadcrumbs">CinemaSwarm <span>/</span> Jelani <span>/</span> {page}</div>
+          <div className="breadcrumbs"><button type="button" onClick={() => navigate("Overview")}>CinemaSwarm</button><span>/</span><strong>{page}</strong></div>
           <div className="topbar-actions">
+            <button type="button" className="command-trigger" onClick={() => { setCommandOpen(true); setCommandQuery(""); }} aria-label="Open quick navigation"><span>⌕</span><span>Jump to…</span><kbd>⌘ K</kbd></button>
             <span className="local-pill"><i /> Local workspace</span>
             <button className="topbar-text-action" onClick={exportFullBackup}>Backup</button>
             <button className="topbar-text-action" onClick={() => backupInputRef.current?.click()}>Restore</button>
@@ -475,7 +524,7 @@ function App() {
           {!ready ? <div className="loading-state"><div className="loader" /><span>Opening production workspace…</span></div> : (
             <>
               {error && <div className="error-banner"><span>{error}</span><button onClick={() => setError("")}>Dismiss</button></div>}
-              {page === "Overview" && <Overview data={data} urls={assetUrls} counts={counts} onNavigate={setPage} onCreate={openCreate} />}
+              {page === "Overview" && <Overview data={data} urls={assetUrls} counts={counts} onNavigate={navigate} onCreate={openCreate} />}
               {page === "Worlds" && <Worlds data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
               {page === "Characters" && <Characters data={data} urls={assetUrls} onCreate={openCreate} onDelete={remove} />}
               {page === "Episodes" && <Episodes data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
@@ -485,6 +534,7 @@ function App() {
               {page === "Asset Library" && <AssetLibrary data={data} urls={assetUrls} characters={data.characters} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} onSave={commit} />}
               {page === "Sound Studio" && <SoundStudio data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={importFiles} />}
               {page === "Review & Governance" && <ReviewGovernance data={data} onSave={commit} />}
+              {page === "Sitemap" && <SiteMap onNavigate={navigate} counts={counts} />}
               {page === "Cloud & Sync" && <CloudWorkspace
                 config={cloudConfig}
                 session={cloudSession}
@@ -510,9 +560,80 @@ function App() {
       </main>
 
       {modal && <EditorModal modal={modal} data={data} onClose={() => setModal(null)} onCommit={commit} />}
+      {commandOpen && <CommandPalette page={page} query={commandQuery} setQuery={setCommandQuery} onNavigate={navigate} onClose={() => setCommandOpen(false)} />}
       {toast && <div className="toast" role="status">{toast}</div>}
     </div>
   );
+}
+
+
+function SiteMap({ onNavigate, counts }) {
+  return <>
+    <PageHeader eyebrow="WORKSPACE DIRECTORY / INFORMATION ARCHITECTURE" title="Studio sitemap" description="Every production destination, arranged around the natural flow from planning to creation to delivery." />
+    <div className="sitemap-intro">
+      <span className="eyebrow">ONE WORKSPACE · THREE MOVEMENTS</span>
+      <p>Start with the world and its canon. Move into production. Finish by reviewing, protecting and syncing the work.</p>
+    </div>
+    <div className="sitemap-grid">
+      {SITEMAP_SECTIONS.map((section, index) => (
+        <section className="sitemap-section" key={section.key}>
+          <div className="sitemap-section-head"><span className="sitemap-index">0{index + 1}</span><div><span className="eyebrow">{section.key}</span><h2>{section.title}</h2><p>{section.description}</p></div></div>
+          <div className="sitemap-links">
+            {section.pages.map((label) => <button className="sitemap-link" type="button" key={label} onClick={() => onNavigate(label)}>
+              <span className="sitemap-link-copy"><b>{label}</b><small>{PAGE_DESCRIPTIONS[label]}</small></span>
+              {label === "Worlds" && <span className="sitemap-count">{counts.worlds}</span>}
+              {label === "Characters" && <span className="sitemap-count">{counts.characters}</span>}
+              {label === "Episodes" && <span className="sitemap-count">{counts.episodes}</span>}
+              {label === "Panel Board" && <span className="sitemap-count">{counts.panels}</span>}
+              <span className="sitemap-arrow" aria-hidden="true">↗</span>
+            </button>)}
+          </div>
+        </section>
+      ))}
+    </div>
+  </>;
+}
+
+function CommandPalette({ page, query, setQuery, onNavigate, onClose }) {
+  const inputRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const results = NAV.filter(([label]) => {
+    const haystack = (label + " " + PAGE_DESCRIPTIONS[label]).toLowerCase();
+    return haystack.includes(query.trim().toLowerCase());
+  });
+  useEffect(() => {
+    inputRef.current?.focus();
+    setActiveIndex(0);
+  }, []);
+  useEffect(() => { setActiveIndex(0); }, [query]);
+  function choose(label) {
+    onNavigate(label);
+    onClose();
+    setQuery("");
+  }
+  function handleKeyDown(event) {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActiveIndex((index) => results.length ? (index + 1) % results.length : 0);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveIndex((index) => results.length ? (index - 1 + results.length) % results.length : 0);
+    } else if (event.key === "Enter" && results[activeIndex]) {
+      event.preventDefault();
+      choose(results[activeIndex][0]);
+    }
+  }
+  return <div className="command-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <section className="command-palette" role="dialog" aria-modal="true" aria-label="Jump to a workspace destination">
+      <div className="command-search-row"><span aria-hidden="true">⌕</span><input ref={inputRef} type="search" value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={handleKeyDown} placeholder="Search pages, tools and workflows…" aria-label="Search workspace destinations" aria-controls="command-results" /><kbd>ESC</kbd></div>
+      <div className="command-results" id="command-results" role="listbox" aria-label="Workspace destinations">
+        {results.length ? results.map(([label, glyph], index) => <button type="button" role="option" aria-selected={activeIndex === index} className={"command-result " + (activeIndex === index ? "active" : "")} key={label} onMouseEnter={() => setActiveIndex(index)} onClick={() => choose(label)}>
+          <span className="command-result-glyph" aria-hidden="true">{glyph}</span><span><b>{label}</b><small>{PAGE_DESCRIPTIONS[label]}</small></span><kbd>{page === label ? "CURRENT" : "↵"}</kbd>
+        </button>) : <div className="command-empty">No destinations match “{query}”. Try a different search.</div>}
+      </div>
+      <div className="command-footer"><span><kbd>↑</kbd><kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span><span><kbd>ESC</kbd> to close</span></div>
+    </section>
+  </div>;
 }
 
 function PageHeader({ eyebrow, title, description, actions }) {
@@ -528,6 +649,7 @@ function Overview({ data, urls, counts, onNavigate, onCreate }) {
   const latestPanels = [...data.panels].sort((a, b) => a.number - b.number).slice(0, 3);
   const reviewed = data.reviews.filter((item) => item.status === "Pass").length;
   const reviewTotal = data.reviews.length;
+  const heroAsset = data.assets.find((asset) => asset.kind === "Image" && asset.imageApprovalStatus === "Approved" && urls[asset.id]);
   return <>
     <PageHeader eyebrow="CREATIVE PRODUCTION / WORKSPACE" title="Studio overview" description="The production desk for worlds, episodes, images, sound, and continuity." actions={<><button className="button-secondary" onClick={() => onNavigate("Panel Board")}>Open panel board ↗</button><button className="button-primary" onClick={() => onCreate("episode")}>＋ New episode</button></>} />
     <section className="overview-hero">
@@ -539,7 +661,7 @@ function Overview({ data, urls, counts, onNavigate, onCreate }) {
         <div className="hero-logline">{world?.logline || "A world seed becomes the source of truth for every scene and asset."}</div>
         <button className="button-light" onClick={() => onNavigate("Worlds")}>World bible <span>↗</span></button>
       </div>
-      <div className="hero-art"><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-sun" /><div className="art-horizon" /><div className="art-coordinates">WORLD SEED · 001<br />MARITIME / MYTHIC</div><div className="art-caption">A WORLD IN MOTION</div></div>
+      <div className={"hero-art" + (heroAsset ? " has-hero-image" : "")}>{heroAsset && <img className="hero-art-image" src={urls[heroAsset.id]} alt={heroAsset.name || "Approved production still"} />}<div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-sun" /><div className="art-horizon" /><div className="art-coordinates">WORLD SEED · 001<br />MARITIME / MYTHIC</div><div className="art-caption">A WORLD IN MOTION</div></div>
     </section>
     <section className="metric-grid">
       <Metric label="WORLD REGISTRY" value={counts.worlds} note="Canonical world seeds" />
