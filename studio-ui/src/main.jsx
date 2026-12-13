@@ -7,6 +7,7 @@ import { MEDIA_TASKS, buildMediaBrief, formatHiggsfieldHandoff } from "./media-e
 import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, SITEMAP_SECTIONS, pageFromPath, pathForPage } from "./navigation.js";
 import { createCloudProject, getCloudConfig, getCloudSession, listCloudProjects, pushWorkspaceSnapshot, sendMagicLink, signOutCloud, subscribeToCloudAuth } from "./cloud.js";
 import "./style.css";
+import "./skin.css";
 
 const EMPTY = { worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: [] };
 const uid = (prefix) => prefix + "-" + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2));
@@ -648,6 +649,7 @@ function Overview({ data, urls, counts, onNavigate, onCreate }) {
   const latestPanels = [...data.panels].sort((a, b) => a.number - b.number).slice(0, 3);
   const reviewed = data.reviews.filter((item) => item.status === "Pass").length;
   const reviewTotal = data.reviews.length;
+  const heroAsset = data.assets.find((asset) => asset.kind === "Image" && asset.imageApprovalStatus === "Approved" && urls[asset.id]);
   return <>
     <PageHeader eyebrow="CREATIVE PRODUCTION / WORKSPACE" title="Studio overview" description="The production desk for worlds, episodes, images, sound, and continuity." actions={<><button className="button-secondary" onClick={() => onNavigate("Panel Board")}>Open panel board ↗</button><button className="button-primary" onClick={() => onCreate("episode")}>＋ New episode</button></>} />
     <section className="overview-hero">
@@ -659,7 +661,7 @@ function Overview({ data, urls, counts, onNavigate, onCreate }) {
         <div className="hero-logline">{world?.logline || "A world seed becomes the source of truth for every scene and asset."}</div>
         <button className="button-light" onClick={() => onNavigate("Worlds")}>World bible <span>↗</span></button>
       </div>
-      <div className="hero-art"><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-sun" /><div className="art-horizon" /><div className="art-coordinates">WORLD SEED · 001<br />MARITIME / MYTHIC</div><div className="art-caption">A WORLD IN MOTION</div></div>
+      <div className={"hero-art" + (heroAsset ? " has-hero-image" : "")}>{heroAsset && <img className="hero-art-image" src={urls[heroAsset.id]} alt={heroAsset.name || "Approved production still"} />}<div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-sun" /><div className="art-horizon" /><div className="art-coordinates">WORLD SEED · 001<br />MARITIME / MYTHIC</div><div className="art-caption">A WORLD IN MOTION</div></div>
     </section>
     <section className="metric-grid">
       <Metric label="WORLD REGISTRY" value={counts.worlds} note="Canonical world seeds" />
