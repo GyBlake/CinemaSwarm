@@ -15,12 +15,12 @@ These references informed interaction patterns, not a pixel-for-pixel clone:
 
 ## Visual direction
 
-**Cinematic editorial × production control room.**
+**Cinematic editorial × production control room.** The Sitemap is the visual expression of that direction: an editorial masthead, restrained orbital world mark, four distinct stage canvases, image-language motifs for storyboard/lens/archive, and a connected module rail rather than repeated generic dashboard cards.
 
 - Near-black mineral surfaces, quiet graphite separators and restrained luminous chartreuse as the action/continuity accent.
 - High-contrast typography and generous spacing for story titles; compact uppercase metadata for production telemetry.
 - Approved stills can take over the Overview hero. If no approved production still exists, the geometric world-horizon artwork remains as a deliberate fallback.
-- Navigation stays legible and operational. Production controls are visually distinct from destructive or review actions.
+- Navigation stays legible and operational. The Sitemap uses four bespoke stage artworks (world map, storyboard strip, camera lens, continuity archive) and a single visual pipeline. Production controls remain distinct from destructive or review actions.
 - Existing records, routes, local-first behavior and approval semantics remain unchanged.
 
 ## Surface rules
