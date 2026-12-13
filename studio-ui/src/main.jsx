@@ -4,22 +4,10 @@ import { getWorkspacePreference, initializeDatabase, readWorkspace, removeRecord
 import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
 import { unpackStudioAssetPack } from "./asset-pack.js";
 import { MEDIA_TASKS, buildMediaBrief, formatHiggsfieldHandoff } from "./media-engine.js";
+import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, SITEMAP_SECTIONS, pageFromPath, pathForPage } from "./navigation.js";
 import { createCloudProject, getCloudConfig, getCloudSession, listCloudProjects, pushWorkspaceSnapshot, sendMagicLink, signOutCloud, subscribeToCloudAuth } from "./cloud.js";
 import "./style.css";
 
-const NAV_GROUPS = [
-  { label: "PLAN", items: [["Overview", "◈"], ["Worlds", "◎"], ["Characters", "♙"], ["Episodes", "▤"], ["Script", "✎"], ["Panel Board", "▦"]] },
-  { label: "CREATE", items: [["Generation Desk", "✧"], ["Asset Library", "▧"], ["Sound Studio", "♫"]] },
-  { label: "MANAGE", items: [["Review & Governance", "✓"], ["Cloud & Sync", "☁"], ["Sitemap", "⌘"]] }
-];
-const NAV = NAV_GROUPS.flatMap((group) => group.items);
-const ROUTES = Object.fromEntries(NAV.map(([label]) => [label, "/studio/" + label.toLowerCase().replaceAll(" & ", "-").replaceAll(" ", "-")]));
-const ROUTE_PAGES = Object.fromEntries(Object.entries(ROUTES).map(([label, path]) => [path, label]));
-function pageFromPath(pathname) {
-  const path = pathname.replace(/\\/+$/, "") || "/";
-  return ROUTE_PAGES[path] || "Overview";
-}
-function pathForPage(label) { return ROUTES[label] || ROUTES.Overview; }
 const EMPTY = { worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: [] };
 const uid = (prefix) => prefix + "-" + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2));
 const stamp = () => new Date().toISOString();
@@ -577,52 +565,6 @@ function App() {
   );
 }
 
-
-const SITEMAP_SECTIONS = [
-  { key: "PLAN", title: "Plan the world", description: "Establish the source of truth before production begins.", pages: ["Overview", "Worlds", "Characters", "Episodes", "Script", "Panel Board"] },
-  { key: "CREATE", title: "Make the media", description: "Generate, organize and shape the visual and audio language.", pages: ["Generation Desk", "Asset Library", "Sound Studio"] },
-  { key: "MANAGE", title: "Protect and deliver", description: "Review canon, manage project state and understand the workspace.", pages: ["Review & Governance", "Cloud & Sync", "Sitemap"] }
-];
-const PAGE_DESCRIPTIONS = {
-  "Overview": "Your production pulse, active world and next actions.",
-  "Worlds": "World bible, premise, genre and canon guardrails.",
-  "Characters": "Cast profiles, identity anchors, voice and continuity.",
-  "Episodes": "Season structure, episode order and production status.",
-  "Script": "Scenes, dialogue, performance and camera direction.",
-  "Panel Board": "Shot-by-shot storyboards, beats and visual continuity.",
-  "Generation Desk": "Compile and hand off image, video, audio and 3D work.",
-  "Asset Library": "Find, review and link the media used in production.",
-  "Sound Studio": "Arrange score, ambience, dialogue and sound cues.",
-  "Review & Governance": "Narrative, canon and visual-continuity gates.",
-  "Cloud & Sync": "Account, cloud project and explicit workspace sync.",
-  "Sitemap": "The complete CinemaSwarm workspace map and route directory."
-};
-function CommandPalette({ page, query, setQuery, onNavigate, onClose }) {
-  const matches = NAV.filter(([label]) => (label + " " + PAGE_DESCRIPTIONS[label]).toLowerCase().includes(query.toLowerCase()));
-  return <div className="command-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-    <section className="command-palette" role="dialog" aria-modal="true" aria-label="Quick navigation">
-      <div className="command-search"><span aria-hidden="true">⌕</span><input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search pages and production areas…" /><kbd>ESC</kbd></div>
-      <div className="command-results">
-        <div className="command-caption">WORKSPACE DESTINATIONS</div>
-        {matches.length ? matches.map(([label, glyph]) => <button key={label} className={"command-result " + (page === label ? "active" : "")} onClick={() => onNavigate(label)}><span className="command-result-glyph">{glyph}</span><span><b>{label}</b><small>{PAGE_DESCRIPTIONS[label]}</small></span><kbd>↵</kbd></button>) : <div className="command-empty">No matching destination. Try a page or production term.</div>}
-      </div>
-      <footer><span><kbd>↑</kbd> <kbd>↓</kbd> Browse</span><span><kbd>ESC</kbd> Close</span></footer>
-    </section>
-  </div>;
-}
-function SiteMap({ onNavigate, counts }) {
-  return <>
-    <PageHeader eyebrow="WORKSPACE ARCHITECTURE / ROUTE DIRECTORY" title="Explore CinemaSwarm" description="A clear path from world seed to finished production. Every destination has its own shareable route." actions={<button className="button-secondary" onClick={() => onNavigate("Overview")}>Back to overview ↗</button>} />
-    <section className="sitemap-hero"><div><span className="eyebrow">THE PRODUCTION JOURNEY</span><h2>One world. One connected workflow.</h2><p>Move from planning to creation to governance without losing your place or your production context.</p></div><div className="sitemap-journey"><span>01 · PLAN</span><i>→</i><span>02 · CREATE</span><i>→</i><span>03 · MANAGE</span></div></section>
-    <div className="sitemap-sections">
-      {SITEMAP_SECTIONS.map((section, index) => <section className="sitemap-section" key={section.key}>
-        <header><div><span className="eyebrow">0{index+1} / {section.key}</span><h2>{section.title}</h2><p>{section.description}</p></div><span className="sitemap-section-count">{section.pages.length} DESTINATIONS</span></header>
-        <div className="sitemap-grid">{section.pages.map((label, itemIndex) => <button className="sitemap-card" key={label} onClick={() => onNavigate(label)}><span className="sitemap-card-index">{String(itemIndex+1).padStart(2,"0")}</span><span className="sitemap-card-copy"><b>{label}</b><small>{PAGE_DESCRIPTIONS[label]}</small></span><span className="sitemap-card-arrow">↗</span></button>)}</div>
-      </section>)}
-    </div>
-    <div className="sitemap-foot"><span>WORKSPACE AT A GLANCE</span><div><b>{counts.worlds}</b> worlds <b>{counts.characters}</b> characters <b>{counts.episodes}</b> episodes <b>{counts.panels}</b> panels <b>{counts.assets}</b> assets</div></div>
-  </>;
-}
 
 function PageHeader({ eyebrow, title, description, actions }) {
   return <div className="page-heading">
