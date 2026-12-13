@@ -566,6 +566,75 @@ function App() {
 }
 
 
+function SiteMap({ onNavigate, counts }) {
+  return <>
+    <PageHeader eyebrow="WORKSPACE DIRECTORY / INFORMATION ARCHITECTURE" title="Studio sitemap" description="Every production destination, arranged around the natural flow from planning to creation to delivery." />
+    <div className="sitemap-intro">
+      <span className="eyebrow">ONE WORKSPACE · THREE MOVEMENTS</span>
+      <p>Start with the world and its canon. Move into production. Finish by reviewing, protecting and syncing the work.</p>
+    </div>
+    <div className="sitemap-grid">
+      {SITEMAP_SECTIONS.map((section, index) => (
+        <section className="sitemap-section" key={section.key}>
+          <div className="sitemap-section-head"><span className="sitemap-index">0{index + 1}</span><div><span className="eyebrow">{section.key}</span><h2>{section.title}</h2><p>{section.description}</p></div></div>
+          <div className="sitemap-links">
+            {section.pages.map((label) => <button className="sitemap-link" type="button" key={label} onClick={() => onNavigate(label)}>
+              <span className="sitemap-link-copy"><b>{label}</b><small>{PAGE_DESCRIPTIONS[label]}</small></span>
+              {label === "Worlds" && <span className="sitemap-count">{counts.worlds}</span>}
+              {label === "Characters" && <span className="sitemap-count">{counts.characters}</span>}
+              {label === "Episodes" && <span className="sitemap-count">{counts.episodes}</span>}
+              {label === "Panel Board" && <span className="sitemap-count">{counts.panels}</span>}
+              <span className="sitemap-arrow" aria-hidden="true">↗</span>
+            </button>)}
+          </div>
+        </section>
+      ))}
+    </div>
+  </>;
+}
+
+function CommandPalette({ page, query, setQuery, onNavigate, onClose }) {
+  const inputRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const results = NAV.filter(([label]) => {
+    const haystack = (label + " " + PAGE_DESCRIPTIONS[label]).toLowerCase();
+    return haystack.includes(query.trim().toLowerCase());
+  });
+  useEffect(() => {
+    inputRef.current?.focus();
+    setActiveIndex(0);
+  }, []);
+  useEffect(() => { setActiveIndex(0); }, [query]);
+  function choose(label) {
+    onNavigate(label);
+    onClose();
+    setQuery("");
+  }
+  function handleKeyDown(event) {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActiveIndex((index) => results.length ? (index + 1) % results.length : 0);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveIndex((index) => results.length ? (index - 1 + results.length) % results.length : 0);
+    } else if (event.key === "Enter" && results[activeIndex]) {
+      event.preventDefault();
+      choose(results[activeIndex][0]);
+    }
+  }
+  return <div className="command-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <section className="command-palette" role="dialog" aria-modal="true" aria-label="Jump to a workspace destination">
+      <div className="command-search-row"><span aria-hidden="true">⌕</span><input ref={inputRef} type="search" value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={handleKeyDown} placeholder="Search pages, tools and workflows…" aria-label="Search workspace destinations" aria-controls="command-results" /><kbd>ESC</kbd></div>
+      <div className="command-results" id="command-results" role="listbox" aria-label="Workspace destinations">
+        {results.length ? results.map(([label, glyph], index) => <button type="button" role="option" aria-selected={activeIndex === index} className={"command-result " + (activeIndex === index ? "active" : "")} key={label} onMouseEnter={() => setActiveIndex(index)} onClick={() => choose(label)}>
+          <span className="command-result-glyph" aria-hidden="true">{glyph}</span><span><b>{label}</b><small>{PAGE_DESCRIPTIONS[label]}</small></span><kbd>{page === label ? "CURRENT" : "↵"}</kbd>
+        </button>) : <div className="command-empty">No destinations match “{query}”. Try a different search.</div>}
+      </div>
+      <div className="command-footer"><span><kbd>↑</kbd><kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span><span><kbd>ESC</kbd> to close</span></div>
+    </section>
+  </div>;
+}
+
 function PageHeader({ eyebrow, title, description, actions }) {
   return <div className="page-heading">
     <div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div>
