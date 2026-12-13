@@ -573,16 +573,16 @@ function SiteMap({ onNavigate, counts, page }) {
     Worlds: { value: counts.worlds, unit: "worlds" },
     Characters: { value: counts.characters, unit: "profiles" },
     Episodes: { value: counts.episodes, unit: "episodes" },
-    "Panel Board": { value: counts.panels, unit: "panels" },
+    "Panel Board": { value: counts.panels, unit: "frames" },
     "Asset Library": { value: counts.assets, unit: "assets" },
     "Sound Studio": { value: counts.cues, unit: "cues" },
     "Review & Governance": { value: counts.reviewQueue, unit: "open reviews" }
   };
   const phases = [
-    { key: "ALL", label: "Full system" },
-    { key: "PLAN", label: "Plan" },
-    { key: "CREATE", label: "Create" },
-    { key: "MANAGE", label: "Manage" }
+    { key: "ALL", label: "Full season" },
+    { key: "PLAN", label: "01 · Plan" },
+    { key: "CREATE", label: "02 · Create" },
+    { key: "MANAGE", label: "03 · Finish" }
   ];
   const totalDestinations = PRODUCTION_MAP_STAGES.reduce((total, stage) => total + stage.pages.length, 0);
   const totalDependencies = PRODUCTION_MAP_DEPENDENCIES.length;
@@ -590,123 +590,157 @@ function SiteMap({ onNavigate, counts, page }) {
 
   function nodeTelemetry(label) {
     if (metrics[label]) return String(metrics[label].value).padStart(2, "0") + " " + metrics[label].unit;
-    if (label === "Overview") return counts.episodes + " active episode records";
-    if (label === "Script") return counts.episodes + " episode source records";
-    if (label === "Generation Desk") return "IMAGE · VIDEO · AUDIO · 3D";
-    if (label === "Cloud & Sync") return "LOCAL-FIRST · EXPLICIT PUSH";
-    return "WORKSPACE DIRECTORY";
+    if (label === "Overview") return "LIVE WORKSPACE";
+    if (label === "Script") return "SCENE · DIALOGUE";
+    if (label === "Generation Desk") return "MEDIA ENGINE";
+    if (label === "Cloud & Sync") return "EXPLICIT SYNC";
+    return "ROUTE INDEX";
+  }
+
+  function stageArt(stage) {
+    if (stage.id === "01") return <div className="production-art-graphic art-world">
+      <span className="art-world-grid" />
+      <span className="art-world-orbit orbit-one" />
+      <span className="art-world-orbit orbit-two" />
+      <span className="art-world-core" />
+      <span className="art-world-coordinate">WORLD / 001</span>
+    </div>;
+    if (stage.id === "02") return <div className="production-art-graphic art-story">
+      <div className="art-story-frames"><i /><i /><i /></div>
+      <span className="art-story-scan" />
+      <span className="art-story-timecode">SCENE 01 · TAKE 03</span>
+    </div>;
+    if (stage.id === "03") return <div className="production-art-graphic art-lens">
+      <span className="art-lens-ring ring-one" />
+      <span className="art-lens-ring ring-two" />
+      <span className="art-lens-ring ring-three" />
+      <span className="art-lens-core" />
+      <span className="art-lens-crosshair" />
+    </div>;
+    return <div className="production-art-graphic art-finish">
+      <span className="art-finish-sheet sheet-one" />
+      <span className="art-finish-sheet sheet-two" />
+      <span className="art-finish-seal">CANON<br />CHECK</span>
+      <span className="art-finish-coordinate">ARCHIVE / FINAL PASS</span>
+    </div>;
   }
 
   return <>
-    <PageHeader
-      eyebrow="PRODUCTION SYSTEM / LIVE INFORMATION ARCHITECTURE"
-      title="The production map"
-      description="Follow the creative chain from a world seed to a finished, governed episode. Every node opens its real Studio module; the handoff labels show how the work connects."
-      actions={<button className="button-secondary" onClick={() => onNavigate("Overview")}>← Studio overview</button>}
-    />
-    <div className="production-map-summary">
-      <div><b>{totalDestinations}</b><span>connected destinations</span></div>
-      <i />
-      <div><b>{PRODUCTION_MAP_STAGES.length}</b><span>production stages</span></div>
-      <i />
-      <div><b>{totalDependencies}</b><span>cross-module handoffs</span></div>
-      <i />
-      <div><b>{counts.reviewQueue}</b><span>reviews awaiting decision</span></div>
+    <section className="production-map-masthead">
+      <div className="production-map-masthead-copy">
+        <div className="production-map-overline"><span className="production-map-live-dot" /> CINEMASWARM STUDIO <i /> PRODUCTION ATLAS / 01—04</div>
+        <h1>Build the world.<br /><em>Direct the season.</em></h1>
+        <p>One connected creative pipeline. From the first world rule to the final continuity pass, every module has a place in the production story.</p>
+        <div className="production-map-masthead-meta">
+          <span><b>{totalDestinations}</b> MODULES</span>
+          <i />
+          <span><b>{PRODUCTION_MAP_STAGES.length}</b> STAGES</span>
+          <i />
+          <span><b>{totalDependencies}</b> HANDOFFS</span>
+        </div>
+      </div>
+      <div className="production-map-masthead-art" aria-hidden="true">
+        <div className="masthead-art-label label-top">CS / SEASON ENGINE</div>
+        <div className="masthead-art-orbit orbit-a" />
+        <div className="masthead-art-orbit orbit-b" />
+        <div className="masthead-art-orbit orbit-c" />
+        <div className="masthead-art-core"><span>CS</span></div>
+        <div className="masthead-art-axis axis-x" />
+        <div className="masthead-art-axis axis-y" />
+        <div className="masthead-art-coordinate coordinate-left">WORLD<br />STORY<br />PICTURE<br />CANON</div>
+        <div className="masthead-art-coordinate coordinate-right">01 / 04<br />12 / 12<br />∞ / STORY</div>
+        <div className="masthead-art-label label-bottom">ONE SEASON · MANY CONNECTED SYSTEMS</div>
+      </div>
+      <div className="production-map-masthead-foot">
+        <span>THE PRODUCTION ROUTE</span>
+        <span>WORLD SEED <i /> STORY ASSEMBLY <i /> MEDIA CRAFT <i /> CONTINUITY</span>
+      </div>
+    </section>
+
+    <div className="production-map-toolbar">
+      <div className="production-map-toolbar-copy">
+        <span className="eyebrow">THE WORKFLOW / MODULE ROUTES</span>
+        <h2>Four stages. One story world.</h2>
+      </div>
+      <div className="production-map-filters" role="group" aria-label="Emphasize a production phase">
+        {phases.map((phase) => <button
+          type="button"
+          key={phase.key}
+          className={activePhase === phase.key ? "active" : ""}
+          aria-pressed={activePhase === phase.key}
+          onClick={() => setActivePhase(phase.key)}
+        >{phase.label}</button>)}
+      </div>
     </div>
 
-    <section className="production-map-shell" aria-label="Interactive CinemaSwarm production map">
-      <div className="production-map-toolbar">
-        <div className="production-map-title">
-          <span className="eyebrow">ROUTE EXPLORER / 01—04</span>
-          <h2>One connected production system</h2>
-          <p>Choose a phase to emphasize it, or open any destination directly.</p>
-        </div>
-        <div className="production-map-filters" role="group" aria-label="Emphasize a production phase">
-          {phases.map((phase) => <button
-            type="button"
-            key={phase.key}
-            className={activePhase === phase.key ? "active" : ""}
-            aria-pressed={activePhase === phase.key}
-            onClick={() => setActivePhase(phase.key)}
-          >{phase.label}</button>)}
-        </div>
-      </div>
+    <div className="production-map-legend">
+      <span><i className="legend-primary" /> PRIMARY SEQUENCE</span>
+      <span><i className="legend-branch" /> SHARED STORY FEED</span>
+      <span><i className="legend-current" /> CURRENT LOCATION</span>
+      <span className="production-map-legend-note">Select any module to enter its workspace ↗</span>
+    </div>
 
-      <div className="production-map-legend">
-        <span><i className="legend-flow" /> Primary production flow</span>
-        <span><i className="legend-branch" /> Cross-feed / shared dependency</span>
-        <span><i className="legend-current" /> Current destination</span>
-        <span className="map-legend-hint">Select a node to open its workspace ↗</span>
+    <section className="production-map-board" aria-label="CinemaSwarm season production workflow">
+      <div className="production-map-progress" aria-hidden="true">
+        {PRODUCTION_MAP_STAGES.map((stage, index) => <div className={"production-map-progress-step phase-" + stage.phase.toLowerCase()} key={stage.id}>
+          <span>{stage.id}</span><i /><b>{stage.phase}</b>{index < PRODUCTION_MAP_STAGES.length - 1 && <em />}
+        </div>)}
       </div>
-
-      <div className="production-map-stages">
+      <div className="production-map-stage-grid">
         {PRODUCTION_MAP_STAGES.map((stage) => {
           const stageIsActive = activePhase === "ALL" || activePhase === stage.phase;
-          return <section
-            className={"production-map-stage " + (stageIsActive ? "stage-emphasized" : "stage-muted")}
+          return <article
+            className={"production-map-stage-card phase-" + stage.phase.toLowerCase() + (stageIsActive ? " stage-active" : " stage-dimmed")}
             key={stage.id}
-            aria-labelledby={"map-stage-" + stage.id}
           >
-            <div className="production-map-stage-heading">
-              <span className="production-map-stage-index">{stage.id}</span>
-              <div className="production-map-stage-copy">
-                <div className="production-map-stage-kicker">{stage.phase} / {stage.key}</div>
-                <h2 id={"map-stage-" + stage.id}>{stage.title}</h2>
-                <p>{stage.description}</p>
+            <div className={"production-map-stage-art stage-art-" + stage.id}>
+              {stageArt(stage)}
+              <span className="production-map-art-index">{stage.id} <i>/ 04</i></span>
+              <span className="production-map-art-phase">{stage.phase}</span>
+            </div>
+            <div className="production-map-stage-body">
+              <div className="production-map-stage-kicker"><span>{stage.key}</span><i /> <small>{stage.pages.length} MODULES</small></div>
+              <h3>{stage.title}</h3>
+              <p className="production-map-stage-description">{stage.description}</p>
+              <div className="production-map-module-chain">
+                {stage.pages.map((label, index) => {
+                  nodeOrder += 1;
+                  const details = PRODUCTION_MAP_NODES[label];
+                  const isCurrent = page === label;
+                  return <React.Fragment key={label}>
+                    <button
+                      type="button"
+                      className={"production-map-module" + (isCurrent ? " is-current" : "")}
+                      aria-current={isCurrent ? "page" : undefined}
+                      aria-label={label + ". " + details.detail + " Open module."}
+                      onClick={() => onNavigate(label)}
+                    >
+                      <span className="production-map-module-number">{String(nodeOrder).padStart(2, "0")}</span>
+                      <span className="production-map-module-icon" aria-hidden="true">{details.icon}</span>
+                      <span className="production-map-module-copy">
+                        <strong>{label}</strong>
+                        <small>{details.detail}</small>
+                      </span>
+                      <span className="production-map-module-meta">{nodeTelemetry(label)}</span>
+                      <span className="production-map-module-arrow" aria-hidden="true">↗</span>
+                      {isCurrent && <span className="production-map-module-you-are-here">YOU ARE HERE</span>}
+                    </button>
+                    {index < stage.pages.length - 1 && <div className="production-map-module-connector" aria-hidden="true"><i /> <span>HANDOFF</span> <i /></div>}
+                  </React.Fragment>;
+                })}
               </div>
-              <span className="production-map-stage-count">{stage.pages.length} DESTINATIONS</span>
+              <div className="production-map-stage-output">
+                <span>STAGE HANDOFF</span>
+                <p>{stage.handoff}</p>
+              </div>
+              <div className="production-map-stage-branch"><span>{stage.crossfeed}</span></div>
             </div>
-            <div className={"production-map-node-row " + (stage.direction === "reverse" ? "is-reverse" : "is-forward")}>
-              {stage.pages.map((label, index) => {
-                nodeOrder += 1;
-                const details = PRODUCTION_MAP_NODES[label];
-                const isCurrent = page === label;
-                const flow = index === stage.pages.length - 1 ? (stage.id === "04" ? "none" : "down") : stage.direction === "forward" ? "right" : "left";
-                const column = stage.direction === "forward" ? index + 1 : stage.pages.length - index;
-                return <button
-                  type="button"
-                  key={label}
-                  className={"production-map-node phase-" + stage.phase.toLowerCase() + (isCurrent ? " is-current" : "")}
-                  style={{ gridColumn: column }}
-                  data-flow={flow}
-                  aria-current={isCurrent ? "page" : undefined}
-                  aria-label={label + ". " + details.detail + " Open module."}
-                  onClick={() => onNavigate(label)}
-                >
-                  <span className="production-map-node-head">
-                    <span className="production-map-node-number">{String(nodeOrder).padStart(2, "0")}</span>
-                    <span className="production-map-node-phase">{stage.phase}</span>
-                    <span className="production-map-node-count">{nodeTelemetry(label)}</span>
-                  </span>
-                  <span className="production-map-node-main">
-                    <span className="production-map-node-icon" aria-hidden="true">{details.icon}</span>
-                    <span className="production-map-node-copy">
-                      <strong>{label}</strong>
-                      <small>{details.detail}</small>
-                    </span>
-                    <span className="production-map-node-arrow" aria-hidden="true">↗</span>
-                  </span>
-                  <span className="production-map-node-io">
-                    <span><small>INPUT</small><b>{details.input}</b></span>
-                    <i aria-hidden="true">→</i>
-                    <span><small>OUTPUT</small><b>{details.output}</b></span>
-                  </span>
-                  <span className={"production-map-node-current " + (isCurrent ? "visible" : "")}>{isCurrent ? "YOU ARE HERE" : "OPEN DESTINATION"}</span>
-                </button>;
-              })}
-            </div>
-            <div className="production-map-handoff">
-              <span className="production-map-handoff-label">HANDOFF / {stage.id}</span>
-              <p>{stage.handoff}</p>
-              <div className="production-map-crossfeed"><span>{stage.crossfeed}</span></div>
-            </div>
-          </section>;
+          </article>;
         })}
       </div>
-
-      <div className="production-map-footer">
-        <div><span className="eyebrow">SYSTEM CONTRACT</span><strong>Plan → Create → Manage</strong><p>Canon remains upstream. Generated media remains linked to its episode and panel. Reviews stay explicit. Cloud sync remains user-initiated.</p></div>
-        <button type="button" className="button-primary" onClick={() => onNavigate("Overview")}>Return to production desk ↗</button>
+      <div className="production-map-board-footer">
+        <div><span className="eyebrow">CONTINUITY CONTRACT</span><strong>The story remains connected at every handoff.</strong><p>World canon governs the cast. The script governs the shots. Picture and sound converge at review. Approved decisions precede explicit cloud snapshots.</p></div>
+        <button type="button" className="button-primary" onClick={() => onNavigate("Overview")}>Back to production desk <span>↗</span></button>
       </div>
     </section>
   </>;
