@@ -7,18 +7,28 @@ import { MEDIA_TASKS, buildMediaBrief, formatHiggsfieldHandoff } from "./media-e
 import { createCloudProject, getCloudConfig, getCloudSession, listCloudProjects, pushWorkspaceSnapshot, sendMagicLink, signOutCloud, subscribeToCloudAuth } from "./cloud.js";
 import "./style.css";
 
-const NAV = [
-  ["Overview", "◈"], ["Worlds", "◎"], ["Characters", "♙"], ["Episodes", "▤"], ["Script", "✎"],
-  ["Panel Board", "▦"], ["Generation Desk", "✧"], ["Asset Library", "▧"], ["Sound Studio", "♫"],
-  ["Review & Governance", "✓"], ["Cloud & Sync", "☁"]
+const NAV_GROUPS = [
+  { label: "PLAN", items: [["Overview", "◈"], ["Worlds", "◎"], ["Characters", "♙"], ["Episodes", "▤"], ["Script", "✎"], ["Panel Board", "▦"]] },
+  { label: "CREATE", items: [["Generation Desk", "✧"], ["Asset Library", "▧"], ["Sound Studio", "♫"]] },
+  { label: "MANAGE", items: [["Review & Governance", "✓"], ["Cloud & Sync", "☁"], ["Sitemap", "⌘"]] }
 ];
+const NAV = NAV_GROUPS.flatMap((group) => group.items);
+const ROUTES = Object.fromEntries(NAV.map(([label]) => [label, "/studio/" + label.toLowerCase().replaceAll(" & ", "-").replaceAll(" ", "-")]));
+const ROUTE_PAGES = Object.fromEntries(Object.entries(ROUTES).map(([label, path]) => [path, label]));
+function pageFromPath(pathname) {
+  const path = pathname.replace(/\\/+$/, "") || "/";
+  return ROUTE_PAGES[path] || "Overview";
+}
+function pathForPage(label) { return ROUTES[label] || ROUTES.Overview; }
 const EMPTY = { worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: [] };
 const uid = (prefix) => prefix + "-" + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2));
 const stamp = () => new Date().toISOString();
 const prettyDate = (value) => value ? new Date(value).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "—";
 
 function App() {
-  const [page, setPage] = useState("Overview");
+  const [page, setPage] = useState(() => pageFromPath(window.location.pathname));
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [commandQuery, setCommandQuery] = useState("");
   const [data, setData] = useState(EMPTY);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
@@ -110,6 +120,48 @@ function App() {
     const timer = window.setTimeout(() => setToast(""), 3200);
     return () => window.clearTimeout(timer);
   }, [toast]);
+
+  useEffect(() => {
+    const canonicalPath = pathForPage(page);
+    if (window.location.pathname !== canonicalPath) {
+      window.history.replaceState({ cinemaSwarmPage: page }, "", canonicalPath);
+    }
+    const onPopState = () => {
+      setPage(pageFromPath(window.location.pathname));
+      setCommandOpen(false);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      const isCommand = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
+      if (isCommand) {
+        event.preventDefault();
+        setCommandOpen((open) => !open);
+        setCommandQuery("");
+      }
+      if (event.key === "Escape") setCommandOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  function navigate(nextPage, options = {}) {
+    if (!ROUTES[nextPage]) return;
+    setPage(nextPage);
+    setCommandOpen(false);
+    setCommandQuery("");
+    const nextPath = pathForPage(nextPage);
+    if (window.location.pathname !== nextPath) {
+      const method = options.replace ? "replaceState" : "pushState";
+      window.history[method]({ cinemaSwarmPage: nextPage }, "", nextPath);
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+
 
   async function handleCloudSignIn(email) {
     setCloudError("");
@@ -442,13 +494,20 @@ function App() {
         </div>
         <div className="workspace-switch"><span className="live-dot" /> JELANI · SEASON 01 <span className="chevron">⌄</span></div>
         <div className="nav-caption">PRODUCTION WORKSPACE</div>
-        <nav className="primary-nav" aria-label="Studio navigation">
-          {NAV.map(([label, glyph]) => (
-            <button key={label} className={"nav-item " + (page === label ? "selected" : "")} onClick={() => setPage(label)}>
-              <span className="nav-glyph">{glyph}</span><span>{label}</span>
-              {label === "Characters" && counts.characters > 0 && <span className="nav-count">{counts.characters}</span>}
-              {label === "Review & Governance" && counts.reviewQueue > 0 && <span className="nav-count">{counts.reviewQueue}</span>}
-            </button>
+        <nav className="studio-navigation" aria-label="Studio navigation">
+          {NAV_GROUPS.map((group) => (
+            <section className="nav-group" key={group.label}>
+              <div className="nav-group-label">{group.label}</div>
+              <div className="primary-nav">
+                {group.items.map(([label, glyph]) => (
+                  <button key={label} type="button" aria-current={page === label ? "page" : undefined} className={"nav-item " + (page === label ? "selected" : "")} onClick={() => navigate(label)}>
+                    <span className="nav-glyph" aria-hidden="true">{glyph}</span><span>{label}</span>
+                    {label === "Characters" && counts.characters > 0 && <span className="nav-count">{counts.characters}</span>}
+                    {label === "Review & Governance" && counts.reviewQueue > 0 && <span className="nav-count">{counts.reviewQueue}</span>}
+                  </button>
+                ))}
+              </div>
+            </section>
           ))}
         </nav>
         <div className="sidebar-bottom">
@@ -460,8 +519,9 @@ function App() {
 
       <main className="main-area">
         <header className="topbar">
-          <div className="breadcrumbs">CinemaSwarm <span>/</span> Jelani <span>/</span> {page}</div>
+          <div className="breadcrumbs"><button type="button" onClick={() => navigate("Overview")}>CinemaSwarm</button><span>/</span><strong>{page}</strong></div>
           <div className="topbar-actions">
+            <button type="button" className="command-trigger" onClick={() => { setCommandOpen(true); setCommandQuery(""); }} aria-label="Open quick navigation"><span>⌕</span><span>Jump to…</span><kbd>⌘ K</kbd></button>
             <span className="local-pill"><i /> Local workspace</span>
             <button className="topbar-text-action" onClick={exportFullBackup}>Backup</button>
             <button className="topbar-text-action" onClick={() => backupInputRef.current?.click()}>Restore</button>
@@ -475,7 +535,7 @@ function App() {
           {!ready ? <div className="loading-state"><div className="loader" /><span>Opening production workspace…</span></div> : (
             <>
               {error && <div className="error-banner"><span>{error}</span><button onClick={() => setError("")}>Dismiss</button></div>}
-              {page === "Overview" && <Overview data={data} urls={assetUrls} counts={counts} onNavigate={setPage} onCreate={openCreate} />}
+              {page === "Overview" && <Overview data={data} urls={assetUrls} counts={counts} onNavigate={navigate} onCreate={openCreate} />}
               {page === "Worlds" && <Worlds data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
               {page === "Characters" && <Characters data={data} urls={assetUrls} onCreate={openCreate} onDelete={remove} />}
               {page === "Episodes" && <Episodes data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
@@ -485,6 +545,7 @@ function App() {
               {page === "Asset Library" && <AssetLibrary data={data} urls={assetUrls} characters={data.characters} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} onSave={commit} />}
               {page === "Sound Studio" && <SoundStudio data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={importFiles} />}
               {page === "Review & Governance" && <ReviewGovernance data={data} onSave={commit} />}
+              {page === "Sitemap" && <SiteMap onNavigate={navigate} counts={counts} />}
               {page === "Cloud & Sync" && <CloudWorkspace
                 config={cloudConfig}
                 session={cloudSession}
@@ -510,9 +571,57 @@ function App() {
       </main>
 
       {modal && <EditorModal modal={modal} data={data} onClose={() => setModal(null)} onCommit={commit} />}
+      {commandOpen && <CommandPalette page={page} query={commandQuery} setQuery={setCommandQuery} onNavigate={navigate} onClose={() => setCommandOpen(false)} />}
       {toast && <div className="toast" role="status">{toast}</div>}
     </div>
   );
+}
+
+
+const SITEMAP_SECTIONS = [
+  { key: "PLAN", title: "Plan the world", description: "Establish the source of truth before production begins.", pages: ["Overview", "Worlds", "Characters", "Episodes", "Script", "Panel Board"] },
+  { key: "CREATE", title: "Make the media", description: "Generate, organize and shape the visual and audio language.", pages: ["Generation Desk", "Asset Library", "Sound Studio"] },
+  { key: "MANAGE", title: "Protect and deliver", description: "Review canon, manage project state and understand the workspace.", pages: ["Review & Governance", "Cloud & Sync", "Sitemap"] }
+];
+const PAGE_DESCRIPTIONS = {
+  "Overview": "Your production pulse, active world and next actions.",
+  "Worlds": "World bible, premise, genre and canon guardrails.",
+  "Characters": "Cast profiles, identity anchors, voice and continuity.",
+  "Episodes": "Season structure, episode order and production status.",
+  "Script": "Scenes, dialogue, performance and camera direction.",
+  "Panel Board": "Shot-by-shot storyboards, beats and visual continuity.",
+  "Generation Desk": "Compile and hand off image, video, audio and 3D work.",
+  "Asset Library": "Find, review and link the media used in production.",
+  "Sound Studio": "Arrange score, ambience, dialogue and sound cues.",
+  "Review & Governance": "Narrative, canon and visual-continuity gates.",
+  "Cloud & Sync": "Account, cloud project and explicit workspace sync.",
+  "Sitemap": "The complete CinemaSwarm workspace map and route directory."
+};
+function CommandPalette({ page, query, setQuery, onNavigate, onClose }) {
+  const matches = NAV.filter(([label]) => (label + " " + PAGE_DESCRIPTIONS[label]).toLowerCase().includes(query.toLowerCase()));
+  return <div className="command-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <section className="command-palette" role="dialog" aria-modal="true" aria-label="Quick navigation">
+      <div className="command-search"><span aria-hidden="true">⌕</span><input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search pages and production areas…" /><kbd>ESC</kbd></div>
+      <div className="command-results">
+        <div className="command-caption">WORKSPACE DESTINATIONS</div>
+        {matches.length ? matches.map(([label, glyph]) => <button key={label} className={"command-result " + (page === label ? "active" : "")} onClick={() => onNavigate(label)}><span className="command-result-glyph">{glyph}</span><span><b>{label}</b><small>{PAGE_DESCRIPTIONS[label]}</small></span><kbd>↵</kbd></button>) : <div className="command-empty">No matching destination. Try a page or production term.</div>}
+      </div>
+      <footer><span><kbd>↑</kbd> <kbd>↓</kbd> Browse</span><span><kbd>ESC</kbd> Close</span></footer>
+    </section>
+  </div>;
+}
+function SiteMap({ onNavigate, counts }) {
+  return <>
+    <PageHeader eyebrow="WORKSPACE ARCHITECTURE / ROUTE DIRECTORY" title="Explore CinemaSwarm" description="A clear path from world seed to finished production. Every destination has its own shareable route." actions={<button className="button-secondary" onClick={() => onNavigate("Overview")}>Back to overview ↗</button>} />
+    <section className="sitemap-hero"><div><span className="eyebrow">THE PRODUCTION JOURNEY</span><h2>One world. One connected workflow.</h2><p>Move from planning to creation to governance without losing your place or your production context.</p></div><div className="sitemap-journey"><span>01 · PLAN</span><i>→</i><span>02 · CREATE</span><i>→</i><span>03 · MANAGE</span></div></section>
+    <div className="sitemap-sections">
+      {SITEMAP_SECTIONS.map((section, index) => <section className="sitemap-section" key={section.key}>
+        <header><div><span className="eyebrow">0{index+1} / {section.key}</span><h2>{section.title}</h2><p>{section.description}</p></div><span className="sitemap-section-count">{section.pages.length} DESTINATIONS</span></header>
+        <div className="sitemap-grid">{section.pages.map((label, itemIndex) => <button className="sitemap-card" key={label} onClick={() => onNavigate(label)}><span className="sitemap-card-index">{String(itemIndex+1).padStart(2,"0")}</span><span className="sitemap-card-copy"><b>{label}</b><small>{PAGE_DESCRIPTIONS[label]}</small></span><span className="sitemap-card-arrow">↗</span></button>)}</div>
+      </section>)}
+    </div>
+    <div className="sitemap-foot"><span>WORKSPACE AT A GLANCE</span><div><b>{counts.worlds}</b> worlds <b>{counts.characters}</b> characters <b>{counts.episodes}</b> episodes <b>{counts.panels}</b> panels <b>{counts.assets}</b> assets</div></div>
+  </>;
 }
 
 function PageHeader({ eyebrow, title, description, actions }) {
