@@ -41,6 +41,7 @@ export const PRODUCTION_MAP_STAGES = [
     title: "Establish the story world",
     description: "The workspace opens into a world bible and a stable cast, which become the source of truth for every episode.",
     handoff: "World canon + cast continuity become the episode foundation.",
+    crossfeed: "SIDE FEEDS  Worlds → Episodes  ·  Characters → Episodes",
     pages: ["Overview", "Worlds", "Characters"]
   },
   {
@@ -51,6 +52,7 @@ export const PRODUCTION_MAP_STAGES = [
     title: "Turn episodes into a visual sequence",
     description: "Episode structure becomes scenes and dialogue, then the panel board translates those scenes into directed shots.",
     handoff: "The script becomes a sequenced storyboard.",
+    crossfeed: "SIDE FEEDS  Script → Panel Board  ·  Panel Board → Generation + Sound",
     pages: ["Episodes", "Script", "Panel Board"]
   },
   {
@@ -61,6 +63,7 @@ export const PRODUCTION_MAP_STAGES = [
     title: "Create the picture and sound",
     description: "Shot plans feed the generation desk. Visual assets and sound cues are organized as one connected episode package.",
     handoff: "Generated and imported media feed the review gates.",
+    crossfeed: "JOIN POINT  Asset Library + Sound Studio → Review & Governance",
     pages: ["Generation Desk", "Asset Library", "Sound Studio"]
   },
   {
@@ -71,6 +74,7 @@ export const PRODUCTION_MAP_STAGES = [
     title: "Review, preserve and navigate",
     description: "Narrative, canon and visual decisions protect the work. Cloud snapshots are explicit; this map remains the directory for the whole studio.",
     handoff: "Approved decisions inform an explicit, recoverable workspace snapshot.",
+    crossfeed: "DELIVERY  Review decisions → Explicit Cloud snapshot",
     pages: ["Review & Governance", "Cloud & Sync", "Sitemap"]
   }
 ];
