@@ -4,7 +4,7 @@ import { getWorkspacePreference, initializeDatabase, readWorkspace, removeRecord
 import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
 import { unpackStudioAssetPack } from "./asset-pack.js";
 import { MEDIA_TASKS, buildMediaBrief, formatHiggsfieldHandoff } from "./media-engine.js";
-import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, PRODUCTION_MAP_NODES, PRODUCTION_MAP_STAGES, pageFromPath, pathForPage } from "./navigation.js";
+import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, PRODUCTION_MAP_DEPENDENCIES, PRODUCTION_MAP_NODES, PRODUCTION_MAP_STAGES, pageFromPath, pathForPage } from "./navigation.js";
 import { createCloudProject, getCloudConfig, getCloudSession, listCloudProjects, pushWorkspaceSnapshot, sendMagicLink, signOutCloud, subscribeToCloudAuth } from "./cloud.js";
 import "./style.css";
 import "./skin.css";
@@ -534,7 +534,7 @@ function App() {
               {page === "Asset Library" && <AssetLibrary data={data} urls={assetUrls} characters={data.characters} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} onSave={commit} />}
               {page === "Sound Studio" && <SoundStudio data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={importFiles} />}
               {page === "Review & Governance" && <ReviewGovernance data={data} onSave={commit} />}
-              {page === "Sitemap" && <SiteMap onNavigate={navigate} counts={counts} page={page} data={data} />}
+              {page === "Sitemap" && <SiteMap onNavigate={navigate} counts={counts} page={page} />}
               {page === "Cloud & Sync" && <CloudWorkspace
                 config={cloudConfig}
                 session={cloudSession}
@@ -567,7 +567,7 @@ function App() {
 }
 
 
-function SiteMap({ onNavigate, counts, page, data }) {
+function SiteMap({ onNavigate, counts, page }) {
   const [activePhase, setActivePhase] = useState("ALL");
   const metrics = {
     Worlds: { value: counts.worlds, unit: "worlds" },
@@ -585,7 +585,7 @@ function SiteMap({ onNavigate, counts, page, data }) {
     { key: "MANAGE", label: "Manage" }
   ];
   const totalDestinations = PRODUCTION_MAP_STAGES.reduce((total, stage) => total + stage.pages.length, 0);
-  const totalDependencies = 12;
+  const totalDependencies = PRODUCTION_MAP_DEPENDENCIES.length;
   let nodeOrder = 0;
 
   function nodeTelemetry(label) {
@@ -661,7 +661,7 @@ function SiteMap({ onNavigate, counts, page, data }) {
                 nodeOrder += 1;
                 const details = PRODUCTION_MAP_NODES[label];
                 const isCurrent = page === label;
-                const flow = index === stage.pages.length - 1 ? "down" : stage.direction === "forward" ? "right" : "left";
+                const flow = index === stage.pages.length - 1 ? (stage.id === "04" ? "none" : "down") : stage.direction === "forward" ? "right" : "left";
                 const column = stage.direction === "forward" ? index + 1 : stage.pages.length - index;
                 return <button
                   type="button"
