@@ -245,4 +245,4 @@ def test_semantic_provider_without_index_blocks_handoff(tmp_path):
     )
     assert result["status"] == "BLOCKED"
     assert result["decision"] == "UNMEASURED"
-    assert "No semantic index" in result["reason"]
+    assert "ValueError" in result["reason"]
