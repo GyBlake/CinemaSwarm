@@ -176,10 +176,37 @@ def create_orchestrator(world_memory_db: Path | None = None, world_id: str | Non
     )
     
     retrieval_tools = []
+    gated_tools = None
     if world_memory_db is not None or world_id is not None:
         if world_memory_db is None or not world_id:
             raise ValueError("World retrieval requires both a database and a world_id")
         retrieval_tools.append(create_world_retrieval_tool(world_memory_db, world_id))
+        from agents import Runner
+        from canon_gate import create_gated_specialist_tool
+        gate_state = {"continuity_review_complete": False}
+        specialist_specs = [
+            (showrunner, "showrunner", "Designs the master story arc and clip order."),
+            (continuity_warden, "continuity_warden", "Checks plot holes, contradictions, timeline errors, and lore drift."),
+            (semantic_matrix, "semantic_matrix", "Maps emotional, symbolic, and semantic coherence."),
+            (thespian_director, "thespian_director", "Adds performance direction, acting beats, breath, silence, and body language."),
+            (cinematographer, "cinematographer", "Adds camera, lighting, lens, blocking, and visual grammar."),
+            (retention_editor, "retention_editor", "Optimizes hooks, pacing, escalation, payoff, and loopability."),
+            (platform_adapter, "platform_adapter", "Creates platform-specific captions, titles, hashtags, and thumbnail text."),
+            (prompt_engineer, "prompt_engineer", "Creates production-ready AI video prompts and negative prompts."),
+            (quality_control, "quality_control", "Runs final quality, continuity, and engagement checks."),
+        ]
+        gated_tools = [
+            create_gated_specialist_tool(
+                agent,
+                tool_name=name,
+                tool_description=description,
+                memory_db=world_memory_db,
+                world_id=world_id,
+                runner=Runner,
+                gate_state=gate_state,
+            )
+            for agent, name, description in specialist_specs
+        ]
 
     orchestrator = Agent(
         name="Executive AI Cinema Orchestrator",
@@ -222,7 +249,7 @@ def create_orchestrator(world_memory_db: Path | None = None, world_id: str | Non
     No empty spectacle.
     Use cinematic, thespian, director, producer, and editor language.
     """,
-        tools=retrieval_tools + [
+        tools=retrieval_tools + (gated_tools if gated_tools is not None else [
             showrunner.as_tool(
                 tool_name="showrunner",
                 tool_description="Designs the master story arc and clip order.",
@@ -259,7 +286,7 @@ def create_orchestrator(world_memory_db: Path | None = None, world_id: str | Non
                 tool_name="quality_control",
                 tool_description="Runs final quality, continuity, and engagement checks.",
             ),
-        ],
+        ]),
     )
     return orchestrator
 
