@@ -6,6 +6,7 @@ world_id; retrieval never searches across world packages.
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 from pathlib import Path
 from typing import Any
@@ -145,6 +146,10 @@ def search_world(database: Path, query: str, limit: int = 8) -> list[dict[str, s
         raise ValueError("Search query cannot be empty")
     if limit < 1 or limit > 50:
         raise ValueError("Search limit must be between 1 and 50")
+    tokens = re.findall(r"\w+", query, flags=re.UNICODE)
+    if not tokens:
+        raise ValueError("Search query must contain searchable words")
+    fts_query = " AND ".join('"' + token.replace('"', '""') + '"' for token in tokens)
     if not database.is_file():
         raise FileNotFoundError(f"World memory index not found: {database}")
     with sqlite3.connect(database) as conn:
@@ -161,7 +166,7 @@ def search_world(database: Path, query: str, limit: int = 8) -> list[dict[str, s
                WHERE memory_fts MATCH ? AND f.world_id=?
                ORDER BY bm25(memory_fts), r.kind, r.label
                LIMIT ?""",
-            (query, world_id, limit),
+            (fts_query, world_id, limit),
         ).fetchall()
     return [
         {"record_id": row[0], "kind": row[1], "label": row[2],
