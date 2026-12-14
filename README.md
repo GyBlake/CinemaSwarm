@@ -53,7 +53,7 @@ python cinema_swarm.py --world seeds/transmigration-phantom-kernel --build-world
 python cinema_swarm.py --search-world 'D-7 Circuit bearer' --memory-db outputs/world-memory.sqlite3
 
 # Load a registered world package (brief + structured world index)
-python cinema_swarm.py --world seeds/transmigration-phantom-kernel --output outputs/phantom-kernel-pilot.md
+python cinema_swarm.py --world seeds/transmigration-phantom-kernel --memory-db outputs/phantom-kernel-memory.sqlite3 --output outputs/phantom-kernel-pilot.md
 ```
 
 Live generation uses the OpenAI Agents SDK and may incur API charges. The default series brief is optional. To replace an existing output, add `--overwrite`.
@@ -80,7 +80,9 @@ The specialist agents are delegated through the Agents SDK and are constructed o
 
 - Agent responses are free-form text. A strict machine-validated packet schema is planned.
 - Local world-memory retrieval uses SQLite FTS5 lexical search; it is not a vector/graph semantic retrieval service. Databases are bound to one world namespace and must be built separately per world.
-- Incremental source-repository synchronization, change detection against canonical source hashes, and automatic context injection of retrieved passages into agent subcalls are not yet implemented.
+- Live runs with `--world` rebuild that world's SQLite memory from its local package, then expose a namespace-pinned retrieval tool to the Executive Orchestrator. The orchestrator is instructed to retrieve canon evidence before specialist delegation and again for continuity review; retrieved passages carry source and certainty metadata.
+- Retrieval is lexical SQLite FTS5, not vector/graph semantic retrieval. The world database path should be unique per world (for example, `outputs/phantom-kernel-memory.sqlite3`).
+- Incremental source-repository synchronization and change detection against canonical source hashes are not yet implemented.
 - A full real-provider integration run and media-rendering pipeline are not yet proven.
 - API cost measurement and rendered-frame continuity checking are not implemented.
 - Dependencies use bounded version ranges rather than a fully reproducible lockfile.
