@@ -831,7 +831,7 @@ function Worlds({ data, onCreate, onSave, onDelete }) {
         <p className="world-logline">{world.logline || "No world logline has been added yet."}</p>
         <div className="world-card-stats"><span>{characters.length} cast records</span><span>{episodes.length} episodes</span><span>{panels.length} panels</span><span>{sourceCount} source documents</span></div>
         <div className="world-card-sections">
-          <details className="world-info-dropdown" open>
+          <details className="world-info-dropdown">
             <summary><span>World overview</span><small>Premise, genre, status and identity</small></summary>
             <div className="world-info-content">
               <p><b>World identity</b><br />{world.name}</p>
