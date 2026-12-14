@@ -271,7 +271,7 @@ def parse_args(argv=None):
     parser.add_argument("--world", type=Path, help="World directory containing series.txt and world-index.json")
     parser.add_argument("--build-world-index", action="store_true", help="Build a local SQLite FTS index for --world")
     parser.add_argument("--search-world", help="Search an existing local world-memory index")
-    parser.add_argument("--memory-db", type=Path, default=Path("outputs/world-memory.sqlite3"), help="SQLite world-memory database path")
+    parser.add_argument("--memory-db", type=Path, help="SQLite world-memory database path (defaults to a per-world path for --world)")
     parser.add_argument("--output", type=Path, default=Path("pilot_sequence.md"))
     parser.add_argument("--dry-run", action="store_true", help="Preview the request without provider calls")
     parser.add_argument("--overwrite", action="store_true", help="Allow replacing an existing output")
@@ -286,7 +286,12 @@ async def main(argv=None) -> int:
             return 2
         try:
             from world_memory import build_world_index
-            result = build_world_index(args.world, args.memory_db)
+            world_index = json.loads((args.world / "world-index.json").read_text(encoding="utf-8"))
+            world_id = world_index.get("world_id")
+            if not isinstance(world_id, str) or not world_id:
+                raise ValueError("World index must declare a non-empty world_id")
+            memory_db = args.memory_db or (Path("outputs") / f"world-memory-{world_id}.sqlite3")
+            result = build_world_index(args.world, memory_db)
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
         except (OSError, ValueError, json.JSONDecodeError, Exception) as exc:
@@ -298,7 +303,7 @@ async def main(argv=None) -> int:
             return 2
         try:
             from world_memory import search_world
-            results = search_world(args.memory_db, args.search_world)
+            results = search_world(args.memory_db or Path("outputs/world-memory.sqlite3"), args.search_world)
             print(json.dumps(results, ensure_ascii=False, indent=2))
             return 0
         except (OSError, ValueError, Exception) as exc:
@@ -335,11 +340,14 @@ async def main(argv=None) -> int:
         from agents import Runner
         if args.world:
             from world_memory import build_world_index
-            # Refresh from the mounted package on every live run. The database
-            # is namespace-checked by the builder before retrieval is exposed.
-            build_world_index(args.world, args.memory_db)
+            # Keep each world's persistent memory in a distinct default file.
+            # Refresh from the mounted package before exposing retrieval.
+            memory_db = args.memory_db or (Path("outputs") / f"world-memory-{world_id}.sqlite3")
+            build_world_index(args.world, memory_db)
+        else:
+            memory_db = None
         result = await Runner.run(
-            create_orchestrator(args.memory_db if args.world else None, world_id),
+            create_orchestrator(memory_db, world_id),
             request,
             max_turns=40,
         )
