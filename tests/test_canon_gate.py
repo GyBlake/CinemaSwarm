@@ -191,3 +191,34 @@ def test_empty_continuity_output_does_not_unlock_quality_control(tmp_path, monke
     )))
     assert result["status"] == "BLOCKED"
     assert state["continuity_review_complete"] is False
+
+
+def test_later_specialist_invalidates_continuity_approval(tmp_path, monkeypatch):
+    from canon_gate import create_gated_specialist_tool
+
+    install_function_tool_stub(monkeypatch)
+    world = tmp_path / "world"
+    db = tmp_path / "memory.sqlite3"
+    make_world(world)
+    build_world_index(world, db)
+    runner = StubRunner()
+    state = {"continuity_review_complete": False}
+    continuity = create_gated_specialist_tool(
+        object(), tool_name="continuity_warden", tool_description="continuity",
+        memory_db=db, world_id="world-gate-test", runner=runner, gate_state=state,
+    )
+    showrunner = create_gated_specialist_tool(
+        object(), tool_name="showrunner", tool_description="story",
+        memory_db=db, world_id="world-gate-test", runner=runner, gate_state=state,
+    )
+    qc = create_gated_specialist_tool(
+        object(), tool_name="quality_control", tool_description="final review",
+        memory_db=db, world_id="world-gate-test", runner=runner, gate_state=state,
+    )
+
+    asyncio.run(continuity(task="Audit", canon_query="Aurelia Pearl Passage"))
+    assert state["continuity_review_complete"] is True
+    asyncio.run(showrunner(task="Revise the scene", canon_query="Aurelia Pearl Passage"))
+    assert state["continuity_review_complete"] is False
+    result = json.loads(asyncio.run(qc(task="Approve", canon_query="Aurelia")))
+    assert result["status"] == "BLOCKED"
