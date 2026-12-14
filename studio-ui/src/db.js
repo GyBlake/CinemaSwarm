@@ -1,5 +1,6 @@
 import { JELANI_WORLD_SEED_001 } from "./seeds/jelani-world-seed-001.js";
 import { JELANI_CASTING_REFERENCE, JELANI_E01_SCREENPLAY } from "./seeds/jelani-production-v2.js";
+import { WORLD_SOURCE_IMPORTS, WORLD_SOURCE_METADATA } from "./seeds/world-source-import-v1.js";
 
 const DB_NAME = "cinemaswarm-studio";
 const DB_VERSION = 4;
@@ -525,6 +526,193 @@ export async function initializeDatabase() {
       tx.oncomplete = resolve;
       tx.onerror = () => reject(tx.error || new Error("World registry migration failed."));
       tx.onabort = () => reject(tx.error || new Error("World registry migration was interrupted."));
+    });
+  }
+
+
+  // Full source ingestion: preserve complete source text and structured indexes in each
+  // world's dossier; create clip-level episode records only where the source defines them.
+  const fullSourceImportApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("full-world-source-import-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read full world source import metadata."));
+  });
+  if (!fullSourceImportApplied) {
+    const now = new Date().toISOString();
+    const worldDefinitions = [
+      {
+        id: "world-jelani",
+        documents: ["seeds/pelagic-crown-jelani/series.txt", "seeds/README.md"],
+        index: null
+      },
+      {
+        id: "world-nexus-genesis",
+        documents: ["seeds/nexus-genesis/series.txt", "seeds/README.md"],
+        index: null
+      },
+      {
+        id: "world-transmigration-phantom-kernel",
+        documents: [
+          "seeds/transmigration-phantom-kernel/series.txt",
+          "seeds/transmigration-phantom-kernel/world-index.json",
+          "seeds/transmigration-phantom-kernel/source-manifest.json",
+          "seeds/transmigration-phantom-kernel/source-map.md",
+          "seeds/README.md",
+          "apps/novel-forge/storymaps/transmigration-phantom-kernel-comic-storymap-v0.2.md",
+          "apps/novel-forge/continuity/canon-continuum-seal-v1.0.md",
+          "apps/novel-forge/canon-ledger.json",
+          "apps/novel-forge/mechanics/synchron-circuit-continuum-v0.2.md",
+          "apps/novel-forge/mechanics/solar-relic-pyramid-gate-mechanics-v0.1.md",
+          "apps/novel-forge/storymaps/mars-cydonia-pyramid-gate-expansion-v0.1.md",
+          "apps/novel-forge/structure/phantom-kernel-unfolding-plan-v0.1.md",
+          "apps/novel-forge/production/issue-01-the-export-that-failed-studio-activation-v0.1.md",
+          "apps/novel-forge/books/book-01/act-01/chapter-01.card.json",
+          "apps/novel-forge/series-bible.json",
+          "apps/novel-forge/agents/phantom-kernel-ai-studio-charter-v0.1.md",
+          "apps/novel-forge/infrastructure/transmigration-repo-separation-charter-v0.1.md"
+        ],
+        index: JSON.parse(WORLD_SOURCE_IMPORTS["seeds/transmigration-phantom-kernel/world-index.json"])
+      }
+    ];
+    const worlds = await listRecords("worlds");
+    const episodes = await listRecords("episodes");
+    const characters = await listRecords("characters");
+    const worldMap = new Map(worlds.map((world) => [world.id, world]));
+    const episodeIds = new Set(episodes.map((episode) => episode.id));
+    const characterIds = new Set(characters.map((character) => character.id));
+    const tx = db.transaction(["worlds", "episodes", "characters", "meta"], "readwrite");
+
+    for (const definition of worldDefinitions) {
+      const world = worldMap.get(definition.id);
+      if (!world) continue;
+      const incomingDocuments = definition.documents.map((path) => ({
+        path,
+        category: WORLD_SOURCE_METADATA[path]?.category || (path.endsWith("world-index.json") ? "structured-index"
+          : path.endsWith("source-manifest.json") ? "provenance-manifest"
+          : path.endsWith("source-map.md") ? "source-map" : "series-bible"),
+        sourceRepository: WORLD_SOURCE_METADATA[path]?.repository || "GyBlake/CinemaSwarm",
+        sourceRef: WORLD_SOURCE_METADATA[path]?.ref || "integration/studio-nexus-unified-20261214",
+        blobSha: WORLD_SOURCE_METADATA[path]?.blobSha || "",
+        content: WORLD_SOURCE_IMPORTS[path]
+      }));
+      const priorDocuments = world.sourceDossier?.documents || [];
+      const documentMap = new Map(priorDocuments.map((document) => [document.path, document]));
+      for (const document of incomingDocuments) {
+        if (!documentMap.has(document.path)) documentMap.set(document.path, document);
+      }
+      const dossier = {
+        version: 1,
+        importedAt: world.sourceDossier?.importedAt || now,
+        sourceRepository: definition.id === "world-transmigration-phantom-kernel"
+          ? "GyBlake/CinemaSwarm + Dreamcorpus/siren-avatar"
+          : "GyBlake/CinemaSwarm",
+        sourceRepositories: definition.id === "world-transmigration-phantom-kernel"
+          ? ["GyBlake/CinemaSwarm", "Dreamcorpus/siren-avatar"]
+          : ["GyBlake/CinemaSwarm"],
+        documents: Array.from(documentMap.values()),
+        completeness: definition.id === "world-transmigration-phantom-kernel"
+          ? "All 17 local seed/index/provenance and manifest-listed source documents are embedded below. Private-governance files are explicitly classified."
+          : "The complete repository seed brief is embedded below; Jelani's structured World Seed 001 and production seed remain attached as native Studio records."
+      };
+      tx.objectStore("worlds").put({
+        ...world,
+        sourceDossier: dossier,
+        ...(definition.index ? { worldIndex: definition.index } : {}),
+        sourceImportVersion: 1,
+        seedImportStatus: "FULL SOURCE IMPORTED · " + dossier.documents.length + " source documents embedded; source-derived records linked to this world.",
+        updatedAt: world.updatedAt || now
+      });
+    }
+
+    // The Nexus Genesis and Phantom Kernel source briefs define five clips each.
+    // Convert only those explicit clip headings and descriptions into episode records.
+    for (const definition of worldDefinitions.filter((item) => item.id !== "world-jelani")) {
+      const sourcePath = definition.documents.find((path) => path.endsWith("series.txt"));
+      const sourceText = WORLD_SOURCE_IMPORTS[sourcePath] || "";
+      const clipHeadings = Array.from(sourceText.matchAll(/^CLIP\s+(\d+)\s*(?:-|—|–)\s*([^:\n]+?)(?::\s*(.*))?$/gm));
+      for (let clipIndex = 0; clipIndex < clipHeadings.length; clipIndex += 1) {
+        const heading = clipHeadings[clipIndex];
+        const nextHeading = clipHeadings[clipIndex + 1];
+        const number = Number(heading[1]);
+        const idPrefix = definition.id === "world-nexus-genesis" ? "nexus-genesis" : "phantom-kernel";
+        const id = idPrefix + "-clip-" + String(number).padStart(2, "0");
+        if (episodeIds.has(id)) continue;
+        const bodyStart = heading.index + heading[0].length;
+        let bodyEnd = nextHeading ? nextHeading.index : sourceText.length;
+        if (!nextHeading) {
+          const globalSection = sourceText.slice(bodyStart).search(/\n(?:Visual Grammar|Sound and Music|Sound\/music|Continuity Invariants|Production Requirements|Quality Gates|Target Platforms|Cinematic Language):/i);
+          if (globalSection >= 0) bodyEnd = bodyStart + globalSection;
+        }
+        const synopsis = [heading[3] || "", sourceText.slice(bodyStart, bodyEnd).trim()].filter(Boolean).join("\n").trim();
+        tx.objectStore("episodes").put({
+          id,
+          worldId: definition.id,
+          number,
+          title: heading[2].trim(),
+          synopsis,
+          format: "Source-defined cinematic clip",
+          status: "Seed",
+          sourcePath,
+          sourceClipNumber: number,
+          targetRuntime: "20–45 seconds",
+          productionNote: "Imported from the source brief. This is a clip-level story record, not a completed screenplay, storyboard, or rendered asset.",
+          createdAt: now,
+          updatedAt: now
+        });
+        episodeIds.add(id);
+      }
+    }
+
+    // Import the named human/synthetic cast from the Phantom Kernel's structured index.
+    // Places, systems, relics and abstract states remain in worldIndex, not cast records.
+    const phantom = worldDefinitions.find((item) => item.id === "world-transmigration-phantom-kernel");
+    const index = phantom?.index;
+    if (index?.entities?.length) {
+      const castTypes = new Set(["human", "ancient_human", "synthetic", "earth_perfected_companion_servitor"]);
+      const relationLines = new Map();
+      for (const relation of index.relationships || []) {
+        const [from, verb, to] = relation;
+        if (!relationLines.has(from)) relationLines.set(from, []);
+        relationLines.get(from).push(verb.replaceAll("_", " ") + " → " + to);
+      }
+      for (const entity of index.entities.filter((item) => castTypes.has(item.type))) {
+        const id = "phantom-kernel-character-" + entity.id;
+        if (characterIds.has(id)) continue;
+        tx.objectStore("characters").put({
+          id,
+          worldId: "world-transmigration-phantom-kernel",
+          sourceEntityId: entity.id,
+          name: entity.name,
+          role: entity.type.replaceAll("_", " "),
+          identity: entity.description,
+          canonicalAppearance: "Not established by the imported index. Requires Creator-approved source before visual locking.",
+          voice: "Not established by the imported index.",
+          abilities: "See the attached Phantom Kernel source dossier and world index.",
+          relationships: (relationLines.get(entity.id) || []).join("\n") || "No explicit relationship edge is recorded for this entity in the imported index.",
+          baselineWardrobe: "Not established.",
+          baselineEquipment: "Not established.",
+          notes: entity.id === "unnamed-synth" || entity.id === "sovereign"
+            ? "Identity mapping remains unresolved. Preserve as an open canon lock; do not merge identities."
+            : "Imported from the Phantom Kernel world index. Canon status and source provenance remain attached to the world dossier.",
+          status: "Draft",
+          createdAt: now,
+          updatedAt: now,
+          referenceAssetIds: []
+        });
+        characterIds.add(id);
+      }
+    }
+    tx.objectStore("meta").put({
+      id: "full-world-source-import-v1",
+      version: 1,
+      worldIds: worldDefinitions.map((item) => item.id),
+      sourcePaths: Object.keys(WORLD_SOURCE_IMPORTS),
+      importedAt: now
+    });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("Full world source import failed."));
+      tx.onabort = () => reject(tx.error || new Error("Full world source import was interrupted."));
     });
   }
 

@@ -825,9 +825,52 @@ function Worlds({ data, onCreate, onSave, onDelete }) {
       <div className="canon-box"><span>CANON & INVARIANTS</span><p>{world.canon || "No canon notes added yet."}</p></div>
       {world.canonRules && <div className="canon-rules"><span>CHECK AGAINST THESE GUARDRAILS</span><ol>{world.canonRules.split(/\r?\n/).filter(Boolean).map((rule, ruleIndex) => <li key={ruleIndex}>{rule}</li>)}</ol></div>}
       {world.seedData && <WorldSeedDossier seed={world.seedData} />}
+      {world.sourceDossier && <WorldSourceDossier dossier={world.sourceDossier} worldIndex={world.worldIndex} />}
       <div className="card-actions"><button className="button-secondary" onClick={() => onCreate("world", world)}>Edit world bible</button><button className="subtle-danger" onClick={() => onDelete("worlds", world.id)}>Delete</button></div>
     </article>)}</div> : <EmptyState title="No worlds seeded" body="Start by defining the world's genre, premise, and rules. Episodes and assets can then inherit that context." action="Create world" onClick={() => onCreate("world")} />}
   </>;
+}
+
+
+function WorldSourceDossier({ dossier, worldIndex }) {
+  const [open, setOpen] = useState(false);
+  if (!dossier?.documents?.length) return null;
+  const entities = worldIndex?.entities || [];
+  const relationships = worldIndex?.relationships || [];
+  const chronology = worldIndex?.chronology || [];
+  return <section className="seed-dossier source-dossier">
+    <button className="seed-dossier-toggle" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+      <span><small>REPOSITORY SOURCE INGESTION · {dossier.documents.length} DOCUMENTS</small><b>{open ? "Close imported source dossier" : "Open complete imported source dossier"}</b></span>
+      <span className="seed-dossier-mark">{open ? "−" : "+"}</span>
+    </button>
+    {open && <div className="seed-dossier-body">
+      <div className="seed-source-note">
+        <b>Source package preserved verbatim</b>
+        <span>{dossier.completeness}</span>
+        <small>Imported {dossier.importedAt ? new Date(dossier.importedAt).toLocaleString() : "during Studio initialization"} · source repository: {dossier.sourceRepository}</small>
+      </div>
+      {worldIndex && <section className="seed-section">
+        <div className="seed-section-heading"><span className="eyebrow">STRUCTURED WORLD INDEX</span><h3>{worldIndex.title}</h3></div>
+        <div className="seed-chip-list"><span>{entities.length} indexed entities</span><span>{relationships.length} relationship edges</span><span>{chronology.length} chronology entries</span><span>Creator authority: {worldIndex.canon?.creator_authority ? "Yes" : "Not specified"}</span></div>
+        <p>{worldIndex.premise}</p>
+        {worldIndex.isolation && <div className="seed-two-column"><div><b>Isolation namespace</b><p>{worldIndex.isolation.namespace}</p><b>Forbidden world links</b><p>{(worldIndex.isolation.forbidden_world_ids || []).join(" · ")}</p></div><div><b>Never import</b><p>{(worldIndex.isolation.never_import || []).join(" · ")}</p><b>Never export</b><p>{(worldIndex.isolation.never_export_to_other_worlds || []).join(" · ")}</p></div></div>}
+        <h4>Indexed entities</h4>
+        <div className="seed-beast-grid">{entities.map((entity) => <article key={entity.id}><b>{entity.name}</b><small>{entity.type} · {entity.id}</small><p>{entity.description}</p></article>)}</div>
+        <h4>Relationship graph</h4>
+        <ol className="seed-scene-roadmap">{relationships.map((edge, index) => <li key={index}><span>{String(index + 1).padStart(2, "0")}</span><div><b>{edge[0]} → {edge[1]} → {edge[2]}</b></div></li>)}</ol>
+        <h4>Chronology</h4>
+        <ol className="seed-scene-roadmap">{chronology.map((event) => <li key={event.id}><span>{String(event.order).padStart(2, "0")}</span><div><b>{event.event}</b><small>{event.certainty}</small></div></li>)}</ol>
+        {worldIndex.creator_recalled_thread && <div className="seed-note"><b>Creator-recalled thread · {worldIndex.creator_recalled_thread.status}</b><p>{(worldIndex.creator_recalled_thread.sequence || []).join(" → ")}</p><p>{(worldIndex.creator_recalled_thread.constraints || []).join(" ")}</p></div>}
+      </section>}
+      <section className="seed-section">
+        <div className="seed-section-heading"><span className="eyebrow">SOURCE DOCUMENTS</span><h3>Complete imported material</h3></div>
+        {dossier.documents.map((document) => <details className="source-document" key={document.path}>
+          <summary><b>{document.path}</b><span>{document.category} · {document.content.length.toLocaleString()} characters{document.sourceRepository ? " · " + document.sourceRepository + "@" + document.sourceRef : ""}{document.blobSha ? " · " + document.blobSha.slice(0, 10) : ""}</span></summary>
+          <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", maxHeight: "70vh", overflow: "auto" }}>{document.content}</pre>
+        </details>)}
+      </section>
+    </div>}
+  </section>;
 }
 
 function WorldSeedDossier({ seed }) {

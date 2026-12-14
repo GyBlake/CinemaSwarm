@@ -13,8 +13,8 @@ const emptyWorkspace = {
 
 test("fresh workspace imports Jelani World Seed 001 without replacing legacy production records", async () => {
   const workspace = await initializeDatabase();
-  assert.equal(workspace.worlds.length, 1);
-  const world = workspace.worlds[0];
+  assert.equal(workspace.worlds.length, 3);
+  const world = workspace.worlds.find((item) => item.id === "world-jelani");
   assert.equal(world.displayTitle, "Jelani: The Abyssal Sovereign");
   assert.equal(world.seedVersion, "1.0");
   assert.equal(world.seedData.domains.length, 7);
@@ -22,7 +22,7 @@ test("fresh workspace imports Jelani World Seed 001 without replacing legacy pro
   assert.equal(world.seedData.longFormNarrative.sceneDetailNotes.length, 27);
   assert.ok(world.seedData.longFormNarrative.sceneDetailNotes.some((beat) => beat.title === "The Return to the World"));
   assert.equal(world.seedData.franchiseExpansion.length, 7);
-  assert.equal(workspace.characters.length, 17);
+  assert.ok(workspace.characters.length >= 17, "the original Jelani cast remains present alongside isolated imported cast records");
   assert.ok(workspace.characters.some((character) => character.id === "character-old-marrow"));
   assert.ok(workspace.characters.some((character) => character.id === "character-admiral-vale"));
   const jelani = workspace.characters.find((character) => character.id === "character-jelani");
@@ -31,7 +31,7 @@ test("fresh workspace imports Jelani World Seed 001 without replacing legacy pro
   assert.equal(jelani.visualIdentityLock.status, "APPROVED PRIMARY CASTING IDENTITY");
   assert.equal(jelani.visualIdentityLock.originalSha256, "1e6851457f1944c7c024e896d89a2622e144492dbbfcf14c3837433eda37f9d4");
   assert.ok(jelani.referenceAssetIds.includes("asset-jelani-casting-v1"));
-  assert.equal(workspace.episodes.length, 2);
+  assert.equal(workspace.episodes.length, 12, "Jelani production episodes and both five-clip source arcs are registered");
   const pilot = workspace.episodes.find((episode) => episode.id === "jelani-s01-e01" && episode.title === "The Unclassified");
   assert.ok(pilot);
   assert.equal(pilot.screenplay.scenes.length, 8);
@@ -61,7 +61,7 @@ test("fresh workspace imports Jelani World Seed 001 without replacing legacy pro
   assert.ok(workspace.cues.some((cue) => cue.title === "Breakwater score bed" && cue.durationSeconds === 480));
 
   const repeated = await initializeDatabase();
-  assert.equal(repeated.characters.length, 17, "world seed import must be idempotent");
+  assert.equal(repeated.characters.length, workspace.characters.length, "world and cast imports must be idempotent");
   assert.equal(repeated.assets.length, 1, "approved casting preview must not duplicate");
   assert.equal(repeated.assets[0].imageApprovalStatus, "Approved", "the casting reference must remain approved after repeat initialization");
   assert.equal(repeated.assets[0].imageApprovalHistory.length, 1, "the approval migration must not duplicate history entries");
