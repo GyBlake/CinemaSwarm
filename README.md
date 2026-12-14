@@ -92,6 +92,35 @@ The specialist agents are delegated through the Agents SDK and are constructed o
 - Dependencies use bounded version ranges rather than a fully reproducible lockfile.
 - Generated creative outputs should be reviewed by a human prior to production.
 
+## Mandatory production governance
+
+Nexus is the architectural nucleus for orchestration and workflow sequencing. It does not merge the fictional canon of registered worlds. Each world retains its own namespace, provenance, canon, and isolation boundaries.
+
+Every micro-drama uses the mandatory lifecycle defined in `specs/production-workflow.json`: world seed, world genesis, canon lock, franchise architecture, season architecture, episode writing, storyboard, asset production, edit assembly, episode QA, season fulfillment, franchise QA, distribution, and archive.
+
+The franchise target is **three seasons**, **60-120 episodes per season**, and **60-120 seconds per episode**. A five-clip pilot packet is a development sample, not season fulfillment.
+
+Audit a world before live production:
+
+```bash
+python cinema_swarm.py --audit-world --world seeds/nexus-genesis
+python cinema_swarm.py --audit-world --world seeds/pelagic-crown-jelani
+python cinema_swarm.py --audit-world --world seeds/transmigration-phantom-kernel
+```
+
+Initialize a resumable production ledger (100 episodes per season by default):
+
+```bash
+python cinema_swarm.py --init-production --world seeds/<world-directory> --episodes-per-season 100
+python cinema_swarm.py --production-status --production-dir productions/<world-directory>
+```
+
+Stage receipts are accepted only in order, only with PASS checks, and only when every listed project artifact exists and its SHA-256 matches. World-seed and world-genesis receipts are rechecked against the registered world package. Live `--world` generation is blocked until the genesis dossier passes. Unmanaged `--brief` generation is restricted to offline dry-runs.
+
+See [Production Governance](docs/PRODUCTION_GOVERNANCE.md), [workflow contract](specs/production-workflow.json), and [world-genesis contract](specs/world-genesis-contract.json).
+
+**Implementation boundary:** the repository now contains deterministic genesis auditing, a resumable three-season ledger, ordered evidence receipts, and CLI gates. The autonomous stage-by-stage creative compiler, complete episode batch producer, video/audio rendering adapters, rendered-frame continuity checks, and end-to-end franchise fulfillment runner are not yet implemented. Do not represent the workflow as fully autonomous or media-complete until those components and their integration tests exist.
+
 ## Security and data handling
 
 No credentials, proprietary briefs, character assets, or generated client content are bundled. Keep local `.env` files and production packets private. External AI services may process submitted briefs and prompts; consult their applicable data terms before using confidential material. Treat externally supplied briefs and model outputs as untrusted data.
