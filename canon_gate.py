@@ -12,7 +12,8 @@ from typing import Any, Callable
 
 
 def retrieve_gate_evidence(
-    memory_db: Path, expected_world_id: str, canon_query: str, limit: int = 8
+    memory_db: Path, expected_world_id: str, canon_query: str, limit: int = 8,
+    embedding_provider: Any | None = None,
 ) -> dict[str, Any]:
     """Return verified, provenance-bearing evidence or a fail-closed result."""
     from world_memory import search_world
@@ -49,7 +50,13 @@ def retrieve_gate_evidence(
                 "query": canon_query,
                 "hits": [],
             }
-        hits = search_world(memory_db, canon_query, limit=limit)
+        if embedding_provider is not None:
+            from semantic_memory import search_hybrid
+            hits = search_hybrid(
+                memory_db, canon_query, embedding_provider, limit=limit
+            )
+        else:
+            hits = search_world(memory_db, canon_query, limit=limit)
     except (OSError, ValueError, sqlite3.Error) as exc:
         return {
             "status": "BLOCKED",
@@ -86,6 +93,7 @@ def create_gated_specialist_tool(
     world_id: str,
     runner: Any,
     gate_state: dict[str, Any],
+    embedding_provider: Any | None = None,
 ) -> Any:
     """Wrap an Agent as a function tool that cannot bypass retrieval."""
     from agents import function_tool
@@ -114,7 +122,10 @@ def create_gated_specialist_tool(
         if not is_quality_control:
             gate_state["continuity_review_complete"] = False
 
-        evidence = retrieve_gate_evidence(memory_db, world_id, canon_query)
+        evidence = retrieve_gate_evidence(
+            memory_db, world_id, canon_query,
+            embedding_provider=embedding_provider,
+        )
         if evidence["status"] != "PASS":
             evidence["specialist"] = tool_name
             return json.dumps(evidence, ensure_ascii=False)
