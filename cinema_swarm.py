@@ -216,6 +216,9 @@ def parse_args(argv=None):
     parser = argparse.ArgumentParser(description="CinemaSwarm production-packet orchestrator")
     parser.add_argument("--brief", type=Path, help="UTF-8 series brief file")
     parser.add_argument("--world", type=Path, help="World directory containing series.txt and world-index.json")
+    parser.add_argument("--build-world-index", action="store_true", help="Build a local SQLite FTS index for --world")
+    parser.add_argument("--search-world", help="Search an existing local world-memory index")
+    parser.add_argument("--memory-db", type=Path, default=Path("outputs/world-memory.sqlite3"), help="SQLite world-memory database path")
     parser.add_argument("--output", type=Path, default=Path("pilot_sequence.md"))
     parser.add_argument("--dry-run", action="store_true", help="Preview the request without provider calls")
     parser.add_argument("--overwrite", action="store_true", help="Allow replacing an existing output")
@@ -224,6 +227,30 @@ def parse_args(argv=None):
 
 async def main(argv=None) -> int:
     args = parse_args(argv)
+    if args.build_world_index:
+        if not args.world or args.brief or args.search_world:
+            print("--build-world-index requires --world and cannot be combined with --brief or --search-world.", file=sys.stderr)
+            return 2
+        try:
+            from world_memory import build_world_index
+            result = build_world_index(args.world, args.memory_db)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0
+        except (OSError, ValueError, json.JSONDecodeError, Exception) as exc:
+            print(f"World indexing failed: {type(exc).__name__}: {exc}", file=sys.stderr)
+            return 2
+    if args.search_world:
+        if args.world or args.brief:
+            print("--search-world cannot be combined with --world or --brief.", file=sys.stderr)
+            return 2
+        try:
+            from world_memory import search_world
+            results = search_world(args.memory_db, args.search_world)
+            print(json.dumps(results, ensure_ascii=False, indent=2))
+            return 0
+        except (OSError, ValueError, Exception) as exc:
+            print(f"World search failed: {type(exc).__name__}: {exc}", file=sys.stderr)
+            return 2
     if args.world and args.brief:
         print("Use either --world or --brief, not both.", file=sys.stderr)
         return 2
