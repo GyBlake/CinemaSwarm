@@ -163,3 +163,17 @@ def test_embedding_provider_selection_is_explicit(monkeypatch):
     monkeypatch.setenv("CINEMASWARM_EMBEDDING_PROVIDER", "unknown")
     with pytest.raises(ValueError, match="must be"):
         embedding_provider_from_env()
+
+
+
+def test_hybrid_search_filters_orthogonal_semantic_matches(tmp_path):
+    world = tmp_path / "world"
+    database = tmp_path / "memory.sqlite3"
+    make_world(world)
+    build_world_index(world, database)
+    provider = FakeSemanticProvider()
+    build_semantic_index(database, provider)
+
+    # The fake embedding for unrelated terms is the zero vector, orthogonal
+    # to every indexed record. Such a result must not pass the canon gate.
+    assert search_hybrid(database, "nebula blackhole", provider) == []
