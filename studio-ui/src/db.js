@@ -629,19 +629,27 @@ export async function initializeDatabase() {
     for (const definition of worldDefinitions.filter((item) => item.id !== "world-jelani")) {
       const sourcePath = definition.documents.find((path) => path.endsWith("series.txt"));
       const sourceText = WORLD_SOURCE_IMPORTS[sourcePath] || "";
-      const clipPattern = /CLIP\s+(\d+)\s+-\s+([^\n]+)\n([\s\S]*?)(?=\nCLIP\s+\d+\s+-|$)/g;
-      let match;
-      while ((match = clipPattern.exec(sourceText)) !== null) {
-        const number = Number(match[1]);
+      const clipHeadings = Array.from(sourceText.matchAll(/^CLIP\\s+(\\d+)\\s*(?:-|—|–)\\s*([^:\\n]+?)(?::\\s*(.*))?$/gm));
+      for (let clipIndex = 0; clipIndex < clipHeadings.length; clipIndex += 1) {
+        const heading = clipHeadings[clipIndex];
+        const nextHeading = clipHeadings[clipIndex + 1];
+        const number = Number(heading[1]);
         const idPrefix = definition.id === "world-nexus-genesis" ? "nexus-genesis" : "phantom-kernel";
         const id = idPrefix + "-clip-" + String(number).padStart(2, "0");
         if (episodeIds.has(id)) continue;
+        const bodyStart = heading.index + heading[0].length;
+        let bodyEnd = nextHeading ? nextHeading.index : sourceText.length;
+        if (!nextHeading) {
+          const globalSection = sourceText.slice(bodyStart).search(/\\n(?:Visual Grammar|Sound and Music|Sound\\/music|Continuity Invariants|Production Requirements|Quality Gates|Target Platforms|Cinematic Language):/i);
+          if (globalSection >= 0) bodyEnd = bodyStart + globalSection;
+        }
+        const synopsis = [heading[3] || "", sourceText.slice(bodyStart, bodyEnd).trim()].filter(Boolean).join("\\n").trim();
         tx.objectStore("episodes").put({
           id,
           worldId: definition.id,
           number,
-          title: match[2].trim(),
-          synopsis: match[3].trim(),
+          title: heading[2].trim(),
+          synopsis,
           format: "Source-defined cinematic clip",
           status: "Seed",
           sourcePath,
