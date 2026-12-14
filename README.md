@@ -9,6 +9,7 @@
 - Modular agent tools for nine creative-production disciplines
 - Configurable UTF-8 story briefs
 - Namespaced world packages with structured canon, entity, relationship, chronology, glossary, mechanics, and canon-lock indexes
+- Local SQLite FTS5 world-memory indexes with strict one-world-per-database namespace binding and provenance-bearing search results
 - `--world` loading that mounts a world's brief and structured index together while enforcing namespace/isolation metadata
 - Safe offline request preview, without API keys or installed SDK packages
 - Output path selection, no-clobber default, optional `--overwrite`
@@ -45,6 +46,12 @@ On Windows use `.venv\Scripts\activate` instead of the `source` command.
 ```bash
 python cinema_swarm.py --brief series.txt --output outputs/pilot.md
 
+# Build a local searchable memory index for one registered world
+python cinema_swarm.py --world seeds/transmigration-phantom-kernel --build-world-index
+
+# Search only that world's indexed context
+python cinema_swarm.py --search-world 'D-7 Circuit bearer' --memory-db outputs/world-memory.sqlite3
+
 # Load a registered world package (brief + structured world index)
 python cinema_swarm.py --world seeds/transmigration-phantom-kernel --output outputs/phantom-kernel-pilot.md
 ```
@@ -72,7 +79,8 @@ The specialist agents are delegated through the Agents SDK and are constructed o
 ## Current engineering limitations
 
 - Agent responses are free-form text. A strict machine-validated packet schema is planned.
-- World indexes are currently loaded into the production request as structured context; a persistent vector/graph retrieval service and incremental source-repository synchronization are not yet implemented.
+- Local world-memory retrieval uses SQLite FTS5 lexical search; it is not a vector/graph semantic retrieval service. Databases are bound to one world namespace and must be built separately per world.
+- Incremental source-repository synchronization, change detection against canonical source hashes, and automatic context injection of retrieved passages into agent subcalls are not yet implemented.
 - A full real-provider integration run and media-rendering pipeline are not yet proven.
 - API cost measurement and rendered-frame continuity checking are not implemented.
 - Dependencies use bounded version ranges rather than a fully reproducible lockfile.
