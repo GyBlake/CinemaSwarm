@@ -145,3 +145,22 @@ def test_truncated_remote_tree_blocks_audit():
 
     with pytest.raises(ValueError, match="truncated"):
         fetch_remote_tree("Dreamcorpus/siren-avatar", "main", opener=opener)
+
+
+
+def test_manifest_paths_are_resolved_under_source_root():
+    manifest = {
+        "source_repository": "Dreamcorpus/siren-avatar",
+        "source_ref": "main",
+        "source_root": "apps/novel-forge",
+        "files": [{
+            "path": "storymaps/story.md",
+            "blob_sha": "same",
+            "category": "canon",
+        }],
+    }
+    results = compare_manifest(
+        manifest,
+        opener=make_opener({"apps/novel-forge/storymaps/story.md": "same"}),
+    )
+    assert results[0]["status"] == "UNCHANGED"
