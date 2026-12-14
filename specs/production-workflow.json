@@ -1,0 +1,105 @@
+{
+  "workflow_version": 1,
+  "governance": "Nexus is the architectural nucleus for orchestration and continuity; fictional world canon remains independently namespaced.",
+  "fulfillment_target": {
+    "seasons": 3,
+    "episodes_per_season": {
+      "minimum": 60,
+      "maximum": 120
+    },
+    "episode_runtime_seconds": {
+      "minimum": 60,
+      "maximum": 120
+    }
+  },
+  "stages": [
+    {
+      "id": "WORLD_SEED",
+      "gate": "Creator intent, premise, source authority, world identity, namespace and isolation",
+      "advancement": "requires prior stage PASS and evidence-backed receipt"
+    },
+    {
+      "id": "WORLD_GENESIS",
+      "gate": "All 15 genesis domains substantively developed and Creator-approved",
+      "advancement": "requires prior stage PASS and evidence-backed receipt"
+    },
+    {
+      "id": "CANON_LOCK",
+      "gate": "Canon ledger, unresolved questions, provenance and immutable constraints",
+      "advancement": "requires prior stage PASS and evidence-backed receipt"
+    },
+    {
+      "id": "FRANCHISE_ARCHITECTURE",
+      "gate": "Three-season master arc, character arcs, relationship graph and chronology",
+      "advancement": "requires prior stage PASS and evidence-backed receipt"
+    },
+    {
+      "id": "SEASON_ARCHITECTURE",
+      "gate": "Three complete season maps with 60-120 episode entries each",
+      "advancement": "requires prior stage PASS and evidence-backed receipt"
+    },
+    {
+      "id": "EPISODE_WRITING",
+      "gate": "Scripts, dialogue, scene breakdowns and continuity handoffs for every episode",
+      "advancement": "requires prior stage PASS and evidence-backed receipt"
+    },
+    {
+      "id": "STORYBOARD",
+      "gate": "Shot-level visual plans, performance, camera, lighting and sound cues",
+      "advancement": "requires prior stage PASS and evidence-backed receipt"
+    },
+    {
+      "id": "ASSET_PRODUCTION",
+      "gate": "Approved character/location/prop references, voices, music, effects and generated shots",
+      "advancement": "requires prior stage PASS and evidence-backed receipt"
+    },
+    {
+      "id": "EDIT_ASSEMBLY",
+      "gate": "Assembled 60-120 second episode masters",
+      "advancement": "requires prior stage PASS and evidence-backed receipt"
+    },
+    {
+      "id": "EPISODE_QA",
+      "gate": "Narrative, canon, character, visual, audio, runtime and technical audits for every episode",
+      "advancement": "requires prior stage PASS and evidence-backed receipt"
+    },
+    {
+      "id": "SEASON_FULFILLMENT",
+      "gate": "Ordered, validated season masters and season-level continuity receipts",
+      "advancement": "requires prior stage PASS and evidence-backed receipt"
+    },
+    {
+      "id": "FRANCHISE_QA",
+      "gate": "Cross-season continuity, payoff, unresolved-thread and final-series audits",
+      "advancement": "requires prior stage PASS and evidence-backed receipt"
+    },
+    {
+      "id": "DISTRIBUTION",
+      "gate": "Captions, artwork, metadata, masters and platform packages",
+      "advancement": "requires prior stage PASS and evidence-backed receipt"
+    },
+    {
+      "id": "ARCHIVE",
+      "gate": "Immutable source, assets, receipts, manifests and final deliverables",
+      "advancement": "requires prior stage PASS and evidence-backed receipt"
+    }
+  ],
+  "statuses": [
+    "PENDING",
+    "IN_PROGRESS",
+    "BLOCKED",
+    "PASS",
+    "FAIL",
+    "UNMEASURED",
+    "INCONCLUSIVE"
+  ],
+  "invariants": [
+    "No stage may be silently skipped.",
+    "No world may enter live episode production before WORLD_GENESIS PASS.",
+    "Creator approval is required for canon-bearing world genesis and canon changes.",
+    "A draft, pilot, storyboard, prompt packet or sample render is not a fulfilled season.",
+    "All worlds share the workflow but never share fictional canon unless explicitly authorized.",
+    "Production state is resumable and all receipts are content-hash verified.",
+    "A three-season franchise is not fulfilled until every target episode is delivered and audited."
+  ]
+}
