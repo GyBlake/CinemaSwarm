@@ -193,3 +193,40 @@ def test_artifacts_cannot_escape_project_directory(tmp_path):
     }))
     with pytest.raises(ValueError, match="inside the project"):
         record_stage_receipt(project, receipt)
+
+
+def test_all_registered_worlds_have_namespaced_but_unmeasured_genesis_dossiers():
+    repository_root = Path(__file__).resolve().parents[1]
+    registered = [
+        "nexus-genesis",
+        "pelagic-crown-jelani",
+        "transmigration-phantom-kernel",
+    ]
+    world_ids = set()
+    for directory in registered:
+        report = audit_world_package(repository_root / "seeds" / directory)
+        assert report["world_id"], directory
+        assert report["world_id"] not in world_ids
+        world_ids.add(report["world_id"])
+        assert report["status"] == "FAIL", directory
+        assert len(report["domains"]) == len(WORLD_DOMAINS)
+        assert all(domain["status"] == "FAIL" for domain in report["domains"].values())
+
+
+def test_live_world_generation_is_blocked_until_genesis_passes(tmp_path):
+    import subprocess
+    import sys
+
+    repository_root = Path(__file__).resolve().parents[1]
+    script = repository_root / "cinema_swarm.py"
+    world = repository_root / "seeds" / "pelagic-crown-jelani"
+    result = subprocess.run(
+        [
+            sys.executable, str(script), "--world", str(world),
+            "--output", str(tmp_path / "pilot.md"),
+        ],
+        cwd=repository_root, capture_output=True, text=True, check=False,
+    )
+    assert result.returncode == 3
+    assert "World Genesis is incomplete" in result.stderr
+    assert not (tmp_path / "pilot.md").exists()
