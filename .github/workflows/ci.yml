@@ -11,5 +11,5 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r requirements-dev.txt
-      - run: python -m compileall -q cinema_swarm.py
+      - run: python -m compileall -q cinema_swarm.py production_governance.py world_memory.py sync_world_sources.py
       - run: python -m pytest -q
