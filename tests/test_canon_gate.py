@@ -222,3 +222,27 @@ def test_later_specialist_invalidates_continuity_approval(tmp_path, monkeypatch)
     assert state["continuity_review_complete"] is False
     result = json.loads(asyncio.run(qc(task="Approve", canon_query="Aurelia")))
     assert result["status"] == "BLOCKED"
+
+
+
+def test_semantic_provider_without_index_blocks_handoff(tmp_path):
+    from canon_gate import retrieve_gate_evidence
+
+    world = tmp_path / "world"
+    db = tmp_path / "memory.sqlite3"
+    make_world(world)
+    build_world_index(world, db)
+
+    class Provider:
+        model_id = "test:missing-index"
+
+        def embed(self, texts):
+            return [[1.0, 0.0] for _ in texts]
+
+    result = retrieve_gate_evidence(
+        db, "world-gate-test", "Aurelia Pearl Passage",
+        embedding_provider=Provider(),
+    )
+    assert result["status"] == "BLOCKED"
+    assert result["decision"] == "UNMEASURED"
+    assert "No semantic index" in result["reason"]
