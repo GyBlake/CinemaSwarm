@@ -57,7 +57,7 @@ def retrieve_gate_evidence(
             )
         else:
             hits = search_world(memory_db, canon_query, limit=limit)
-    except (OSError, ValueError, sqlite3.Error) as exc:
+    except Exception as exc:
         return {
             "status": "BLOCKED",
             "decision": "UNMEASURED",
