@@ -82,9 +82,9 @@ The specialist agents are delegated through the Agents SDK and are constructed o
 ## Current engineering limitations
 
 - Agent responses are free-form text. A strict machine-validated packet schema is planned.
-- Local world-memory retrieval uses SQLite FTS5 lexical search; it is not a vector/graph semantic retrieval service. Databases are bound to one world namespace and must be built separately per world.
+- Local world-memory retrieval uses SQLite FTS5 lexical search; it is not a vector/graph semantic retrieval service. Databases are bound to one world namespace and default to separate per-world paths (`outputs/world-memory-<world_id>.sqlite3`).
 - Live runs with `--world` rebuild that world's SQLite memory from its local package, then expose a namespace-pinned retrieval tool to the Executive Orchestrator. The orchestrator is instructed to retrieve canon evidence before specialist delegation and again for continuity review; retrieved passages carry source and certainty metadata.
-- Retrieval is lexical SQLite FTS5, not vector/graph semantic retrieval. The world database path should be unique per world (for example, `outputs/phantom-kernel-memory.sqlite3`).
+- Retrieval is lexical SQLite FTS5, not vector/graph semantic retrieval. Each world's default database path is isolated by `world_id`; `--memory-db` can override it when needed.
 - Canonical source synchronization is currently a report-only hash audit. `source-manifest.json` records the imported Git blob SHA-1 values for the 12 source documents on `Dreamcorpus/siren-avatar` `main`. `sync_world_sources.py` compares current remote blob hashes and writes a change report; it never copies source content, updates the manifest, or retcons the world. Every changed or missing source requires Creator review.
 - The source audit uses the public GitHub Contents API and supports an optional `GITHUB_TOKEN` environment variable for API rate-limit headroom.
 - A full real-provider integration run and media-rendering pipeline are not yet proven.
