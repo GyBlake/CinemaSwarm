@@ -10,6 +10,9 @@
 - Configurable UTF-8 story briefs
 - Namespaced world packages with structured canon, entity, relationship, chronology, glossary, mechanics, and canon-lock indexes
 - Local SQLite FTS5 world-memory indexes with strict one-world-per-database namespace binding and provenance-bearing search results
+- Optional hybrid lexical/semantic retrieval with pluggable local Ollama or hosted OpenAI embedding providers
+- Deterministic fail-closed gates on every world-bound specialist handoff; missing evidence or namespace mismatch blocks execution as UNMEASURED
+- Final quality control requires a successful continuity review, and any later specialist change invalidates that review
 - `--world` loading that mounts a world's brief and structured index together while enforcing namespace/isolation metadata
 - Safe offline request preview, without API keys or installed SDK packages
 - Output path selection, no-clobber default, optional `--overwrite`
@@ -59,7 +62,24 @@ python cinema_swarm.py --world seeds/transmigration-phantom-kernel --memory-db o
 python sync_world_sources.py
 ```
 
-Live generation uses the OpenAI Agents SDK and may incur API charges. The default series brief is optional. To replace an existing output, add `--overwrite`.
+Live generation uses the OpenAI Agents SDK and requires `OPENAI_API_KEY`; it may incur API charges. The default series brief is optional. To replace an existing output, add `--overwrite`.
+
+### Optional semantic retrieval
+
+Lexical FTS5 works without an embedding provider. To add hybrid semantic retrieval, select exactly one provider before building or running a world index:
+
+```bash
+# Local embeddings through Ollama
+ollama pull nomic-embed-text
+export CINEMASWARM_EMBEDDING_PROVIDER=ollama
+export CINEMASWARM_EMBEDDING_MODEL=nomic-embed-text
+
+# Or hosted embeddings through OpenAI
+export CINEMASWARM_EMBEDDING_PROVIDER=openai
+export CINEMASWARM_EMBEDDING_MODEL=text-embedding-3-small
+```
+
+Then run the normal `--build-world-index` or `--world` command. The semantic index is rebuilt from the mounted world's records and is invalidated whenever those source records are rebuilt. A configured provider with a missing or stale semantic index fails closed during gated retrieval. Ollama keeps embedding requests local; the Agents SDK production run still requires `OPENAI_API_KEY`, so this is local embedding retrieval, not a fully offline generation pipeline.
 
 ## Architecture
 
@@ -82,9 +102,10 @@ The specialist agents are delegated through the Agents SDK and are constructed o
 ## Current engineering limitations
 
 - Agent responses are free-form text. A strict machine-validated packet schema is planned.
-- Local world-memory retrieval uses SQLite FTS5 lexical search; it is not a vector/graph semantic retrieval service. Databases are bound to one world namespace and default to separate per-world paths (`outputs/world-memory-<world_id>.sqlite3`).
-- Live runs with `--world` rebuild that world's SQLite memory from its local package, then expose a namespace-pinned retrieval tool to the Executive Orchestrator. The orchestrator is instructed to retrieve canon evidence before specialist delegation and again for continuity review; retrieved passages carry source and certainty metadata.
-- Retrieval is lexical SQLite FTS5, not vector/graph semantic retrieval. Each world's default database path is isolated by `world_id`; `--memory-db` can override it when needed.
+- Hybrid semantic retrieval is an optional vector layer over SQLite, not a graph database. It requires an explicitly selected embedding provider and a built semantic index. Local Ollama embeddings avoid sending embedding text to a hosted embedding API; live agent orchestration still uses the OpenAI Agents SDK.
+- Live runs with `--world` rebuild that world's SQLite memory from its local package, then expose a namespace-pinned retrieval tool to the Executive Orchestrator. Each specialist tool performs its own deterministic evidence retrieval before execution. Missing evidence, a missing database, or a namespace mismatch blocks the handoff as `UNMEASURED`. Retrieved passages carry record IDs, source, certainty, and world namespace.
+- Final quality control is gated behind a successful continuity-warden run. Any subsequent specialist invocation invalidates that approval, requiring continuity to run last before QC.
+- Each world's default database path is isolated by `world_id`; `--memory-db` can override it when needed. Semantic vectors are model-keyed and stored in that same world-scoped database.
 - Canonical source synchronization is currently a report-only hash audit. `source-manifest.json` records the imported Git blob SHA-1 values for the 12 source documents on `Dreamcorpus/siren-avatar` `main`. `sync_world_sources.py` compares current remote blob hashes and writes a change report; it never copies source content, updates the manifest, or retcons the world. Every changed or missing source requires Creator review.
 - The source audit uses the public GitHub Contents API and supports an optional `GITHUB_TOKEN` environment variable for API rate-limit headroom.
 - A full real-provider integration run and media-rendering pipeline are not yet proven.
