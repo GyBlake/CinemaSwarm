@@ -62,7 +62,9 @@ def write_packet(path: Path, output: str, overwrite: bool = False) -> None:
         stream.write(output)
 
 
-def create_world_retrieval_tool(memory_db: Path, expected_world_id: str):
+def create_world_retrieval_tool(
+    memory_db: Path, expected_world_id: str, embedding_provider=None
+):
     """Create a retrieval tool pinned to one already-validated world database."""
     from agents import function_tool
 
@@ -84,7 +86,13 @@ def create_world_retrieval_tool(memory_db: Path, expected_world_id: str):
             ).fetchone()
         if not row or row[0] != expected_world_id:
             raise ValueError("World-memory namespace does not match mounted world")
-        hits = search_world(memory_db, query, limit=limit)
+        if embedding_provider is not None:
+            from semantic_memory import search_hybrid
+            hits = search_hybrid(
+                memory_db, query, embedding_provider, limit=limit
+            )
+        else:
+            hits = search_world(memory_db, query, limit=limit)
         return json.dumps({
             "world_id": expected_world_id,
             "query": query,
@@ -95,7 +103,11 @@ def create_world_retrieval_tool(memory_db: Path, expected_world_id: str):
     return retrieve_world_context
 
 
-def create_orchestrator(world_memory_db: Path | None = None, world_id: str | None = None):
+def create_orchestrator(
+    world_memory_db: Path | None = None,
+    world_id: str | None = None,
+    embedding_provider=None,
+):
     from agents import Agent
 
     showrunner = Agent(
@@ -180,7 +192,11 @@ def create_orchestrator(world_memory_db: Path | None = None, world_id: str | Non
     if world_memory_db is not None or world_id is not None:
         if world_memory_db is None or not world_id:
             raise ValueError("World retrieval requires both a database and a world_id")
-        retrieval_tools.append(create_world_retrieval_tool(world_memory_db, world_id))
+        retrieval_tools.append(
+            create_world_retrieval_tool(
+                world_memory_db, world_id, embedding_provider=embedding_provider
+            )
+        )
         from agents import Runner
         from canon_gate import create_gated_specialist_tool
         gate_state = {"continuity_review_complete": False}
@@ -204,6 +220,7 @@ def create_orchestrator(world_memory_db: Path | None = None, world_id: str | Non
                 world_id=world_id,
                 runner=Runner,
                 gate_state=gate_state,
+                embedding_provider=embedding_provider,
             )
             for agent, name, description in specialist_specs
         ]
@@ -313,12 +330,16 @@ async def main(argv=None) -> int:
             return 2
         try:
             from world_memory import build_world_index
+            from semantic_memory import embedding_provider_from_env, build_semantic_index
             world_index = json.loads((args.world / "world-index.json").read_text(encoding="utf-8"))
             world_id = world_index.get("world_id")
             if not isinstance(world_id, str) or not world_id:
                 raise ValueError("World index must declare a non-empty world_id")
             memory_db = args.memory_db or (Path("outputs") / f"world-memory-{world_id}.sqlite3")
             result = build_world_index(args.world, memory_db)
+            embedding_provider = embedding_provider_from_env()
+            if embedding_provider is not None:
+                result["semantic"] = build_semantic_index(memory_db, embedding_provider)
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
         except (OSError, ValueError, json.JSONDecodeError, Exception) as exc:
@@ -365,16 +386,20 @@ async def main(argv=None) -> int:
         return 2
     try:
         from agents import Runner
+        from semantic_memory import embedding_provider_from_env, build_semantic_index
+        embedding_provider = embedding_provider_from_env()
         if args.world:
             from world_memory import build_world_index
             # Keep each world's persistent memory in a distinct default file.
             # Refresh from the mounted package before exposing retrieval.
             memory_db = args.memory_db or (Path("outputs") / f"world-memory-{world_id}.sqlite3")
             build_world_index(args.world, memory_db)
+            if embedding_provider is not None:
+                build_semantic_index(memory_db, embedding_provider)
         else:
             memory_db = None
         result = await Runner.run(
-            create_orchestrator(memory_db, world_id),
+            create_orchestrator(memory_db, world_id, embedding_provider),
             request,
             max_turns=40,
         )
