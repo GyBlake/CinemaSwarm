@@ -53,3 +53,11 @@ def test_build_request_remains_backward_compatible():
     request = build_request("A world brief")
     assert "SERIES BRIEF:" in request
     assert "STRUCTURED WORLD CONTEXT" not in request
+
+
+
+def test_memory_database_path_is_optional_for_world_scoped_defaults():
+    from cinema_swarm import parse_args
+
+    args = parse_args(["--world", "seeds/example", "--dry-run"])
+    assert args.memory_db is None
