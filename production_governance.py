@@ -255,11 +255,25 @@ def record_stage_receipt(project_dir: Path, receipt_path: Path) -> dict[str, Any
         if digest != item.get("sha256"):
             raise ValueError(f"Evidence hash mismatch: {item['path']}")
         verified_artifacts.append({"path": item["path"], "sha256": digest})
-    if stage == "WORLD_GENESIS":
-        world_dir = Path(receipt.get("world_dir", ""))
-        world_report = audit_world_package(world_dir)
-        if world_report["status"] != "PASS":
-            raise PermissionError("World Genesis cannot pass: " + "; ".join(i["detail"] for i in world_report["issues"]))
+    if stage in {"WORLD_SEED", "WORLD_GENESIS"}:
+        world_dir_value = receipt.get("world_dir")
+        if not isinstance(world_dir_value, str) or not world_dir_value.strip():
+            raise ValueError(f"{stage} receipt must identify world_dir.")
+        world_dir = Path(world_dir_value)
+        index_path = world_dir / "world-index.json"
+        brief_path = world_dir / "series.txt"
+        source_map_path = world_dir / "source-map.md"
+        if not brief_path.is_file() or not brief_path.read_text(encoding="utf-8").strip():
+            raise FileNotFoundError("WORLD_SEED requires a non-empty series.txt.")
+        if not index_path.is_file() or not source_map_path.is_file():
+            raise FileNotFoundError("WORLD_SEED requires world-index.json and source-map.md.")
+        world_index = _read_json(index_path)
+        if world_index.get("world_id") != state.get("world_id"):
+            raise ValueError("Receipt world_id does not match the production ledger namespace.")
+        if stage == "WORLD_GENESIS":
+            world_report = audit_world_package(world_dir)
+            if world_report["status"] != "PASS":
+                raise PermissionError("World Genesis cannot pass: " + "; ".join(i["detail"] for i in world_report["issues"]))
     state["stages"][stage] = {
         "status": "PASS",
         "receipt": {
