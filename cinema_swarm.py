@@ -62,7 +62,9 @@ def write_packet(path: Path, output: str, overwrite: bool = False) -> None:
         stream.write(output)
 
 
-def create_world_retrieval_tool(memory_db: Path, expected_world_id: str):
+def create_world_retrieval_tool(
+    memory_db: Path, expected_world_id: str, embedding_provider=None
+):
     """Create a retrieval tool pinned to one already-validated world database."""
     from agents import function_tool
 
@@ -84,7 +86,13 @@ def create_world_retrieval_tool(memory_db: Path, expected_world_id: str):
             ).fetchone()
         if not row or row[0] != expected_world_id:
             raise ValueError("World-memory namespace does not match mounted world")
-        hits = search_world(memory_db, query, limit=limit)
+        if embedding_provider is not None:
+            from semantic_memory import search_hybrid
+            hits = search_hybrid(
+                memory_db, query, embedding_provider, limit=limit
+            )
+        else:
+            hits = search_world(memory_db, query, limit=limit)
         return json.dumps({
             "world_id": expected_world_id,
             "query": query,
@@ -95,7 +103,11 @@ def create_world_retrieval_tool(memory_db: Path, expected_world_id: str):
     return retrieve_world_context
 
 
-def create_orchestrator(world_memory_db: Path | None = None, world_id: str | None = None):
+def create_orchestrator(
+    world_memory_db: Path | None = None,
+    world_id: str | None = None,
+    embedding_provider=None,
+):
     from agents import Agent
 
     showrunner = Agent(
@@ -176,10 +188,42 @@ def create_orchestrator(world_memory_db: Path | None = None, world_id: str | Non
     )
     
     retrieval_tools = []
+    gated_tools = None
     if world_memory_db is not None or world_id is not None:
         if world_memory_db is None or not world_id:
             raise ValueError("World retrieval requires both a database and a world_id")
-        retrieval_tools.append(create_world_retrieval_tool(world_memory_db, world_id))
+        retrieval_tools.append(
+            create_world_retrieval_tool(
+                world_memory_db, world_id, embedding_provider=embedding_provider
+            )
+        )
+        from agents import Runner
+        from canon_gate import create_gated_specialist_tool
+        gate_state = {"continuity_review_complete": False}
+        specialist_specs = [
+            (showrunner, "showrunner", "Designs the master story arc and clip order."),
+            (continuity_warden, "continuity_warden", "Checks plot holes, contradictions, timeline errors, and lore drift."),
+            (semantic_matrix, "semantic_matrix", "Maps emotional, symbolic, and semantic coherence."),
+            (thespian_director, "thespian_director", "Adds performance direction, acting beats, breath, silence, and body language."),
+            (cinematographer, "cinematographer", "Adds camera, lighting, lens, blocking, and visual grammar."),
+            (retention_editor, "retention_editor", "Optimizes hooks, pacing, escalation, payoff, and loopability."),
+            (platform_adapter, "platform_adapter", "Creates platform-specific captions, titles, hashtags, and thumbnail text."),
+            (prompt_engineer, "prompt_engineer", "Creates production-ready AI video prompts and negative prompts."),
+            (quality_control, "quality_control", "Runs final quality, continuity, and engagement checks."),
+        ]
+        gated_tools = [
+            create_gated_specialist_tool(
+                agent,
+                tool_name=name,
+                tool_description=description,
+                memory_db=world_memory_db,
+                world_id=world_id,
+                runner=Runner,
+                gate_state=gate_state,
+                embedding_provider=embedding_provider,
+            )
+            for agent, name, description in specialist_specs
+        ]
 
     orchestrator = Agent(
         name="Executive AI Cinema Orchestrator",
@@ -222,7 +266,7 @@ def create_orchestrator(world_memory_db: Path | None = None, world_id: str | Non
     No empty spectacle.
     Use cinematic, thespian, director, producer, and editor language.
     """,
-        tools=retrieval_tools + [
+        tools=retrieval_tools + (gated_tools if gated_tools is not None else [
             showrunner.as_tool(
                 tool_name="showrunner",
                 tool_description="Designs the master story arc and clip order.",
@@ -259,7 +303,7 @@ def create_orchestrator(world_memory_db: Path | None = None, world_id: str | Non
                 tool_name="quality_control",
                 tool_description="Runs final quality, continuity, and engagement checks.",
             ),
-        ],
+        ]),
     )
     return orchestrator
 
@@ -286,12 +330,16 @@ async def main(argv=None) -> int:
             return 2
         try:
             from world_memory import build_world_index
+            from semantic_memory import embedding_provider_from_env, build_semantic_index
             world_index = json.loads((args.world / "world-index.json").read_text(encoding="utf-8"))
             world_id = world_index.get("world_id")
             if not isinstance(world_id, str) or not world_id:
                 raise ValueError("World index must declare a non-empty world_id")
             memory_db = args.memory_db or (Path("outputs") / f"world-memory-{world_id}.sqlite3")
             result = build_world_index(args.world, memory_db)
+            embedding_provider = embedding_provider_from_env()
+            if embedding_provider is not None:
+                result["semantic"] = build_semantic_index(memory_db, embedding_provider)
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
         except (OSError, ValueError, json.JSONDecodeError, Exception) as exc:
@@ -303,7 +351,15 @@ async def main(argv=None) -> int:
             return 2
         try:
             from world_memory import search_world
-            results = search_world(args.memory_db or Path("outputs/world-memory.sqlite3"), args.search_world)
+            from semantic_memory import embedding_provider_from_env, search_hybrid
+            database = args.memory_db or Path("outputs/world-memory.sqlite3")
+            embedding_provider = embedding_provider_from_env()
+            if embedding_provider is not None:
+                results = search_hybrid(
+                    database, args.search_world, embedding_provider
+                )
+            else:
+                results = search_world(database, args.search_world)
             print(json.dumps(results, ensure_ascii=False, indent=2))
             return 0
         except (OSError, ValueError, Exception) as exc:
@@ -338,16 +394,20 @@ async def main(argv=None) -> int:
         return 2
     try:
         from agents import Runner
+        from semantic_memory import embedding_provider_from_env, build_semantic_index
+        embedding_provider = embedding_provider_from_env()
         if args.world:
             from world_memory import build_world_index
             # Keep each world's persistent memory in a distinct default file.
             # Refresh from the mounted package before exposing retrieval.
             memory_db = args.memory_db or (Path("outputs") / f"world-memory-{world_id}.sqlite3")
             build_world_index(args.world, memory_db)
+            if embedding_provider is not None:
+                build_semantic_index(memory_db, embedding_provider)
         else:
             memory_db = None
         result = await Runner.run(
-            create_orchestrator(memory_db, world_id),
+            create_orchestrator(memory_db, world_id, embedding_provider),
             request,
             max_turns=40,
         )

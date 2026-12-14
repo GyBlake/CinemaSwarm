@@ -127,6 +127,12 @@ def build_world_index(world_dir: Path, database: Path) -> dict[str, Any]:
         )
         conn.execute("DELETE FROM memory_records")
         conn.execute("DELETE FROM memory_fts")
+        vector_table = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='memory_vectors'"
+        ).fetchone()
+        if vector_table:
+            # The source records may have changed; never retain stale embeddings.
+            conn.execute("DELETE FROM memory_vectors")
         conn.executemany(
             """INSERT INTO memory_records
                (record_id,world_id,kind,label,body,source,certainty)
