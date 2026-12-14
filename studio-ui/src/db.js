@@ -629,7 +629,7 @@ export async function initializeDatabase() {
     for (const definition of worldDefinitions.filter((item) => item.id !== "world-jelani")) {
       const sourcePath = definition.documents.find((path) => path.endsWith("series.txt"));
       const sourceText = WORLD_SOURCE_IMPORTS[sourcePath] || "";
-      const clipHeadings = Array.from(sourceText.matchAll(/^CLIP\\s+(\\d+)\\s*(?:-|—|–)\\s*([^:\\n]+?)(?::\\s*(.*))?$/gm));
+      const clipHeadings = Array.from(sourceText.matchAll(/^CLIP\s+(\d+)\s*(?:-|—|–)\s*([^:\n]+?)(?::\s*(.*))?$/gm));
       for (let clipIndex = 0; clipIndex < clipHeadings.length; clipIndex += 1) {
         const heading = clipHeadings[clipIndex];
         const nextHeading = clipHeadings[clipIndex + 1];
@@ -640,10 +640,10 @@ export async function initializeDatabase() {
         const bodyStart = heading.index + heading[0].length;
         let bodyEnd = nextHeading ? nextHeading.index : sourceText.length;
         if (!nextHeading) {
-          const globalSection = sourceText.slice(bodyStart).search(/\\n(?:Visual Grammar|Sound and Music|Sound\\/music|Continuity Invariants|Production Requirements|Quality Gates|Target Platforms|Cinematic Language):/i);
+          const globalSection = sourceText.slice(bodyStart).search(/\n(?:Visual Grammar|Sound and Music|Sound\/music|Continuity Invariants|Production Requirements|Quality Gates|Target Platforms|Cinematic Language):/i);
           if (globalSection >= 0) bodyEnd = bodyStart + globalSection;
         }
-        const synopsis = [heading[3] || "", sourceText.slice(bodyStart, bodyEnd).trim()].filter(Boolean).join("\\n").trim();
+        const synopsis = [heading[3] || "", sourceText.slice(bodyStart, bodyEnd).trim()].filter(Boolean).join("\n").trim();
         tx.objectStore("episodes").put({
           id,
           worldId: definition.id,
