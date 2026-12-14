@@ -8,6 +8,8 @@
 
 - Modular agent tools for nine creative-production disciplines
 - Configurable UTF-8 story briefs
+- Namespaced world packages with structured canon, entity, relationship, chronology, glossary, mechanics, and canon-lock indexes
+- `--world` loading that mounts a world's brief and structured index together while enforcing namespace/isolation metadata
 - Safe offline request preview, without API keys or installed SDK packages
 - Output path selection, no-clobber default, optional `--overwrite`
 - Neutral sample project: **Lantern City**
@@ -42,6 +44,9 @@ On Windows use `.venv\Scripts\activate` instead of the `source` command.
 
 ```bash
 python cinema_swarm.py --brief series.txt --output outputs/pilot.md
+
+# Load a registered world package (brief + structured world index)
+python cinema_swarm.py --world seeds/transmigration-phantom-kernel --output outputs/phantom-kernel-pilot.md
 ```
 
 Live generation uses the OpenAI Agents SDK and may incur API charges. The default series brief is optional. To replace an existing output, add `--overwrite`.
@@ -49,7 +54,7 @@ Live generation uses the OpenAI Agents SDK and may incur API charges. The defaul
 ## Architecture
 
 ```text
-Series Brief -> Request Builder -> Executive Orchestrator
+World Package (series.txt + world-index.json) -> Namespace/Isolation Check -> Request Builder -> Executive Orchestrator
                                       |-- Story Structure
                                       |-- Continuity
                                       |-- Symbolism
@@ -67,6 +72,7 @@ The specialist agents are delegated through the Agents SDK and are constructed o
 ## Current engineering limitations
 
 - Agent responses are free-form text. A strict machine-validated packet schema is planned.
+- World indexes are currently loaded into the production request as structured context; a persistent vector/graph retrieval service and incremental source-repository synchronization are not yet implemented.
 - A full real-provider integration run and media-rendering pipeline are not yet proven.
 - API cost measurement and rendered-frame continuity checking are not implemented.
 - Dependencies use bounded version ranges rather than a fully reproducible lockfile.
