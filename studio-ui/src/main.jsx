@@ -865,7 +865,7 @@ function WorldSourceDossier({ dossier, worldIndex }) {
       <section className="seed-section">
         <div className="seed-section-heading"><span className="eyebrow">SOURCE DOCUMENTS</span><h3>Complete imported material</h3></div>
         {dossier.documents.map((document) => <details className="source-document" key={document.path}>
-          <summary><b>{document.path}</b><span>{document.category} · {document.content.length.toLocaleString()} characters</span></summary>
+          <summary><b>{document.path}</b><span>{document.category} · {document.content.length.toLocaleString()} characters{document.sourceRepository ? " · " + document.sourceRepository + "@" + document.sourceRef : ""}{document.blobSha ? " · " + document.blobSha.slice(0, 10) : ""}</span></summary>
           <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", maxHeight: "70vh", overflow: "auto" }}>{document.content}</pre>
         </details>)}
       </section>
