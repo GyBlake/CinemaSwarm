@@ -93,7 +93,6 @@ def create_gated_specialist_tool(
     is_quality_control = tool_name == "quality_control"
     is_continuity = tool_name == "continuity_warden"
 
-    @function_tool
     async def gated_specialist(task: str, canon_query: str) -> str:
         """Run a specialist only after evidence retrieval for the mounted world.
 
@@ -148,9 +147,11 @@ def create_gated_specialist_tool(
             "specialist_output": output,
         }, ensure_ascii=False)
 
+    # Set the unique tool name before decorating; the SDK captures metadata
+    # at decoration time, so changing __name__ afterward is too late.
     gated_specialist.__name__ = tool_name
     gated_specialist.__doc__ = tool_description + (
         " This world-bound tool requires canon_query and performs a fresh "
         "evidence retrieval before specialist execution."
     )
-    return gated_specialist
+    return function_tool(gated_specialist)
