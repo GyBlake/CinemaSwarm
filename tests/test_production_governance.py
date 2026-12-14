@@ -132,6 +132,7 @@ def test_stage_receipt_requires_real_artifact_hash_and_advances_one_gate(tmp_pat
     receipt = tmp_path / "seed-receipt.json"
     receipt.write_text(json.dumps({
         "stage_id": "WORLD_SEED",
+        "world_dir": str(world),
         "status": "PASS",
         "verified_by": "Creator",
         "checks": [{"id": "seed-package", "status": "PASS"}],
