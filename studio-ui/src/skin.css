@@ -614,3 +614,29 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   .production-map-node,.production-map-stage,.production-map-node-arrow,.production-map-filters button{transition:none}
   .production-map-node:hover{transform:none}
 }
+
+
+/* Expandable world-card information architecture */
+.world-card-accordion { display: flex; flex-direction: column; gap: 1rem; }
+.world-card-stats { display: flex; flex-wrap: wrap; gap: .45rem; margin: .15rem 0 .25rem; }
+.world-card-stats span { border: 1px solid var(--line, rgba(255,255,255,.12)); border-radius: 999px; padding: .35rem .65rem; color: var(--muted, #a8a8b3); font-size: .72rem; }
+.world-card-sections { display: grid; gap: .55rem; }
+.world-info-dropdown { border: 1px solid var(--line, rgba(255,255,255,.12)); border-radius: 12px; background: rgba(255,255,255,.025); overflow: hidden; }
+.world-info-dropdown > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1rem; cursor: pointer; list-style: none; font-weight: 650; }
+.world-info-dropdown > summary::-webkit-details-marker { display: none; }
+.world-info-dropdown > summary::after { content: "+"; color: var(--accent, #d6b878); font-size: 1.1rem; }
+.world-info-dropdown[open] > summary::after { content: "−"; }
+.world-info-dropdown > summary small { color: var(--muted, #a8a8b3); font-size: .72rem; font-weight: 450; text-align: right; }
+.world-info-content { padding: 0 1rem 1rem; color: var(--muted, #c2c2ca); line-height: 1.6; overflow-wrap: anywhere; }
+.world-info-content > :first-child { margin-top: .15rem; }
+.world-info-content p { white-space: pre-wrap; }
+.world-linked-list { display: grid; gap: .65rem; }
+.world-linked-list article { padding: .75rem; border: 1px solid var(--line, rgba(255,255,255,.1)); border-radius: 9px; }
+.world-linked-list article b, .world-linked-list article small { display: block; }
+.world-linked-list article small { margin-top: .2rem; color: var(--muted, #a8a8b3); }
+.world-linked-list article p { margin-bottom: 0; }
+.world-info-content .seed-dossier { margin-top: .25rem; }
+@media (max-width: 640px) {
+  .world-info-dropdown > summary { align-items: flex-start; flex-direction: column; gap: .2rem; }
+  .world-info-dropdown > summary::after { position: absolute; right: 1rem; }
+}
