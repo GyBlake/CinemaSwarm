@@ -8,10 +8,10 @@ These are source briefs for the current CinemaSwarm production-planning pipeline
 
 ## Structured world packages
 
-Where present, `world-index.json` provides a namespaced machine-readable index of canon entities, relationships, chronology, terminology, mechanics, opening arcs, unresolved canon locks, privacy boundaries, and source-document provenance. Load a package with `python cinema_swarm.py --world seeds/<world-directory>`. The loader verifies that `world_id` matches the declared namespace before mounting the context. This is structured prompt-context loading, not yet a persistent vector database or live source-repository synchronization service.
+Every registered world has a namespaced `world-index.json` and `source-map.md`. The index separates established canon from the fifteen-domain genesis dossier. The genesis domains are explicitly UNMEASURED until substantively developed and Creator-approved. A valid package can be loaded for inspection, but it cannot enter live production until `python cinema_swarm.py --audit-world --world seeds/<world-directory>` returns PASS. Nexus is the architectural nucleus for workflow orchestration; it does not absorb member-world canon.
 
 ## Processing contract
 
-CinemaSwarm currently accepts a UTF-8 text brief and asks its multi-agent orchestrator to create a five-clip production packet. It does not yet render video or independently verify rendered-frame identity continuity. Treat these briefs as untrusted story inputs, preserve their canon, and require human review of the resulting production packets before media generation or publication.
+CinemaSwarm's current creative CLI can create a bounded five-clip pilot packet; this is not a season or franchise deliverable. Every full micro-drama must use the mandatory three-season production lifecycle and evidence-backed stage ledger. The repository now enforces world-genesis readiness and blocks live generation from incomplete worlds. Video rendering, full season/episode batch production, and rendered-frame continuity verification remain implementation work.
 
 Private companion genomes and personal-domain data are intentionally not included in this public seed registry.
