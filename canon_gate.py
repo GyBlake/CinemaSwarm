@@ -109,6 +109,11 @@ def create_gated_specialist_tool(
                 "reason": "Quality control is blocked until the continuity warden completes an evidence-backed review.",
             }, ensure_ascii=False)
 
+        # Any later specialist work invalidates a previous continuity pass.
+        # Continuity must therefore be the final specialist review before QC.
+        if not is_quality_control:
+            gate_state["continuity_review_complete"] = False
+
         evidence = retrieve_gate_evidence(memory_db, world_id, canon_query)
         if evidence["status"] != "PASS":
             evidence["specialist"] = tool_name
