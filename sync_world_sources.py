@@ -142,7 +142,7 @@ def render_report(manifest: dict, results: list[dict[str, str]]) -> str:
         "",
         f"- World: `{manifest['world_id']}`",
         f"- Source: `{manifest['source_repository']}` @ `{manifest['source_ref']}`",
-        f"- Hash: `{manifest['hash_algorithm']}`",
+        f"- Hash: `{manifest.get('hash_algorithm', 'git_blob_sha1')}`",
         "- Mode: **REPORT ONLY**",
         f"- Summary: {unchanged} unchanged, {changed} changed, {missing} missing",
         "",
