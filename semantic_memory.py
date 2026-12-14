@@ -193,6 +193,7 @@ def search_hybrid(
     limit: int = 8,
     lexical_weight: float = 0.5,
     semantic_weight: float = 0.5,
+    min_score: float = 0.30,
 ) -> list[dict[str, object]]:
     """Rank one world's records using normalized lexical and cosine scores."""
     if not query or not query.strip():
@@ -201,6 +202,8 @@ def search_hybrid(
         raise ValueError("Search limit must be between 1 and 50")
     if lexical_weight < 0 or semantic_weight < 0 or lexical_weight + semantic_weight <= 0:
         raise ValueError("Hybrid weights must be non-negative and have a positive sum")
+    if not 0.0 <= min_score <= 1.0:
+        raise ValueError("Minimum hybrid score must be between 0 and 1")
     total_weight = lexical_weight + semantic_weight
     lexical_weight /= total_weight
     semantic_weight /= total_weight
@@ -255,5 +258,9 @@ def search_hybrid(
             "semantic_score": semantic_score,
             "model_id": provider.model_id,
         })
+    # Do not turn a merely available vector into evidence. Orthogonal vectors
+    # score 0.25 with the default weights and are filtered out; this lets the
+    # caller's fail-closed gate distinguish no meaningful match from a result.
+    ranked = [item for item in ranked if item["score"] >= min_score]
     ranked.sort(key=lambda item: (-item["score"], item["record_id"]))
     return ranked[:limit]
