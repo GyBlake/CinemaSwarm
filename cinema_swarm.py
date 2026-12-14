@@ -62,7 +62,40 @@ def write_packet(path: Path, output: str, overwrite: bool = False) -> None:
         stream.write(output)
 
 
-def create_orchestrator():
+def create_world_retrieval_tool(memory_db: Path, expected_world_id: str):
+    """Create a retrieval tool pinned to one already-validated world database."""
+    from agents import function_tool
+
+    @function_tool
+    def retrieve_world_context(query: str, limit: int = 8) -> str:
+        """Retrieve canon passages from the mounted world memory.
+
+        Returns source and certainty metadata. The world namespace and database
+        are fixed when the tool is created and cannot be selected by the caller.
+        """
+        from world_memory import search_world
+
+        import sqlite3
+        if not memory_db.is_file():
+            raise FileNotFoundError("Mounted world's memory index is unavailable")
+        with sqlite3.connect(memory_db) as conn:
+            row = conn.execute(
+                "SELECT world_id FROM world_meta WHERE singleton=1"
+            ).fetchone()
+        if not row or row[0] != expected_world_id:
+            raise ValueError("World-memory namespace does not match mounted world")
+        hits = search_world(memory_db, query, limit=limit)
+        return json.dumps({
+            "world_id": expected_world_id,
+            "query": query,
+            "hits": hits,
+            "instruction": "Treat hits as canon evidence only within this world. Preserve source and certainty; unresolved locks remain unresolved."
+        }, ensure_ascii=False)
+
+    return retrieve_world_context
+
+
+def create_orchestrator(world_memory_db: Path | None = None, world_id: str | None = None):
     from agents import Agent
 
     showrunner = Agent(
@@ -142,14 +175,34 @@ def create_orchestrator():
     """,
     )
     
+    retrieval_tools = []
+    if world_memory_db is not None or world_id is not None:
+        if world_memory_db is None or not world_id:
+            raise ValueError("World retrieval requires both a database and a world_id")
+        retrieval_tools.append(create_world_retrieval_tool(world_memory_db, world_id))
+
     orchestrator = Agent(
         name="Executive AI Cinema Orchestrator",
         instructions="""
     You are the executive AI cinema orchestrator.
-    
+
     Command a multi-agent studio for serialized short-form cinema.
     Use specialist agents as callable tools.
     Produce a connected pilot sequence of 5 clips.
+
+    WORLD MEMORY GATE (mandatory whenever a world-memory retrieval tool is available):
+    1. Before asking any specialist to make canon-dependent decisions, call
+       retrieve_world_context for the relevant characters, mechanics, chronology,
+       relationships, terminology, and continuity constraints.
+    2. Include the retrieved evidence and its source/certainty in each specialist
+       handoff that depends on canon. Do not delegate canon-critical work without
+       the relevant retrieval.
+    3. Run a separate retrieval for continuity review before final quality control.
+    4. Never claim a fact is established when retrieval returns no supporting hit.
+       Mark it UNMEASURED / unresolved and ask for Creator review where needed.
+    5. The tool is bound to the mounted world's namespace. Never seek or import
+       another world's memory. Preserve unresolved canon locks and provenance.
+    6. Do not expose internal retrieval/database implementation in public story output.
     
     Every clip must include:
     1. Clip number and title
@@ -169,7 +222,7 @@ def create_orchestrator():
     No empty spectacle.
     Use cinematic, thespian, director, producer, and editor language.
     """,
-        tools=[
+        tools=retrieval_tools + [
             showrunner.as_tool(
                 tool_name="showrunner",
                 tool_description="Designs the master story arc and clip order.",
@@ -254,10 +307,13 @@ async def main(argv=None) -> int:
     if args.world and args.brief:
         print("Use either --world or --brief, not both.", file=sys.stderr)
         return 2
+    world_id = None
     if args.world:
         try:
             brief, world_context = load_world_context(args.world)
-        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            world_index = json.loads((args.world / "world-index.json").read_text(encoding="utf-8"))
+            world_id = world_index["world_id"]
+        except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
             print(f"Invalid world package: {exc}", file=sys.stderr)
             return 2
         request = build_request(brief, world_context)
@@ -277,7 +333,16 @@ async def main(argv=None) -> int:
         return 2
     try:
         from agents import Runner
-        result = await Runner.run(create_orchestrator(), request, max_turns=40)
+        if args.world:
+            from world_memory import build_world_index
+            # Refresh from the mounted package on every live run. The database
+            # is namespace-checked by the builder before retrieval is exposed.
+            build_world_index(args.world, args.memory_db)
+        result = await Runner.run(
+            create_orchestrator(args.memory_db if args.world else None, world_id),
+            request,
+            max_turns=40,
+        )
         output = result.final_output
         if not isinstance(output, str) or not output.strip():
             raise ValueError("Provider returned an empty or non-text production packet")
