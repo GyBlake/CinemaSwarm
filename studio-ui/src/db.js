@@ -542,12 +542,12 @@ export async function initializeDatabase() {
     const worldDefinitions = [
       {
         id: "world-jelani",
-        documents: ["seeds/pelagic-crown-jelani/series.txt"],
+        documents: ["seeds/pelagic-crown-jelani/series.txt", "seeds/README.md"],
         index: null
       },
       {
         id: "world-nexus-genesis",
-        documents: ["seeds/nexus-genesis/series.txt"],
+        documents: ["seeds/nexus-genesis/series.txt", "seeds/README.md"],
         index: null
       },
       {
@@ -557,6 +557,7 @@ export async function initializeDatabase() {
           "seeds/transmigration-phantom-kernel/world-index.json",
           "seeds/transmigration-phantom-kernel/source-manifest.json",
           "seeds/transmigration-phantom-kernel/source-map.md",
+          "seeds/README.md",
           "apps/novel-forge/storymaps/transmigration-phantom-kernel-comic-storymap-v0.2.md",
           "apps/novel-forge/continuity/canon-continuum-seal-v1.0.md",
           "apps/novel-forge/canon-ledger.json",
@@ -610,7 +611,7 @@ export async function initializeDatabase() {
           : ["GyBlake/CinemaSwarm"],
         documents: Array.from(documentMap.values()),
         completeness: definition.id === "world-transmigration-phantom-kernel"
-          ? "All 16 local seed/index/provenance files and all 12 files enumerated by the authoritative Phantom Kernel source manifest are embedded below. Private-governance files are explicitly classified."
+          ? "All 17 local seed/index/provenance and manifest-listed source documents are embedded below. Private-governance files are explicitly classified."
           : "The complete repository seed brief is embedded below; Jelani's structured World Seed 001 and production seed remain attached as native Studio records."
       };
       tx.objectStore("worlds").put({
