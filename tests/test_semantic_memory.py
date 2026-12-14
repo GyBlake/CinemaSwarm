@@ -13,7 +13,11 @@ class FakeSemanticProvider:
     def embed(self, texts):
         vectors = []
         for text in texts:
-            words = set(text.lower().replace(".", "").split())
+            normalized = (
+                text.lower().replace(".", "").replace('"', "")
+                .replace(":", "").replace(",", "")
+            )
+            words = set(normalized.split())
             vector = [
                 float(bool(words & {"guardian", "guards", "protector"})),
                 float("pearl" in words),
