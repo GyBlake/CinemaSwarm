@@ -1,6 +1,6 @@
 import { JELANI_WORLD_SEED_001 } from "./seeds/jelani-world-seed-001.js";
 import { JELANI_CASTING_REFERENCE, JELANI_E01_SCREENPLAY } from "./seeds/jelani-production-v2.js";
-import { WORLD_SOURCE_IMPORTS } from "./seeds/world-source-import-v1.js";
+import { WORLD_SOURCE_IMPORTS, WORLD_SOURCE_METADATA } from "./seeds/world-source-import-v1.js";
 
 const DB_NAME = "cinemaswarm-studio";
 const DB_VERSION = 4;
@@ -556,7 +556,19 @@ export async function initializeDatabase() {
           "seeds/transmigration-phantom-kernel/series.txt",
           "seeds/transmigration-phantom-kernel/world-index.json",
           "seeds/transmigration-phantom-kernel/source-manifest.json",
-          "seeds/transmigration-phantom-kernel/source-map.md"
+          "seeds/transmigration-phantom-kernel/source-map.md",
+          "apps/novel-forge/storymaps/transmigration-phantom-kernel-comic-storymap-v0.2.md",
+          "apps/novel-forge/continuity/canon-continuum-seal-v1.0.md",
+          "apps/novel-forge/canon-ledger.json",
+          "apps/novel-forge/mechanics/synchron-circuit-continuum-v0.2.md",
+          "apps/novel-forge/mechanics/solar-relic-pyramid-gate-mechanics-v0.1.md",
+          "apps/novel-forge/storymaps/mars-cydonia-pyramid-gate-expansion-v0.1.md",
+          "apps/novel-forge/structure/phantom-kernel-unfolding-plan-v0.1.md",
+          "apps/novel-forge/production/issue-01-the-export-that-failed-studio-activation-v0.1.md",
+          "apps/novel-forge/books/book-01/act-01/chapter-01.card.json",
+          "apps/novel-forge/series-bible.json",
+          "apps/novel-forge/agents/phantom-kernel-ai-studio-charter-v0.1.md",
+          "apps/novel-forge/infrastructure/transmigration-repo-separation-charter-v0.1.md"
         ],
         index: JSON.parse(WORLD_SOURCE_IMPORTS["seeds/transmigration-phantom-kernel/world-index.json"])
       }
@@ -574,9 +586,12 @@ export async function initializeDatabase() {
       if (!world) continue;
       const incomingDocuments = definition.documents.map((path) => ({
         path,
-        category: path.endsWith("world-index.json") ? "structured-index"
+        category: WORLD_SOURCE_METADATA[path]?.category || (path.endsWith("world-index.json") ? "structured-index"
           : path.endsWith("source-manifest.json") ? "provenance-manifest"
-          : path.endsWith("source-map.md") ? "source-map" : "series-bible",
+          : path.endsWith("source-map.md") ? "source-map" : "series-bible"),
+        sourceRepository: WORLD_SOURCE_METADATA[path]?.repository || "GyBlake/CinemaSwarm",
+        sourceRef: WORLD_SOURCE_METADATA[path]?.ref || "integration/studio-nexus-unified-20261214",
+        blobSha: WORLD_SOURCE_METADATA[path]?.blobSha || "",
         content: WORLD_SOURCE_IMPORTS[path]
       }));
       const priorDocuments = world.sourceDossier?.documents || [];
@@ -587,9 +602,16 @@ export async function initializeDatabase() {
       const dossier = {
         version: 1,
         importedAt: world.sourceDossier?.importedAt || now,
-        sourceRepository: "GyBlake/CinemaSwarm",
+        sourceRepository: definition.id === "world-transmigration-phantom-kernel"
+          ? "GyBlake/CinemaSwarm + Dreamcorpus/siren-avatar"
+          : "GyBlake/CinemaSwarm",
+        sourceRepositories: definition.id === "world-transmigration-phantom-kernel"
+          ? ["GyBlake/CinemaSwarm", "Dreamcorpus/siren-avatar"]
+          : ["GyBlake/CinemaSwarm"],
         documents: Array.from(documentMap.values()),
-        completeness: "Complete source text and available structured indexes from the repository seed package are embedded below."
+        completeness: definition.id === "world-transmigration-phantom-kernel"
+          ? "All 16 local seed/index/provenance files and all 12 files enumerated by the authoritative Phantom Kernel source manifest are embedded below. Private-governance files are explicitly classified."
+          : "The complete repository seed brief is embedded below; Jelani's structured World Seed 001 and production seed remain attached as native Studio records."
       };
       tx.objectStore("worlds").put({
         ...world,
