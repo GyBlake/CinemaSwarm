@@ -351,7 +351,15 @@ async def main(argv=None) -> int:
             return 2
         try:
             from world_memory import search_world
-            results = search_world(args.memory_db or Path("outputs/world-memory.sqlite3"), args.search_world)
+            from semantic_memory import embedding_provider_from_env, search_hybrid
+            database = args.memory_db or Path("outputs/world-memory.sqlite3")
+            embedding_provider = embedding_provider_from_env()
+            if embedding_provider is not None:
+                results = search_hybrid(
+                    database, args.search_world, embedding_provider
+                )
+            else:
+                results = search_world(database, args.search_world)
             print(json.dumps(results, ensure_ascii=False, indent=2))
             return 0
         except (OSError, ValueError, Exception) as exc:
