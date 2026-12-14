@@ -52,8 +52,11 @@ python cinema_swarm.py --world seeds/transmigration-phantom-kernel --build-world
 # Search only that world's indexed context
 python cinema_swarm.py --search-world 'D-7 Circuit bearer' --memory-db outputs/world-memory.sqlite3
 
-# Load a registered world package (brief + structured world index)
+# Load a registered world package (brief + structured world index + orchestrator retrieval)
 python cinema_swarm.py --world seeds/transmigration-phantom-kernel --memory-db outputs/phantom-kernel-memory.sqlite3 --output outputs/phantom-kernel-pilot.md
+
+# Audit canonical source hashes; writes a report only, never changes canon
+python sync_world_sources.py
 ```
 
 Live generation uses the OpenAI Agents SDK and may incur API charges. The default series brief is optional. To replace an existing output, add `--overwrite`.
@@ -82,7 +85,8 @@ The specialist agents are delegated through the Agents SDK and are constructed o
 - Local world-memory retrieval uses SQLite FTS5 lexical search; it is not a vector/graph semantic retrieval service. Databases are bound to one world namespace and must be built separately per world.
 - Live runs with `--world` rebuild that world's SQLite memory from its local package, then expose a namespace-pinned retrieval tool to the Executive Orchestrator. The orchestrator is instructed to retrieve canon evidence before specialist delegation and again for continuity review; retrieved passages carry source and certainty metadata.
 - Retrieval is lexical SQLite FTS5, not vector/graph semantic retrieval. The world database path should be unique per world (for example, `outputs/phantom-kernel-memory.sqlite3`).
-- Incremental source-repository synchronization and change detection against canonical source hashes are not yet implemented.
+- Canonical source synchronization is currently a report-only hash audit. `source-manifest.json` records the imported Git blob SHA-1 values for the 12 source documents on `Dreamcorpus/siren-avatar` `main`. `sync_world_sources.py` compares current remote blob hashes and writes a change report; it never copies source content, updates the manifest, or retcons the world. Every changed or missing source requires Creator review.
+- The source audit uses the public GitHub Contents API and supports an optional `GITHUB_TOKEN` environment variable for API rate-limit headroom.
 - A full real-provider integration run and media-rendering pipeline are not yet proven.
 - API cost measurement and rendered-frame continuity checking are not implemented.
 - Dependencies use bounded version ranges rather than a fully reproducible lockfile.
