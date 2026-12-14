@@ -275,11 +275,57 @@ def parse_args(argv=None):
     parser.add_argument("--output", type=Path, default=Path("pilot_sequence.md"))
     parser.add_argument("--dry-run", action="store_true", help="Preview the request without provider calls")
     parser.add_argument("--overwrite", action="store_true", help="Allow replacing an existing output")
+    parser.add_argument("--audit-world", action="store_true", help="Audit world genesis completeness without changing canon")
+    parser.add_argument("--init-production", action="store_true", help="Initialize a resumable three-season production ledger")
+    parser.add_argument("--production-status", action="store_true", help="Show the production ledger and next required stage")
+    parser.add_argument("--record-stage-receipt", type=Path, help="Record a machine-verifiable stage receipt JSON")
+    parser.add_argument("--production-dir", type=Path, help="Production project directory (default: productions/<world-directory>)")
+    parser.add_argument("--episodes-per-season", type=int, default=100, help="Three-season target: 60-120 episodes per season (default: 100)")
     return parser.parse_args(argv)
 
 
 async def main(argv=None) -> int:
     args = parse_args(argv)
+    governance_modes = [args.audit_world, args.init_production, args.production_status, args.record_stage_receipt is not None]
+    if sum(bool(mode) for mode in governance_modes) > 1:
+        print("Choose only one production-governance command at a time.", file=sys.stderr)
+        return 2
+    if any(governance_modes):
+        try:
+            from production_governance import (
+                audit_world_package, initialize_production,
+                production_status, record_stage_receipt,
+            )
+            if args.audit_world:
+                if not args.world:
+                    raise ValueError("--audit-world requires --world.")
+                report = audit_world_package(args.world)
+                print(json.dumps(report, ensure_ascii=False, indent=2))
+                return 0 if report["status"] == "PASS" else 3
+            if args.init_production:
+                if not args.world:
+                    raise ValueError("--init-production requires --world.")
+                project_dir = args.production_dir or (Path("productions") / args.world.name)
+                result = initialize_production(
+                    project_dir, args.world,
+                    episodes_per_season=args.episodes_per_season,
+                )
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+                return 0
+            if args.production_status:
+                if not args.production_dir:
+                    raise ValueError("--production-status requires --production-dir.")
+                print(json.dumps(production_status(args.production_dir), ensure_ascii=False, indent=2))
+                return 0
+            if args.record_stage_receipt:
+                if not args.production_dir:
+                    raise ValueError("--record-stage-receipt requires --production-dir.")
+                result = record_stage_receipt(args.production_dir, args.record_stage_receipt)
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+                return 0
+        except (OSError, ValueError, PermissionError, json.JSONDecodeError) as exc:
+            print(f"Production governance blocked: {exc}", file=sys.stderr)
+            return 3
     if args.build_world_index:
         if not args.world or args.brief or args.search_world:
             print("--build-world-index requires --world and cannot be combined with --brief or --search-world.", file=sys.stderr)
@@ -326,8 +372,22 @@ async def main(argv=None) -> int:
         brief = args.brief.read_text(encoding="utf-8") if args.brief else DEFAULT_BRIEF
         request = build_request(brief)
     if args.dry_run:
+        if args.world:
+            from production_governance import audit_world_package
+            report = audit_world_package(args.world)
+            request += "\\n\\nWORLD GENESIS READINESS AUDIT (informational; dry-run does not bypass live gates):\\n"
+            request += json.dumps(report, ensure_ascii=False, indent=2)
         print(request)
         return 0
+    if not args.world:
+        print("Live production requires a registered --world package. Unmanaged --brief runs are dry-run only.", file=sys.stderr)
+        return 2
+    from production_governance import audit_world_package
+    readiness = audit_world_package(args.world)
+    if readiness["status"] != "PASS":
+        print("Live production blocked: World Genesis is incomplete. Run --audit-world and complete every Creator-approved domain.", file=sys.stderr)
+        print(json.dumps(readiness, ensure_ascii=False, indent=2), file=sys.stderr)
+        return 3
     from dotenv import load_dotenv
     load_dotenv()
     if not os.environ.get("OPENAI_API_KEY"):
