@@ -477,6 +477,57 @@ export async function initializeDatabase() {
       tx.onabort = () => reject(tx.error || new Error("Soundtrack seed migration interrupted."));
     });
   }
+  // Register every public series seed as its own isolated world. This is additive:
+  // existing world records, creator edits, and world-linked production data are preserved.
+  const worldRegistryApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("world-registry-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read world registry migration metadata."));
+  });
+  if (!worldRegistryApplied) {
+    const existingWorlds = await listRecords("worlds");
+    const existingIds = new Set(existingWorlds.map((world) => world.id));
+    const now = new Date().toISOString();
+    const registryWorlds = [
+      {
+        id: "world-nexus-genesis",
+        name: "Nexus Genesis",
+        displayTitle: "Nexus Genesis: The World That Remembers Its Origins",
+        genre: "Cinematic science-fantasy · Systems mythology · Speculative technology",
+        logline: "A generative world emerges from a blank sandbox through nested dimensional thresholds. At every transition, Sankofa inherits, examines, enriches, propagates and verifies continuity without rewriting historical events.",
+        canon: "This is the Nexus Genesis series seed. Its dimensional map is: 0D Void (uninstantiated sandbox); 1D Information (signals, instructions, identities and provenance); 2D Image / Interface (visible and addressable forms); 3D Relationships (explicit connections, dependencies and networks); 4D Hydration / Video (time, motion, sequence and continuity); 5D Simulation (causal, spatially interactive state); 6D Individuated Domains (bounded Nexus instances with identity, permissions and history). The dimensions are nested developmental horizons, not isolated floors. New discoveries enrich relevant progenitor representations in the present while historical event time remains unchanged.",
+        canonRules: "At every threshold apply Sankofa: INHERIT established identities and constraints; EXAMINE what is depicted but not instantiated; ENRICH with the new layer's native capabilities; PROPAGATE verified discoveries into relevant progenitor maps and future operating conditions; VERIFY preserved invariants, additions, transformations, uncertainty and losses. Never erase established forms. Distinguish image/interface from instantiated relationships, temporal hydration and causal simulation. Do not imply that later knowledge physically rewrites past events.",
+        status: "Draft",
+        seedSource: "seeds/nexus-genesis/series.txt",
+        seedImportStatus: "Source brief registered. Full production packet and structured world dossier have not yet been imported.",
+        createdAt: now,
+        updatedAt: now
+      },
+      {
+        id: "world-transmigration-phantom-kernel",
+        name: "The Transmigration of the Phantom Kernel",
+        displayTitle: "The Transmigration of the Phantom Kernel",
+        genre: "Myth-tech science fiction · Metaphysical cybernetic drama · Ancient-civilization mystery",
+        logline: "An interrupted transmigration leaves an identity-continuity pattern neither completed nor erased. Across ages, photonic records, relics and a synthetic companion preserve the possibility of reconstruction, adaptation and a return to living continuity.",
+        canon: "This is a standalone fictional universe. It is not Jelani's world and does not share his timeline. Its source index is seeds/transmigration-phantom-kernel/world-index.json. The canon centers on the interrupted export and Phantom Kernel; the MNPP source tether and its post-unplug Synchron; the Phantom Umbilicus; D-7 and Circuit completion; Enscribed Light / Skrybbles; the Fractal Archive; the navel relic and birth-sync; the Valley of Sovereigns; and the Earth/Mars synth lineage. The initial interplanetary transfer is digital-first through carrier-light systems. The first mission is recovery; the larger mission becomes adaptation.",
+        canonRules: "Keep this universe isolated from world-pelagic-crown-jelani and world-nexus-genesis. Do not import Jelani, Amina, the Crown, the archipelago, Maroon maritime politics or Jelani's private Nexus progression. Do not import Phantom Kernel characters, pyramids, D-7 or Cydonia into Jelani's universe. Preserve unresolved identity mapping between the unnamed synth, the sovereign's returning pattern and D-7 as an open canon lock. Creator approval is required for new canon and retcons. Treat Creator-recalled story elements separately from facts explicitly verified in the active source documents.",
+        status: "Draft",
+        seedSource: "seeds/transmigration-phantom-kernel/world-index.json; seeds/transmigration-phantom-kernel/series.txt",
+        seedImportStatus: "Source brief and machine-readable world index registered. Full dossier rendering and production-record import remain pending.",
+        createdAt: now,
+        updatedAt: now
+      }
+    ].filter((world) => !existingIds.has(world.id));
+    const tx = db.transaction(["worlds", "meta"], "readwrite");
+    for (const world of registryWorlds) tx.objectStore("worlds").put(world);
+    tx.objectStore("meta").put({ id: "world-registry-v1", version: 1, registeredWorldIds: ["world-jelani", "world-nexus-genesis", "world-transmigration-phantom-kernel"], migratedAt: now });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("World registry migration failed."));
+      tx.onabort = () => reject(tx.error || new Error("World registry migration was interrupted."));
+    });
+  }
+
   return Object.fromEntries(await Promise.all(STORES.map(async name => [name, await listRecords(name)])));
 }
 
