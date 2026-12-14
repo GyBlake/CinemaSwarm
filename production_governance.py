@@ -216,6 +216,71 @@ def production_status(project_dir: Path) -> dict[str, Any]:
     }
 
 
+def _validate_scope_coverage(stage: str, receipt: dict[str, Any], state: dict[str, Any], verified_artifacts: list[dict[str, str]]) -> None:
+    """Prevent a batch or season receipt from standing in for missing episodes."""
+    target = state["target"]
+    artifact_paths = {item["path"] for item in verified_artifacts}
+    expected_episode_ids = set(state.get("episodes", {}))
+    expected_seasons = {f"S{n:02d}" for n in range(1, target["seasons"] + 1)}
+
+    if stage == "SEASON_ARCHITECTURE":
+        seasons = receipt.get("season_results")
+        if not isinstance(seasons, list):
+            raise ValueError("SEASON_ARCHITECTURE receipt requires season_results for all three seasons.")
+        by_id = {item.get("season_id"): item for item in seasons if isinstance(item, dict)}
+        if set(by_id) != expected_seasons:
+            raise ValueError("SEASON_ARCHITECTURE must cover S01, S02, and S03 exactly.")
+        for season_id, item in by_id.items():
+            count = item.get("episode_count")
+            if count != target["episodes_per_season"]:
+                raise ValueError(f"{season_id} must contain exactly {target['episodes_per_season']} planned episodes.")
+            if item.get("status") != "PASS":
+                raise ValueError(f"{season_id} episode map has not passed.")
+            episode_ids = item.get("episode_ids")
+            expected = {f"{season_id}E{n:03d}" for n in range(1, count + 1)}
+            if not isinstance(episode_ids, list) or set(episode_ids) != expected:
+                raise ValueError(f"{season_id} episode index is incomplete or non-sequential.")
+    if stage in {"EPISODE_WRITING", "STORYBOARD", "ASSET_PRODUCTION", "EDIT_ASSEMBLY", "EPISODE_QA"}:
+        results = receipt.get("episode_results")
+        if not isinstance(results, list):
+            raise ValueError(f"{stage} receipt requires episode_results covering every target episode.")
+        by_id = {item.get("episode_id"): item for item in results if isinstance(item, dict)}
+        if set(by_id) != expected_episode_ids:
+            missing = sorted(expected_episode_ids - set(by_id))
+            extra = sorted(set(by_id) - expected_episode_ids)
+            raise ValueError(f"{stage} episode coverage mismatch; missing={missing[:5]}, extra={extra[:5]}.")
+        for episode_id, item in by_id.items():
+            if item.get("status") != "PASS":
+                raise ValueError(f"{episode_id} has not passed {stage}.")
+            artifact_path = item.get("artifact_path")
+            if not isinstance(artifact_path, str) or artifact_path not in artifact_paths:
+                raise ValueError(f"{episode_id} must reference a hash-verified stage artifact.")
+            if stage in {"EDIT_ASSEMBLY", "EPISODE_QA"}:
+                runtime = item.get("runtime_seconds")
+                if not isinstance(runtime, (int, float)) or not 60 <= runtime <= 120:
+                    raise ValueError(f"{episode_id} must have a measured runtime between 60 and 120 seconds.")
+    if stage == "SEASON_FULFILLMENT":
+        seasons = receipt.get("season_results")
+        if not isinstance(seasons, list):
+            raise ValueError("SEASON_FULFILLMENT requires season_results for all three seasons.")
+        by_id = {item.get("season_id"): item for item in seasons if isinstance(item, dict)}
+        if set(by_id) != expected_seasons:
+            raise ValueError("SEASON_FULFILLMENT must cover all three seasons exactly.")
+        for season_id, item in by_id.items():
+            if item.get("status") != "PASS" or item.get("episode_count") != target["episodes_per_season"]:
+                raise ValueError(f"{season_id} is not fully fulfilled at the required episode count.")
+            if item.get("master_artifact") not in artifact_paths:
+                raise ValueError(f"{season_id} must reference a hash-verified season master.")
+    if stage == "DISTRIBUTION":
+        distributed = receipt.get("distributed_episode_ids")
+        if not isinstance(distributed, list) or set(distributed) != expected_episode_ids:
+            raise ValueError("DISTRIBUTION must cover every target episode exactly.")
+    if stage == "ARCHIVE":
+        manifest = receipt.get("archive_manifest")
+        if not isinstance(manifest, str) or manifest not in artifact_paths:
+            raise ValueError("ARCHIVE requires a hash-verified final archive manifest.")
+
+
 def record_stage_receipt(project_dir: Path, receipt_path: Path) -> dict[str, Any]:
     """Accept a stage only when ordered dependencies and all evidence files pass."""
     project_dir = Path(project_dir)
@@ -255,6 +320,7 @@ def record_stage_receipt(project_dir: Path, receipt_path: Path) -> dict[str, Any
         if digest != item.get("sha256"):
             raise ValueError(f"Evidence hash mismatch: {item['path']}")
         verified_artifacts.append({"path": item["path"], "sha256": digest})
+    _validate_scope_coverage(stage, receipt, state, verified_artifacts)
     if stage in {"WORLD_SEED", "WORLD_GENESIS"}:
         world_dir_value = receipt.get("world_dir")
         if not isinstance(world_dir_value, str) or not world_dir_value.strip():
