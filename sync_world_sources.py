@@ -96,11 +96,13 @@ def compare_manifest(manifest: dict, opener=None) -> list[dict[str, str]]:
     repository = manifest["source_repository"]
     ref = manifest["source_ref"]
     remote_tree = fetch_remote_tree(repository, ref, opener=opener)
+    source_root = manifest.get("source_root", "").strip("/")
     results = []
     for item in manifest["files"]:
         path = item["path"]
+        remote_path = f"{source_root}/{path}" if source_root else path
         category = item.get("category", "unclassified")
-        current = remote_tree.get(path)
+        current = remote_tree.get(remote_path)
         baseline = item["blob_sha"]
         if current is None:
             status = "MISSING"
@@ -142,6 +144,7 @@ def render_report(manifest: dict, results: list[dict[str, str]]) -> str:
         "",
         f"- World: `{manifest['world_id']}`",
         f"- Source: `{manifest['source_repository']}` @ `{manifest['source_ref']}`",
+        f"- Source root: `{manifest.get('source_root', '.')}`",
         f"- Hash: `{manifest.get('hash_algorithm', 'git_blob_sha1')}`",
         "- Mode: **REPORT ONLY**",
         f"- Summary: {unchanged} unchanged, {changed} changed, {missing} missing",
