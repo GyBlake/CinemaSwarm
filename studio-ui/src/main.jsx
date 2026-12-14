@@ -818,16 +818,61 @@ function Metric({ label, value, note }) {
 
 function Worlds({ data, onCreate, onSave, onDelete }) {
   return <>
-    <PageHeader eyebrow="FOUNDATION / CONTINUITY" title="Worlds" description="The world bible is the source of truth for setting, premise, institutions, progression, and canon." actions={<button className="button-primary" onClick={() => onCreate("world")}>＋ Create world</button>} />
-    {data.worlds.length ? <div className="world-grid">{data.worlds.map((world, index) => <article className="world-card" key={world.id}>
-      <div className="world-card-top"><span className="world-emblem">W{String(index + 1).padStart(2, "0")}</span><span className="status-label">{world.status || "Draft"}</span></div>
-      <div className="eyebrow">WORLD SEED / {world.genre}</div><h2>{world.displayTitle || world.name}</h2><p className="world-logline">{world.logline}</p>
-      <div className="canon-box"><span>CANON & INVARIANTS</span><p>{world.canon || "No canon notes added yet."}</p></div>
-      {world.canonRules && <div className="canon-rules"><span>CHECK AGAINST THESE GUARDRAILS</span><ol>{world.canonRules.split(/\r?\n/).filter(Boolean).map((rule, ruleIndex) => <li key={ruleIndex}>{rule}</li>)}</ol></div>}
-      {world.seedData && <WorldSeedDossier seed={world.seedData} />}
-      {world.sourceDossier && <WorldSourceDossier dossier={world.sourceDossier} worldIndex={world.worldIndex} />}
-      <div className="card-actions"><button className="button-secondary" onClick={() => onCreate("world", world)}>Edit world bible</button><button className="subtle-danger" onClick={() => onDelete("worlds", world.id)}>Delete</button></div>
-    </article>)}</div> : <EmptyState title="No worlds seeded" body="Start by defining the world's genre, premise, and rules. Episodes and assets can then inherit that context." action="Create world" onClick={() => onCreate("world")} />}
+    <PageHeader eyebrow="FOUNDATION / CONTINUITY" title="Worlds" description="Each universe is an isolated world card. Expand the sections to inspect its bible, canon, cast, episodes, and complete imported source material." actions={<button className="button-primary" onClick={() => onCreate("world")}>＋ Create world</button>} />
+    {data.worlds.length ? <div className="world-grid">{data.worlds.map((world, index) => {
+      const characters = data.characters.filter((item) => item.worldId === world.id);
+      const episodes = data.episodes.filter((item) => item.worldId === world.id).sort((a, b) => (a.number || 0) - (b.number || 0));
+      const panels = data.panels.filter((panel) => episodes.some((episode) => episode.id === panel.episodeId));
+      const sourceCount = world.sourceDossier?.documents?.length || 0;
+      return <article className="world-card world-card-accordion" key={world.id}>
+        <div className="world-card-top"><span className="world-emblem">W{String(index + 1).padStart(2, "0")}</span><span className="status-label">{world.status || "Draft"}</span></div>
+        <div className="eyebrow">WORLD SEED / {world.genre || "Genre not yet specified"}</div>
+        <h2>{world.displayTitle || world.name}</h2>
+        <p className="world-logline">{world.logline || "No world logline has been added yet."}</p>
+        <div className="world-card-stats"><span>{characters.length} cast records</span><span>{episodes.length} episodes</span><span>{panels.length} panels</span><span>{sourceCount} source documents</span></div>
+        <div className="world-card-sections">
+          <details className="world-info-dropdown" open>
+            <summary><span>World overview</span><small>Premise, genre, status and identity</small></summary>
+            <div className="world-info-content">
+              <p><b>World identity</b><br />{world.name}</p>
+              <p><b>Genre / tonal identity</b><br />{world.genre || "Not specified"}</p>
+              <p><b>Premise / logline</b><br />{world.logline || "Not specified"}</p>
+              {world.seedImportStatus && <p><b>Import status</b><br />{world.seedImportStatus}</p>}
+              {world.seedSource && <p><b>Seed source</b><br /><code>{world.seedSource}</code></p>}
+            </div>
+          </details>
+          <details className="world-info-dropdown">
+            <summary><span>Canon & invariants</span><small>Established world facts and rules</small></summary>
+            <div className="world-info-content"><p>{world.canon || "No canon notes added yet."}</p></div>
+          </details>
+          {world.canonRules && <details className="world-info-dropdown">
+            <summary><span>Canon guardrails</span><small>{world.canonRules.split(/\r?\n/).filter(Boolean).length} preservation rules</small></summary>
+            <div className="world-info-content"><ol>{world.canonRules.split(/\r?\n/).filter(Boolean).map((rule, ruleIndex) => <li key={ruleIndex}>{rule}</li>)}</ol></div>
+          </details>}
+          {world.seedData && <details className="world-info-dropdown">
+            <summary><span>Canonical production dossier</span><small>World seed and production manifest</small></summary>
+            <div className="world-info-content"><WorldSeedDossier seed={world.seedData} /></div>
+          </details>}
+          {world.sourceDossier && <details className="world-info-dropdown">
+            <summary><span>Imported source dossier</span><small>{sourceCount} documents · structured world index and provenance</small></summary>
+            <div className="world-info-content"><WorldSourceDossier dossier={world.sourceDossier} worldIndex={world.worldIndex} /></div>
+          </details>}
+          <details className="world-info-dropdown">
+            <summary><span>Cast & characters</span><small>{characters.length} linked records</small></summary>
+            <div className="world-info-content">
+              {characters.length ? <div className="world-linked-list">{characters.map((character) => <article key={character.id}><b>{character.name}</b><small>{character.role || "Role not specified"} · {character.status || "Draft"}</small><p>{character.identity || "No identity summary recorded."}</p></article>)}</div> : <p>No characters are linked to this world yet.</p>}
+            </div>
+          </details>
+          <details className="world-info-dropdown">
+            <summary><span>Episodes & production</span><small>{episodes.length} episodes · {panels.length} panels</small></summary>
+            <div className="world-info-content">
+              {episodes.length ? <div className="world-linked-list">{episodes.map((episode) => <article key={episode.id}><b>E{String(episode.number || 0).padStart(2, "0")} · {episode.title}</b><small>{episode.status || "Seed"} · {episode.targetRuntime || "Runtime unset"}</small><p>{episode.synopsis || "No synopsis recorded."}</p></article>)}</div> : <p>No episodes are linked to this world yet.</p>}
+            </div>
+          </details>
+        </div>
+        <div className="card-actions"><button className="button-secondary" onClick={() => onCreate("world", world)}>Edit world bible</button><button className="subtle-danger" onClick={() => onDelete("worlds", world.id)}>Delete</button></div>
+      </article>;
+    })}</div> : <EmptyState title="No worlds seeded" body="Start by defining the world's genre, premise, and rules. Episodes and assets can then inherit that context." action="Create world" onClick={() => onCreate("world")} />}
   </>;
 }
 
