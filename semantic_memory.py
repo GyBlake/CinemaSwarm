@@ -218,6 +218,13 @@ def search_hybrid(
         if not meta:
             raise ValueError("Database has no world namespace metadata")
         world_id = meta[0]
+        vector_table = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='memory_vectors'"
+        ).fetchone()
+        if not vector_table:
+            raise ValueError(
+                f"No semantic index for model {provider.model_id!r} in world {world_id!r}"
+            )
         rows = conn.execute(
             """SELECT r.record_id,r.kind,r.label,r.body,r.source,r.certainty,
                       v.dimension,v.vector_json
