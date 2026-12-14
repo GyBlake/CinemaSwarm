@@ -50,10 +50,10 @@ On Windows use `.venv\Scripts\activate` instead of the `source` command.
 python cinema_swarm.py --brief series.txt --output outputs/pilot.md
 
 # Build a local searchable memory index for one registered world
-python cinema_swarm.py --world seeds/transmigration-phantom-kernel --build-world-index
+python cinema_swarm.py --world seeds/transmigration-phantom-kernel --memory-db outputs/phantom-kernel-memory.sqlite3 --build-world-index
 
 # Search only that world's indexed context
-python cinema_swarm.py --search-world 'D-7 Circuit bearer' --memory-db outputs/world-memory.sqlite3
+python cinema_swarm.py --search-world 'D-7 Circuit bearer' --memory-db outputs/phantom-kernel-memory.sqlite3
 
 # Load a registered world package (brief + structured world index + orchestrator retrieval)
 python cinema_swarm.py --world seeds/transmigration-phantom-kernel --memory-db outputs/phantom-kernel-memory.sqlite3 --output outputs/phantom-kernel-pilot.md
