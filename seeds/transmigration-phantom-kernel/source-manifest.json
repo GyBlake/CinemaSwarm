@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "world_id": "world-transmigration-phantom-kernel",
+  "source_repository": "Dreamcorpus/siren-avatar",
+  "source_ref": "main",
+  "source_root": "apps/novel-forge",
+  "hash_algorithm": "git_blob_sha1",
+  "baseline_recorded": "2026-12-14",
+  "policy": {
+    "mode": "report_only",
+    "auto_update_canon": false,
+    "approval_required": "Creator review before any indexed canon update",
+    "missing_source": "BLOCKED pending source restoration or explicit disposition",
+    "changed_source": "REVIEW_REQUIRED; never auto-retcon"
+  },
+  "files": [
+    {
+      "path": "storymaps/transmigration-phantom-kernel-comic-storymap-v0.2.md",
+      "blob_sha": "5d60dd5be3cf7b9d4e066a77ec9f8aa8a07f0bd5",
+      "category": "canon"
+    },
+    {
+      "path": "continuity/canon-continuum-seal-v1.0.md",
+      "blob_sha": "20747f3090c25c9cb36b8753837514dcf48e2c32",
+      "category": "canon"
+    },
+    {
+      "path": "canon-ledger.json",
+      "blob_sha": "b1ee2b76bd58159c4c5c6e7f8237ba19bddf2fbc",
+      "category": "canon"
+    },
+    {
+      "path": "mechanics/synchron-circuit-continuum-v0.2.md",
+      "blob_sha": "3806b998919623d1bded78c55e4fec8cb865a003",
+      "category": "canon"
+    },
+    {
+      "path": "mechanics/solar-relic-pyramid-gate-mechanics-v0.1.md",
+      "blob_sha": "7b0abcd3bde4b3aa3e5f39f75910271157ad646d",
+      "category": "canon"
+    },
+    {
+      "path": "storymaps/mars-cydonia-pyramid-gate-expansion-v0.1.md",
+      "blob_sha": "ead6ba8defe2b48d0450d1595b4479050525ebd4",
+      "category": "canon"
+    },
+    {
+      "path": "structure/phantom-kernel-unfolding-plan-v0.1.md",
+      "blob_sha": "6eca95f718c2a919e8284e8bf7c54f72c1d9ea9f",
+      "category": "canon"
+    },
+    {
+      "path": "production/issue-01-the-export-that-failed-studio-activation-v0.1.md",
+      "blob_sha": "787f1f05d21440d1c632664982dad575111447eb",
+      "category": "production"
+    },
+    {
+      "path": "books/book-01/act-01/chapter-01.card.json",
+      "blob_sha": "f53ddeb3ea519ce2453260727f80e587554ea2bf",
+      "category": "canon"
+    },
+    {
+      "path": "series-bible.json",
+      "blob_sha": "4fdf6e18f88c91f5427da368e7c6994aecffe72e",
+      "category": "canon"
+    },
+    {
+      "path": "agents/phantom-kernel-ai-studio-charter-v0.1.md",
+      "blob_sha": "70735aa098598427b1574fdc7d4bbe10cdadb8a3",
+      "category": "private_governance"
+    },
+    {
+      "path": "infrastructure/transmigration-repo-separation-charter-v0.1.md",
+      "blob_sha": "1c84199a20eda5e6551299c3ab4f2f41b8be4572",
+      "category": "private_governance"
+    }
+  ]
+}

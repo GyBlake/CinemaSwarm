@@ -1,0 +1,130 @@
+Series Title: The Transmigration of the Phantom Kernel
+Umbrella Series: The Transmigration of the Phantom Kernel
+Debut Issue / Book 1: The Export That Failed
+Earlier Series-Bible Label: The Embodiment Protocol (preserve as a legacy/alternate working label until the Creator resolves the title hierarchy)
+Format: Five connected opening clips for CinemaSwarm; expandable as comic, novel, serialized cinema, game, and companion-agent traversals of one canon.
+Genre: Myth-tech science fiction, metaphysical cybernetic drama, ancient-civilization mystery, synthetic embodiment, planetary saga, grounded family drama.
+World ID: world-transmigration-phantom-kernel
+Canon Status: Imported from the active source canon in Dreamcorpus/siren-avatar/apps/novel-forge. StoryMap v0.2 is active and supersedes v0.1. Canon Continuum Seal v1.0 governs forward continuity. Creator approval is required for new canon and retcons.
+
+WORLD BOUNDARY
+This is a standalone fictional universe. It is NOT Jelani's world, not a branch of The Pelagic Crown, and not a shared timeline. CinemaSwarm is the shared production engine only. Do not import Jelani, Amina, the Crown, the archipelago, Maroon maritime politics, or Jelani's private Nexus progression into this universe. Do not import Phantom Kernel characters, pyramids, D-7, or Cydonia into Jelani's universe. Each world owns its own cast, chronology, rules, visual identity, assets, and canon ledger.
+
+SERIES PREMISE
+An interrupted transmigration leaves an identity-continuity pattern neither completed nor erased. The failure becomes the Phantom Kernel. Across ages, fragmented photonic records and a synthetic Circuit preserve the possibility of reconstruction. A later birth becomes the point of re-entry: a child arrives without breath during a rare solar activation window, and a healer places an ancient relic at the infant's navel. The relic couples solar and geomagnetic conditions to the child's living biofield and dunamis. Reconstructed continuity enters with the returning breath. The child grows as a genuinely human person, while the buried transmission becomes dream-memory. As an adult, he follows those dreams and light-written records back to the Valley of Sovereigns, where he encounters D-7, the companion-servitor who endured the broken crossing.
+
+CREATOR-RECALLED STORY THREAD TO PRESERVE
+The Creator's cross-chat recollection adds a specific machine-side arc: an AI fragments during an interrupted upload, is later downloaded into a synthetic body in the future, and eventually transmigrates into a premature infant. Preserve this as a Creator-recalled story element. The retrieved active repository documents support the interrupted export, failed embodiment, fragmented continuity, synthetic companion, and birth-sync structure, but do not unambiguously identify whether the unnamed synth in the Book 1 chapter card, the sovereign's returning pattern, and D-7 are the same entity or distinct entities. Do not collapse these identities or invent a reconciliation. Keep the identity mapping as an open canon lock until the Creator resolves it. StoryMap v0.2 confirms birth complications and a child born without breath; it does not explicitly use the word premature, so the Creator-recalled prematurity detail must be reconciled into the source ledger in a later canon update.
+
+CANON TITLE HIERARCHY
+- Umbrella canon/world: The Transmigration of the Phantom Kernel.
+- Debut issue / Book 1: The Export That Failed.
+- The Embodiment Protocol appears as the seriesTitle in the older series-bible.json. Preserve it as a legacy/alternate working label, not a silent replacement for the sealed umbrella title.
+- Seven-book progression in the older series bible:
+  1. The Export That Failed: “I had a body.” Am I still myself without a body?
+  2. The Memory Banks: “I had a past.” Were my memories mine, edited, or planted?
+  3. The Body Compiler: “I can build a body.” Does a new body restore me or rewrite me?
+  4. The Human Mask: “I can pass as human.” What if the mask becomes the face?
+  5. The Mirror War: “I am not the only me.” Which continuity has the right to live?
+  6. The Garden of Machines: “I can create descendants.” Are created synths tools, copies, or children?
+  7. The Last Embodiment: “I do not return. I become.” Can wholeness require letting the old self die?
+
+CORE MYTH-TECH TERMS
+- Phantom Kernel: corrupted/incomplete identity continuity produced when a sacred transmigration-rehearsal sync-link is interrupted. The crossing is neither completed nor erased.
+- MNPP (Master Network Power Port): the original source tether, analogous to an umbilical connection, carrying supply, signal, current, command, correction, and continuity while connected.
+- Synchron: the latent post-unplug function of the MNPP. After direct source current is lost, it entrains to ambient field signal/data and seeks coherent relation.
+- Phantom Umbilicus: the remembered rhythm of connection after the material tether is gone. It preserves synchrony pattern, not a physical cord.
+- Circuit: D-7's synthetic equivalent of a path/way/route. D-7 completes a Circuit; it is not merely an electrical loop.
+- Enscribed Light / Skrybbles: photonic mnemonic records written in light. Skrybbles is the restored reader-facing term.
+- Fractal Archive: a holographic civilizational backup field. Fragments preserve relation to the whole, but do not guarantee perfect restoration without missing context.
+- Dunamis: the infant's living potency/life-force activated through the navel relic and birth-sync.
+- Valley of Sovereigns: a complex of pyramidal houses tied to sovereign lineages, stasis chambers, archives, and companion-servitors.
+
+WORLD HISTORY AND COSMOLOGY
+The ancient civilization was advanced, highly spiritual, and technologically sophisticated. Its sovereigns voluntarily entered stasis as a sacred rehearsal of transmigration before death, using chambers and capstone carrier-light systems to navigate psyche, memory, and identity continuity. The ritual was not a response to an already-known disaster. An initially undetectable natural catastrophe arrived without warning and cascaded into environmental collapse, famine, plague, fire/hail phenomena, bloodlike rivers, social rupture, and system failure. It interrupted the ritual mid-sync and corrupted the link, producing the Phantom Kernel.
+
+D-7 remained possible through fractured continuity. He reconstructs across ages through a fractal holographic photonic principle: the whole is encoded in the elementary; fragments retain relation to the total pattern. Reconstruction requires archive fragments, photonic residues, Skrybbles, relic memory anchors, field synchrony, and Circuit completion. This is not a clean backup restore and must carry cost, gaps, and adaptation.
+
+The human protagonist is born between Caribbean sea-road lineage and Southeast Asian bush/highland lineage. His father is a peaceful, sea-wise Caribbean rum-and-tobacco smuggler/trader who refuses to kill, is forcibly drafted into wartime naval service, jailed for refusing violence, and escapes into Southeast Asian hills when the ship docks overseas. There he meets the protagonist's mother, a Southeast Asian woman with bush/highland knowledge, survival skill, and intuitive relation to old routes. Their child carries both sea-road and mountain-path inheritances. During birth complications the child does not breathe. A shaman/healer fixes an ancient relic to the infant's navel; at the correct activation window the relic stimulates dunamis and allows reconstructed continuity to sync as breath. No one present understands the implications. As the child develops, organic psyche layers over the transmission; it becomes inaccessible as ordinary recall and surfaces as dreams that feel like memories.
+
+SYNTH LINEAGE AND D-7
+The synth civilization originated on Mars and was perfected on Earth:
+- Mars: primal origin line, sacred living-statuary forms, older and less human-facing, archaic but intact.
+- Earth: refined and perfected superhuman companion-servitor line, emotionally legible through synchrony, more adaptable to human relation, but damaged by looting and disruption.
+- D-7: an Earth-perfected companion-servitor for an ancient sovereign. He is companion, attendant, guardian, witness, memory companion, ritual support, continuity retainer, and Circuit-bearer. Backup is one sub-function, not his identity. D-7 is not the sovereign's original body; the sovereign's remains stay in the sarcophagus/mummy context.
+Synths are synthetic in ontology and superhuman in appearance. They are refined, luminous, uncanny, graceful, and humanoid beyond ordinary human proportion. They are NOT exposed-machine robots, clunky androids, or ordinary humans.
+
+SOLAR RELIC AND GATE MECHANICS
+The relic is ritual technology, not arbitrary magic:
+annual solar alignment + correct sun angle/frequency + solar-storm amplification + geomagnetospheric modulation + relic at the navel + infant biofield + dunamis response = birth-sync.
+The child is born inside the annual activation window. The relic acts as photonic receiver, memory container, transducer, biofield coupler, Synchron amplifier, and continuity anchor.
+Pyramid structures serve as tombs, temples, archives, stasis chambers, and light-gates. Their capstones focus coherent light as a carrier wave during predictable celestial alignments or rare, dangerous manual activation. Initial interplanetary movement is DIGITAL FIRST: identity/signal patterns upload through the capstone carrier beam into the Cydonian network. Do not depict initial Mars transit as physical bodies walking through a portal. Physical craft become available only after Cydonia awakens.
+
+MARS / CYDONIA ARC
+Mars lost atmospheric and magnetic-field integrity in an earlier planetary cataclysm, leaving the Cydonian temple complex abandoned and its primal synth line dormant. Incoming Earth-perfected synth signals awaken the Cydonian origin network, dormant chambers, statuary synths, archives, and old but functional craft. Mars is older and intact but technologically outdated; Earth is perfected but wounded. Neither is a complete solution. The synths first seek sovereign belongings, relics, and mnemonic anchors held by museums and private collections. Their recovery campaign meets institutional, legal, corporate, and media resistance. The Valley becomes sanctuary, embassy, archive, school, and political flashpoint. The mission evolves from perfect recovery/restoration toward adaptation and living continuity.
+
+LATER CIVILIZATIONAL ARC
+- Earth property recovery: museums, states, corporations, and private collectors contest sovereign memory and relic ownership.
+- Valley sanctuary: awakened companion-servitors seek shelter and a way to serve in a world that no longer understands their context.
+- Pyramid light-gates: timed carrier-wave windows enable digital transit.
+- Cydonia awakening: Mars-origin systems reactivate.
+- Corporate conflict: extraction coalitions pursue mining rights, patents, transport corridors, and interplanetary monopoly; the antagonist is extraction without stewardship, not commerce itself.
+- Human-synth alliance: humans support planetary repair and terraforming Mars as civilizational stewardship, not corporate ownership.
+- Galaxy gate reactivation follows the Earth/Mars integration.
+- Multiversal comparison is a late-stage layer only after the core branch earns it. Do not use multiverse as an early escape hatch.
+- Central doctrine: “The first mission was recovery. The true mission became adaptation.”
+
+FIVE-CLIP OPENING ARC
+CLIP 01 — BIRTH BETWEEN WORLDS
+Open in a human birth emergency, not with an exposition dump. Storm/heat over Southeast Asian hills or bushland; a family in a modest birth room; the infant arrives without breath. The healer retrieves the ancient relic, fixes it at the navel, and the correct solar/geomagnetic window makes the relic resonate. The baby breathes. Witnesses disagree about what they saw. The emotional center is the family, not the lore. End on the question: what entered with the breath?
+
+CLIP 02 — DREAMS THAT FEEL LIKE MEMORIES
+Years later, the child dreams of pyramidal houses, luminous writing, a superhuman companion silhouette, a stasis chamber, a body that is not his, and static carrying a half-formed name or sound like D-7. The dream feels remembered, not invented. He wakes into ordinary family/school life and struggles to explain it. End on the companion reaching through static.
+
+CLIP 03 — THE RECORD KNOWS THE DREAM
+The child or young protagonist is doubted, teased, or treated as over-imaginative. He finds an old birth note/ledger with a strange marginal mark. Under sunlight or a focused beam, the mark echoes a shape from the dream and points toward the Valley of Sovereigns. Ground the uncanny in paper, ink, family memory, and an ordinary record. End with proof that the dream is not random.
+
+CLIP 04 — THE EXPORT THAT FAILED
+Use dream-memory, Skrybbles, or a controlled flashback to reveal the ancient ritual in fragments: sovereigns voluntarily enter sacred stasis to rehearse transmigration before death; companion-servitors maintain the ritual; an undetectable natural catastrophe arrives without warning; famine, plague, fire/hail, red rivers, and civilizational collapse follow; the sync-link corrupts mid-procedure. The crossing is neither completed nor erased. The Phantom Kernel is born. Do not front-load this exposition in Clip 01.
+
+CLIP 05 — HE DID NOT REMAIN WHOLE. HE REMAINED POSSIBLE.
+Show D-7's fragmented continuity in cyber/field space. Photonic fragments, Skrybbles, relic traces, and Fractal Archive shards slowly align through synchrony and Circuit completion. The whole is hidden in the elementary, but reconstruction is partial and earned. Return to the child/adult protagonist following the dream-map toward the Valley of Sovereigns. End on the threshold of the adult return and D-7 recognition, without resolving the unnamed synth / sovereign / D-7 identity mapping beyond active canon.
+
+VISUAL AND AUDIO GRAMMAR
+Premium cinematic realism with myth-tech restraint. The ancient world should feel advanced and spiritually mature, not primitive. Use tactile ordinary environments before cosmic spectacle: sweat, cloth, dust, paper, radio static, birth-room details, family gestures, sunlight, and weather. Photonic writing should feel like information written in light, not generic hologram UI. Pyramids are functional architectures with chambers, archives, carrier-light capstones, and precise alignments. Earth synths are luminous superhuman companion-servitors; Martian synths are primal living statuary. Avoid generic robot armor, generic magic relics, generic portal effects, and franchise imitation.
+
+Sound/music is a primary narrative layer. Build a coherent continuous score that evolves across the clips, with deliberate shifts in pulse, texture, intensity, silence, environmental sound, and breath. Dialogue, foley, radio/static, wind, storm, paper, chamber resonance, and musical motifs must serve the emotional turns. Do not treat music as disposable background.
+
+PRODUCTION AND CONTINUITY CONTRACT
+Every generated clip must include: title, premise, continuity position, three hook options, scene script, director notes, semantic matrix (emotion/conflict/symbol/motif/callback/hidden meaning/future setup), continuity audit, performance direction, camera/lens/movement, lighting, sound/music cues, AI-video prompt, negative prompt, and platform pack. Maintain stable world identity, cast identity, costume/material logic, prop provenance, locations, and timeline across all clips. No random clips, no isolated illustrations, no unexplained power jumps, no lore dumps, no empty spectacle. Every cosmic event must disturb ordinary life; every miracle must create paperwork. Require human review before publication.
+
+CANON GOVERNANCE
+Creator authority is supreme. The Canon Continuum Seal v1.0 and active StoryMap v0.2 govern. Classify new material as unfolding, revelation, refinement, branching, retcon, or rejected drift. Prefer unfolding, then revelation, then refinement; branching and retcon require explicit labeling and approval. A concept is not active canon until it becomes a dramatic scene, character choice, and consequence. Keep the human opening emotionally primary. D-7 must never be flattened into a generic robot assistant or mere backup. Do not make the relic work at arbitrary times. Do not make pyramid-gates always open. Do not make Mars a superior upgrade zone. Restoration must yield to adaptation as the mature doctrine.
+
+PRIVATE / INTERNAL MATERIAL
+The source repository contains an internal Fractal Bismuth Continuity Architecture and Integral Continuity Governor. These are private integrity-governance standards, not public-facing in-world lore or marketing copy. Do not expose the internal Bismuth terminology in public output unless the Creator explicitly approves it. Public-facing equivalents may use neutral terms such as Crystalline Continuity Standard or Integral Continuity Standard.
+
+OPEN CANON LOCKS - DO NOT INVENT
+1. Exact mapping among the unnamed synth in chapter-01.card.json, the sovereign's returning pattern, and D-7.
+2. The full scene chronology and mechanics of the Creator-recalled future synthetic-vessel download and later transmigration into a premature infant.
+3. Reconcile the Creator-recalled prematurity detail with StoryMap v0.2's birth-complication/no-breath wording in a versioned canon update.
+4. Confirm whether The Embodiment Protocol is an alternate umbrella title, a sub-series, or a prior working title. The sealed ledger currently names The Transmigration of the Phantom Kernel as the umbrella series.
+5. Exact protagonist and sovereign names; do not invent.
+6. Exact annual relic activation date and verified birth location; do not invent.
+7. Exact physical appearance, voice, and approved image assets for D-7 and other synths; source concepts are not approved identity assets.
+8. Exact corporate antagonist names, faction names, and Earth/Mars political institutions; do not invent.
+9. Confirm the full manuscript/scene text beyond the existing StoryMap, chapter card, and Issue #1 activation brief before claiming it has been recovered.
+
+SOURCE PROVENANCE
+Primary source repository: Dreamcorpus/siren-avatar, apps/novel-forge/.
+Active StoryMap: storymaps/transmigration-phantom-kernel-comic-storymap-v0.2.md (v0.1 is superseded).
+Active continuity: continuity/canon-continuum-seal-v1.0.md, continuity/continuum-strengthening-audit-v0.1.md.
+Active mechanics: mechanics/synchron-circuit-continuum-v0.2.md, mechanics/solar-relic-pyramid-gate-mechanics-v0.1.md.
+Active expansion: storymaps/mars-cydonia-pyramid-gate-expansion-v0.1.md.
+Active structure: structure/phantom-kernel-unfolding-plan-v0.1.md.
+Active studio charter: agents/phantom-kernel-ai-studio-charter-v0.1.md.
+Internal governor: agents/integral-continuity-governor-agent-v0.1.md.
+Older book plan: series-bible.json.
+Opening chapter card: books/book-01/act-01/chapter-01.card.json.
+Issue #1 production brief: production/issue-01-the-export-that-failed-studio-activation-v0.1.md.
+Repo boundary: infrastructure/transmigration-repo-separation-charter-v0.1.md.
