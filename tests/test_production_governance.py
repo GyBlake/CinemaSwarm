@@ -11,6 +11,7 @@ from production_governance import (
     initialize_production,
     production_status,
     record_stage_receipt,
+    _validate_scope_coverage,
 )
 
 
@@ -230,3 +231,46 @@ def test_live_world_generation_is_blocked_until_genesis_passes(tmp_path):
     assert result.returncode == 3
     assert "World Genesis is incomplete" in result.stderr
     assert not (tmp_path / "pilot.md").exists()
+
+
+def test_episode_stage_receipt_must_cover_every_episode():
+    state = {
+        "target": {"seasons": 3, "episodes_per_season": 2, "runtime_seconds": {"minimum": 60, "maximum": 120}},
+        "episodes": {"S01E001": {}, "S01E002": {}},
+    }
+    receipt = {
+        "episode_results": [
+            {"episode_id": "S01E001", "status": "PASS", "artifact_path": "scripts/001.md"}
+        ]
+    }
+    with pytest.raises(ValueError, match="episode coverage mismatch"):
+        _validate_scope_coverage("EPISODE_WRITING", receipt, state, [{"path": "scripts/001.md", "sha256": "a"}])
+
+
+def test_episode_master_must_meet_micro_drama_runtime():
+    state = {
+        "target": {"seasons": 3, "episodes_per_season": 1, "runtime_seconds": {"minimum": 60, "maximum": 120}},
+        "episodes": {"S01E001": {}},
+    }
+    receipt = {
+        "episode_results": [
+            {"episode_id": "S01E001", "status": "PASS", "artifact_path": "renders/001.mp4", "runtime_seconds": 45}
+        ]
+    }
+    with pytest.raises(ValueError, match="between 60 and 120"):
+        _validate_scope_coverage("EDIT_ASSEMBLY", receipt, state, [{"path": "renders/001.mp4", "sha256": "a"}])
+
+
+def test_season_architecture_must_map_all_three_seasons_and_full_episode_count():
+    state = {
+        "target": {"seasons": 3, "episodes_per_season": 60},
+        "episodes": {},
+    }
+    receipt = {
+        "season_results": [
+            {"season_id": "S01", "status": "PASS", "episode_count": 60, "episode_ids": [f"S01E{i:03d}" for i in range(1, 61)]},
+            {"season_id": "S02", "status": "PASS", "episode_count": 60, "episode_ids": [f"S02E{i:03d}" for i in range(1, 61)]},
+        ]
+    }
+    with pytest.raises(ValueError, match="cover S01, S02, and S03"):
+        _validate_scope_coverage("SEASON_ARCHITECTURE", receipt, state, [])
