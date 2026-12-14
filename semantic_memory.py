@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sqlite3
 import urllib.request
 from dataclasses import dataclass
@@ -19,6 +20,24 @@ class EmbeddingProvider(Protocol):
     def model_id(self) -> str: ...
 
     def embed(self, texts: Sequence[str]) -> list[list[float]]: ...
+
+
+def embedding_provider_from_env() -> EmbeddingProvider | None:
+    """Build an explicitly configured provider; no provider is enabled by default."""
+    provider = os.environ.get("CINEMASWARM_EMBEDDING_PROVIDER", "").strip().lower()
+    if not provider:
+        return None
+    if provider == "ollama":
+        model = os.environ.get("CINEMASWARM_EMBEDDING_MODEL", "nomic-embed-text")
+        return OllamaEmbeddingProvider(model=model)
+    if provider == "openai":
+        model = os.environ.get(
+            "CINEMASWARM_EMBEDDING_MODEL", "text-embedding-3-small"
+        )
+        return OpenAIEmbeddingProvider(model=model)
+    raise ValueError(
+        "CINEMASWARM_EMBEDDING_PROVIDER must be 'ollama' or 'openai'"
+    )
 
 
 @dataclass
