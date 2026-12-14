@@ -85,3 +85,42 @@ def test_database_records_are_scoped_to_one_world(tmp_path):
         distinct = conn.execute("SELECT DISTINCT world_id FROM memory_records").fetchall()
     assert world_id == "world-memory-test"
     assert distinct == [("world-memory-test",)]
+
+
+
+def test_orchestrator_retrieval_tool_is_pinned_and_returns_provenance(tmp_path, monkeypatch):
+    import sys
+    from types import SimpleNamespace
+
+    from cinema_swarm import create_world_retrieval_tool
+
+    world = tmp_path / "world"
+    db = tmp_path / "memory.sqlite3"
+    make_world(world)
+    build_world_index(world, db)
+
+    # Isolate the test from the optional provider SDK while exercising the
+    # exact retrieval callable that the SDK decorator wraps in production.
+    monkeypatch.setitem(sys.modules, "agents", SimpleNamespace(function_tool=lambda fn: fn))
+    retrieve = create_world_retrieval_tool(db, "world-memory-test")
+    payload = json.loads(retrieve("Circuit-bearer"))
+    assert payload["world_id"] == "world-memory-test"
+    assert payload["hits"][0]["source"] == "world-index.json"
+    assert payload["hits"][0]["certainty"]
+    assert payload["hits"][0]["record_id"].startswith("world-memory-test:")
+
+
+def test_orchestrator_retrieval_tool_rejects_wrong_database_namespace(tmp_path, monkeypatch):
+    import sys
+    from types import SimpleNamespace
+
+    from cinema_swarm import create_world_retrieval_tool
+
+    world = tmp_path / "world"
+    db = tmp_path / "memory.sqlite3"
+    make_world(world)
+    build_world_index(world, db)
+    monkeypatch.setitem(sys.modules, "agents", SimpleNamespace(function_tool=lambda fn: fn))
+    retrieve = create_world_retrieval_tool(db, "world-other")
+    with pytest.raises(ValueError, match="namespace does not match"):
+        retrieve("Circuit-bearer")
