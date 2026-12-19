@@ -1472,3 +1472,165 @@ The Pharaoh places the loaf back on the stone, untouched.
 - EP 034 reuses the daughter's voice established in EP 004; no apparition or unapproved biography is added.
 - EP 035 links offering practice to the Pharaoh's remembered failure to provide for the living; the bread is not treated as an inventory item.
 - Audio handoff: procession rhythm → fire/water texture → protective lamp tone → living recitation and silence → grain/water and ka motif.
+
+
+---
+
+## EP 036 · THE FOURTH HOUR
+**Runtime target:** 80–95 seconds  
+**Learning focus:** The fourth hour is a specific phase of the Amduat's nocturnal sequence; its scenes must be grounded in that composition.
+
+**EXT. FOURTH HOUR REGION — NIGHT**
+
+The water narrows. A dark landscape rises on both sides. Figures move through a difficult passage, carrying a vessel between them.
+
+**PHARAOH**  
+The river is closing.
+
+**HENU**  
+The scene changes as the sun's journey proceeds. Each hour has its own landscape and work.
+
+**PHARAOH**  
+Then the danger is not the same as before.
+
+**HENU**  
+Nor should your answer be.
+
+The Pharaoh watches the figures coordinate their steps. He does not take the vessel from them.
+
+**On-screen learning line:** “The Amduat's fourth hour has its own scenes and beings; details must be read from the composition, not invented as generic levels.”  
+**Continuity delta:** Pharaoh recognizes changing conditions require new observation; the group enters the fourth-hour region; no specific unnamed figures are assigned identities.  
+**Sound:** the fourth pulse from EP 013 deepens; water becomes a narrow channel texture.  
+**End hook:** a low stone mound appears ahead, surrounded by darkness.
+
+## EP 037 · THE SANDBANK OF SOKAR
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Sokar's role and the relevant underworld landscape must be tied to the selected funerary composition; the sandbank is a dramatic staging device.
+
+**EXT. DARK SANDBANK — NIGHT**
+
+A mound rises from the black sand. The boat cannot pass. A falcon-headed presence stands at its edge, still as carved stone.
+
+**PHARAOH**  
+A guardian?
+
+**HENU**  
+A presence associated with Sokar in the tradition we are studying. Do not reduce him to a gatekeeper.
+
+The mound gives off a faint pulse. The Pharaoh feels the boat slow.
+
+**PHARAOH**  
+What does this place require?
+
+**HENU**  
+Attention. The forms of renewal in this region are not ordinary movement.
+
+The Pharaoh steps down, placing one hand against the sand. The pulse answers.
+
+**On-screen learning line:** “Sokar is associated with funerary and underworld traditions; this exact sandbank staging is dramatic invention pending source-specific review.”  
+**Continuity delta:** Sokar enters as a distinct divine presence, not a generic enemy; the boat remains halted until the region's source-specific rule is understood.  
+**Sound:** low earth resonance and a restrained falcon-wing texture; avoid a battle cue.  
+**End hook:** a serpent shape appears in the mound's shadow.
+
+## EP 038 · THE SERPENT WITH NO FACE
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Serpent beings in funerary compositions have distinct identities and functions; do not label every serpent as Apep.
+
+**EXT. SAND MOUND — CONTINUOUS**
+
+A serpent slides across the sand. Its head is hidden in shadow.
+
+The Pharaoh reaches for the place where his sword had been.
+
+**HENU**  
+Not every serpent is the same being.
+
+**PHARAOH**  
+Then how do I know what I face?
+
+**HENU**  
+By the text, the image, and the role. Not by fear alone.
+
+The serpent circles the mound, then stops before Sokar's still figure.
+
+**PHARAOH**  
+It guards this place.
+
+**HENU**  
+That is what it appears to do. We need the source before we name it.
+
+The Pharaoh lowers his hands. The serpent withdraws into the sand.
+
+**On-screen learning line:** “Serpent imagery is varied across Egyptian funerary texts; do not conflate every serpent with Apep.”  
+**Continuity delta:** Pharaoh avoids misidentifying a being; Sokar's region remains a distinct encounter; serpent identity remains UNVERIFIED.  
+**Sound:** granular movement and a muted breath motif; Apep's disruption theme is deliberately absent.  
+**End hook:** the Pharaoh's crown appears on the mound, heavier than before.
+
+## EP 039 · THE WEIGHT OF A CROWN
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Royal regalia signifies earthly authority but cannot substitute for truth, provision or right relationship.
+
+**EXT. SAND MOUND — NIGHT**
+
+The Pharaoh lifts the crown from the mound. His arms tremble.
+
+**PHARAOH**  
+It weighs more here.
+
+**HENU**  
+You carried it as a sign of authority. What did it require of you?
+
+Images return: the farmer, the granary, the royal seal, the unanswered voice.
+
+**PHARAOH**  
+I thought the crown made my orders right.
+
+**HENU**  
+A crown can mark a king. It cannot make every act just.
+
+The Pharaoh sets the crown down. The mound stops trembling.
+
+**PHARAOH**  
+I will not carry it as proof.
+
+**On-screen learning line:** “This crown's supernatural weight is invented; the scene examines kingship and Ma'at as a dramatic theme.”  
+**Continuity delta:** Pharaoh relinquishes the crown as an authority token; it remains at the mound unless a later episode explicitly retrieves it. His obligation to the farmer is unresolved.  
+**Sound:** royal flourish drops out; a single low note remains, then joins the Henu interval.  
+**End hook:** the fifth pulse begins beneath the sand.
+
+## EP 040 · THE FIFTH HOUR
+**Runtime target:** 80–95 seconds  
+**Learning focus:** The fifth hour is a distinct stage in the Amduat's nocturnal sequence; its imagery must be read on its own terms.
+
+**EXT. FIFTH HOUR REGION — NIGHT**
+
+The fifth pulse rises. The mound opens to reveal a passage lit from below. The Pharaoh looks back at the crown, now half-covered by sand.
+
+**PHARAOH**  
+If I leave it, will I still be a king?
+
+**HENU**  
+That is not the question this passage asks.
+
+The Pharaoh turns toward the light.
+
+**PHARAOH**  
+Then what question does it ask?
+
+**HENU**  
+What continues when the signs of rank are gone?
+
+They enter the fifth-hour region. The light does not reveal the whole path.
+
+**On-screen learning line:** “The Amduat's fifth hour is a specific textual region; this transition is a cinematic interpretation, not a literal map.”  
+**Continuity delta:** crown is left behind; Pharaoh's identity must continue without royal regalia; fifth-hour passage begins.  
+**Sound:** fifth pulse opens into a low, sustained harmonic; the royal motif is now absent.  
+**End hook:** a doorway appears, guarded by a figure holding a scale.
+
+## EPISODES 036–040 CONTINUITY CHECK
+- EP 036 advances the fourth-hour sequence without genericizing its source imagery.
+- EP 037 introduces Sokar as a distinct presence; sandbank staging is explicitly invented.
+- EP 038 prevents the serpent from being mislabeled Apep; identity remains unverified.
+- EP 039 pays off the crown motif and relinquishes the crown; it must not reappear without an explicit retrieval.
+- EP 040 begins the fifth-hour sequence and carries forward the loss of royal regalia.
+- Audio handoff: fourth pulse/narrow water → Sokar earth resonance → serpent breath → crown motif removed → fifth pulse and scale-door tone.
