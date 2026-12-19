@@ -1634,3 +1634,187 @@ They enter the fifth-hour region. The light does not reveal the whole path.
 - EP 039 pays off the crown motif and relinquishes the crown; it must not reappear without an explicit retrieval.
 - EP 040 begins the fifth-hour sequence and carries forward the loss of royal regalia.
 - Audio handoff: fourth pulse/narrow water → Sokar earth resonance → serpent breath → crown motif removed → fifth pulse and scale-door tone.
+
+
+---
+
+## EP 041 · THE HALL BEFORE THE HALL
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Judgment imagery is approached through specific textual traditions; this is a narrative threshold, not a claim of one universal sequence.
+
+**INT. STONE ANTECHAMBER — NIGHT**
+
+A doorway opens onto a hall beyond. The Pharaoh sees a scale at its far end.
+
+**PHARAOH**  
+Is this where my heart is weighed?
+
+**HENU**  
+Not yet. This is the threshold before the judgment scene we have chosen to study.
+
+**PHARAOH**  
+How many halls must I cross?
+
+**HENU**  
+Do not count rooms as if every text were one building. We are approaching a particular composition.
+
+The Pharaoh watches the scale. It does not move.
+
+**PHARAOH**  
+Then why show it to me now?
+
+**HENU**  
+So you understand that passage is not only distance. It is also truth.
+
+The doorway narrows, leaving one path forward.
+
+**On-screen learning line:** “Judgment scenes vary by funerary composition; this antechamber is a dramatic bridge, not a universal Egyptian chamber.”  
+**Continuity delta:** judgment is foreshadowed but not yet performed; Pharaoh's unresolved farmer obligation remains active; source-specific sequence is preserved.  
+**Sound:** distant scale resonance, no verdict motif; fifth-hour tone continues underneath.  
+**End hook:** a scribe's shadow crosses the scale.
+
+## EP 042 · THE WITNESS OF THOTH
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Thoth's role in recording and knowledge must be placed in the selected judgment imagery; avoid making him a generic quest-giver.
+
+**INT. ANTECHAMBER — CONTINUOUS**
+
+A figure with the head of an ibis stands beside a writing board. He does not look at the Pharaoh.
+
+**PHARAOH**  
+Thoth.
+
+The figure writes.
+
+**HENU**  
+Djehuty. Scribe and divine power associated with writing and knowledge. In the judgment scenes we are studying, he records.
+
+**PHARAOH**  
+Will he speak for me?
+
+**HENU**  
+He is not your advocate. He records what is shown.
+
+The Pharaoh watches the reed pen move.
+
+**PHARAOH**  
+Then I should tell him what I wish were true.
+
+**HENU**  
+A record is not changed by a wish.
+
+Thoth turns the board. It is blank.
+
+**On-screen learning line:** “Thoth/Djehuty is associated with writing and recording; his exact function is tied to the chosen judgment composition.”  
+**Continuity delta:** Thoth appears as witness/recorder, not a helper who grants advantage; the Pharaoh recognizes that testimony cannot be rewritten by royal command.  
+**Sound:** reed pen scratches in rhythm with the scale resonance; Henu motif remains unresolved.  
+**End hook:** a single feather falls onto the blank board.
+
+## EP 043 · A FEATHER IN THE DARK
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Ma'at and feather imagery in heart-weighing traditions; do not reduce the scene to a numerical morality score.
+
+**INT. ANTECHAMBER — NIGHT**
+
+A feather lands beside the scale. It turns slowly, though there is no wind.
+
+**PHARAOH**  
+Ma'at.
+
+**HENU**  
+A feather associated with Ma'at in the weighing scene. But Ma'at is more than an object on a scale.
+
+**PHARAOH**  
+Truth. Order. What is right.
+
+**HENU**  
+And the relationships that uphold them.
+
+The Pharaoh sees the farmer's empty granary reflected in the feather's shaft.
+
+**PHARAOH**  
+Then I cannot weigh only my intentions.
+
+**HENU**  
+You are beginning to understand the question.
+
+The feather settles. The scale remains still.
+
+**On-screen learning line:** “The feather of Ma'at is part of the weighing imagery; Ma'at is not a points meter or a simple morality score.”  
+**Continuity delta:** Pharaoh connects Ma'at to consequences and relationships; farmer obligation remains unresolved and is now explicitly relevant to judgment.  
+**Sound:** a delicate feather movement joins the scale tone; farmer-memory pulse enters quietly.  
+**End hook:** the sixth pulse sounds from behind the hall.
+
+## EP 044 · THE SIXTH HOUR
+**Runtime target:** 75–90 seconds  
+**Learning focus:** The Amduat's sixth hour has a specific place in the nocturnal solar cycle; do not confuse it with the judgment hall.
+
+**EXT. SIXTH HOUR REGION — NIGHT**
+
+The travelers step through a side passage. A luminous form lies within a dark enclosure; the solar barque moves nearby.
+
+**PHARAOH**  
+The scale is gone.
+
+**HENU**  
+We have returned to the solar sequence. The sixth hour is not the judgment hall.
+
+**PHARAOH**  
+Then the two roads cross?
+
+**HENU**  
+Our story places these images near one another. The texts themselves must remain distinct.
+
+The Pharaoh looks at the luminous form.
+
+**PHARAOH**  
+What is being renewed?
+
+**HENU**  
+That is what this hour's source imagery must teach us. Watch before you name it.
+
+**On-screen learning line:** “The Amduat's sixth hour belongs to its solar journey; its imagery should not be merged with judgment scenes from another corpus.”  
+**Continuity delta:** the narrative alternates back to solar-cycle imagery without treating it as the same location as judgment; the source distinction is reinforced.  
+**Sound:** sixth pulse deepens into a slow breath; scale resonance fades but remains as a memory.  
+**End hook:** the solar light falls across a wrapped body.
+
+## EP 045 · THE MUMMY IN THE SUN
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Solar and Osirian renewal can be linked in funerary imagery, but the exact relationship depends on the composition and period.
+
+**EXT. SIXTH HOUR REGION — NIGHT**
+
+A wrapped body lies beneath the moving solar light. The Pharaoh approaches, unsettled.
+
+**PHARAOH**  
+That is a body.
+
+**HENU**  
+A funerary image of renewal. The relationship between the sun's journey and Osirian regeneration is important in some underworld compositions.
+
+**PHARAOH**  
+Is it me?
+
+**HENU**  
+Not every image is a mirror. It may show a pattern larger than one traveler.
+
+The solar light passes over the wrapped form. A faint pulse moves beneath the linen.
+
+**PHARAOH**  
+Then death is not the last shape.
+
+**HENU**  
+That is one of the hopes these images preserve.
+
+**On-screen learning line:** “Solar and Osirian renewal are connected in some funerary compositions; the scene must be read in its specific textual context.”  
+**Continuity delta:** Pharaoh encounters a model of renewal without claiming the image is literally his own body; his understanding of continued existence deepens.  
+**Sound:** cloth movement and the solar motif merge briefly; no resurrection fanfare.  
+**End hook:** the wrapped figure's shadow rises before the body moves.
+
+## EPISODES 041–045 CONTINUITY CHECK
+- EP 041 foreshadows judgment without asserting a universal sequence of halls.
+- EP 042 places Thoth as recorder in the selected judgment frame, not a quest-giver or advocate.
+- EP 043 deepens Ma'at as relational order and keeps the farmer obligation unresolved.
+- EP 044 returns to the Amduat solar sequence while explicitly distinguishing it from judgment imagery.
+- EP 045 presents solar/Osirian renewal as source-dependent and avoids claiming the depicted body is the Pharaoh.
+- Audio handoff: fifth-hour tone → reed pen → feather/scale → sixth pulse → linen and solar motif.
