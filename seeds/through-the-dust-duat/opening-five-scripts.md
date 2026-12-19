@@ -3668,3 +3668,167 @@ Henu's missing line glows, but does not complete.
 - EP 099 keeps the solar-night sequence distinct from Aaru's field imagery.
 - EP 100 closes Season II's judgment arc as a labeled synthesis; Pharaoh remains in progress, and Henu's name and the farmer obligation remain unresolved.
 - Audio handoff: field ensemble → water restored → Aaru motif → distant solar motif → three motifs held separately into the new dawn.
+
+
+---
+
+# SEASON III — THE FIELD OF REEDS / THE FIRST TIME
+
+## EP 101 · THE EASTERN BANK
+**Runtime target:** 80–95 seconds  
+**Learning focus:** The Field of Reeds is an idealized blessed landscape whose imagery varies across funerary sources; the eastern bank is a dramatic point of entry.
+
+**EXT. EASTERN BANK OF AARU — DAWNLIKE LIGHT**
+
+The Pharaoh steps onto the bank. The field stretches beyond the water. The sun is not yet visible.
+
+**PHARAOH**  
+I have crossed the hall. I have crossed the water. Is this home?
+
+**HENU**  
+It is the landscape of blessed existence we have been approaching. But arrival is not the end of learning.
+
+A worker carries a jar past them. Another repairs a canal.
+
+**PHARAOH**  
+The field is alive.
+
+**HENU**  
+It is imagined through life made abundant and sustained.
+
+The Pharaoh takes a jar from the bank.
+
+**On-screen learning line:** “Aaru is a blessed afterlife landscape; its imagery and placement vary across funerary texts.”  
+**Continuity delta:** Season III begins in Aaru's narrative landscape; Pharaoh remains in progress; farmer restitution, incomplete ren and Henu's name remain unresolved.  
+**Sound:** Aaru motif expands with dawnlike air; solar motif remains separate above it.  
+**End hook:** the bank divides into two waterways.
+
+## EP 102 · THE FIELD OF REEDS
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Aaru's fertile fields and waterways are a recurring afterlife ideal, not a generic heaven or a literal copy of one earthly farm.
+
+**EXT. FIELD OF REEDS — CONTINUOUS**
+
+The Pharaoh walks between reeds. Water glints around the roots. A field worker waves him toward a path.
+
+**PHARAOH**  
+Is every field here like the one I ruled?
+
+**HENU**  
+This is an idealized landscape. It draws on the abundance of the Nile Valley, but it is not a map of one estate.
+
+The Pharaoh kneels and touches the soil.
+
+**PHARAOH**  
+It remembers the earth.
+
+**HENU**  
+And transforms it into a promise of continued life.
+
+The worker offers a handful of grain. The Pharaoh accepts it with both hands.
+
+**On-screen learning line:** “The Field of Reeds is often imagined through fertile land, water and provision; it is not simply an earthly estate reproduced unchanged.”  
+**Continuity delta:** Pharaoh accepts provision without claiming ownership; Aaru's visual language is established as abundant but communal.  
+**Sound:** reed breath, water and field ensemble; the Pharaoh motif joins the Aaru motif in a softer register.  
+**End hook:** the grain falls through his fingers as dark dust.
+
+## EP 103 · NOT THE SAME NILE
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Aaru draws on familiar Nile Valley imagery but belongs to an idealized afterlife landscape; do not conflate it with terrestrial geography.
+
+**EXT. TWO WATERWAYS — DAYLIKE LIGHT**
+
+Two rivers run side by side. One carries ordinary mud and reeds. The other reflects stars beneath the surface.
+
+**PHARAOH**  
+The Nile. And another Nile.
+
+**HENU**  
+A familiar landscape can become an image of renewal. But do not claim that Aaru is simply the river you knew.
+
+**PHARAOH**  
+Then what is different?
+
+Henu points to the workers, the fields and the star-lit water.
+
+**HENU**  
+The life is idealized. The dangers, provision and divine order belong to a different frame.
+
+The Pharaoh watches the two rivers flow together without becoming one.
+
+**On-screen learning line:** “Aaru uses familiar agricultural and waterway imagery, but it is an idealized blessed realm, not a literal duplicate of the Nile.”  
+**Continuity delta:** Pharaoh learns to distinguish earthly geography from idealized afterlife imagery; the two water motifs remain musically and visually distinct.  
+**Sound:** terrestrial water texture and star-water texture play separately, then share a common low note.  
+**End hook:** a measuring cord is stretched across the field.
+
+## EP 104 · THE MEASURE OF A HARVEST
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Agricultural abundance and provision are central to Aaru imagery; the harvest measure is an invented scene about stewardship.
+
+**EXT. HARVEST FIELD — DAYLIKE LIGHT**
+
+A worker measures grain into a basket. The Pharaoh watches the measure fill.
+
+**PHARAOH**  
+How much belongs to the house?
+
+**WORKER**  
+What is needed, what is shared, what is stored for the next season.
+
+The Pharaoh recognizes the old royal measure.
+
+**PHARAOH**  
+I counted what entered the storehouse. I did not count what reached the people.
+
+He takes the measure and divides the grain evenly.
+
+**HENU**  
+You cannot repair the living world by pretending this field is the past.
+
+**PHARAOH**  
+No. But I can learn what abundance is for.
+
+**On-screen learning line:** “Harvest and provision imagery makes Aaru an ideal of sustained life; this measuring scene is dramatic invention.”  
+**Continuity delta:** Pharaoh articulates a changed understanding of provision; the farmer's debt is not magically paid, but his behavior now reflects the lesson.  
+**Sound:** grain measure and field ensemble; farmer-memory pulse softens but remains unresolved.  
+**End hook:** a shabti places its hoe on the ground.
+
+## EP 105 · THE WORK THAT REMAINS
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Shabtis are associated with afterlife labor in specific funerary contexts; the story's ethical interpretation is not presented as universal doctrine.
+
+**EXT. CANAL BANK — DAYLIKE LIGHT**
+
+The shabti stands beside a dry patch of field. Its hoe rests on the ground.
+
+**PHARAOH**  
+Why have you stopped?
+
+**SHABTI**  
+You have learned to carry water. Have you learned why the canal failed?
+
+The Pharaoh looks toward Henu.
+
+**PHARAOH**  
+Because I measured what was collected, not what was delivered.
+
+**SHABTI**  
+Then the work remains.
+
+The Pharaoh takes up the hoe. The shabti does not stop him.
+
+**HENU**  
+This is your story's answer to privilege. It is not a claim that every shabti text teaches the same moral lesson.
+
+**On-screen learning line:** “Shabtis relate to afterlife labor in funerary practice; this exchange is a dramatic interpretation, not a universal doctrine.”  
+**Continuity delta:** Pharaoh chooses ongoing work and stewardship; the farmer obligation is transformed into a continuing ethic rather than a one-time apology; shabti remains a funerary figure.  
+**Sound:** hoe rhythm joins water and field ensemble; Pharaoh motif is now part of the shared rhythm.  
+**End hook:** the shabti points toward a wall where its own painted image waits.
+
+## EPISODES 101–105 CONTINUITY CHECK
+- EP 101 carries the unresolved Season II state into Season III without a reset.
+- EP 102 treats Aaru as idealized and communal, not a private royal estate.
+- EP 103 distinguishes earthly Nile imagery from the idealized Field of Reeds; the two water motifs remain distinct.
+- EP 104 develops the provisioning arc without pretending the Pharaoh can literally undo past harm in Aaru.
+- EP 105 keeps shabti interpretation source-sensitive while advancing the Pharaoh's responsibility.
+- Audio handoff: dawn/Aaru → grain/reeds → two water motifs → harvest measure → hoe rhythm and shared ensemble.
