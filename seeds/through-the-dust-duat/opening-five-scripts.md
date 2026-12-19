@@ -2327,3 +2327,170 @@ The Pharaoh lowers his empty hand. The crocodile turns, revealing a narrow passa
 - EP 059 maintains source caution for the ninth division.
 - EP 060 keeps crocodile imagery distinct from Apep and leaves the identity unverified; the sword's possible return is only foreshadowed and must be reconciled before inventory changes.
 - Audio handoff: whispers/farmer pulse → papyrus reading pulse → stripped Pharaoh motif → ninth lamp tone → submerged breath and water pressure.
+
+
+---
+
+## EP 061 · THE LAKE OF KNIVES, AGAIN
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Recurring imagery can change meaning with context; the repeated lake is a narrative echo, not proof of one fixed geography.
+
+**EXT. SUBMERGED FORD — NIGHT**
+
+The crocodile slips away. The old lake of blades appears beyond the ford.
+
+**PHARAOH**  
+We have crossed this place.
+
+**HENU**  
+We have seen an image like it. This return may be memory, repetition, or a new region. Do not assume the map is fixed.
+
+The Pharaoh studies the blades. One is reflected in the crocodile's eye.
+
+**PHARAOH**  
+Then I should not use the same answer just because I recognize the shape.
+
+**HENU**  
+Now you are learning the difference between memory and certainty.
+
+The Pharaoh waits for the current to reveal a safe passage.
+
+**On-screen learning line:** “Repeated motifs in this series are narrative echoes; they do not establish one universal Duat geography.”  
+**Continuity delta:** Pharaoh learns to reassess familiar hazards; possible sword recovery remains unresolved until the next episode; no inventory change yet.  
+**Sound:** metallic lake motif returns with a changed rhythm; submerged breath fades.  
+**End hook:** the blade in the mud begins to cast a shadow.
+
+## EP 062 · THE SHADOW'S TEST
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The shadow is a distinct aspect/concept in Egyptian personhood and must not be collapsed into the ba.
+
+**EXT. LAKE EDGE — NIGHT**
+
+A shadow rises from the mud. It resembles the Pharaoh, but carries no crown.
+
+**PHARAOH**  
+My ba has returned.
+
+**HENU**  
+Do not confuse them. The shadow is another dimension discussed in Egyptian ideas of personhood.
+
+The shadow points toward the blade beneath the water, then toward the Pharaoh's reflection.
+
+**PHARAOH**  
+It shows what I leave behind.
+
+**HENU**  
+That is our dramatic reading. Its precise meaning depends on the source and context.
+
+The Pharaoh reaches into the mud. The blade is revealed, but he does not lift it.
+
+**On-screen learning line:** “The shadow is treated as distinct from the ba; this speaking shadow is a dramatic personification.”  
+**Continuity delta:** shadow concept is introduced separately; sword is located but not yet recovered; the Pharaoh does not confuse it with the ba.  
+**Sound:** a low shadow motif moves beneath the ba's upper-register phrase; metallic water tone continues.  
+**End hook:** the Pharaoh turns away from the sword and hears a table being set.
+
+## EP 063 · THE KA NEEDS BREAD
+**Runtime target:** 80–95 seconds  
+**Learning focus:** The ka is linked to sustaining vitality and offering relationships in relevant contexts; avoid defining it as a generic ghost companion.
+
+**EXT. OFFERING TABLE — NIGHT**
+
+Bread, beer and water appear on a stone table. The warm presence associated with the Pharaoh's ka steadies beside it.
+
+**PHARAOH**  
+It is hungry.
+
+**HENU**  
+Do not turn the ka into a creature that eats on command. Offerings sustain a relationship within funerary practice.
+
+**PHARAOH**  
+Then the living have a part in my continued existence.
+
+**HENU**  
+The living, the dead, the tomb, the name, the offering. The relation matters.
+
+The Pharaoh looks at the table.
+
+**PHARAOH**  
+I gave offerings in my name. I did not always provide bread to those who needed it.
+
+**On-screen learning line:** “The ka is associated with vitality and sustaining offerings in many contexts; its meaning is not one simple definition.”  
+**Continuity delta:** ka/offerings relationship is deepened; Pharaoh's failure of provision remains unresolved; bread is ritual offering imagery, not carried inventory.  
+**Sound:** ka motif becomes a stable harmonic support under the farmer-memory pulse.  
+**End hook:** the ba lifts from the table and flies beyond the water.
+
+## EP 064 · THE BA TAKES FLIGHT
+**Runtime target:** 80–95 seconds  
+**Learning focus:** The ba is a mobile aspect of personhood in Egyptian funerary thought; its representation varies and must not be reduced to a separate soul.
+
+**EXT. DARK WATERWAY — NIGHT**
+
+The ba rises and crosses the water. The Pharaoh watches it move toward a distant tomb image.
+
+**PHARAOH**  
+It can go where I cannot.
+
+**HENU**  
+It is an aspect of you, not a second person who has replaced you.
+
+The ba circles the tomb image and returns.
+
+**PHARAOH**  
+Then movement does not mean separation.
+
+**HENU**  
+That is a useful way to understand this scene. Keep the source in view.
+
+The ba settles near the Pharaoh's shoulder. The warm ka presence remains beside the offering table, distinct.
+
+**On-screen learning line:** “The ba is one aspect of Egyptian personhood, often associated with mobility; it is not simply a separate unrelated soul.”  
+**Continuity delta:** ba and ka are visually contrasted again; the Pharaoh begins to understand personhood as layered; ba returns and remains with him.  
+**Sound:** ba motif travels outward and returns to the Pharaoh theme; ka harmonic stays anchored.  
+**End hook:** Henu opens a page marked with a word he cannot pronounce.
+
+## EP 065 · AKH: THE EFFECTIVE ONE
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Akh refers to a transfigured/effective deceased in relevant funerary traditions; avoid treating it as a videogame level-up.
+
+**EXT. PAPYRUS LIGHT — NIGHT**
+
+Henu traces a word on the page.
+
+**HENU**  
+Akh.
+
+The Pharaoh watches the sign.
+
+**PHARAOH**  
+A new form?
+
+**HENU**  
+A way of describing the deceased as effective and transfigured. Not a prize you collect. Not a costume you unlock.
+
+The ba circles. The ka's warm presence steadies. The Pharaoh's shadow remains at his feet.
+
+**PHARAOH**  
+Then these are not pieces I gather.
+
+**HENU**  
+They are dimensions of a person, described through different words and practices.
+
+The Pharaoh looks at Henu's unfinished line.
+
+**PHARAOH**  
+And what makes you whole?
+
+Henu closes the page.
+
+**On-screen learning line:** “Akh describes the transfigured/effective deceased in relevant traditions; it is not a simple RPG upgrade.”  
+**Continuity delta:** ba, ka and shadow are now explicitly distinguished; akh is introduced as a state/concept of transformed existence, not an inventory ability; Henu's missing line remains unresolved.  
+**Sound:** ba and ka motifs briefly align under a new restrained akh harmonic; Henu's interval stays open.  
+**End hook:** the names of the dead begin to sound from the dark.
+
+## EPISODES 061–065 CONTINUITY CHECK
+- EP 061 repeats the lake motif without asserting a fixed map; the sword remains uncollected.
+- EP 062 introduces the shadow as distinct from the ba and reveals the sword's location without changing inventory.
+- EP 063 deepens the ka/offerings relationship and carries forward the unresolved provisioning debt.
+- EP 064 shows the ba traveling and returning; it is not treated as a separate replacement person.
+- EP 065 introduces akh as a concept/state, not a game reward; Henu's incomplete line remains unresolved.
+- Audio handoff: altered metal lake → shadow under ba motif → ka harmonic → ba travel/return → layered personhood motif with Henu interval open.
