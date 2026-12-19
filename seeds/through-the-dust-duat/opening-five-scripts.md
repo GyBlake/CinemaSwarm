@@ -2811,3 +2811,164 @@ I have seen the sun renewed. I have not yet been renewed.
 - EP 074 introduces Khepri/scarab imagery as solar becoming, not a literal time machine.
 - EP 075 completes the Amduat-inspired twelve-hour teaching arc without claiming the Pharaoh has completed his own journey or reached judgment/Aaru.
 - Audio handoff: protective serpent tone → solar/rowing alignment → eleventh metallic pulse → scarab roll → twelve-pulse solar emergence with Pharaoh motif unresolved.
+
+
+---
+
+## EP 076 · THE COIL OPENS
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Apep's opposition to solar order is recurrent; the solar cycle is maintained, not permanently won by a single hero.
+
+**EXT. TWELFTH DIVISION — NIGHT**
+
+The coil rises beneath the solar barque. The crew takes its positions. The Pharaoh reaches for the oar.
+
+**PHARAOH**  
+It has returned.
+
+**HENU**  
+The struggle against disorder is recurrent in these traditions. Do not expect one victory to end it forever.
+
+The crew speaks in a measured rhythm. The Pharaoh joins the rowing, matching their timing.
+
+The coil loosens. The barque passes through the opening.
+
+**PHARAOH**  
+The sun has emerged.
+
+**HENU**  
+The solar journey has renewed. Your own passage continues.
+
+**On-screen learning line:** “Apep's opposition is recurrent in solar mythology; the barque's passage is sustained through collective protection.”  
+**Continuity delta:** solar cycle reaches emergence; Pharaoh remains a traveler, not the sun; collective action motif is reinforced.  
+**Sound:** Apep disruption resolves into the twelve-pulse solar theme; Pharaoh motif remains distinct.  
+**End hook:** a doorway opens beyond the solar horizon, marked by a scale.
+
+## EP 077 · THE FIRST RAY
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Solar emergence and the deceased's judgment are related in some funerary contexts but are not interchangeable events.
+
+**EXT. HORIZON — BEFORE DAWN**
+
+A first ray crosses the dark water. The Pharaoh raises his hand to it, but the light passes through.
+
+**PHARAOH**  
+I thought the dawn would carry me with it.
+
+**HENU**  
+The sun's renewal is one journey. Your passage has its own requirements.
+
+The Pharaoh looks toward the scale-marked doorway.
+
+**PHARAOH**  
+Then the light does not absolve me.
+
+**HENU**  
+It reveals the next threshold.
+
+The ray touches the broken cartouche on his wrist. The missing signs remain.
+
+**On-screen learning line:** “Solar renewal and the deceased's judgment are distinct motifs, even when funerary traditions place them in related cosmological frameworks.”  
+**Continuity delta:** Pharaoh accepts that witnessing solar renewal does not complete his own passage; judgment threshold is now the next narrative objective.  
+**Sound:** dawn tone enters but does not resolve the Pharaoh theme; scale resonance returns faintly.  
+**End hook:** the scale is carried into a great hall.
+
+## EP 078 · THE SCALE IS PREPARED
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The heart-weighing scene belongs to specific judgment compositions; its imagery must not be reduced to a videogame morality meter.
+
+**INT. HALL OF JUDGMENT — NIGHT**
+
+A balance stands at the center of the hall. One pan is empty. A feather rests nearby.
+
+The Pharaoh approaches.
+
+**PHARAOH**  
+Will it measure every thing I have done?
+
+**HENU**  
+The scene concerns the heart and Ma'at. It is not a score you can see above your head.
+
+**PHARAOH**  
+Then what is weighed?
+
+**HENU**  
+The heart as the center of the person's being, in this judgment image. We must keep the text and its meanings in view.
+
+The Pharaoh sees the farmer's empty granary reflected in the pan.
+
+**On-screen learning line:** “Heart-weighing imagery is source-specific and cannot be reduced to points or a simple morality bar.”  
+**Continuity delta:** judgment sequence begins; farmer obligation is explicitly carried into the hall; no numerical Ma'at score exists.  
+**Sound:** scale resonance, low breath, farmer-memory pulse; no game-show chime.  
+**End hook:** the hall fills with seated figures.
+
+## EP 079 · THE FORTY-TWO
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The Forty-Two Assessors belong to particular judgment traditions and should be introduced with the relevant source context.
+
+**INT. HALL OF JUDGMENT — CONTINUOUS**
+
+Forty-two figures sit in ordered rows. Their faces are distinct. The Pharaoh counts, then stops.
+
+**PHARAOH**  
+Forty-two.
+
+**HENU**  
+The Forty-Two Assessors appear in the judgment material we are adapting. Their names and associations must be checked against the selected version.
+
+**PHARAOH**  
+Do they judge me as a king?
+
+**HENU**  
+You stand here as the deceased. Your title cannot answer for you.
+
+The Pharaoh looks across the rows. He does not bow to the first seat alone. He faces the whole assembly.
+
+**On-screen learning line:** “The Forty-Two Assessors appear in Book of the Dead judgment material; details vary by text and version.”  
+**Continuity delta:** judgment assembly is introduced; Pharaoh's royal title is explicitly irrelevant to the testimony; individual assessor names remain unassigned pending source review.  
+**Sound:** forty-two subtle pulses are not used literally; instead, a measured ensemble of distinct voices enters without overwhelming dialogue.  
+**End hook:** the first assessor raises a hand.
+
+## EP 080 · NEGATIVE CONFESSION
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Negative Confession is a specific funerary text tradition; do not present a modern paraphrase as an exact ancient quotation or universal checklist.
+
+**INT. HALL OF JUDGMENT — CONTINUOUS**
+
+The first assessor raises a hand. A scribe unrolls a papyrus.
+
+**ASSESSOR**  
+Speak.
+
+The Pharaoh begins with certainty.
+
+**PHARAOH**  
+I did not—
+
+He stops. The farmer's empty granary appears behind the scribe.
+
+**PHARAOH**  
+I was told the stores were full. I did not ask who had been left without bread.
+
+Henu watches him.
+
+**PHARAOH**  
+I cannot repeat words that make me innocent if I do not know they are true.
+
+**HENU**  
+The confession is not a performance for your own comfort.
+
+The papyrus remains open. The Pharaoh waits.
+
+**On-screen learning line:** “The Negative Confession is part of specific judgment material; this scene is a dramatic paraphrase, not a quoted translation.”  
+**Continuity delta:** Pharaoh's first testimony is interrupted by an admitted failure of responsibility; the farmer obligation becomes central to judgment; no exact spell wording is quoted.  
+**Sound:** papyrus unroll, single breath, farmer pulse; score holds unresolved.  
+**End hook:** one assessor asks for a witness from the living world.
+
+## EPISODES 076–080 CONTINUITY CHECK
+- EP 076 closes the solar crisis without claiming Apep is destroyed.
+- EP 077 separates the sun's emergence from the Pharaoh's judgment.
+- EP 078 establishes heart-weighing without a numerical score or simplified morality meter.
+- EP 079 introduces the Forty-Two Assessors in a Book of the Dead-inspired judgment frame; individual identities remain open for source verification.
+- EP 080 uses a dramatic paraphrase of Negative Confession, not a fabricated quotation; Pharaoh admits the unresolved provisioning failure.
+- Audio handoff: Apep/solar resolution → dawn without personal resolution → scale resonance → ensemble voices → papyrus and unresolved farmer pulse.
