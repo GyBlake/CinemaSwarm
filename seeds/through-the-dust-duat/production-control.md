@@ -1,0 +1,84 @@
+# Through the Dust — Production Control
+
+**World ID:** world-through-the-dust-duat  
+**Production target:** 150 episodes × 1–2 minutes; 3 seasons × 50 episodes  
+**Working branch:** world/through-the-dust-duat-150ep-20261218  
+**Current phase:** Phase 0 — nucleus audit and production-control setup  
+**Status:** ACTIVE / DEVELOPMENT INCOMPLETE
+
+## Governing definition of gestation
+
+Develop the series layer by layer, stage by stage, phase by phase. Every stage inherits the approved state of earlier stages. The series is one continuous narrative organism, not 150 disconnected assignments.
+
+No phase may be marked PASS because a plan exists. PASS requires the actual deliverables and evidence that their acceptance checks have been completed. Preserve prior work; revise it through explicit, traceable changes rather than silently replacing canon.
+
+## Immutable production scope
+
+- 150 numbered episodes, 001–150.
+- Three seasons, 50 episodes each.
+- Each episode is designed and timed for 1–2 minutes.
+- Every episode must carry narrative, character, historical-learning, game-mechanic, visual, audio, and continuity functions.
+- End-to-end production includes world genesis, season architecture, complete scripts, storyboards, assets, music/audio, rendering/editing, continuity, QA, delivery, and archive.
+- Continuous evolving music is a core production requirement, not optional decoration.
+- Human review is required before publication.
+
+## Phase gates
+
+| Phase | Required outputs | PASS evidence |
+|---|---|---|
+| 0. Nucleus | Existing seed audit, canon registry, project control, continuity ledgers | Existing artifacts inspected; scope and authority recorded; no cross-world contamination |
+| 1. World genesis | World bible, cosmology/source matrix, realm rules, character bible, visual/sound bibles | Internal consistency review; historical claims mapped to sources; open questions recorded |
+| 2. Season architecture | Three season bibles, arc and character trajectories, 150-episode dependency map | All 150 episodes mapped to season turns, character progression, and learning progression |
+| 3. Episode gestation | 150 production scripts and episode packets | Each script has timed beats, dialogue, learning/source notes, game mechanic, state delta, shot/sound direction, cliffhanger, continuity check |
+| 4. Storyboards | Shot-by-shot boards and approved visual direction for all episodes | Board coverage matches every approved script; visual continuity checked |
+| 5. Audio/music | Series score bible, recurring motifs, episode cue sheets, voice and SFX plans | Every episode has a coherent audio plan; musical identity and transitions tracked |
+| 6. Asset production | Character/environment/prop/animation/audio asset registry and approved assets | Required assets exist or are explicitly blocked; versions and provenance recorded |
+| 7. Render/edit | Edited and rendered episode masters | Actual playable masters exist and pass duration, sync, image, sound, and export checks |
+| 8. Continuity and QA | Narrative, canon/historical, visual, audio, and technical audits | Findings resolved or explicitly blocked; no silent unresolved contradictions |
+| 9. Delivery/archive | Season packages, episode masters, metadata, credits, source records, archive manifest | Deliverables verified and archive inventory reconciled |
+
+## Continuity rules
+
+1. The canon registry is authoritative. New material must cite the canon entries it extends.
+2. Track character state episode by episode: knowledge, memory, relationships, possessions, abilities, wounds, promises, and spiritual condition.
+3. Track world state: location, time/watch, realm, gate status, hazards, allies, provisions, and unresolved consequences.
+4. Track audience learning: what has been introduced, demonstrated, reinforced, and deliberately deferred.
+5. Track source provenance: attested ancient source, modern scholarship, interpretation, or dramatic invention.
+6. Track visual and audio identities with stable asset IDs and version history.
+7. Any retcon must include reason, affected episodes/assets, and a repair plan.
+8. An episode cannot pass continuity QA until its incoming state matches the prior episode's outgoing state and its outgoing changes are propagated forward.
+
+## Status vocabulary
+
+- PASS: deliverable exists and acceptance checks passed.
+- FAIL: deliverable exists but failed one or more checks.
+- UNMEASURED: not yet checked.
+- BLOCKED: a named dependency prevents progress.
+- IN PROGRESS: work is actively being developed.
+
+Never represent UNMEASURED or BLOCKED as PASS. Distinguish repository artifacts from generated media and from published episodes.
+
+## Current verified baseline
+
+- Existing seed: `seeds/through-the-dust-duat/`
+- Existing artifacts: series brief, 150-episode slate, world index, opening five draft scripts, source map.
+- The episode slate is architecture, not 150 complete scripts.
+- The opening five are first-pass scripts, not approved or rendered masters.
+- No claim is made here that storyboards, final assets, audio masters, rendered episodes, or delivery packages exist.
+- Keep this world separate from Phantom Kernel, Jelani, Nexus Genesis, and all other world canons.
+
+## Daily execution protocol
+
+At each scheduled work session:
+
+1. Re-read this control file and inspect the current branch and seed before editing.
+2. Identify the earliest incomplete or failed dependency. Do not skip ahead around it.
+3. Complete a bounded, meaningful unit of work in that phase.
+4. Update the relevant canon, character, world, episode, source, asset, or QA ledgers.
+5. Run structural and continuity checks appropriate to the change.
+6. Commit the work to the working branch with a descriptive message.
+7. Report exact changed files, checks run, results, blockers, and the next dependency.
+8. If a tool, credential, human approval, or rendering environment is unavailable, record the blocker accurately; do not simulate completion.
+9. Stop advancing a phase if its acceptance criteria fail. Repair first.
+
+Continue until all phases pass and the full 150-episode deliverable set is verified. Do not close the project merely because the daily session ends.
