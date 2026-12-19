@@ -3500,3 +3500,171 @@ We must study the inscription and period before giving this figure its exact wor
 - EP 094 frames Aaru as fertile and active, not an idle paradise; shared provision becomes a value.
 - EP 095 introduces shabtis with period/inscription caveats and labels the speaking figure as invention.
 - Audio handoff: Aaru motif → rowing/canal → unnamed boat silence → field ensemble → hoe rhythm and shabti motif.
+
+
+---
+
+## EP 096 · A THOUSAND SERVANTS
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Shabtis appear in varying numbers and forms across funerary contexts; avoid a universal fixed count or one-size-fits-all design.
+
+**EXT. FIELD EDGE — CONTINUOUS**
+
+More shabtis emerge from painted panels. Some carry hoes. Others hold baskets.
+
+**PHARAOH**  
+A thousand servants.
+
+**HENU**  
+A figure of abundance. The number, inscriptions and functions vary among burials and periods.
+
+**PHARAOH**  
+Then I could rest while they work.
+
+The first shabti steps forward.
+
+**SHABTI**  
+Rest is not the same as refusing responsibility.
+
+The Pharaoh watches the workers in the field.
+
+**PHARAOH**  
+I thought service was something owed to me.
+
+**HENU**  
+Now you must learn what it means to sustain a life.
+
+**On-screen learning line:** “Shabti numbers and forms vary by period and burial; do not present one standard set as universal.”  
+**Continuity delta:** Pharaoh's relationship to labor shifts from command to responsibility; shabtis remain funerary figures, not an army or combat resource.  
+**Sound:** hoe rhythm expands into a field ensemble; no comic servant sound effects.  
+**End hook:** the field's water stops flowing.
+
+## EP 097 · THE PRICE OF REST
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Shabtis relate to afterlife labor in specific funerary contexts; the story interrogates privilege without claiming all Egyptians shared one identical expectation.
+
+**EXT. DRY CANAL — NIGHT**
+
+The canal runs dry. The shabtis stop.
+
+**PHARAOH**  
+Why have they ceased?
+
+**SHABTI**  
+You ask us to carry the work. Who carries the water?
+
+The Pharaoh looks at the empty canal.
+
+**PHARAOH**  
+The living. The farmers. The ones who had no choice.
+
+Henu waits.
+
+**PHARAOH**  
+I wanted rest without asking what made it possible.
+
+He takes a jar and walks toward the source.
+
+**On-screen learning line:** “Shabtis are tied to funerary labor expectations in particular contexts; the moral question here is dramatic interpretation.”  
+**Continuity delta:** Pharaoh chooses to help restore the canal rather than command the shabtis; the farmer obligation is reframed as an ongoing duty of care, not a single debt token.  
+**Sound:** field ensemble pauses; water returns only when the Pharaoh begins carrying the jar.  
+**End hook:** the gate at the far end of the field opens.
+
+## EP 098 · THE GATE OF THE BLESSED
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Entry into blessed afterlife space is represented differently across texts; this gate is a narrative threshold, not a universal final checkpoint.
+
+**EXT. GATE OF REEDS — DAYLIKE LIGHT**
+
+The gate is woven from reeds and stone. The Pharaoh approaches with the jar.
+
+**GATEKEEPER**  
+What do you seek?
+
+**PHARAOH**  
+A place among the blessed.
+
+**GATEKEEPER**  
+And what do you bring?
+
+**PHARAOH**  
+A name not yet whole. A debt not yet repaired. A willingness to carry water.
+
+The gatekeeper studies him.
+
+**GATEKEEPER**  
+Then enter as one who still has work to do.
+
+The gate opens.
+
+**On-screen learning line:** “The Field of Reeds is a blessed afterlife ideal; this gatekeeper scene is invented and not a universal ritual formula.”  
+**Continuity delta:** Pharaoh is admitted into the field's narrative space, but unresolved obligations and personal transformation remain active; no claim of final perfection.  
+**Sound:** Aaru motif widens with water and reed textures; the farmer pulse remains audible.  
+**End hook:** the sky above the field turns to night again.
+
+## EP 099 · THE SECOND HALF OF THE NIGHT
+**Runtime target:** 80–95 seconds  
+**Learning focus:** The second half of a twelve-hour nocturnal composition continues its own sequence; do not confuse the solar cycle with the Pharaoh's Aaru scenes.
+
+**EXT. FIELD OF REEDS — NIGHT**
+
+The stars return above the fields. The solar barque appears far away, moving through the night.
+
+**PHARAOH**  
+The sun travels again.
+
+**HENU**  
+The night cycle continues. We have been learning from its divisions, not claiming that the Field of Reeds is simply the next hour.
+
+**PHARAOH**  
+Then these are two ways of understanding renewal.
+
+**HENU**  
+Related, but not identical. Keep both in view.
+
+The Pharaoh watches the barque pass beyond the reeds.
+
+**On-screen learning line:** “The solar journey and Aaru imagery belong to related but distinct funerary frameworks; do not merge them into one map.”  
+**Continuity delta:** the series explicitly separates the solar-night sequence from the Aaru landscape; Pharaoh's field entry does not complete the solar cycle or erase his obligations.  
+**Sound:** solar motif passes overhead while Aaru motif remains grounded in water and field rhythm.  
+**End hook:** Henu's papyrus begins to glow.
+
+## EP 100 · BEYOND THE HALL
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The judgment hall, the Duat's solar sequence and Aaru are distinct conceptual frames; the story's route is a composite, not a universal map.
+
+**EXT. FIELD OF REEDS — NIGHT**
+
+Henu's papyrus opens. Three images appear: the judgment hall, the solar barque, and the fertile field.
+
+**PHARAOH**  
+One journey. Three images.
+
+**HENU**  
+One story, drawing from different compositions. The texts must remain distinct.
+
+**PHARAOH**  
+Then what lies beyond the hall?
+
+**HENU**  
+Not a single room. A life to understand.
+
+The Pharaoh looks across the fields. The shabtis continue their work, and he takes up the water jar again.
+
+**PHARAOH**  
+I will not ask for rest before I know what I have sustained.
+
+Henu's missing line glows, but does not complete.
+
+**On-screen learning line:** “Egyptian funerary traditions use distinct texts and images for judgment, solar passage and blessed existence; this series' route is a labeled synthesis.”  
+**Continuity delta:** Season II's major judgment arc concludes without a simplistic reward verdict; Pharaoh has entered Aaru's narrative landscape but remains transformed-in-progress; farmer responsibility and Henu's name remain unresolved.  
+**Sound:** solar, Aaru, and farmer motifs coexist without merging; Henu's interval remains open into Season III.  
+**End hook:** a first light rises from beneath the fields, not from the horizon.
+
+## EPISODES 096–100 CONTINUITY CHECK
+- EP 096 avoids a universal number or uniform design for shabtis.
+- EP 097 changes the Pharaoh's behavior toward labor and care; it does not claim every shabti tradition has the same moral interpretation.
+- EP 098 admits the Pharaoh into the narrative Aaru landscape without claiming universal ritual procedure or final perfection.
+- EP 099 keeps the solar-night sequence distinct from Aaru's field imagery.
+- EP 100 closes Season II's judgment arc as a labeled synthesis; Pharaoh remains in progress, and Henu's name and the farmer obligation remain unresolved.
+- Audio handoff: field ensemble → water restored → Aaru motif → distant solar motif → three motifs held separately into the new dawn.
