@@ -5067,3 +5067,168 @@ The Pharaoh does not reach for the crown.
 - EP 144 keeps Ma'at as ongoing responsibility, not a score or perfect restoration.
 - EP 145 completes the crown-release arc; the crown remains abandoned and the Pharaoh's personal name remains unassigned.
 - Audio handoff: open Aaru horizon → primordial breath → twelve-pulse solar theme → water/field ensemble → dissolved royal motif and feast voices.
+
+
+---
+
+## EP 146 · THE FEAST OF THE BLESSED
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The blessed afterlife is imagined through provision, abundance, relationships and continued life; specific feast scenes vary by funerary source.
+
+**EXT. FIELD OF REEDS — NIGHT**
+
+A table is set beneath the stars. Bread, beer, fruit and water are shared. The Pharaoh stands among the others, not at the head.
+
+**PHARAOH**  
+There is enough.
+
+**HENU**  
+That is the image of abundance: provision that reaches the table and is shared.
+
+The Pharaoh passes a loaf to a worker. The worker passes it onward.
+
+**PHARAOH**  
+I once believed abundance meant what I could store.
+
+**HENU**  
+And now?
+
+**PHARAOH**  
+What can continue without being kept by one hand.
+
+The feast carries on. No throne is raised.
+
+**On-screen learning line:** “Aaru is often imagined through abundant provision and continuing life; this feast is a dramatic composite.”  
+**Continuity delta:** Pharaoh participates in shared abundance without royal priority; the farmer's harm is not erased, but the Pharaoh's changed relationship to provision is sustained.  
+**Sound:** full communal ensemble, integrating Aaru, ka, solar and farmer motifs.  
+**End hook:** one place at the table remains empty.
+
+## EP 147 · THE DOOR LEFT OPEN
+**Runtime target:** 80–95 seconds  
+**Learning focus:** The living/dead relationship continues through memory and ritual; the open door is a metaphor, not a claim of unrestricted communication.
+
+**INT. HOUSE BESIDE THE REEDS — NIGHT**
+
+The empty place at the table faces a doorway. Beyond it, the living world is dim.
+
+The daughter's voice is heard once more.
+
+**DAUGHTER (V.O.)**  
+May the name be remembered.
+
+The Pharaoh turns toward the sound, but does not cross the doorway.
+
+**PHARAOH**  
+I cannot command her to remember.
+
+**HENU**  
+No. Remembrance belongs to the living as an act of care.
+
+The Pharaoh leaves the door open. The voice fades naturally.
+
+**PHARAOH**  
+Then let the door remain open without demanding that anyone enter.
+
+**On-screen learning line:** “Offerings and remembrance connect living and dead in funerary practice; this open door is a symbolic scene.”  
+**Continuity delta:** daughter remains voice-only; no afterlife visitation or two-way communication is claimed; Pharaoh releases control over how he is remembered.  
+**Sound:** living-world acoustic space returns, then blends gently with the communal ensemble.  
+**End hook:** the first light appears across the water.
+
+## EP 148 · THE FIRST LIGHT, AGAIN
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Solar renewal and Zep Tepi are related through themes of emergence and order but are not the same event or concept.
+
+**EXT. FIELD OF REEDS — DAWNLIKE LIGHT**
+
+The sun rises. The Pharaoh watches the light touch the reeds. For a moment, the primordial mound appears in the water's reflection.
+
+**PHARAOH**  
+The First Time.
+
+**HENU**  
+A reflection of creation-order. This sunrise is not Zep Tepi itself.
+
+**PHARAOH**  
+The sun returns. The world continues.
+
+**HENU**  
+The solar cycle renews. The First Time names primordial beginning. The images speak to one another, but they are not identical.
+
+The Pharaoh turns from the reflection to the living field.
+
+**On-screen learning line:** “Solar sunrise is cyclical renewal; Zep Tepi is primordial First Time. Related themes, distinct concepts.”  
+**Continuity delta:** Pharaoh distinguishes daily solar renewal from primordial creation; no time loop or literal return to the beginning occurs.  
+**Sound:** dawn and primordial motifs remain separate, then share a quiet harmonic.  
+**End hook:** dust rises along the path where the journey began.
+
+## EP 149 · THROUGH THE DUST
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The journey has combined distinct funerary and creation traditions as a labeled narrative synthesis; the audience must be able to tell the difference.
+
+**EXT. DUST ROAD / FIELD OF REEDS — TIMELESS MATCH CUT**
+
+The dust road appears within the field. The Pharaoh sees its earlier footprints: the gate, the ferryman, the solar barque, the scale, the shabti, the mound.
+
+**PHARAOH**  
+I thought the dust was what remained after everything ended.
+
+**HENU**  
+It is also what reveals the path you took.
+
+The images separate into distinct panels: the Amduat's solar journey, the Book of Gates' guarded passages, the Book of the Dead's selected spells, the Field of Reeds, and the creation traditions.
+
+**PHARAOH**  
+One story. Many sources. No single map.
+
+**HENU**  
+Now you can carry the differences without losing the journey.
+
+**On-screen learning line:** “The series' journey is a labeled synthesis of distinct Egyptian funerary texts and creation traditions, not one universal ancient itinerary.”  
+**Continuity delta:** Pharaoh can articulate the series' core cosmological distinctions; his personal name remains unassigned; Henu's name is restored in-story but the literal name remains Creator-controlled.  
+**Sound:** the full series score reprises each motif distinctly before joining them in counterpoint.  
+**End hook:** the Pharaoh looks toward the audience, then turns back to the field.
+
+## EP 150 · THROUGH THE DUST
+**Runtime target:** 90–105 seconds  
+**Learning focus:** The audience leaves understanding the Duat as varied funerary cosmology, Aaru as blessed afterlife imagery, and Zep Tepi as primordial First Time, not one merged place.
+
+**EXT. FIELD OF REEDS — FIRST LIGHT**
+
+The Pharaoh stands beside Henu. The ba circles overhead. The ka's presence steadies near the offering table. The Pharaoh's shadow rests at his feet. The heart is quiet, not absent.
+
+**PHARAOH**  
+I crossed the hidden roads. I learned the names. I faced the heart. I saw the field. I witnessed the First Time.
+
+**HENU**  
+And what did you find?
+
+**PHARAOH**  
+Not one underworld. Not one book. Not one beginning told in only one way.
+
+He looks across the fields.
+
+**PHARAOH**  
+The Duat is described through many sacred compositions. The Field of Reeds is an image of blessed life. The First Time is the primordial ordering of creation. They are connected by the questions of passage and renewal, but they are not the same place.
+
+**HENU**  
+And the dust?
+
+The Pharaoh opens his hand. The dust falls into the soil.
+
+**PHARAOH**  
+What remains is not only what I was. It is what I learned to sustain.
+
+The sun rises. The music resolves, but the water continues to move.
+
+**On-screen learning line:** “Duat: varied funerary cosmologies. Aaru: blessed afterlife landscape. Zep Tepi: primordial First Time. Related, distinct, and never one map.”  
+**Continuity delta:** the 150-episode journey reaches its narrative conclusion; Pharaoh's personal name remains intentionally unassigned by Creator decision; Henu's literal recovered name remains withheld pending Creator approval; unresolved earthly harm is acknowledged rather than magically erased; no historical claim is made that every Egyptian shared one doctrine.  
+**Sound:** all recurring motifs resolve into the series theme while retaining their individual identities; final sound is water, not silence.  
+**Final image:** dust settles into fertile soil. A reed bends in the current, then rises.
+
+## EPISODES 146–150 CONTINUITY CHECK
+- EP 146 completes the shared-provision motif without restoring royal hierarchy.
+- EP 147 preserves the daughter as voice-only and treats remembrance as an act of the living.
+- EP 148 explicitly distinguishes cyclical solar sunrise from primordial Zep Tepi.
+- EP 149 summarizes the source architecture without merging the Amduat, Book of Gates, Book of the Dead, Aaru and creation traditions.
+- EP 150 gives the audience a clear conceptual synthesis while preserving source distinctions and Creator-controlled names.
+- Final audio resolves the score but leaves water moving, signaling continuation rather than erasure.
