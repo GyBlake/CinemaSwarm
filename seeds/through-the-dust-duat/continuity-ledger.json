@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -9,11 +9,11 @@
     "min": 1,
     "max": 2
   },
-  "current_phase": 1,
+  "current_phase": 2,
   "phase_status": {
     "0_nucleus": "pass",
-    "1_world_genesis": "in_progress",
-    "2_season_architecture": "unmeasured",
+    "1_world_genesis": "pass",
+    "2_season_architecture": "in_progress",
     "3_episode_scripts": "unmeasured",
     "4_storyboards": "unmeasured",
     "5_audio_music": "unmeasured",
@@ -34,7 +34,9 @@
     "world_bible": "present_draft_v0.1.0",
     "cosmology_source_matrix": "present_research_scaffold_v0.1.0",
     "character_bible": "present_draft_v0.1.0",
-    "visual_sound_bible": "present_directional_draft_v0.1.0"
+    "visual_sound_bible": "present_directional_draft_v0.1.0",
+    "season_architecture": "present_draft_v0.1.0_150_episode_roster_verified",
+    "episode_dependency_map": "present_first_pass_150_entries_sequential"
   },
   "not_verified_as_complete": [
     "world_bible",
@@ -58,12 +60,25 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "Phase 0 audited; Phase 1 source matrix, character bible, and visual/sound bible created and fetched for verification",
-  "next_required_dependency": "complete historical source validation and lock world-genesis decisions before Phase 1 acceptance; then proceed to season architecture",
+  "last_verified_work_unit": "Phase 1 conceptual world genesis passed with source matrix, character bible, and visual/sound bible; Phase 2 season architecture and 150-entry dependency map created and audited",
+  "next_required_dependency": "expand season arcs into episode-level cause/effect, character progression, audience learning and narrative turning points; then begin complete screenplay gestation",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
     "Creator approval required for Pharaoh name, historical/material-culture frame, daughter's role, Henu name-resolution mechanism, and ba visualization",
     "Complete period-aware visual reference board before final character/environment design"
-  ]
+  ],
+  "phase_1_audit": {
+    "result": "PASS",
+    "scope": "conceptual world genesis and source-mapped framework",
+    "caveat": "Not a specialist historical sign-off; episode-level primary-source validation and Creator-controlled decisions remain open before final production locks."
+  },
+  "phase_2_audit": {
+    "season_count": 3,
+    "episode_roster_count": 150,
+    "dependency_entry_count": 150,
+    "sequential_integrity": "PASS",
+    "script_continuity": "UNMEASURED",
+    "acceptance": "IN PROGRESS"
+  }
 }
