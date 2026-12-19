@@ -1,0 +1,54 @@
+{
+  "world_id": "world-through-the-dust-duat",
+  "version": "0.1.0",
+  "status": "active_development",
+  "branch": "world/through-the-dust-duat-150ep-20261218",
+  "episode_count": 150,
+  "season_count": 3,
+  "episode_duration_minutes": {"min": 1, "max": 2},
+  "current_phase": 0,
+  "phase_status": {
+    "0_nucleus": "in_progress",
+    "1_world_genesis": "unmeasured",
+    "2_season_architecture": "unmeasured",
+    "3_episode_scripts": "unmeasured",
+    "4_storyboards": "unmeasured",
+    "5_audio_music": "unmeasured",
+    "6_assets": "unmeasured",
+    "7_render_edit": "unmeasured",
+    "8_continuity_qa": "unmeasured",
+    "9_delivery_archive": "unmeasured"
+  },
+  "verified_existing_artifacts": {
+    "series_brief": "present_draft",
+    "episode_slate_150": "present_architecture_only",
+    "world_index": "present",
+    "opening_five_scripts": "present_first_draft",
+    "source_map": "present"
+  },
+  "not_verified_as_complete": [
+    "world_bible",
+    "season_bibles",
+    "150_complete_scripts",
+    "episode_dependency_map",
+    "150_storyboards",
+    "approved_character_and_environment_assets",
+    "episode_music_and_audio_masters",
+    "rendered_episode_masters",
+    "completed_continuity_and_qa",
+    "delivery_archive"
+  ],
+  "continuity_ledgers": {
+    "canon_registry": "to_be_built",
+    "character_state_by_episode": "to_be_built",
+    "world_state_by_episode": "to_be_built",
+    "audience_learning_progression": "to_be_built",
+    "source_provenance": "source_map_exists_needs_episode_level_mapping",
+    "visual_asset_registry": "to_be_built",
+    "music_motif_and_cue_registry": "to_be_built",
+    "retcon_log": "to_be_built"
+  },
+  "last_verified_work_unit": "production control and continuity ledger initialization",
+  "next_required_dependency": "complete phase 0 nucleus audit and establish canon registry",
+  "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence."
+}
