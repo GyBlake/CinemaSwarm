@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -9,13 +9,13 @@
     "min": 1,
     "max": 2
   },
-  "current_phase": 3,
+  "current_phase": 4,
   "phase_status": {
     "0_nucleus": "pass",
     "1_world_genesis": "pass",
     "2_season_architecture": "pass",
-    "3_episode_scripts": "in_progress",
-    "4_storyboards": "unmeasured",
+    "3_episode_scripts": "pass",
+    "4_storyboards": "in_progress",
     "5_audio_music": "unmeasured",
     "6_assets": "unmeasured",
     "7_render_edit": "unmeasured",
@@ -40,10 +40,12 @@
     "screenplay_batch_001_010": "present_first_draft_10_scripts_ordered_runtime_targets_present",
     "screenplay_batch_001_035": "present_first_draft_35_scripts_ordered_required_sections_verified",
     "screenplay_batch_001_050": "present_first_draft_50_scripts_structural_audit_pass",
-    "season_1_state_ledger": "present_50_episode_state_delta_entries",
+    "season_1_state_ledger": "present_50_entries",
     "screenplay_batch_001_060": "present_first_draft_60_scripts_ordered_required_fields_audited",
     "screenplay_batch_001_100": "present_first_draft_100_scripts_ordered_required_fields_audited",
-    "season_2_state_ledger": "present_50_episode_state_delta_entries"
+    "season_2_state_ledger": "present_50_entries",
+    "screenplay_batch_001_150": "present_first_draft_150_scripts_sequential_structural_audit_pass",
+    "season_3_state_ledger": "present_50_entries"
   },
   "not_verified_as_complete": [
     "world_bible",
@@ -66,8 +68,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "EP001-100 first-draft scripts structurally audited; Season I and II each have 50-entry extracted state ledgers",
-  "next_required_dependency": "begin Season III scripts EP101 onward; carry unresolved ren, farmer restitution, Henu name, crown and sword state; preserve Aaru versus Zep Tepi distinction",
+  "last_verified_work_unit": "All 150 episode scripts drafted in order and structurally audited; three season state ledgers each contain 50 entries",
+  "next_required_dependency": "begin Phase 4 storyboard production; script-level historical review, Creator decisions and final approval remain outstanding",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -90,15 +92,28 @@
     "caveat": "Architecture and first-pass dependency mapping passed; per-episode screenplay continuity remains to be proven."
   },
   "phase_3_progress": {
-    "scripts_drafted": 100,
-    "scripts_remaining": 50,
-    "script_status": "first_draft_not_approved_or_rendered",
-    "latest_batch": "096-100",
+    "scripts_drafted": 150,
+    "scripts_remaining": 0,
+    "script_status": "complete_first_draft_not_approved_or_rendered",
     "structural_audit": "PASS",
-    "audited_through_episode": 100,
-    "season_1_scripts": "001-050 first_draft_structural_pass",
-    "season_2_scripts": "051-100 first_draft_structural_pass",
+    "audited_through_episode": 150,
     "season_1_state_ledger": "50 entries",
-    "season_2_state_ledger": "50 entries"
+    "season_2_state_ledger": "50 entries",
+    "season_3_state_ledger": "50 entries"
+  },
+  "phase_3_audit": {
+    "result": "PASS",
+    "scope": "complete first-draft screenplay set",
+    "checks": {
+      "episode_count": 150,
+      "numbering": "001–150 sequential",
+      "runtime_target": "present on all scripts",
+      "learning_focus": "present on all scripts",
+      "continuity_delta": "present on all scripts",
+      "sound_direction": "present on all scripts",
+      "cliffhanger_or_final_image": "present on all scripts",
+      "season_state_ledgers": "3 × 50 entries"
+    },
+    "caveat": "First-draft structural pass only; no claim of specialist approval, rendered timing, voice/audio production or publication."
   }
 }
