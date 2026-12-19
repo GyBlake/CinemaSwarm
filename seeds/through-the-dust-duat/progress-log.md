@@ -31,6 +31,7 @@ Verified planning artifacts:
 Actual media status:
 - Recorded music masters: 0.
 - Voice masters: 0.
+- Dialogue recording sides: 728 labeled lines across 150 episodes; 21 speaker labels detected.
 - Recorded SFX masters: 0.
 - Mixed episode audio masters: 0.
 
