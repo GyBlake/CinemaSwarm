@@ -1,0 +1,70 @@
+# Through the Dust — Storyboard Packet 011–015
+
+**Phase:** 4 · **Status:** Draft boards / not final art · **Visual frame:** composite placeholder pending period approval.
+
+## EP 011 — NOT ONE UNDERWORLD
+**Runtime:** 80–95 sec · **Beat:** comparison without collapse.
+| Shot | Time | Frame / camera | Action | Sound |
+|---|---:|---|---|---|
+| 1 | 0–12s | Wide on wall of two scroll panels | Boat enters; one scroll shows solar procession, another guarded gates | Water motif, papyrus rustle |
+| 2 | 12–28s | Overhead on both scrolls side by side | Pharaoh asks which is true | Two separate musical phrases |
+| 3 | 28–45s | Close on Henu's hands indicating each text | Henu names Amduat and Book of Gates distinctly | Henu motif, measured |
+| 4 | 45–65s | Profile two-shot | Pharaoh asks about their shared subject; Henu explains different approaches | Phrases alternate, never merge |
+| 5 | 65–88s | Wide as boat passes between panels | Both scroll images remain separate | Water motif returns |
+
+**Continuity:** reinforces EP009 source caution; no universal map claim.
+
+## EP 012 — THE HIDDEN CHAMBER
+**Runtime:** 75–90 sec · **Beat:** the Amduat as an image of nocturnal solar passage.
+| Shot | Time | Frame / camera | Action | Sound |
+|---|---:|---|---|---|
+| 1 | 0–12s | Crane into star-ceiling chamber | Boat enters; registers of figures revealed | Low solar tone |
+| 2 | 12–28s | Tracking across painted registers | Figures and sun disk become legible | Subtle wall resonance |
+| 3 | 28–45s | Close on Pharaoh's hand stopping before wall | He asks if figures are prisoners | Dialogue clear |
+| 4 | 45–65s | Medium on Henu pointing to solar disk | Amduat context explained; Pharaoh not equated with sun | Solar motif |
+| 5 | 65–88s | Tilt to ceiling | Twelve lights appear | First pulse carries forward |
+
+**Continuity:** chamber is Amduat-inspired, not a universal literal location.
+
+## EP 013 — TWELVE DIVISIONS
+**Runtime:** 80–95 sec · **Beat:** distinguish hours from gates and compositions.
+| Shot | Time | Frame / camera | Action | Sound |
+|---|---:|---|---|---|
+| 1 | 0–10s | Wide ceiling view | Twelve lights ignite | Twelve varied pulses begin |
+| 2 | 10–25s | Close on first and second lights | Pharaoh asks if they are doors | Pulse spacing clear |
+| 3 | 25–42s | Two-shot | Henu distinguishes hours from gates | Dialogue over restrained tone |
+| 4 | 42–65s | Split composition: Amduat scroll / Book of Gates scroll | Their distinct twelve-part structures shown separately | Two motifs alternate |
+| 5 | 65–90s | Light moves onto water | First light becomes distant boat | Pulse transforms to solar motif |
+
+**Continuity:** do not conflate twelve hours with twelve gates.
+
+## EP 014 — THE FIRST WATCH
+**Runtime:** 75–90 sec · **Beat:** solar journey as parallel cosmological frame.
+| Shot | Time | Frame / camera | Action | Sound |
+|---|---:|---|---|---|
+| 1 | 0–15s | Long lens on distant solar barque | Light crosses dark water | Solar motif distant |
+| 2 | 15–30s | Close on Pharaoh reaching toward it | He wants to follow | Hand/cloth movement |
+| 3 | 30–48s | Medium on ferryman blocking bow with pole | “A light is not a command” | Wood tap |
+| 4 | 48–68s | Two-shot with Henu | Pharaoh learns he may study, not claim, the barque's place | Solar motif recedes |
+| 5 | 68–90s | Wide trailing shot | Their boat follows at respectful distance; crew silhouettes turn | Crew motif into EP015 |
+
+**Continuity:** Pharaoh remains distinct from Ra and the solar crew.
+
+## EP 015 — NAMES OF THE CREW
+**Runtime:** 85–100 sec · **Beat:** role recognition before naming.
+| Shot | Time | Frame / camera | Action | Sound |
+|---|---:|---|---|---|
+| 1 | 0–12s | Wide on two boats moving parallel | Three attendants stand at solar barque edge | Water and crew rhythm |
+| 2 | 12–28s | Medium on first attendant | Asks what Pharaoh sees; he says “a crew” | One rhythmic figure |
+| 3 | 28–45s | Close inserts of tools/positions carried by attendants | Pharaoh observes tasks rather than guessing names | Three separate sonic accents |
+| 4 | 45–68s | Shot/reverse-shot with Henu | Henu cautions against inventing names | Henu motif |
+| 5 | 68–95s | Wide, narrow light path appears between boats | Pharaoh asks to learn; attendant lowers hand | Three accents resolve to water motif |
+
+**Continuity:** no names assigned to unnamed attendants; source verification required before final art or dialogue lock.
+
+## Cross-packet continuity
+- The Amduat and Book of Gates remain visually distinct.
+- Twelve divisions are not rendered as twelve identical rooms.
+- The Pharaoh's boat remains separate from the solar barque.
+- Attendant identities remain unassigned pending textual verification.
+- Keep the same boat, Pharaoh silhouette, Henu papyrus and incomplete-name motif.
