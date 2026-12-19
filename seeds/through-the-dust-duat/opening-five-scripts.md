@@ -2972,3 +2972,176 @@ The papyrus remains open. The Pharaoh waits.
 - EP 079 introduces the Forty-Two Assessors in a Book of the Dead-inspired judgment frame; individual identities remain open for source verification.
 - EP 080 uses a dramatic paraphrase of Negative Confession, not a fabricated quotation; Pharaoh admits the unresolved provisioning failure.
 - Audio handoff: Apep/solar resolution → dawn without personal resolution → scale resonance → ensemble voices → papyrus and unresolved farmer pulse.
+
+
+---
+
+## EP 081 · THE FARMER'S TESTIMONY
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Judgment dramatizes the deceased's relation to Ma'at; this farmer is a fictional witness in the Pharaoh's memory, not an attested historical assessor.
+
+**INT. HALL OF JUDGMENT — NIGHT**
+
+A figure steps from the reflection in the scale. He carries a broken plough.
+
+The Pharaoh recognizes him.
+
+**PHARAOH**  
+You.
+
+**FARMER**  
+You took the tool that fed my house.
+
+**PHARAOH**  
+I ordered the levy. I did not see what it cost you.
+
+**FARMER**  
+You saw the numbers. You did not ask what they meant.
+
+The Pharaoh looks toward Henu.
+
+**PHARAOH**  
+Is this a witness?
+
+**HENU**  
+This is the truth you have carried here. The scene is yours to answer.
+
+The Pharaoh turns back to the farmer.
+
+**PHARAOH**  
+I will not call it an accident.
+
+**On-screen learning line:** “The farmer is a fictional embodiment of an unresolved royal obligation; judgment is not a literal trial with this invented witness.”  
+**Continuity delta:** farmer's debt is fully named as a consequence of royal policy; Pharaoh accepts responsibility without claiming restitution is complete.  
+**Sound:** wooden plough scrape joins the scale tone; the score remains unresolved.  
+**End hook:** the heart in the scale begins to beat.
+
+## EP 082 · THE HEART SPEAKS
+**Runtime target:** 80–95 seconds  
+**Learning focus:** The heart carries intellectual, personal and judgment significance in Egyptian thought; avoid reducing it to emotion alone.
+
+**INT. HALL OF JUDGMENT — CONTINUOUS**
+
+A heart rests in the scale's pan. It beats once.
+
+**PHARAOH**  
+It remembers.
+
+**HENU**  
+The heart is not only what you feel. In these traditions it is bound to thought, memory and the person.
+
+**PHARAOH**  
+Then it remembers what I ordered.
+
+**HENU**  
+And what you failed to know.
+
+The farmer stands beside the scale. The Pharaoh does not look away.
+
+**PHARAOH**  
+I cannot command it to be silent.
+
+**On-screen learning line:** “The heart is central to personhood and judgment imagery; its meaning exceeds a modern emotion-only definition.”  
+**Continuity delta:** Pharaoh acknowledges the heart as memory and self, not an object to manipulate; farmer testimony remains present.  
+**Sound:** a single organic pulse under the scale tone; no heartbeat loop as a game meter.  
+**End hook:** the feather is placed on the opposite pan.
+
+## EP 083 · THE FEATHER OF MA'AT
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Ma'at's feather is a symbol within judgment imagery; Ma'at itself is a broad principle of truth, order and rightness.
+
+**INT. HALL OF JUDGMENT — CONTINUOUS**
+
+A feather is placed opposite the heart. The scale moves slightly, then stills.
+
+**PHARAOH**  
+If the feather is light, then I must be light.
+
+**HENU**  
+Do not turn the symbol into a trick. Ma'at is not a measurement you can game.
+
+**PHARAOH**  
+Truth. Order. Justice.
+
+**HENU**  
+And the way those things are lived.
+
+The farmer's plough rests beside the scale. The Pharaoh looks at it.
+
+**PHARAOH**  
+Then my words are not enough.
+
+**On-screen learning line:** “The feather symbolizes Ma'at in the weighing scene; Ma'at is not a numeric score or a simple object test.”  
+**Continuity delta:** Pharaoh understands that correct vocabulary does not erase consequences; his confession and the farmer's testimony remain linked to the scale.  
+**Sound:** feather tone and heart pulse remain distinct; the score does not resolve.  
+**End hook:** Thoth steps forward with the record.
+
+## EP 084 · THE SCRIBE AT THE SCALE
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Thoth's recording role belongs to the chosen judgment imagery; the exact depiction must be checked against the selected papyrus/vignette.
+
+**INT. HALL OF JUDGMENT — CONTINUOUS**
+
+Thoth stands beside the balance. His reed pen moves across the record.
+
+**PHARAOH**  
+Will you write what I have said?
+
+Thoth continues writing.
+
+**HENU**  
+He records the judgment scene. He does not rewrite it to please you.
+
+The Pharaoh looks at the papyrus.
+
+**PHARAOH**  
+Then let the record include what I did not want to see.
+
+Thoth pauses, then continues.
+
+**On-screen learning line:** “Thoth is associated with writing and recording in judgment imagery; details vary by source and depiction.”  
+**Continuity delta:** Pharaoh accepts an honest record; Thoth remains recorder, not rescuer; the result of the weighing is still pending.  
+**Sound:** reed pen returns, now synchronized with the heart pulse; no verdict chord.  
+**End hook:** a shadow moves beside the scale, jaws opening.
+
+## EP 085 · AMMIT WAITS
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Ammit appears in judgment imagery as the devourer associated with failed passage; avoid turning her into a conventional monster boss.
+
+**INT. HALL OF JUDGMENT — CONTINUOUS**
+
+A composite creature waits beside the scale: crocodile jaws, lion body, hippopotamus hindquarters.
+
+The Pharaoh steps back.
+
+**PHARAOH**  
+Ammit.
+
+**HENU**  
+The devourer in this judgment scene. Not an enemy to defeat with a sword.
+
+Ammit does not attack. She waits.
+
+**PHARAOH**  
+What happens if the heart fails?
+
+**HENU**  
+The image makes the consequence severe. We must not soften it into a game penalty.
+
+The Pharaoh looks at the farmer, then at the heart.
+
+**PHARAOH**  
+Then I must answer truthfully.
+
+**On-screen learning line:** “Ammit is the devourer associated with the heart-weighing judgment scene; she is not a combat boss.”  
+**Continuity delta:** Ammit is introduced as part of the judgment composition; no fight occurs; the weighing result remains unresolved.  
+**Sound:** low breath and scale resonance; Apep motif is not reused.  
+**End hook:** the scale begins to move.
+
+## EPISODES 081–085 CONTINUITY CHECK
+- EP 081 turns the farmer memory into testimony while explicitly labeling the farmer a fictional dramatic figure.
+- EP 082 treats the heart as a complex center of personhood, not merely emotion or a health meter.
+- EP 083 keeps Ma'at broader than the feather symbol and prevents a score mechanic.
+- EP 084 maintains Thoth's recorder role without making him an advocate.
+- EP 085 introduces Ammit as a judgment presence, not a monster to fight; no outcome is decided yet.
+- Audio handoff: plough scrape → heart pulse → feather tone → reed pen → Ammit breath and moving scale.
