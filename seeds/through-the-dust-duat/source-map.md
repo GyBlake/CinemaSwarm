@@ -30,6 +30,9 @@
 - Pedro Hugo Canto Núñez, “A brief history of the Amduat and its context in the tomb of Seti I (KV17),” Revista do Museu de Arqueologia e Etnologia (2026): https://revistas.usp.br/revmae/en/article/view/228499
   - Recent scholarly context for the Amduat as royal funerary discourse.
 
+- University College London, Digital Egypt, “Gods and goddesses in ancient Egypt: creation”: https://www.ucl.ac.uk/museums-static/digitalegypt/religion/deitiescreation.html
+  - Distinguishes multiple creation motifs and explains why modern summaries must not merge them into one ancient narrative.
+
 ## Interpretive guardrails
 - The Duat must not be depicted as a single, fixed map shared by all periods.
 - The Amduat and Book of Gates both use twelve divisions/hours in their own compositions; do not collapse them into one text.
