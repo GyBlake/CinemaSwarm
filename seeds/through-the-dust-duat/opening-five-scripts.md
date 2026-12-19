@@ -2654,3 +2654,160 @@ The Pharaoh lowers himself to the water's edge, waiting for the next sign.
 - EP 068 explicitly acknowledges the provisioning failure; restitution is still outstanding.
 - EP 069–070 continue the tenth-division sequence while preserving uncertainty about unnamed beings and water imagery.
 - Audio handoff: name chorus → hollow royal echo/quiet opening → offering table textures → tenth pulse → rising water and silence.
+
+
+---
+
+## EP 071 · THE SERPENT GODDESSES
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Serpent goddesses and protective beings have distinct identities; do not collapse them into Apep or generic monsters.
+
+**EXT. TENTH DIVISION — NIGHT**
+
+The serpent-shaped light rises. Around it stand female figures crowned with stars.
+
+The Pharaoh steps back.
+
+**PHARAOH**  
+Another serpent.
+
+**HENU**  
+And not necessarily an enemy. These figures must be read by their names, attributes and place in the composition.
+
+One figure raises her hand. The water becomes still.
+
+**PHARAOH**  
+They command the current.
+
+**HENU**  
+That is what this scene shows. We must verify the identities before giving them names.
+
+The Pharaoh bows, waiting for the passage to reveal itself.
+
+**On-screen learning line:** “Serpent goddesses and protective beings are distinct from Apep; identity and function require source-specific reading.”  
+**Continuity delta:** Pharaoh no longer treats serpent imagery as automatically hostile; unnamed goddesses remain unassigned pending source verification.  
+**Sound:** a clear, high protective tone contrasts with Apep's disrupted motif; no villain sting.  
+**End hook:** the night boat appears between the figures.
+
+## EP 072 · THE BOAT OF THE NIGHT
+**Runtime target:** 80–95 seconds  
+**Learning focus:** The solar barque's nocturnal passage is a central image in underworld compositions; each text has its own form and sequence.
+
+**EXT. NIGHT BOAT — CONTINUOUS**
+
+The solar barque glides between the serpent goddesses. Its crew moves in a practiced rhythm.
+
+**PHARAOH**  
+The boat returns.
+
+**HENU**  
+Its journey continues. The sun's passage through the night is not a single battle. It is a cycle of movement, danger and renewal.
+
+The Pharaoh watches the crew change positions.
+
+**PHARAOH**  
+Every one of them has a task.
+
+**HENU**  
+The order is part of the image.
+
+The barque passes. Its wake lifts the Pharaoh's boat.
+
+**On-screen learning line:** “The solar barque is central to the nocturnal journey in the Amduat and other distinct underworld compositions.”  
+**Continuity delta:** solar motif gathers the earlier hour motifs; Pharaoh understands the barque as an ordered crew, not a vessel to claim.  
+**Sound:** rowing rhythm, protective serpent tone and solar theme briefly align.  
+**End hook:** an eleventh pulse sounds beyond the wake.
+
+## EP 073 · THE ELEVENTH DIVISION
+**Runtime target:** 75–90 seconds  
+**Learning focus:** The eleventh division is a distinct part of the selected nocturnal composition; its details require source-level identification.
+
+**EXT. ELEVENTH DIVISION — NIGHT**
+
+The eleventh pulse moves through a dark corridor. The solar barque passes a line of figures holding blades pointed toward the sky.
+
+**PHARAOH**  
+Are they preparing for the dawn?
+
+**HENU**  
+Perhaps. We need the exact scene before deciding what the blades mean.
+
+The Pharaoh watches the figures turn together. Their blades catch the first hint of light.
+
+**PHARAOH**  
+They are not attacking us.
+
+**HENU**  
+You have learned not to mistake every weapon for an enemy.
+
+**On-screen learning line:** “The eleventh division has its own imagery; this blade-bearing procession is a cinematic interpretation awaiting source verification.”  
+**Continuity delta:** Pharaoh applies context-first reading to threatening imagery; eleventh-division sequence begins; figures remain unnamed.  
+**Sound:** eleventh pulse, restrained metallic shimmer; no combat rhythm.  
+**End hook:** a scarab-shaped light rolls toward the horizon.
+
+## EP 074 · THE SCARAB AT THE HORIZON
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Khepri/scarab imagery is associated with becoming and solar emergence; exact iconographic use must be tied to period and source.
+
+**EXT. HORIZON OF THE DUAT — NIGHT**
+
+A scarab pushes a luminous disk along the dark horizon. The Pharaoh watches it move.
+
+**PHARAOH**  
+The sun is being carried.
+
+**HENU**  
+The scarab form is associated with Khepri and becoming, especially in solar imagery. The exact scene and period matter.
+
+**PHARAOH**  
+Is this the dawn?
+
+**HENU**  
+It is the promise of emergence. The night is not finished.
+
+The disk pauses, then rolls forward.
+
+**On-screen learning line:** “Khepri's scarab imagery is associated with solar becoming and emergence; this cinematic scene is not a literal universal map.”  
+**Continuity delta:** Khepri is introduced as a distinct solar form; dawn is foreshadowed but not yet reached; no time-travel or instant resurrection mechanic is implied.  
+**Sound:** a rolling percussive texture joins the solar motif; the eleventh pulse resolves toward the twelfth.  
+**End hook:** the twelfth light opens above the boat.
+
+## EP 075 · THE TWELFTH DIVISION
+**Runtime target:** 80–95 seconds  
+**Learning focus:** The twelfth hour closes the Amduat's nocturnal sequence and is associated with solar emergence/renewal in the composition.
+
+**EXT. TWELFTH DIVISION — NIGHT**
+
+The twelfth light opens. The solar barque approaches a narrow passage where darkness and dawn meet.
+
+**PHARAOH**  
+Is this the end?
+
+**HENU**  
+The end of this night's sequence. Not the end of every journey.
+
+The scarab-shaped light moves ahead. The crew holds its rhythm.
+
+**PHARAOH**  
+Then the sun must emerge again.
+
+**HENU**  
+That is the renewal this composition shows.
+
+The Pharaoh watches the light pass through the narrow opening. His own boat remains in the dark.
+
+**PHARAOH**  
+I have seen the sun renewed. I have not yet been renewed.
+
+**On-screen learning line:** “The Amduat's twelfth hour brings the nocturnal solar journey toward emergence; this is not automatically the deceased's final destination.”  
+**Continuity delta:** the Amduat-inspired twelve-hour learning arc reaches its twelfth division; Pharaoh has not yet passed judgment or entered Aaru; his own transformation remains incomplete.  
+**Sound:** twelve pulses gather into the solar theme; the Pharaoh's motif remains separate and unresolved.  
+**End hook:** the great coil beneath the water begins to open.
+
+## EPISODES 071–075 CONTINUITY CHECK
+- EP 071 separates protective serpent goddesses from Apep and keeps their identities unassigned until sourced.
+- EP 072 continues the solar barque motif and its ordered crew.
+- EP 073 does not interpret blades as hostile without evidence.
+- EP 074 introduces Khepri/scarab imagery as solar becoming, not a literal time machine.
+- EP 075 completes the Amduat-inspired twelve-hour teaching arc without claiming the Pharaoh has completed his own journey or reached judgment/Aaru.
+- Audio handoff: protective serpent tone → solar/rowing alignment → eleventh metallic pulse → scarab roll → twelve-pulse solar emergence with Pharaoh motif unresolved.
