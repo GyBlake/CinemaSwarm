@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -59,7 +59,8 @@
     "sfx_ambience_cue_sheet": "present_150_episode_entries",
     "audio_recording_mix_spec": "present",
     "music_research_provenance": "present",
-    "production_progress_log": "present_and_audited"
+    "production_progress_log": "present_and_audited",
+    "dialogue_recording_sides": "present_150_episodes_728_labeled_lines"
   },
   "not_verified_as_complete": [
     "world_bible",
@@ -82,8 +83,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "Progress log created and audited against phase ledger; daily automation is active with immediate run requested and sequential continuation instructions",
-  "next_required_dependency": "resolve audio prototype credit gate (90 seconds estimated 13.08 credits) and continue Phase 5; no further phase advancement until audio gate passes",
+  "last_verified_work_unit": "Dialogue recording sides extracted and corrected: 728 labeled lines across 150 episodes and 21 speaker labels; no voice masters recorded",
+  "next_required_dependency": "resolve audio generation credits for original score prototype; then test voice generation costs and begin recorded music/voice/SFX production",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -160,6 +161,11 @@
     },
     "sfx_ambience_cue_entries": 150,
     "audio_recording_mix_spec": "present",
-    "music_research_provenance": "present"
+    "music_research_provenance": "present",
+    "dialogue_recording_sides": {
+      "episodes": 150,
+      "labeled_lines": 728,
+      "speaker_roster": 21
+    }
   }
 }
