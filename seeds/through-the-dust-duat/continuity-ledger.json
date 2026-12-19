@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -38,7 +38,9 @@
     "season_architecture": "present_draft_v0.1.0_audited_3_seasons_150_roster",
     "episode_dependency_map": "present_first_pass_150_sequential_entries_audited",
     "screenplay_batch_001_010": "present_first_draft_10_scripts_ordered_runtime_targets_present",
-    "screenplay_batch_001_035": "present_first_draft_35_scripts_ordered_required_sections_verified"
+    "screenplay_batch_001_035": "present_first_draft_35_scripts_ordered_required_sections_verified",
+    "screenplay_batch_001_050": "present_first_draft_50_scripts_structural_audit_pass",
+    "season_1_state_ledger": "present_50_episode_state_delta_entries"
   },
   "not_verified_as_complete": [
     "world_bible",
@@ -61,8 +63,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "EP001-035 screenplay drafts structurally audited in order with runtime, learning, continuity delta, sound and hook fields",
-  "next_required_dependency": "continue sequential scripts EP036 onward; preserve source distinctions and propagate state changes",
+  "last_verified_work_unit": "Season I EP001-050 scripts structurally audited; 50-entry state/sound/hook ledger extracted and verified",
+  "next_required_dependency": "begin Season II EP051-100 screenplay gestation carrying forward unresolved farmer debt, incomplete ren, Henu's missing name, lost crown/sword and source boundaries",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -85,11 +87,12 @@
     "caveat": "Architecture and first-pass dependency mapping passed; per-episode screenplay continuity remains to be proven."
   },
   "phase_3_progress": {
-    "scripts_drafted": 35,
-    "scripts_remaining": 115,
+    "scripts_drafted": 50,
+    "scripts_remaining": 100,
     "script_status": "first_draft_not_approved_or_rendered",
-    "latest_batch": "031-035",
+    "latest_batch": "046-050",
     "structural_audit": "PASS",
-    "audited_through_episode": 35
+    "audited_through_episode": 50,
+    "season_1_state_ledger": "50_entries_created_and_count_verified"
   }
 }
