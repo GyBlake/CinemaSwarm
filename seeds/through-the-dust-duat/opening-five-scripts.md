@@ -3326,3 +3326,177 @@ The farmer does not forgive him. The door opens wider.
 - EP 089 makes apology insufficient without restitution; no forgiveness is forced.
 - EP 090 opens a route onward without declaring Aaru reached or the farmer's harm resolved.
 - Audio handoff: unresolved scale → heartbeat/voice → two distinct vignette motifs → farmer/Pharaoh shared note → threshold chord with farmer motif left behind.
+
+
+---
+
+## EP 091 · THE FIELD SEEN CLEARLY
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Aaru is an idealized blessed landscape with specific agricultural and waterway imagery; it is not simply the final chamber of a dungeon.
+
+**EXT. THRESHOLD BEYOND THE HALL — NIGHT**
+
+The door opens onto a field of reeds, waterways and orchards. The Pharaoh stands still.
+
+**PHARAOH**  
+This is the field I saw.
+
+**HENU**  
+Aaru. The Field of Reeds. An image of blessed existence and continuing life.
+
+**PHARAOH**  
+Then I have arrived.
+
+**HENU**  
+You have seen it clearly. We still have to understand what entry means in the sources we are following.
+
+The Pharaoh watches people tending the fields in the distance.
+
+**PHARAOH**  
+They are living here.
+
+**HENU**  
+The ideal is not emptiness. It is a life made whole.
+
+**On-screen learning line:** “Aaru is represented as a fertile blessed afterlife landscape; its relation to other funerary routes varies.”  
+**Continuity delta:** Aaru is now clearly visible but entry is not yet confirmed; Pharaoh's judgment passage and unresolved restitution remain part of his continuing state.  
+**Sound:** Aaru motif enters as an expansion of the ka and water themes, not a brand-new paradise jingle.  
+**End hook:** a winding canal blocks the way.
+
+## EP 092 · THE WINDING WATERWAY
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Winding waterways and ferryman tests occur in funerary texts; the route and spell context must be identified before specific claims.
+
+**EXT. WINDING CANAL — NIGHT**
+
+The canal bends through the fields. A boat waits on the far bank.
+
+**PHARAOH**  
+Another crossing.
+
+**HENU**  
+Passage through water appears in several funerary traditions. The exact spell and route matter.
+
+A ferryman raises his pole.
+
+**FERRYMAN**  
+What do you bring?
+
+The Pharaoh looks at his empty hands.
+
+**PHARAOH**  
+Not gold. Not a crown. I bring what I have learned, and what I still owe.
+
+The ferryman studies him.
+
+**FERRYMAN**  
+Then speak plainly.
+
+**On-screen learning line:** “Funerary texts include crossing and ferryman motifs; this canal is a composite scene pending exact source attribution.”  
+**Continuity delta:** Pharaoh names his unresolved obligation without claiming it is paid; crossing remains conditional; crown and sword are still not restored.  
+**Sound:** rowing rhythm returns within the Aaru motif; farmer pulse remains quietly present.  
+**End hook:** the ferryman asks for the boat's name.
+
+## EP 093 · THE BOAT WITHOUT A NAME
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Names of boats and beings appear in specific textual contexts; do not invent an ancient name for this story vessel.
+
+**EXT. WINDING CANAL — CONTINUOUS**
+
+The boat has no mark on its prow.
+
+**PHARAOH**  
+Every boat should have a name.
+
+**HENU**  
+Some texts give names to vessels and beings. We must not borrow a name from one composition and place it in another without reason.
+
+The ferryman waits.
+
+**PHARAOH**  
+Then I will not name it for the sake of passage.
+
+The Pharaoh touches the empty prow.
+
+**PHARAOH**  
+Let it carry us without pretending to be something it is not.
+
+The ferryman nods and lowers the pole.
+
+**On-screen learning line:** “Named boats and vessels must be tied to specific sources; this unnamed boat is a dramatic device.”  
+**Continuity delta:** Pharaoh chooses not to fabricate a name; boat remains unnamed; source integrity is prioritized over a convenient puzzle answer.  
+**Sound:** the prow remains silent; the canal and rowing rhythm carry the scene.  
+**End hook:** workers appear in the field, turning toward the travelers.
+
+## EP 094 · THE ONES WHO WORK THE FIELDS
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Aaru's agricultural landscape is an idealized continuation of life; field labor and provision are part of its imagery.
+
+**EXT. FIELD OF REEDS — DAYLIKE LIGHT**
+
+Workers move through the reeds, tending crops and canals. The Pharaoh watches.
+
+**PHARAOH**  
+Even here, there is work.
+
+**HENU**  
+The blessed field is often imagined through the abundance and activities of earthly life, perfected and sustained.
+
+**PHARAOH**  
+I thought paradise meant no one needed anything.
+
+**HENU**  
+Look again. The canals are maintained. The fields are tended. Provision continues.
+
+The Pharaoh sees a worker lift a jar for another.
+
+**PHARAOH**  
+No one is left to carry it alone.
+
+**On-screen learning line:** “Aaru is often depicted through fertile fields, waterways and continuing activities, not as an empty cloud realm.”  
+**Continuity delta:** Pharaoh's concept of blessed existence shifts toward shared provision and sustained life; farmer obligation remains unresolved rather than magically erased by arrival imagery.  
+**Sound:** field ambience and water merge with the Aaru motif; ensemble rhythm replaces the solitary royal pulse.  
+**End hook:** a small servant figure steps from a painted wall.
+
+## EP 095 · THE SHABTI'S PROMISE
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Shabtis are funerary figures associated with undertaking work for the deceased; their forms, inscriptions and functions vary by period.
+
+**EXT. FIELD EDGE — CONTINUOUS**
+
+A small funerary figure steps down from a painted panel. It carries a hoe.
+
+**PHARAOH**  
+A servant?
+
+**HENU**  
+A shabti. A funerary figure associated with performing work on behalf of the deceased in the afterlife.
+
+**PHARAOH**  
+Then I can command it.
+
+The shabti looks at him.
+
+**SHABTI**  
+You may ask what the text permits. You may not make me proof that no one must work.
+
+The Pharaoh lowers his hand.
+
+**PHARAOH**  
+Then tell me what you were made to do.
+
+**HENU**  
+We must study the inscription and period before giving this figure its exact words.
+
+**On-screen learning line:** “Shabtis are funerary figures associated with work for the deceased; details and inscriptions vary by period.”  
+**Continuity delta:** shabti concept is introduced; this speaking shabti is dramatic invention; exact spell/inscription is not quoted; Pharaoh's command habit is challenged.  
+**Sound:** hoe tap joins the field rhythm; shabti motif is small and steady, not comic.  
+**End hook:** more figures begin to move beneath the painted wall.
+
+## EPISODES 091–095 CONTINUITY CHECK
+- EP 091 makes Aaru visible without declaring the Pharaoh's entry complete.
+- EP 092 carries the farmer obligation forward; no crown, sword or gold is restored.
+- EP 093 avoids inventing an ancient boat name.
+- EP 094 frames Aaru as fertile and active, not an idle paradise; shared provision becomes a value.
+- EP 095 introduces shabtis with period/inscription caveats and labels the speaking figure as invention.
+- Audio handoff: Aaru motif → rowing/canal → unnamed boat silence → field ensemble → hoe rhythm and shabti motif.
