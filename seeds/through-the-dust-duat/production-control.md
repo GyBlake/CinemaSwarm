@@ -84,3 +84,12 @@ At each scheduled work session:
 9. Stop advancing a phase if its acceptance criteria fail. Repair first.
 
 Continue until all phases pass and the full 150-episode deliverable set is verified. Do not close the project merely because the daily session ends.
+
+
+## 2026-12-19 audio generation gate
+- **Status:** BLOCKED · insufficient available Higgsfield credits.
+- User explicitly authorized the previously quoted 13.08-credit 90-second instrumental prototype.
+- Submission attempted with `elevenlabs_music_v2_5`, 90 seconds, instrumental. Service rejected before job creation: out of credits on the free/null plan.
+- Post-rejection balance check: 10 credits; the service's rounded charge for this request is 14 credits.
+- No job submitted and no credits spent.
+- **Gate rule:** do not downgrade the model, alter duration, or spend a different amount without explicit approval. Continue independent no-cost preparation and audits; resume actual score generation when sufficient authorized credits are available.
