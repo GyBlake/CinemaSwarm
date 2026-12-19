@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "1.1.0",
+  "version": "1.3.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -9,14 +9,14 @@
     "min": 1,
     "max": 2
   },
-  "current_phase": 4,
+  "current_phase": 5,
   "phase_status": {
     "0_nucleus": "pass",
     "1_world_genesis": "pass",
     "2_season_architecture": "pass",
     "3_episode_scripts": "pass",
-    "4_storyboards": "in_progress",
-    "5_audio_music": "unmeasured",
+    "4_storyboards": "pass_textual_planning_visual_panels_outstanding",
+    "5_audio_music": "in_progress_blocked_on_recorded_audio_generation",
     "6_assets": "unmeasured",
     "7_render_edit": "unmeasured",
     "8_continuity_qa": "unmeasured",
@@ -47,7 +47,12 @@
     "screenplay_batch_001_150": "present_first_draft_150_scripts_sequential_structural_audit_pass",
     "season_3_state_ledger": "present_50_entries",
     "storyboards_001_050": "present_textual_storyboard_drafts_50_episodes_250_shot_rows",
-    "storyboards_001_100": "present_textual_storyboard_drafts_100_episodes_500_shot_rows"
+    "storyboards_001_100": "present_textual_storyboard_drafts_100_episodes_500_shot_rows",
+    "episode_audio_cue_sheet": "present_150_episode_cues",
+    "episode_audio_timing_map": "present_150_provisional_timing_entries",
+    "voice_performance_bible": "present",
+    "music_score_bible": "present",
+    "original_motif_sketches": "present_8_abc_motifs"
   },
   "not_verified_as_complete": [
     "world_bible",
@@ -70,8 +75,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "EP001-100 textual storyboard drafts created in twenty packets; each packet audited for episode numbering and 25 shot rows",
-  "next_required_dependency": "continue storyboard packets EP101–150; then visual panels/model sheets and historical iconographic review; audio cue production follows",
+  "last_verified_work_unit": "Phase 5 audio planning created: 150 cue entries, 150 provisional timing entries, voice/performance bible, score bible, and eight original ABC motif sketches",
+  "next_required_dependency": "obtain authorization for audio-generation credit spend or use a no-cost production route; then create and review a short instrumental prototype before expanding score/voice/SFX masters",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -124,5 +129,24 @@
     "status": "textual_draft_boards_not_final_visual_art",
     "audited_through_episode": 100,
     "shot_rows": 500
+  },
+  "phase_5_progress": {
+    "status": "in_progress",
+    "episode_cue_entries": 150,
+    "provisional_timing_entries": 150,
+    "voice_performance_bible": "present",
+    "score_bible": "present",
+    "original_motif_sketches": 8,
+    "recorded_music_masters": 0,
+    "voice_masters": 0,
+    "sfx_masters": 0,
+    "mix_masters": 0,
+    "external_generation_preflight": {
+      "model": "ElevenLabs Music v2.5 via Higgsfield",
+      "prototype_duration_seconds": 90,
+      "estimated_cost_credits": 13.08,
+      "job_submitted": false,
+      "blocker": "Explicit approval required before spending generation credits."
+    }
   }
 }
