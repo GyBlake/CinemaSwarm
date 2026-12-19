@@ -4916,3 +4916,154 @@ The Pharaoh walks into the reeds. No throne appears.
 - EP 139 resolves Henu's name arc in-story but withholds the literal name pending Creator approval; musical interval resolves.
 - EP 140 keeps the Pharaoh's actual personal name unassigned and separates royal title from personal identity.
 - Audio handoff: communal Aaru ensemble → reed breath → river/voice blend → resolved Henu interval → fully integrated Pharaoh motif.
+
+
+---
+
+## EP 141 · THE FIELD BEYOND THE FIELD
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Aaru is an idealized blessed landscape; the field beyond it is a metaphor for continuing understanding, not another mapped afterlife district.
+
+**EXT. OUTER REEDS — DAWNLIKE LIGHT**
+
+The reeds open onto a wider field. No gate marks its edge.
+
+**PHARAOH**  
+Another field?
+
+**HENU**  
+A way of seeing beyond what you thought was the destination. Not a new chamber on an ancient map.
+
+**PHARAOH**  
+Then what lies beyond Aaru?
+
+**HENU**  
+The limits of what a story can claim. The sources give us images, hopes and practices. They do not give us one universal diagram.
+
+The Pharaoh looks across the open land.
+
+**PHARAOH**  
+Then I can stop trying to own the horizon.
+
+**On-screen learning line:** “The field beyond the field is a metaphor for continuing understanding, not an attested Duat or Aaru district.”  
+**Continuity delta:** Pharaoh accepts the limits of the composite journey; Aaru remains the blessed landscape, and no new geographic afterlife zone is canonized.  
+**Sound:** Aaru motif opens into a spacious, unresolved horizon tone.  
+**End hook:** the horizon brightens with a light that has no direction.
+
+## EP 142 · THE FIRST TIME IS NOT BEHIND US
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Zep Tepi is primordial creation-order; its relevance is thematic and cosmological, not a past destination the Pharaoh can revisit.
+
+**EXT. OPEN HORIZON — TIMELESS IMAGE**
+
+The first light appears, then fades, then appears again. The Pharaoh watches without moving.
+
+**PHARAOH**  
+If the First Time began creation, is it behind us?
+
+**HENU**  
+It names primordial beginning and order. It is not a place on a road that you can return to.
+
+**PHARAOH**  
+Then why does it matter now?
+
+**HENU**  
+Because creation is a model for renewal. The question is how order is sustained in the present.
+
+The Pharaoh turns toward the living fields.
+
+**On-screen learning line:** “Zep Tepi is primordial First Time and creation-order; it is not a past location or a time-travel destination.”  
+**Continuity delta:** Pharaoh integrates First Time as a cosmological principle rather than a destination; no timeline reset or time travel is introduced.  
+**Sound:** primordial breath returns beneath the full series theme; no rewind effect.  
+**End hook:** the sun begins its night journey again.
+
+## EP 143 · THE SUN'S NIGHT WORK
+**Runtime target:** 80–95 seconds  
+**Learning focus:** The nocturnal solar journey is a recurring cycle of passage and renewal in specific underworld compositions.
+
+**EXT. FIELD OF REEDS — NIGHT**
+
+The sun disappears beyond the horizon. The stars emerge. Far away, the solar barque begins its journey.
+
+**PHARAOH**  
+Even after this field, the sun travels through the night.
+
+**HENU**  
+The solar cycle continues. The Amduat and other compositions preserve different accounts of that passage.
+
+**PHARAOH**  
+The work does not end with one dawn.
+
+**HENU**  
+Renewal is a cycle, not a trophy.
+
+The Pharaoh watches the first night light rise over the reeds.
+
+**On-screen learning line:** “The nocturnal solar journey is a recurring theme in specific funerary compositions; the Amduat and Book of Gates remain distinct.”  
+**Continuity delta:** solar renewal is revisited as ongoing cosmology; Aaru and the solar route remain related but distinct; Pharaoh does not join or replace the solar crew.  
+**Sound:** the twelve-pulse solar theme returns, now integrated with the Aaru ensemble.  
+**End hook:** the field's water reflects the feather of Ma'at.
+
+## EP 144 · THE ORDER WE KEEP
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Ma'at concerns truth, rightness and order; the series frames its maintenance as ongoing responsibility, not a score or final victory.
+
+**EXT. CANAL IN THE FIELD — NIGHT**
+
+The feather's reflection trembles on the water. The Pharaoh sees the dry canal, the farmer's plough and the offering table in its surface.
+
+**PHARAOH**  
+I thought Ma'at was something a king declared.
+
+**HENU**  
+A king may claim to uphold it. The claim must be lived.
+
+**PHARAOH**  
+I cannot restore every loss.
+
+**HENU**  
+No. But you can stop calling harm order.
+
+The Pharaoh clears a fallen branch from the canal. Water moves again.
+
+**On-screen learning line:** “Ma'at is associated with truth, rightness and order; it is not a morality meter or a one-time victory.”  
+**Continuity delta:** Pharaoh accepts the limits of restitution while continuing responsible action; farmer debt is not erased, but the Pharaoh's conduct has changed.  
+**Sound:** farmer pulse resolves into the shared field ensemble without disappearing; water flow carries the motif forward.  
+**End hook:** dust from the old crown drifts across the canal.
+
+## EP 145 · THE DUST OF THE CROWN
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Royal authority is temporary and distinct from the broader personhood and afterlife concepts explored in the series.
+
+**EXT. CANAL — NIGHT**
+
+Dust settles on the water. A faint outline of the abandoned crown appears, then dissolves.
+
+**PHARAOH**  
+I carried it as if it could outlast me.
+
+**HENU**  
+It marked a role in life. It could not contain all that you are.
+
+The Pharaoh watches the dust drift downstream.
+
+**PHARAOH**  
+What remains of a king?
+
+**HENU**  
+What is remembered. What was done. What was sustained. What was left undone.
+
+The Pharaoh does not reach for the crown.
+
+**On-screen learning line:** “Royal regalia and personal/funerary identity are distinct; this dissolving crown is a dramatic metaphor.”  
+**Continuity delta:** Pharaoh fully releases the crown as an identity anchor; the crown is not retrieved; his personal name remains Creator-controlled and unspoken.  
+**Sound:** royal motif dissolves into water and ensemble; no finality chord.  
+**End hook:** distant voices prepare a feast.
+
+## EPISODES 141–145 CONTINUITY CHECK
+- EP 141 does not invent a new afterlife geography beyond Aaru.
+- EP 142 rejects time travel and treats Zep Tepi as primordial order.
+- EP 143 revisits the solar journey without merging it with Aaru or the Book of Gates.
+- EP 144 keeps Ma'at as ongoing responsibility, not a score or perfect restoration.
+- EP 145 completes the crown-release arc; the crown remains abandoned and the Pharaoh's personal name remains unassigned.
+- Audio handoff: open Aaru horizon → primordial breath → twelve-pulse solar theme → water/field ensemble → dissolved royal motif and feast voices.
