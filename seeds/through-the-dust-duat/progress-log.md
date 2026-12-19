@@ -20,10 +20,13 @@
 
 Verified planning artifacts:
 - 150 episode music cue entries.
+- 150 episode SFX/ambience cue entries.
 - 150 provisional audio timing entries.
 - 150 SFX/ambience cue entries.
 - Music score bible.
 - Voice/performance bible.
+- 728 labeled dialogue lines extracted across 150 episodes and 21 speaker labels.
+- Music research/provenance memo based on museum and scholarly sources.
 - Recording/mix specification.
 - Music research and provenance memo.
 - Eight original ABC motif sketches.
