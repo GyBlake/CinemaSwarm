@@ -1,0 +1,69 @@
+# Through the Dust — Storyboard Packet 026–030
+
+**Phase:** 4 · **Status:** Draft boards / not final art · **Visual frame:** composite placeholder pending period approval.
+
+## EP 026 — NO BLADE CAN KILL CHAOS
+**Runtime:** 80–95 sec · **Beat:** maintain order; do not stage a boss kill.
+| Shot | Time | Frame / camera | Action | Sound |
+|---|---:|---|---|---|
+| 1 | 0–12s | Low close-up on sword sinking below boat | Pharaoh has no weapon | Metal fades underwater |
+| 2 | 12–28s | Medium on Henu and Pharaoh | Henu reframes the crisis | Apep motif remains |
+| 3 | 28–48s | Wide on solar crew, synchronized positions | Crew rhythm sustains passage | Collective rhythm |
+| 4 | 48–70s | Two-shot on Pharaoh taking oar | He joins rather than attacks | Oar rhythm stabilizes |
+| 5 | 70–95s | Wide as coil retreats but remains in darkness | Order maintained, not permanent victory | Apep motif recedes unresolved |
+
+**Continuity:** sword remains lost; Apep not destroyed.
+
+## EP 027 — THE ROPES OF MANY HANDS
+**Runtime:** 80–95 sec · **Beat:** timing and cooperation.
+| Shot | Time | Frame / camera | Action | Sound |
+|---|---:|---|---|---|
+| 1 | 0–15s | Wide ropes between boats | Silent rower grips rope | Rope strain |
+| 2 | 15–32s | Medium on Pharaoh pulling too early | Boat turns sideways | Off-beat percussion |
+| 3 | 32–50s | Close on crew rhythm | Henu tells him to watch timing | Ensemble pulse |
+| 4 | 50–72s | Side tracking as Pharaoh pulls with crew | Boat moves | Rope percussion aligns |
+| 5 | 72–95s | Wide on star-marked region ahead | New region appears | Single star tone |
+
+**Continuity:** collective action/trust increases; rope mechanism labeled as invention.
+
+## EP 028 — THE SECOND HOUR
+**Runtime:** 75–90 sec · **Beat:** distinct scenes in the Amduat sequence.
+| Shot | Time | Frame / camera | Action | Sound |
+|---|---:|---|---|---|
+| 1 | 0–12s | Wide on second-hour riverbank | Figures tending channel appear | Second pulse |
+| 2 | 12–28s | Tracking across workers and light | Their actions are distinct | Water pour |
+| 3 | 28–45s | Medium on Pharaoh asking if they are the dead | Henu cautions against broad labels | Dialogue |
+| 4 | 45–68s | Insert on water poured into channel | River brightens | Water tone |
+| 5 | 68–90s | Close on current carrying a name | Hook enters EP029 | Name motif |
+
+**Continuity:** unnamed figures remain unnamed; Amduat context only.
+
+## EP 029 — THE NAMES BENEATH THE SAND
+**Runtime:** 80–95 sec · **Beat:** remembrance extends beyond self.
+| Shot | Time | Frame / camera | Action | Sound |
+|---|---:|---|---|---|
+| 1 | 0–12s | Low shot on water sinking into sand | Lines appear beneath surface | Sand/water |
+| 2 | 12–30s | Macro on partial names | Pharaoh asks if forgotten | Soft name tones |
+| 3 | 30–48s | Close on Henu cautioning that a mark alone is not a story | Uncertainty preserved | Henu interval |
+| 4 | 48–70s | Close on Pharaoh covering a fading line | Careful gesture | Wind hush |
+| 5 | 70–95s | Cut to cracked cartouche on wall | Pharaoh's own identity returns | Stone fracture |
+
+**Continuity:** names remain unassigned; memory becomes care for others.
+
+## EP 030 — THE CARTOUCHE CRACKED
+**Runtime:** 85–100 sec · **Beat:** kingship challenged.
+| Shot | Time | Frame / camera | Action | Sound |
+|---|---:|---|---|---|
+| 1 | 0–15s | Symmetrical wide on cartouche wall | Outer oval intact, signs fractured | Stone resonance |
+| 2 | 15–32s | Insert on Pharaoh touching signs | He says name once protected by shape | Royal motif muted |
+| 3 | 32–50s | Two-shot with Henu | Cartouche explained as royal-name enclosure | Henu motif |
+| 4 | 50–72s | Reflection montage of victories and omissions | Pharaoh cannot answer what legacy should hold | Farmer pulse |
+| 5 | 72–100s | Wide on procession carrying light | Hook to EP031 | Unshadowed light tone |
+
+**Continuity:** Pharaoh's personal name remains unassigned; cartouche is symbolic damage, not a historical artifact claim.
+
+## Cross-packet continuity
+- EP026 maintains recurring Apep crisis and keeps sword lost.
+- EP027 establishes synchronized crew movement.
+- EP028–029 keep second-hour imagery source-aware and names as metaphor.
+- EP030 challenges royal legacy without revealing the Pharaoh's name.
