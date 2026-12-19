@@ -3,10 +3,10 @@
 **World ID:** world-through-the-dust-duat  
 **Production target:** 150 episodes × 1–2 minutes; 3 seasons × 50 episodes  
 **Working branch:** world/through-the-dust-duat-150ep-20261218  
-**Current phase:** Phase 1 — world genesis  
+**Current phase:** Phase 2 — season architecture  
 **Status:** ACTIVE / DEVELOPMENT INCOMPLETE
 
-**Latest audit:** Phase 0 passed. Phase 1 is in progress. Research matrix, character bible, and visual/sound bible drafts have been created and fetched back from the working branch. Phase 1 is not passed: source validation and several Creator-controlled canon decisions remain open.
+**Latest audit:** Phase 0 PASS. Phase 1 conceptual world genesis PASS with research/source matrix, character bible, and visual/sound bible drafts. This is not specialist historical sign-off; episode-level source verification and Creator-controlled decisions remain open. Phase 2 IN PROGRESS: three-season architecture and 150-entry dependency map created; roster and sequential numbering verified. Detailed screenplay continuity remains UNMEASURED.
 
 ## Governing definition of gestation
 
