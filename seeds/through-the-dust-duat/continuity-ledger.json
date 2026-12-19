@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -45,7 +45,8 @@
     "screenplay_batch_001_100": "present_first_draft_100_scripts_ordered_required_fields_audited",
     "season_2_state_ledger": "present_50_entries",
     "screenplay_batch_001_150": "present_first_draft_150_scripts_sequential_structural_audit_pass",
-    "season_3_state_ledger": "present_50_entries"
+    "season_3_state_ledger": "present_50_entries",
+    "storyboards_001_050": "present_textual_storyboard_drafts_50_episodes_250_shot_rows"
   },
   "not_verified_as_complete": [
     "world_bible",
@@ -68,8 +69,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "All 150 episode scripts drafted in order and structurally audited; three season state ledgers each contain 50 entries",
-  "next_required_dependency": "begin Phase 4 storyboard production; script-level historical review, Creator decisions and final approval remain outstanding",
+  "last_verified_work_unit": "EP001-050 textual storyboard drafts created in ten packets; each packet contains five episodes and five shot rows per episode, audited sequentially",
+  "next_required_dependency": "continue storyboard packets EP051 onward; final visual panels and historical iconographic review remain outstanding",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -115,5 +116,12 @@
       "season_state_ledgers": "3 × 50 entries"
     },
     "caveat": "First-draft structural pass only; no claim of specialist approval, rendered timing, voice/audio production or publication."
+  },
+  "phase_4_progress": {
+    "episodes_storyboarded": 50,
+    "episodes_remaining": 100,
+    "status": "textual_draft_boards_not_final_visual_art",
+    "audited_through_episode": 50,
+    "shot_rows": 250
   }
 }
