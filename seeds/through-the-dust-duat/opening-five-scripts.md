@@ -4598,3 +4598,158 @@ I can carry that lesson back into the life I have now.
 - EP 129 explicitly distinguishes Isfet from Apep.
 - EP 130 rejects time travel and reset mechanics; renewal remains ongoing and ethical responsibility persists.
 - Audio handoff: Ptah stone/voice → three counterpoint motifs → balanced order → distinct disorder current → integrated ensemble with farmer pulse.
+
+
+---
+
+## EP 131 · THE DUST REMEMBERS
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Memory and remembrance connect the living, the dead and the material traces of a life; the speaking dust is a series metaphor.
+
+**EXT. FIELD OF REEDS — DAYLIKE LIGHT**
+
+Dust rises from the field. It forms the outline of the old granary, then the broken plough.
+
+**PHARAOH**  
+I thought the past was behind me.
+
+**HENU**  
+The past remains in what people remember, what objects preserve, and what actions continue to affect others.
+
+**PHARAOH**  
+Can dust remember?
+
+**HENU**  
+Not literally. This is the story giving memory a shape.
+
+The Pharaoh kneels and lets the dust fall through his fingers.
+
+**PHARAOH**  
+Then I must not mistake a symbol for proof.
+
+**On-screen learning line:** “The speaking dust is a dramatic metaphor for memory; remembrance is sustained through people, objects and ritual.”  
+**Continuity delta:** Pharaoh integrates the distinction between symbol and historical evidence; farmer memory remains active but no new fact is added.  
+**Sound:** dust texture blends with the farmer pulse; the score avoids supernatural voice effects.  
+**End hook:** a living voice begins a recitation.
+
+## EP 132 · THE LIVING RECITATION
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Recitation and offerings by the living formed part of ongoing funerary relationships; exact formulas must be sourced before quotation.
+
+**EXT. FIELD OF REEDS — CONTINUOUS**
+
+The daughter's voice returns, speaking a measured offering formula. The words are indistinct, but the cadence is clear.
+
+**PHARAOH**  
+She is still speaking my name.
+
+**HENU**  
+The living could sustain remembrance through recitation and offerings. We must not invent an ancient formula and present it as hers.
+
+**PHARAOH**  
+Can she hear me?
+
+**HENU**  
+The scene does not prove that. It shows the bond from the living side.
+
+The Pharaoh listens without trying to answer.
+
+**On-screen learning line:** “Living recitation and offerings sustained relationships with the deceased; any quoted formula needs a verified source and translation.”  
+**Continuity delta:** daughter remains voice-only; no two-way communication is established; Pharaoh learns to receive remembrance without demanding a reply.  
+**Sound:** living-world acoustic space returns; music drops beneath the voice, then re-enters softly.  
+**End hook:** a tomb door opens in the distance.
+
+## EP 133 · THE TOMB BREATHES
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Tombs were material and ritual spaces; the breathing tomb is a cinematic metaphor, not a historical claim about architecture.
+
+**INT. TOMB CHAMBER — NIGHT**
+
+The tomb door opens. A faint current moves through the chamber. Painted figures seem to breathe with the air.
+
+**PHARAOH**  
+The tomb is alive.
+
+**HENU**  
+The image gives the chamber a voice. The actual tomb was built, decorated and used through human labor and ritual.
+
+The Pharaoh touches the wall. The pigment remains still.
+
+**PHARAOH**  
+The people who made this are part of it.
+
+**HENU**  
+And the people who returned to offer and remember.
+
+The air moves once more, then settles.
+
+**On-screen learning line:** “Tombs are material, decorated and ritual spaces; the breathing chamber is a cinematic metaphor.”  
+**Continuity delta:** Pharaoh recognizes human labor and ritual use behind monumental architecture; no period or tomb identity is assigned.  
+**Sound:** air through stone, distant footsteps, pigment-brush texture; no haunted-house effect.  
+**End hook:** the offering table glows at the center of the chamber.
+
+## EP 134 · THE KA'S TABLE
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The ka's relationship to offerings and sustaining presence is important in many contexts, but its meaning is broader and varied.
+
+**INT. OFFERING CHAMBER — NIGHT**
+
+The table glows with bread, beer, water and incense. The warm presence associated with the Pharaoh's ka gathers beside it.
+
+**PHARAOH**  
+I understand now. The table sustains more than hunger.
+
+**HENU**  
+It sustains a relationship. The ka is associated with vitality and offerings, but no single sentence explains every use of the concept.
+
+The Pharaoh looks at the empty place beside the table.
+
+**PHARAOH**  
+Then the living are not servants to my memory.
+
+**HENU**  
+They are people with their own lives and obligations.
+
+The Pharaoh sets the jar down and steps away from the head of the table.
+
+**On-screen learning line:** “The ka is associated with sustaining vitality and offerings; its meanings vary by context and period.”  
+**Continuity delta:** Pharaoh relinquishes the head-of-table position; ka remains a relational concept, not a summoned companion; daughter and farmer threads remain unresolved.  
+**Sound:** ka motif broadens into a communal harmony; the Pharaoh theme is woven into the ensemble.  
+**End hook:** the ba circles the table and rises into a new light.
+
+## EP 135 · THE AKH EMERGES
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Akh describes a transformed/effective deceased in relevant funerary traditions; transformation is not a game level or automatic visual upgrade.
+
+**INT. OFFERING CHAMBER — CONTINUOUS**
+
+The ba circles the Pharaoh. The ka's presence steadies. The shadow remains at his feet. The heart's pulse is quiet.
+
+A new light gathers around the Pharaoh, not changing his face, but changing how the room responds to him.
+
+**PHARAOH**  
+Is this the akh?
+
+**HENU**  
+A way to describe the transfigured, effective deceased in relevant traditions. It is not a costume or a level.
+
+**PHARAOH**  
+Then it is not mine to command.
+
+**HENU**  
+It is not a prize. It is a transformation within a larger order.
+
+The Pharaoh looks toward the open door.
+
+**On-screen learning line:** “Akh refers to the transfigured/effective deceased in relevant traditions; do not reduce it to an RPG upgrade.”  
+**Continuity delta:** akh is dramatized as a state of transformation, not a new combat ability; Pharaoh's unresolved responsibilities and relationships are not erased by the change.  
+**Sound:** ba, ka, heart and Pharaoh motifs form a coherent ensemble while remaining distinguishable.  
+**End hook:** a final trial waits at the edge of the field.
+
+## EPISODES 131–135 CONTINUITY CHECK
+- EP 131 labels the dust as metaphor, not evidence or a supernatural archive.
+- EP 132 keeps the daughter voice-only and does not invent a quoted formula or two-way communication.
+- EP 133 treats the tomb as a material and ritual space; breathing architecture is metaphor.
+- EP 134 preserves nuance around the ka and changes the Pharaoh's relationship to the offering table.
+- EP 135 presents akh as transformation without granting a game power or erasing unresolved responsibilities.
+- Audio handoff: dust/farmer pulse → living recitation → tomb air/stone → communal ka harmony → integrated but distinct personhood motifs.
