@@ -3145,3 +3145,184 @@ Then I must answer truthfully.
 - EP 084 maintains Thoth's recorder role without making him an advocate.
 - EP 085 introduces Ammit as a judgment presence, not a monster to fight; no outcome is decided yet.
 - Audio handoff: plough scrape → heart pulse → feather tone → reed pen → Ammit breath and moving scale.
+
+
+---
+
+## EP 086 · THE VERDICT IS NOT A PRIZE
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Judgment is a serious theological scene, not a reward screen or a simple game success state.
+
+**INT. HALL OF JUDGMENT — NIGHT**
+
+The scale settles. No music announces a victory.
+
+**PHARAOH**  
+Have I passed?
+
+Henu does not answer.
+
+**HENU**  
+You are waiting for a prize. This is not a contest.
+
+**PHARAOH**  
+Then what is the verdict?
+
+The farmer's image remains beside the scale. Thoth holds the record.
+
+**HENU**  
+The scene concerns your relation to Ma'at. It cannot be reduced to a number or a congratulation.
+
+The Pharaoh lowers his head.
+
+**PHARAOH**  
+Then let me hear what is true.
+
+**On-screen learning line:** “The weighing scene is not a videogame score screen; its meaning is tied to Ma'at and the selected funerary tradition.”  
+**Continuity delta:** Pharaoh stops treating judgment as a reward; no pass/fail result is declared; farmer testimony remains unresolved in the hall.  
+**Sound:** score withholds resolution; only heart, feather and reed pen remain.  
+**End hook:** the heart beats again, louder.
+
+## EP 087 · A HEART THAT WILL NOT LIE
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The heart's role in judgment is complex; the series' speaking heart is a dramatic device, not a literal organ dialogue claim.
+
+**INT. HALL OF JUDGMENT — CONTINUOUS**
+
+The heart beats. A voice, close and unmistakably the Pharaoh's, comes from the scale.
+
+**HEART (V.O.)**  
+You knew the stores were not enough.
+
+The Pharaoh closes his eyes.
+
+**PHARAOH**  
+I was told the accounts were correct.
+
+**HEART (V.O.)**  
+You chose not to look.
+
+The farmer stands still.
+
+**PHARAOH**  
+I chose the report that protected my throne.
+
+Henu says nothing.
+
+**PHARAOH**  
+I will not call that ignorance.
+
+The heart falls silent. The scale remains balanced in uncertainty.
+
+**On-screen learning line:** “The speaking heart is a dramatic personification; heart symbolism in judgment is not reduced to a literal talking organ.”  
+**Continuity delta:** Pharaoh admits willful avoidance, not merely lack of information; farmer debt is now a conscious moral responsibility.  
+**Sound:** one heartbeat and a dry voice; the Pharaoh motif begins to accept a lower, less regal register.  
+**End hook:** the scale shifts, then returns to center.
+
+## EP 088 · THE SECOND WEIGHING
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Different depictions and textual traditions should not be collapsed into one ritual sequence; this “second weighing” is a dramatic reprise, not a claim of a universal repeated ceremony.
+
+**INT. HALL OF JUDGMENT — CONTINUOUS**
+
+The scene changes. The scale is shown again, but the room's painted walls now reveal a different funerary vignette.
+
+**PHARAOH**  
+Again?
+
+**HENU**  
+Not a second chance in the same rite. We are seeing another depiction, another way the judgment image has been preserved.
+
+The Pharaoh compares the scenes.
+
+**PHARAOH**  
+The symbols remain. The arrangement changes.
+
+**HENU**  
+Exactly. The sources are related, but not identical.
+
+The two images remain side by side. The Pharaoh no longer asks which one is the only true picture.
+
+**On-screen learning line:** “The second weighing is a comparative visual reprise of distinct depictions, not a universal repeated judgment procedure.”  
+**Continuity delta:** Pharaoh learns to compare judgment imagery across sources without merging them; the outcome remains pending.  
+**Sound:** first scale motif and second vignette motif play separately, then share a common low tone.  
+**End hook:** the farmer steps forward and holds out the broken plough.
+
+## EP 089 · THE KING'S APOLOGY
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Ma'at is expressed through truth and right relationship; apology alone does not erase harm or guarantee judgment.
+
+**INT. HALL OF JUDGMENT — NIGHT**
+
+The farmer holds the broken plough. The Pharaoh approaches without his crown.
+
+**PHARAOH**  
+I took your tool. I approved the levy. I accepted reports that hid your hunger.
+
+The farmer waits.
+
+**PHARAOH**  
+I am sorry.
+
+**FARMER**  
+What does that return to my hands?
+
+The Pharaoh looks down.
+
+**PHARAOH**  
+Nothing. Not yet.
+
+**HENU**  
+An apology is not restitution.
+
+The Pharaoh nods.
+
+**PHARAOH**  
+Then I will not ask you to call it enough.
+
+**On-screen learning line:** “The apology is a fictional ethical scene; Ma'at is not satisfied by words alone or converted into points.”  
+**Continuity delta:** Pharaoh offers a truthful apology but does not claim the debt is repaired; the farmer's response remains unresolved.  
+**Sound:** farmer pulse and Pharaoh motif share a note without resolving; no redemption swell.  
+**End hook:** the farmer places the broken plough beside the scale.
+
+## EP 090 · THE DOOR OPENS
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Judgment, passage and arrival in Aaru are distinct stages; a door opening does not mean the Field of Reeds has already been reached.
+
+**INT. HALL OF JUDGMENT — NIGHT**
+
+The scale's light changes. The door behind the assessors opens a hand's width.
+
+**PHARAOH**  
+Is that the Field?
+
+**HENU**  
+It is a way onward. Do not confuse a passage with the destination.
+
+The farmer remains beside the scale.
+
+**PHARAOH**  
+Will he come with us?
+
+**HENU**  
+His story is not yours to command.
+
+The Pharaoh looks at the farmer.
+
+**PHARAOH**  
+I will carry the truth of what I did.
+
+The farmer does not forgive him. The door opens wider.
+
+**On-screen learning line:** “Judgment and entry into Aaru are distinct stages in the series' composite narrative; they must not be collapsed into one universal map.”  
+**Continuity delta:** a way onward opens, but no explicit final verdict or Aaru arrival is claimed; farmer's harm remains unresolved and must continue to shape the Pharaoh's conduct.  
+**Sound:** scale tone releases into a quiet threshold chord; farmer motif remains audible behind them.  
+**End hook:** beyond the door, water moves through a field of reeds.
+
+## EPISODES 086–090 CONTINUITY CHECK
+- EP 086 refuses to frame judgment as a reward screen or declare an unsupported verdict.
+- EP 087 makes the Pharaoh admit deliberate avoidance; the speaking heart is clearly a dramatic device.
+- EP 088 distinguishes comparative judgment depictions from a universal second weighing ritual.
+- EP 089 makes apology insufficient without restitution; no forgiveness is forced.
+- EP 090 opens a route onward without declaring Aaru reached or the farmer's harm resolved.
+- Audio handoff: unresolved scale → heartbeat/voice → two distinct vignette motifs → farmer/Pharaoh shared note → threshold chord with farmer motif left behind.
