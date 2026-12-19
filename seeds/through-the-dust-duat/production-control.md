@@ -6,7 +6,7 @@
 **Current phase:** Phase 3 — episode screenplay gestation  
 **Status:** ACTIVE / DEVELOPMENT INCOMPLETE
 
-**Latest audit:** Phase 0 PASS. Phase 1 conceptual world genesis PASS (not specialist historical sign-off). Phase 2 PASS: three seasons, 150-entry roster, and 150 sequential dependency entries verified. Phase 3 IN PROGRESS: EP001–010 first-draft scripts present; all ten have runtime targets and ordered headings; detailed human/source review and rendered timing remain outstanding.
+**Latest audit:** Phase 0 PASS. Phase 1 conceptual world genesis PASS (not specialist historical sign-off). Phase 2 PASS: three seasons, 150-entry roster, and 150 sequential dependency entries verified. Phase 3 IN PROGRESS: EP001–035 first-draft scripts present; all 35 are sequential and contain runtime, learning, continuity delta, sound and cliffhanger fields. Detailed source/human review and rendered timing remain outstanding.
 
 ## Governing definition of gestation
 
