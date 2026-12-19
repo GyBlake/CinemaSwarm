@@ -3832,3 +3832,167 @@ This is your story's answer to privilege. It is not a claim that every shabti te
 - EP 104 develops the provisioning arc without pretending the Pharaoh can literally undo past harm in Aaru.
 - EP 105 keeps shabti interpretation source-sensitive while advancing the Pharaoh's responsibility.
 - Audio handoff: dawn/Aaru → grain/reeds → two water motifs → harvest measure → hoe rhythm and shared ensemble.
+
+
+---
+
+## EP 106 · THE SHABTI ANSWERS
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Shabti inscriptions and functions vary; exact wording must come from a verified artifact or translation.
+
+**EXT. PAINTED WALL — DAYLIKE LIGHT**
+
+The shabti looks at its painted image. A line of inscription runs across the figure's body.
+
+**PHARAOH**  
+What does it say?
+
+**SHABTI**  
+Read the words that are actually here.
+
+Henu studies the inscription.
+
+**HENU**  
+We cannot translate this invented mark as an ancient text. We need a real object and a verified reading.
+
+**PHARAOH**  
+Then what can we learn now?
+
+**HENU**  
+That shabtis were made with specific forms and inscriptions, and their details matter.
+
+The Pharaoh steps back, allowing the shabti to remain beside its image.
+
+**On-screen learning line:** “Shabti inscriptions vary; never invent hieroglyphic text or present fictional writing as an authentic translation.”  
+**Continuity delta:** shabti's speech remains dramatic invention; no fabricated inscription is accepted as canon; artifact-specific research is added to the production queue.  
+**Sound:** soft stone/pigment texture; hoe rhythm continues under a brief papyrus-like reading tone.  
+**End hook:** the painted wall reveals a house behind the shabti.
+
+## EP 107 · A HOME REBUILT
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Aaru imagery often idealizes the familiar landscape and relationships of life; the rebuilt home is a story metaphor, not a literal universal dwelling.
+
+**EXT. HOUSE BESIDE THE REEDS — DAYLIKE LIGHT**
+
+A small house stands beside the canal. Its doorway resembles the Pharaoh's childhood home, but the walls are open to the fields.
+
+**PHARAOH**  
+I know this place.
+
+**HENU**  
+You know its shape. Do you know what made it a home?
+
+The Pharaoh looks inside. There is no throne, only a table, water jars and a place for visitors.
+
+**PHARAOH**  
+The people who came and went.
+
+**HENU**  
+And the care that kept them there.
+
+The Pharaoh sets down the jar he carried.
+
+**On-screen learning line:** “The ideal afterlife can echo familiar life and household abundance; this house is a dramatic composite.”  
+**Continuity delta:** Pharaoh's memory shifts from palace and throne to shared household life; no new family member or biography is introduced.  
+**Sound:** domestic ambience enters the Aaru ensemble; royal motif remains absent.  
+**End hook:** footsteps approach the threshold from the living world.
+
+## EP 108 · THE FAMILY AT THE THRESHOLD
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Family remembrance and offerings connect the living and dead; the scene remains a memory/vision, not proof of literal visitation.
+
+**EXT. HOUSE THRESHOLD — DAYLIKE LIGHT**
+
+A silhouette stands beyond the doorway. The Pharaoh recognizes the voice before the face.
+
+**DAUGHTER (V.O.)**  
+May the name be spoken. May the offering be remembered.
+
+The Pharaoh takes one step, then stops.
+
+**PHARAOH**  
+I want to see her.
+
+**HENU**  
+You hear a living recitation. The boundary remains.
+
+A second voice, older and indistinct, joins the first. The Pharaoh looks at the table inside the house.
+
+**PHARAOH**  
+I thought my family existed to preserve my name.
+
+**HENU**  
+And now?
+
+**PHARAOH**  
+I remember that they have lives beyond me.
+
+The silhouettes fade without crossing the threshold.
+
+**On-screen learning line:** “Family remembrance, recitation and offerings formed part of the continuing relationship between living and deceased.”  
+**Continuity delta:** daughter remains voice-only; a broader family presence is a non-specific memory image, not a canonized cast expansion; Pharaoh recognizes others' lives beyond his legacy.  
+**Sound:** daughter's voice returns in the living-world acoustic space; no apparition sting; Aaru motif holds beneath.  
+**End hook:** a bread-and-beer table is set inside the house.
+
+## EP 109 · THE BREAD AND BEER TABLE
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Bread and beer are recurring offering forms in Egyptian funerary practice; offerings vary by period and ritual context.
+
+**INT. HOUSE BESIDE THE REEDS — DAYLIKE LIGHT**
+
+A table is laid with bread and beer. The Pharaoh stands beside it, not seated at its head.
+
+**PHARAOH**  
+I used to receive these first.
+
+**HENU**  
+Offerings sustained the deceased and the relationship with the living. They were not merely royal decoration.
+
+The Pharaoh pours water beside the table.
+
+**PHARAOH**  
+Let the table be shared.
+
+A worker takes a loaf. The Pharaoh does not stop them.
+
+**On-screen learning line:** “Bread, beer and other offerings were important in funerary practice; forms and contexts varied.”  
+**Continuity delta:** Pharaoh chooses shared provision over royal priority; the table is a ritual/relational image, not a consumable inventory reset.  
+**Sound:** bread cloth, vessel pour, soft communal voices; ka motif broadens into the ensemble.  
+**End hook:** a path leads west toward a garden under dark stars.
+
+## EP 110 · THE GARDEN OF THE WEST
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Western/afterlife landscape imagery varies across Egyptian contexts; this garden is a cinematic transition, not a universal location.
+
+**EXT. GARDEN PATH — NIGHT**
+
+A garden opens beneath a dark sky. Trees stand beside a water channel. The path turns west.
+
+**PHARAOH**  
+The west again.
+
+**HENU**  
+The west is associated with the dead in many Egyptian contexts, but this garden is our dramatic image. We must identify the source before calling it a fixed realm.
+
+The Pharaoh touches a leaf. It holds a drop of water.
+
+**PHARAOH**  
+Nothing here is kept by force.
+
+**HENU**  
+Then continue without trying to own it.
+
+They follow the path. A ladder of stars appears above the trees.
+
+**On-screen learning line:** “Western imagery is important in Egyptian funerary contexts; this specific garden is a dramatic transition, not a universal map point.”  
+**Continuity delta:** Pharaoh's relationship to Aaru becomes less possessive; garden remains an invented transitional space; solar/creation learning is foreshadowed.  
+**Sound:** Aaru ensemble thins into night insects, water and a soft star-register motif.  
+**End hook:** the ladder reaches beyond the visible sky.
+
+## EPISODES 106–110 CONTINUITY CHECK
+- EP 106 explicitly rejects fabricated hieroglyphic writing; shabti inscription research remains open.
+- EP 107 uses a composite home as memory, not a historically precise domestic reconstruction.
+- EP 108 keeps the daughter voice-only and does not add unapproved relatives to the cast.
+- EP 109 treats bread and beer as offering forms, not a universal fixed menu or inventory refill.
+- EP 110 uses western imagery cautiously and labels the garden as dramatic invention.
+- Audio handoff: inscription texture → household ambience → living voice → communal table → garden night sound and star-register motif.
