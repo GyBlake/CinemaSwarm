@@ -60,3 +60,11 @@ Preflight:
 
 ## Next sequential action
 Resolve the audio prototype credit gate. Once authorized, generate and review one original 90-second instrumental prototype, then expand approved motifs into the season score and episode masters. Do not advance to asset production or rendering until the audio phase's required deliverables pass.
+
+
+## 2026-12-19 · audio generation attempt and gate audit
+- User authorization received for the 90-second instrumental prototype at the previously quoted 13.08-credit estimate.
+- Higgsfield `elevenlabs_music_v2_5` submission attempted; service rejected it before job creation because the free/private workspace did not have enough credits.
+- Balance verified after rejection: 10 credits. Billing rounds the 13.08 estimate to 14 credits.
+- Result: no job ID, no generated audio, no credit spend. Phase 5 remains IN PROGRESS / BLOCKED at actual music generation; no false PASS recorded.
+- Next eligible work: continue no-cost production preparation and QA for asset creation while preserving the dependency gate. Do not submit a cheaper or altered generation without fresh approval.
