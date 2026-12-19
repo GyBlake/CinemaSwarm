@@ -1818,3 +1818,170 @@ That is one of the hopes these images preserve.
 - EP 044 returns to the Amduat solar sequence while explicitly distinguishing it from judgment imagery.
 - EP 045 presents solar/Osirian renewal as source-dependent and avoids claiming the depicted body is the Pharaoh.
 - Audio handoff: fifth-hour tone → reed pen → feather/scale → sixth pulse → linen and solar motif.
+
+
+---
+
+## EP 046 · THE HIDDEN RENEWAL
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Renewal in underworld compositions is a complex cosmological process, not a simple resurrection switch.
+
+**EXT. SIXTH HOUR REGION — NIGHT**
+
+The shadow rises from the wrapped body. It does not leave; it circles the linen and settles beside it.
+
+**PHARAOH**  
+The shadow moved before the body.
+
+**HENU**  
+The image shows a process of renewal. It is not a lesson in which one part simply replaces another.
+
+The solar light reaches the wrapped form. The shadow and body remain together.
+
+**PHARAOH**  
+Then what returns?
+
+**HENU**  
+A capacity to continue. The texts describe this through different images and words.
+
+The Pharaoh watches in silence.
+
+**On-screen learning line:** “Funerary renewal is expressed through complex images and texts; this sequence is a cinematic interpretation, not a universal mechanism.”  
+**Continuity delta:** Pharaoh begins to understand renewal as transformation and continuity rather than simple escape from death; no new power is acquired.  
+**Sound:** shadow motif circles the solar phrase and resolves without a new triumphant theme.  
+**End hook:** the shadow turns toward the Pharaoh and speaks one syllable of his name.
+
+## EP 047 · A NAME RETURNED
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The ren is part of identity and remembrance; this recovered syllable is a story device, not a historical spell.
+
+**EXT. WATERWAY — NIGHT**
+
+The syllable hangs in the air. The Pharaoh repeats it.
+
+**PHARAOH**  
+I know that sound.
+
+Henu watches carefully.
+
+**PHARAOH**  
+It belongs to my name.
+
+**HENU**  
+Perhaps. Do not complete what you cannot yet remember.
+
+The Pharaoh closes his eyes. A childhood courtyard appears: water, a carved wall, a hand guiding his own across a sign.
+
+**PHARAOH**  
+I was taught to write it before I was taught to command.
+
+The memory fades. One sign remains in his palm, glowing faintly.
+
+**On-screen learning line:** “The ren is a significant dimension of identity; the staged recovery of this sign is fictional.”  
+**Continuity delta:** one fragment of the Pharaoh's personal name is recovered but the full name remains unassigned; childhood memory begins to complicate the king's self-image.  
+**Sound:** one missing interval in the Pharaoh motif fills for a moment, then opens again.  
+**End hook:** the seventh pulse begins, carrying a distant cry.
+
+## EP 048 · THE SEVENTH HOUR
+**Runtime target:** 80–95 seconds  
+**Learning focus:** The seventh hour of the Amduat has a distinctive sequence and should not be treated as a generic monster level.
+
+**EXT. SEVENTH HOUR REGION — NIGHT**
+
+The solar barque slows. A dark presence moves across the water. The crew takes its positions.
+
+**PHARAOH**  
+Is it the serpent again?
+
+**HENU**  
+Do not name it before you know it. This hour has its own beings and its own crisis.
+
+The Pharaoh watches the crew's movements. He recognizes the pattern of coordinated protection from the earlier Apep encounter.
+
+**PHARAOH**  
+They are preparing together.
+
+**HENU**  
+You have learned to see the work before the danger.
+
+The barque advances a little. The dark presence remains.
+
+**On-screen learning line:** “The Amduat's seventh hour contains a specific crisis and cast; its beings must be identified from the composition.”  
+**Continuity delta:** seventh-hour sequence begins; Pharaoh recognizes collective protective action but does not assume every threat is Apep.  
+**Sound:** seventh pulse carries a restrained tension; crew rhythm returns under the water motif.  
+**End hook:** a voice calls from the darkness, asking whether the night is empty.
+
+## EP 049 · THE NIGHT IS NOT EMPTY
+**Runtime target:** 80–95 seconds  
+**Learning focus:** The Duat is populated and ordered in many funerary compositions; it is not simply a blank underworld.
+
+**EXT. SEVENTH HOUR REGION — NIGHT**
+
+The voice echoes. The Pharaoh looks into the dark. Figures appear in the distance: some standing, some working, some waiting beside water.
+
+**PHARAOH**  
+I thought the night was only darkness.
+
+**HENU**  
+The Duat is not empty in these compositions. It is filled with beings, regions, dangers and forms of order.
+
+**PHARAOH**  
+Then every silence hides a life?
+
+**HENU**  
+Not every silence. But darkness is not the same as absence.
+
+The Pharaoh lowers his eyes, listening before moving.
+
+**On-screen learning line:** “Many funerary compositions depict the Duat as inhabited and structured, not an empty void.”  
+**Continuity delta:** Pharaoh's mental model of the Duat changes from blank darkness to populated cosmological space; unnamed figures remain unassigned.  
+**Sound:** distant voices and work rhythms enter the score; silence becomes inhabited rather than threatening.  
+**End hook:** the solar barque turns toward a horizon that has no dawn.
+
+## EP 050 · THE FIRST HALF OF THE NIGHT
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The first half of the Amduat's nocturnal journey has been a dramatic learning arc; the text's divisions remain composition-specific.
+
+**EXT. HORIZON BENEATH THE STARS — NIGHT**
+
+The boat reaches a ridge above the dark water. Behind them, the earlier lights remain visible. Ahead, the night continues.
+
+**PHARAOH**  
+We have crossed seven hours.
+
+**HENU**  
+We have encountered scenes inspired by the first half of a twelve-hour composition. We have not crossed one universal map.
+
+The Pharaoh looks back. The gate, the fire, the mound and the river seem to overlap, then separate.
+
+**PHARAOH**  
+I thought the journey was a road to conquer.
+
+**HENU**  
+Now?
+
+**PHARAOH**  
+A text to learn. A truth to face. A passage to share.
+
+Henu nods, but his missing musical phrase remains unresolved.
+
+**PHARAOH**  
+You have guided me. Yet your own name is still incomplete.
+
+**HENU**  
+Then perhaps we have more than one journey.
+
+The stars shift. A new gate appears beyond the ridge.
+
+**On-screen learning line:** “The Amduat is organized into twelve hours; this season's first arc is a teaching structure, not a literal universal itinerary.”  
+**Continuity delta:** Season I's first major movement closes; Pharaoh has learned source distinction, cooperation and restraint; farmer obligation and Henu's missing name remain unresolved; the crown remains abandoned.  
+**Sound:** the first seven pulses gather into the evolving series theme; Henu's missing interval remains open.  
+**End hook:** the new gate speaks the Pharaoh's incomplete name.
+
+## EPISODES 046–050 CONTINUITY CHECK
+- EP 046 extends renewal without inventing a new supernatural ability.
+- EP 047 restores only a fragment of the Pharaoh's name; the full name remains unassigned.
+- EP 048 keeps seventh-hour beings source-specific and avoids labeling every threat Apep.
+- EP 049 reinforces that the Duat is inhabited and ordered in selected compositions.
+- EP 050 closes the season's first major arc without falsely claiming the Pharaoh has completed the Amduat or reached Aaru; farmer debt, Henu's name, and later night divisions remain open.
+- Audio handoff: solar/shadow motif → partial name interval → seventh pulse/crew rhythm → inhabited night textures → seven-pulse season theme with Henu's unresolved interval.
