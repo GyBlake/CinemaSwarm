@@ -6,10 +6,10 @@
   "episode_count": 150,
   "season_count": 3,
   "episode_duration_minutes": {"min": 1, "max": 2},
-  "current_phase": 0,
+  "current_phase": 1,
   "phase_status": {
-    "0_nucleus": "in_progress",
-    "1_world_genesis": "unmeasured",
+    "0_nucleus": "pass",
+    "1_world_genesis": "in_progress",
     "2_season_architecture": "unmeasured",
     "3_episode_scripts": "unmeasured",
     "4_storyboards": "unmeasured",
@@ -39,7 +39,7 @@
     "delivery_archive"
   ],
   "continuity_ledgers": {
-    "canon_registry": "to_be_built",
+    "canon_registry": "present_v0.1.0",
     "character_state_by_episode": "to_be_built",
     "world_state_by_episode": "to_be_built",
     "audience_learning_progression": "to_be_built",
@@ -48,7 +48,7 @@
     "music_motif_and_cue_registry": "to_be_built",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "production control and continuity ledger initialization",
-  "next_required_dependency": "complete phase 0 nucleus audit and establish canon registry",
+  "last_verified_work_unit": "phase 0 nucleus audit, canon registry, and phase 1 world bible draft",
+  "next_required_dependency": "research and validate cosmological/personhood/source matrix; resolve period frame and character open decisions",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence."
 }
