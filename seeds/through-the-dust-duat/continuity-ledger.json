@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -55,7 +55,10 @@
     "original_motif_sketches": "present_8_abc_motifs",
     "visual_direction_bible": "present_draft",
     "character_model_sheets": "present_draft",
-    "environment_design_bible": "present_draft"
+    "environment_design_bible": "present_draft",
+    "sfx_ambience_cue_sheet": "present_150_episode_entries",
+    "audio_recording_mix_spec": "present",
+    "music_research_provenance": "present"
   },
   "not_verified_as_complete": [
     "world_bible",
@@ -78,8 +81,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "Phase 4 draft storyboard gate completed: 150 episodes, 750 shot rows, visual direction bible, character model specifications and environment design bible verified on the production branch",
-  "next_required_dependency": "Phase 5: actual music/voice/SFX production; 90-second instrumental prototype quote is 13.08 credits and requires explicit approval before spend",
+  "last_verified_work_unit": "Phase 5 planning expanded with 150 SFX/ambience cue entries, recording/mix specification, and museum/scholarly music provenance memo",
+  "next_required_dependency": "secure approval for a 90-second instrumental prototype at estimated 13.08 credits or identify a no-cost recording route; then produce prototype, voice tests, SFX and mixes",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -153,6 +156,9 @@
       "estimated_cost_credits": 13.08,
       "job_submitted": false,
       "blocker": "Explicit approval required before spending generation credits."
-    }
+    },
+    "sfx_ambience_cue_entries": 150,
+    "audio_recording_mix_spec": "present",
+    "music_research_provenance": "present"
   }
 }
