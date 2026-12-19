@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -41,7 +41,9 @@
     "screenplay_batch_001_035": "present_first_draft_35_scripts_ordered_required_sections_verified",
     "screenplay_batch_001_050": "present_first_draft_50_scripts_structural_audit_pass",
     "season_1_state_ledger": "present_50_episode_state_delta_entries",
-    "screenplay_batch_001_060": "present_first_draft_60_scripts_ordered_required_fields_audited"
+    "screenplay_batch_001_060": "present_first_draft_60_scripts_ordered_required_fields_audited",
+    "screenplay_batch_001_100": "present_first_draft_100_scripts_ordered_required_fields_audited",
+    "season_2_state_ledger": "present_50_episode_state_delta_entries"
   },
   "not_verified_as_complete": [
     "world_bible",
@@ -64,8 +66,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "EP001-060 sequential scripts structurally audited with runtime, learning, continuity, sound and cliffhanger fields",
-  "next_required_dependency": "continue Season II screenplay gestation EP061 onward; reconcile the possible sword recovery foreshadowed in EP060 before changing inventory",
+  "last_verified_work_unit": "EP001-100 first-draft scripts structurally audited; Season I and II each have 50-entry extracted state ledgers",
+  "next_required_dependency": "begin Season III scripts EP101 onward; carry unresolved ren, farmer restitution, Henu name, crown and sword state; preserve Aaru versus Zep Tepi distinction",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -88,13 +90,15 @@
     "caveat": "Architecture and first-pass dependency mapping passed; per-episode screenplay continuity remains to be proven."
   },
   "phase_3_progress": {
-    "scripts_drafted": 60,
-    "scripts_remaining": 90,
+    "scripts_drafted": 100,
+    "scripts_remaining": 50,
     "script_status": "first_draft_not_approved_or_rendered",
-    "latest_batch": "056-060",
+    "latest_batch": "096-100",
     "structural_audit": "PASS",
-    "audited_through_episode": 60,
-    "season_1_scripts": "001-050 complete_first_draft",
-    "season_2_scripts": "051-060 first_draft"
+    "audited_through_episode": 100,
+    "season_1_scripts": "001-050 first_draft_structural_pass",
+    "season_2_scripts": "051-100 first_draft_structural_pass",
+    "season_1_state_ledger": "50 entries",
+    "season_2_state_ledger": "50 entries"
   }
 }
