@@ -3996,3 +3996,149 @@ They follow the path. A ladder of stars appears above the trees.
 - EP 109 treats bread and beer as offering forms, not a universal fixed menu or inventory refill.
 - EP 110 uses western imagery cautiously and labels the garden as dramatic invention.
 - Audio handoff: inscription texture → household ambience → living voice → communal table → garden night sound and star-register motif.
+
+
+---
+
+## EP 111 · THE SKY'S LADDER
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Ascent and celestial imagery appear in Egyptian funerary texts; the ladder is a motif whose meaning depends on the specific source.
+
+**EXT. GARDEN OF THE WEST — NIGHT**
+
+The ladder of stars descends toward the garden. Its rungs are made of light, but each one flickers.
+
+**PHARAOH**  
+A way into the sky.
+
+**HENU**  
+Ascent imagery appears in funerary texts. We must identify the spell or composition before assigning this ladder a precise meaning.
+
+**PHARAOH**  
+Can I climb it?
+
+**HENU**  
+Not because you see it. First understand what the image offers.
+
+The Pharaoh places one foot on the lowest rung. It holds, but does not lift him.
+
+**On-screen learning line:** “Celestial ascent imagery appears in Egyptian funerary traditions; this ladder is a dramatic visualization pending source-specific attribution.”  
+**Continuity delta:** sky-ascent imagery is introduced; Pharaoh does not gain flight or a new ability; the ladder remains a symbolic route.  
+**Sound:** star-register motif extends upward while the Aaru theme remains grounded.  
+**End hook:** several stars remain fixed while the others move.
+
+## EP 112 · THE IMPERISHABLE ONES
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Imperishable stars are associated with enduring celestial imagery in royal funerary traditions; the exact texts and historical context matter.
+
+**EXT. STAR LADDER — NIGHT**
+
+The Pharaoh looks up. Some stars move across the sky. Others remain fixed near the northern darkness.
+
+**PHARAOH**  
+Those do not set.
+
+**HENU**  
+The imperishable stars are an important image in some royal funerary texts. They express enduring celestial existence.
+
+**PHARAOH**  
+Could I become one?
+
+**HENU**  
+That is not a prize I can promise. Read the text before you claim its promise.
+
+The Pharaoh steps away from the ladder and watches the fixed stars.
+
+**On-screen learning line:** “Imperishable-star imagery appears in royal funerary traditions; its meaning must be tied to the relevant Pyramid Texts and context.”  
+**Continuity delta:** Pharaoh learns a new celestial model but does not claim transformation into a star; Pyramid Texts source work is added to the episode research queue.  
+**Sound:** fixed-star tones hold while moving-star tones pass; no triumphant ascension cue.  
+**End hook:** the solar motif rises from the horizon beneath the stars.
+
+## EP 113 · THE SOLAR ROAD RETURNS
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Solar and stellar afterlife imagery coexist in Egyptian traditions; they should not be forced into one single route.
+
+**EXT. GARDEN OF THE WEST — NIGHT**
+
+The solar light returns beneath the fixed stars. The Pharaoh watches both patterns.
+
+**PHARAOH**  
+One path rises. Another travels through the night.
+
+**HENU**  
+Different funerary texts emphasize different forms of continued existence. The images can coexist without becoming one map.
+
+**PHARAOH**  
+Then I need not choose one as the only truth.
+
+**HENU**  
+You need to understand which text is speaking.
+
+The Pharaoh follows the solar light with his eyes, then turns back to the stars.
+
+**On-screen learning line:** “Solar and stellar afterlife motifs appear in different Egyptian funerary contexts; avoid flattening them into one universal itinerary.”  
+**Continuity delta:** Pharaoh accepts multiple source-specific models of renewal; solar and stellar motifs remain distinct in the story's cosmology.  
+**Sound:** solar theme and fixed-star tones alternate, then share a low harmonic without merging.  
+**End hook:** a quiet chamber opens beneath the garden.
+
+## EP 114 · THE OSIRIAN REST
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Osirian regeneration and solar renewal are related in some Egyptian funerary contexts but remain distinguishable theological strands.
+
+**INT. CHAMBER BENEATH THE GARDEN — NIGHT**
+
+A seated figure rests beneath a canopy. The image is still, yet the surrounding light moves.
+
+**PHARAOH**  
+Osiris.
+
+**HENU**  
+A central figure in funerary and regenerative traditions. The solar journey and Osirian renewal can intersect, but they are not identical.
+
+**PHARAOH**  
+Rest without ending.
+
+**HENU**  
+A useful way to approach this image. But do not make it a simple sleep from which every person wakes in the same way.
+
+The Pharaoh bows, then leaves the figure undisturbed.
+
+**On-screen learning line:** “Osirian regeneration is a major funerary theme; its relation to solar renewal varies by composition and context.”  
+**Continuity delta:** Osiris enters as a distinct regenerative presence; Pharaoh does not claim the deity's role or equate the image with his own completed state.  
+**Sound:** low stillness, breath and a slow returning pulse; solar motif remains outside the chamber.  
+**End hook:** two horizons appear in the doorway.
+
+## EP 115 · THE TWO HORIZONS
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Horizon imagery can frame emergence and transition; the two-horizon scene is a symbolic teaching device, not a single universal map.
+
+**EXT. DOUBLE HORIZON — DAWNLIKE LIGHT**
+
+Two horizons face one another: one holds the sun's first light; the other holds the dark water behind it.
+
+**PHARAOH**  
+One where the sun rises. One where it disappears.
+
+**HENU**  
+The horizon is a powerful image of transition. In Egyptian thought and art, solar movement and renewal are expressed through multiple forms.
+
+**PHARAOH**  
+Then every ending opens another edge.
+
+**HENU**  
+Sometimes. But do not turn a symbol into a rule for every text.
+
+The Pharaoh stands between the two horizons, neither claiming nor fleeing.
+
+**On-screen learning line:** “Horizon imagery is central to Egyptian solar symbolism; this paired horizon is a dramatic synthesis.”  
+**Continuity delta:** Pharaoh integrates transition as a recurring motif; solar, stellar and Osirian strands remain distinct but related; Henu's name remains unresolved.  
+**Sound:** solar, stellar and Osirian motifs are layered in counterpoint, preserving their separate identities.  
+**End hook:** a painted wall reveals a book of funerary images.
+
+## EPISODES 111–115 CONTINUITY CHECK
+- EP 111 uses ascent imagery cautiously and does not grant a flight ability.
+- EP 112 introduces imperishable-star imagery with a Pyramid Texts research requirement.
+- EP 113 keeps solar and stellar models distinct.
+- EP 114 distinguishes Osirian regeneration from the solar journey.
+- EP 115 uses paired horizons as dramatic synthesis, not a universal map.
+- Audio handoff: upward star register → fixed-star tones → solar/stars counterpoint → Osirian stillness → three distinct motifs in counterpoint.
