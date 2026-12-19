@@ -6,7 +6,7 @@
 **Current phase:** Phase 4 — storyboard production  
 **Status:** ACTIVE / DEVELOPMENT INCOMPLETE
 
-**Latest audit:** Phase 0 PASS. Phase 1 conceptual world genesis PASS (not specialist historical sign-off). Phase 2 PASS: three seasons, 150-entry roster, and 150 sequential dependency entries verified. Phase 3 IN PROGRESS: EP001–150 first-draft scripts present and structurally audited in order; all 150 contain runtime, learning, continuity delta, sound and cliffhanger/final-image fields. Three season state ledgers each contain 50 entries. Phase 3 first-draft gate PASS. Specialist source review, Creator decisions, rendered timing and final approvals remain outstanding. Phase 4 storyboard production IN PROGRESS: textual storyboard drafts for EP001–050 are present in ten audited packets (250 shot rows). Visual panels, model sheets and historical iconographic approval remain outstanding.
+**Latest audit:** Phase 0 PASS. Phase 1 conceptual world genesis PASS (not specialist historical sign-off). Phase 2 PASS: three seasons, 150-entry roster, and 150 sequential dependency entries verified. Phase 3 IN PROGRESS: EP001–150 first-draft scripts present and structurally audited in order; all 150 contain runtime, learning, continuity delta, sound and cliffhanger/final-image fields. Three season state ledgers each contain 50 entries. Phase 3 first-draft gate PASS. Specialist source review, Creator decisions, rendered timing and final approvals remain outstanding. Phase 4 storyboard production IN PROGRESS: textual storyboard drafts for EP001–100 textual storyboard drafts are present in twenty audited packets (500 shot rows). Visual panels, model sheets and historical iconographic approval remain outstanding.
 
 ## Governing definition of gestation
 
