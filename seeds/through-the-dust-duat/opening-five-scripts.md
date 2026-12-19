@@ -4296,3 +4296,156 @@ I can carry the differences without forcing them into sameness.
 - EP 119 treats the Book of the Dead as a variable corpus; no single universal itinerary is implied.
 - EP 120 states the central source principle: one narrative journey, multiple distinct funerary cosmologies.
 - Audio handoff: resolved-but-empty name motif → tomb stone/offerings → painted movement → scroll/page layers → four distinct cosmological motifs in counterpoint.
+
+
+---
+
+## EP 121 · THE FIRST TIME
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Zep Tepi is primordial First Time/creation-order, not a physical district of the Duat or a time machine.
+
+**INT. SCROLL CHAMBER — NIGHT**
+
+The words “First Time” glow across the scroll. The Pharaoh reaches toward them. The chamber does not move.
+
+**PHARAOH**  
+A new region?
+
+**HENU**  
+No. Zep Tepi. The First Time. A way of speaking about primordial creation and the establishment of order.
+
+**PHARAOH**  
+Can I travel there?
+
+**HENU**  
+Not as if it were another gate. We are entering a cosmological question, not a new district of the Duat.
+
+The Pharaoh withdraws his hand. The scroll opens like a horizon.
+
+**On-screen learning line:** “Zep Tepi means the First Time: primordial creation/order, not a physical Duat location or literal time portal.”  
+**Continuity delta:** Pharaoh begins a comparative creation-theology sequence; Aaru and the Duat remain separate from Zep Tepi; no time travel occurs.  
+**Sound:** the four cosmological motifs thin to a single breath before new material emerges.  
+**End hook:** before the first sunrise, there is only water.
+
+## EP 122 · BEFORE THE FIRST SUNRISE
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Primordial waters and pre-creation conditions appear in several Egyptian creation traditions, but their details differ.
+
+**VISION — PRIMORDIAL WATER**
+
+The Pharaoh stands before an endless dark expanse. No shore, stars or sun.
+
+**PHARAOH**  
+Nothing.
+
+**HENU**  
+Not simply nothing. Some creation accounts describe primordial conditions through water, darkness, hiddenness or unbounded time.
+
+Four pairs of forms appear, but do not yet take shape.
+
+**PHARAOH**  
+Are these the same in every account?
+
+**HENU**  
+No. We must keep the traditions and their textual histories distinct.
+
+The Pharaoh watches the water without stepping into it.
+
+**On-screen learning line:** “Primordial waters and other pre-creation conditions appear in Egyptian cosmogonies, with different formulations and histories.”  
+**Continuity delta:** Pharaoh understands pre-creation as a cosmological concept, not a place he has entered; Ogdoad material is foreshadowed without being merged into other accounts.  
+**Sound:** near-silence, low water resonance and four paired tones not yet resolved.  
+**End hook:** a mound rises from the dark water.
+
+## EP 123 · THE BENBEN RISES
+**Runtime target:** 80–95 seconds  
+**Learning focus:** The benben and primordial mound are associated with Heliopolitan creation imagery; avoid presenting one icon as universal across all traditions.
+
+**VISION — PRIMORDIAL WATER**
+
+A mound rises above the water. A bird settles on its highest point. Light gathers along the stone.
+
+**PHARAOH**  
+The first land.
+
+**HENU**  
+A primordial mound is one image of emergence. The benben is associated with Heliopolis and its creation tradition.
+
+**PHARAOH**  
+So this is the beginning of everything?
+
+**HENU**  
+It is one important account of beginning. Other traditions describe creation differently.
+
+The Pharaoh touches the mound. The water remains below.
+
+**On-screen learning line:** “The benben and primordial mound are associated with Heliopolitan creation imagery; they are not universal props in every Egyptian cosmogony.”  
+**Continuity delta:** Heliopolitan creation strand is introduced; the mound is not a Duat location or a portal; other traditions remain distinct.  
+**Sound:** first stable harmonic emerges from the primordial water drone; bird call is restrained and source-informed.  
+**End hook:** a figure rises from the mound and names himself Atum.
+
+## EP 124 · ATUM'S FIRST ACT
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The Heliopolitan tradition centers on Atum and the generation of the Ennead; its account must not be universalized.
+
+**VISION — HELIOPOLITAN CREATION**
+
+Atum stands upon the mound. The Pharaoh watches as the first differentiations begin.
+
+**PHARAOH**  
+You made the world?
+
+**ATUM**  
+In this account, I emerge as the complete one.
+
+**HENU**  
+The Heliopolitan tradition describes Atum's generation of Shu and Tefnut, followed by the generations of the Ennead.
+
+Two forms emerge from the light.
+
+**PHARAOH**  
+Then creation unfolds.
+
+**HENU**  
+In this tradition. Remember the frame.
+
+The Pharaoh bows, not as a subject before a king, but as a witness to a story older than kingship.
+
+**On-screen learning line:** “The Heliopolitan cosmogony centers on Atum and the generation of the Ennead; it is one tradition among several.”  
+**Continuity delta:** Atum/Heliopolitan strand is established; no claim is made that all Egyptian creation traditions begin identically; Pharaoh remains an observer, not an actor in creation.  
+**Sound:** the first harmonic branches into a measured generative phrase; no triumphant royal motif.  
+**End hook:** eight forms stir beneath the primordial water.
+
+## EP 125 · THE EIGHT IN THE WATERS
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The Ogdoad is associated with Hermopolitan creation materials; its textual development is complex and not simply one competing complete myth.
+
+**VISION — PRIMORDIAL WATER**
+
+Eight forms appear in four pairs. Their movements suggest water, darkness, hiddenness and unboundedness.
+
+**PHARAOH**  
+The eight.
+
+**HENU**  
+The Ogdoad, associated with Hermopolitan creation materials. They embody primordial conditions in a complex textual tradition.
+
+**PHARAOH**  
+A second beginning?
+
+**HENU**  
+A different emphasis. UCL's account warns that references to the Eight are not necessarily one independent myth set against every other. We must study how the story develops.
+
+The forms turn toward a distant lotus of light.
+
+**On-screen learning line:** “The Ogdoad belongs to Hermopolitan creation materials; its textual history is complex and should not be flattened into a single rival myth.”  
+**Continuity delta:** Hermopolitan strand is introduced distinctly; it is not merged with Atum's Heliopolitan sequence; lotus emergence is foreshadowed as a source-specific motif.  
+**Sound:** four paired tones emerge from the water drone; Heliopolitan phrase remains audible at a distance, not merged.  
+**End hook:** the water speaks with a voice that is not Atum's.
+
+## EPISODES 121–125 CONTINUITY CHECK
+- EP 121 defines Zep Tepi as primordial time/order and explicitly rejects physical travel or time-machine logic.
+- EP 122 treats pre-creation motifs as varied and source-dependent.
+- EP 123 introduces benben/mound in the Heliopolitan frame only.
+- EP 124 keeps Atum and the Ennead within the Heliopolitan tradition.
+- EP 125 introduces the Ogdoad in its Hermopolitan textual context and avoids treating it as a simplistic rival complete myth.
+- Audio handoff: primordial breath → water drone/four paired tones → mound harmonic → Atum generative phrase → distinct Ogdoad paired tones.
