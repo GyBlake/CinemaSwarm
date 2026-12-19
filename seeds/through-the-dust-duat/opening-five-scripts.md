@@ -1108,3 +1108,189 @@ The coil tightens.
 - EP 024 makes the solar barque a parallel guide, not a vessel the Pharaoh can claim.
 - EP 025 treats Apep as a threat to solar order and rejects a conventional sword-boss solution; no unverified ritual formula is quoted.
 - Audio handoff: metallic lake → farmer-memory wood scrape → distant reed motif → solar barque motif → disrupted pulse and collective voices.
+
+
+---
+
+## EP 026 · NO BLADE CAN KILL CHAOS
+**Runtime target:** 80–95 seconds  
+**Learning focus:** The Apep crisis is met through ritual defense and collective maintenance of order, not permanent physical victory.
+
+**EXT. CHANNEL — NIGHT**
+
+The Pharaoh's sword lies at the bottom of the boat. The coil rises again.
+
+**PHARAOH**  
+I have no weapon.
+
+**HENU**  
+You had one. It did not answer the problem.
+
+The solar crew recites in rhythm. The ferryman braces the oar. Henu keeps time with his palm against the hull.
+
+**PHARAOH**  
+What can I do?
+
+**HENU**  
+Hold your place. Keep the rhythm. Do not abandon the others.
+
+The Pharaoh takes the oar. The boat steadies. The coil loosens, not destroyed, but driven back into the dark.
+
+**PHARAOH**  
+We did not kill it.
+
+**HENU**  
+Order is maintained. It must be maintained again.
+
+**On-screen learning line:** “Apep's opposition is recurrent; the drama treats protection as ongoing ritual work, not a final kill.”  
+**Continuity delta:** Pharaoh accepts a supporting role; sword remains lost; collective action becomes a repeatable progression principle.  
+**Sound:** crew rhythm stabilizes the disrupted score; Apep's motif recedes but does not disappear.  
+**End hook:** a second oar appears in the hands of a silent rower.
+
+## EP 027 · THE ROPES OF MANY HANDS
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Collective action is a dramatic model for sustaining solar passage; the exact rope scene is invented unless tied to a specific source.
+
+**EXT. SOLAR CHANNEL — NIGHT**
+
+Ropes stretch from the Pharaoh's boat toward the solar barque. The silent rower grips one.
+
+**PHARAOH**  
+We pull it forward?
+
+**HENU**  
+Not alone. Watch the crew.
+
+The solar attendants move together. Each rope tightens in sequence.
+
+The Pharaoh takes his place. The first pull fails. He strains harder.
+
+**HENU**  
+You are pulling against them.
+
+The Pharaoh watches the rhythm. He waits, then pulls when the crew pulls.
+
+The channel brightens. The boat moves.
+
+**PHARAOH**  
+No one moved it by command.
+
+**HENU**  
+They moved together.
+
+**On-screen learning line:** “Collective action is used here to dramatize coordinated protection; the rope mechanism is a fictional game/story device.”  
+**Continuity delta:** Pharaoh learns coordination rather than command; his relationship with the ferryman and crew gains trust.  
+**Sound:** rope strain becomes a repeating percussive pattern; the ensemble motif expands.  
+**End hook:** a new region appears beyond the barque, marked by a single star.
+
+## EP 028 · THE SECOND HOUR
+**Runtime target:** 75–90 seconds  
+**Learning focus:** The Amduat's hours are differentiated regions with specific beings and actions, not identical levels.
+
+**EXT. SECOND HOUR REGION — NIGHT**
+
+The star marks a threshold. Beyond it, figures move along the riverbank, carrying light and tending the route.
+
+**PHARAOH**  
+Are these the dead?
+
+**HENU**  
+They are beings in this composition's world. Their work is part of the ordered passage.
+
+**PHARAOH**  
+Then every hour has its own people?
+
+**HENU**  
+Its own scenes and beings. Do not assume one rule describes them all.
+
+The Pharaoh watches a figure pour water into a channel. The river brightens.
+
+**PHARAOH**  
+Even here, the journey is maintained.
+
+**HENU**  
+That is what you must learn to see.
+
+**On-screen learning line:** “The Amduat's hours contain distinct regions, beings and actions; the sequence is not twelve identical rooms.”  
+**Continuity delta:** second-hour imagery begins; the Pharaoh observes rather than imposes a single interpretation; source-specific figure identities remain unnamed pending reference.  
+**Sound:** the second pulse from EP 013 returns with a water-pouring texture.  
+**End hook:** the poured water carries a name beneath its surface.
+
+## EP 029 · THE NAMES BENEATH THE SAND
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Names and remembrance matter, but this trapped-name image is a dramatic metaphor, not a documented universal mechanism.
+
+**EXT. SAND BANK — NIGHT**
+
+The water from the channel sinks into sand. Lines appear beneath the surface: names, some complete, some worn away.
+
+The Pharaoh kneels.
+
+**PHARAOH**  
+Are these forgotten?
+
+**HENU**  
+Some are damaged. Some are hidden. We cannot know each story from a mark alone.
+
+The Pharaoh brushes sand from one line. A name becomes visible, then fades.
+
+**PHARAOH**  
+If I speak it, will it return?
+
+**HENU**  
+Do not promise what you cannot give.
+
+The Pharaoh covers the line gently, protecting it from the wind.
+
+**PHARAOH**  
+Then I will not let the sand erase it while I stand here.
+
+**On-screen learning line:** “The ren is significant in Egyptian ideas of identity and remembrance; names beneath sand are a series metaphor.”  
+**Continuity delta:** Pharaoh's treatment of names shifts from self-preservation to care for others; no historical person or spell is assigned to the marks.  
+**Sound:** sand brushing stone; the Henu missing-interval motif briefly aligns with the name motif.  
+**End hook:** the Pharaoh's cartouche appears on a wall, cracked down the center.
+
+## EP 030 · THE CARTOUCHE CRACKED
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Royal names and cartouches have specific historical forms and functions; this cracked cartouche is a symbolic story image.
+
+**INT. STONE REGISTER — NIGHT**
+
+A royal cartouche is carved into the wall. Its outer oval is intact, but the signs inside are fractured.
+
+The Pharaoh touches it.
+
+**PHARAOH**  
+My name was protected by this shape.
+
+**HENU**  
+A cartouche encloses a royal name. It marks kingship, but it cannot make a life beyond question.
+
+**PHARAOH**  
+Then why is it broken?
+
+**HENU**  
+Perhaps the image asks what remains when title is no longer enough.
+
+The Pharaoh looks at the missing signs.
+
+**PHARAOH**  
+I wanted the world to remember my victories.
+
+**HENU**  
+What should it remember of your rule?
+
+The Pharaoh cannot answer.
+
+**On-screen learning line:** “A cartouche encloses royal names in Egyptian writing; this damaged cartouche is symbolic dramatic invention.”  
+**Continuity delta:** royal identity is challenged; Pharaoh's personal name remains unassigned and incomplete; the question of legacy is carried into later episodes.  
+**Sound:** stone fracture, then a low sustained tone; the Pharaoh motif loses its royal flourish.  
+**End hook:** a procession enters the next region carrying a light that does not cast a shadow.
+
+## EPISODES 026–030 CONTINUITY CHECK
+- EP 026 resolves the immediate Apep crisis without destroying Apep; sword remains lost and collective protection is established.
+- EP 027 extends collective action into the rope scene, explicitly labeled as a fictional mechanism.
+- EP 028 advances the Amduat-inspired second-hour sequence without inventing named figures.
+- EP 029 shifts the ren theme toward care for others; the buried-name visual is labeled metaphor.
+- EP 030 challenges royal legacy while preserving the unassigned personal name; cartouche imagery is symbolic, not a claim about a damaged historical artifact.
+- Audio handoff: collective rhythm → rope ensemble → second-hour water pulse → sand texture/Henu interval → fractured royal motif.
