@@ -4753,3 +4753,166 @@ The Pharaoh looks toward the open door.
 - EP 134 preserves nuance around the ka and changes the Pharaoh's relationship to the offering table.
 - EP 135 presents akh as transformation without granting a game power or erasing unresolved responsibilities.
 - Audio handoff: dust/farmer pulse → living recitation → tomb air/stone → communal ka harmony → integrated but distinct personhood motifs.
+
+
+---
+
+## EP 136 · THE LAST TRIAL OF THE KING
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The Pharaoh's final trial is a dramatic ethical synthesis, not a claim about one universal ancient Egyptian rite.
+
+**EXT. EDGE OF THE FIELD — DAYLIKE LIGHT**
+
+A path divides. One side leads toward a throne-shaped shadow. The other leads toward a dry canal.
+
+**PHARAOH**  
+The throne is mine.
+
+**HENU**  
+You left the crown behind. What do you seek now?
+
+The Pharaoh looks at the dry canal and remembers the farmer.
+
+**PHARAOH**  
+The water must reach those who depend on it.
+
+He turns away from the throne-shaped shadow and walks toward the canal.
+
+**HENU**  
+Then the trial is not whether you can rule again. It is what you choose to sustain.
+
+The throne shadow disappears.
+
+**On-screen learning line:** “This final trial is an original ethical synthesis about kingship and Ma'at, not a documented universal ritual.”  
+**Continuity delta:** Pharaoh chooses responsibility over restored kingship; the crown remains abandoned; farmer restitution is expressed through ongoing care, not a completed payment.  
+**Sound:** royal motif is absent; farmer pulse and communal Aaru ensemble lead.  
+**End hook:** the reeds bend toward a river that flows back toward the tomb.
+
+## EP 137 · THE REEDS IN THE WIND
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Reeds and fertile landscapes are central to Field of Reeds imagery; the wind's response is a cinematic metaphor.
+
+**EXT. FIELD OF REEDS — DAYLIKE LIGHT**
+
+Wind moves through the reeds. Each stalk bends, then rises.
+
+**PHARAOH**  
+They do not resist the wind.
+
+**HENU**  
+The field is alive with movement. The image is not a frozen reward.
+
+The Pharaoh places his hand among the reeds. They part around it, then close.
+
+**PHARAOH**  
+I spent my life making the world bend.
+
+**HENU**  
+And now?
+
+**PHARAOH**  
+I can learn to move with what I cannot command.
+
+**On-screen learning line:** “The Field of Reeds is an idealized living landscape; the responsive reeds are a poetic visual device.”  
+**Continuity delta:** Pharaoh's relationship to power changes from control to participation; Aaru remains an ongoing landscape, not a static endpoint.  
+**Sound:** reed breath and water harmonics; Pharaoh motif is fully integrated into the ensemble.  
+**End hook:** the wind carries Henu's missing phrase.
+
+## EP 138 · THE RIVER OF RETURN
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Return and renewal motifs appear in Egyptian solar and funerary traditions; this river is a dramatic synthesis, not a universal return route.
+
+**EXT. RIVER BESIDE THE REEDS — NIGHT**
+
+The river turns toward the distant tomb. The Pharaoh sees the living world reflected in its surface.
+
+**PHARAOH**  
+It returns to where I began.
+
+**HENU**  
+A return can be memory, ritual connection, or renewal. Do not assume it is a literal journey back to life.
+
+The Pharaoh watches the reflection of his body on the bier.
+
+**PHARAOH**  
+I cannot undo my death.
+
+**HENU**  
+No. But your story can change what you understand about it.
+
+The river continues flowing. The Pharaoh does not step into it.
+
+**On-screen learning line:** “Return imagery can express renewal and connection; this river is not a literal resurrection or time-travel route.”  
+**Continuity delta:** Pharaoh accepts that renewal does not reverse death; living/dead connection remains through memory and ritual; no resurrection is claimed.  
+**Sound:** river motif carries the living voice and Aaru ensemble without merging them.  
+**End hook:** Henu stands alone beside the water.
+
+## EP 139 · THE GUIDE'S TRUE NAME
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The ren is a significant aspect of identity; Henu's missing name is a fictional character arc, not an ancient ritual claim.
+
+**EXT. RIVER BESIDE THE REEDS — NIGHT**
+
+Henu holds his old papyrus. The final line is still blank.
+
+**PHARAOH**  
+You taught me that a name is not a password. What does yours mean to you?
+
+Henu looks toward the water.
+
+**HENU**  
+I remember the work I performed. I remember the words I taught. I do not remember the name that held them together.
+
+The Pharaoh waits, not demanding.
+
+A line of light appears on the papyrus. The name is visible to Henu, but the camera does not reveal its signs.
+
+Henu speaks it softly. The missing musical interval resolves.
+
+**PHARAOH**  
+I heard you.
+
+**HENU**  
+Then remember me as more than the one who guided you.
+
+**On-screen learning line:** “The ren is tied to identity and remembrance; Henu's name-recovery is fictional character development.”  
+**Continuity delta:** Henu recovers his true name in-story, but the literal name remains REDACTED pending Creator approval; his musical motif resolves; Pharaoh receives the name without claiming ownership of it.  
+**Sound:** Henu's missing interval resolves for the first time; the name itself is not encoded in the melody.  
+**End hook:** the Pharaoh turns toward the field without a crown.
+
+## EP 140 · THE PHARAOH WITHOUT A CROWN
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Royal identity and personal identity are distinct; kingship cannot replace the broader dimensions of personhood and continued existence.
+
+**EXT. FIELD OF REEDS — DAWNLIKE LIGHT**
+
+The Pharaoh stands without a crown. The cartouche on his wrist is whole but empty.
+
+**PHARAOH**  
+I have no title here.
+
+**HENU**  
+You still have a name, even if the story has not spoken it.
+
+**PHARAOH**  
+I am not only the king I was.
+
+The ba circles. The ka's presence steadies. His shadow rests at his feet.
+
+**HENU**  
+Then let your next step show what you have become.
+
+The Pharaoh walks into the reeds. No throne appears.
+
+**On-screen learning line:** “Royal titulary, personal identity and funerary personhood are distinct; the Pharaoh's personal name remains Creator-controlled.”  
+**Continuity delta:** Pharaoh's arc reaches a post-crown identity; his actual personal name remains unassigned; Henu's name is recovered in-story but withheld pending Creator approval.  
+**Sound:** Pharaoh motif is now fully woven into the ensemble; Henu's interval remains resolved.  
+**End hook:** beyond the reeds, a field opens beyond the field.
+
+## EPISODES 136–140 CONTINUITY CHECK
+- EP 136 tests responsibility rather than restoring kingship; crown remains abandoned.
+- EP 137 presents Aaru as active and living, not a static reward screen.
+- EP 138 rejects literal resurrection/time travel; river is a renewal metaphor.
+- EP 139 resolves Henu's name arc in-story but withholds the literal name pending Creator approval; musical interval resolves.
+- EP 140 keeps the Pharaoh's actual personal name unassigned and separates royal title from personal identity.
+- Audio handoff: communal Aaru ensemble → reed breath → river/voice blend → resolved Henu interval → fully integrated Pharaoh motif.
