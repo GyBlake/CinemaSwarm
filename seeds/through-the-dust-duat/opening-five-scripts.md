@@ -2160,3 +2160,170 @@ The current carries them upward.
 - EP 053–055 continue the later-night sequence but keep all unnamed beings and unusual geography unverified until source mapping.
 - The rowing rhythm is added to the score and must continue through the next waterway sequence.
 - Season I's unresolved farmer debt, lost sword and abandoned crown remain active continuity items; none is silently restored.
+
+
+---
+
+## EP 056 · THE ISLAND OF SLEEPING VOICES
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Voices and names in funerary literature can carry identity and ritual force; this island is an invented scene, not a documented universal region.
+
+**EXT. ISLAND IN THE UPWARD RIVER — NIGHT**
+
+The boat reaches an island. Voices whisper beneath the reeds. No figures appear.
+
+**PHARAOH**  
+They are calling me.
+
+**HENU**  
+Listen first. A voice is not always a summons.
+
+One whisper repeats the Pharaoh's title. Another repeats the name of the farmer.
+
+The Pharaoh turns toward the second voice.
+
+**PHARAOH**  
+I know that name now.
+
+**HENU**  
+Knowing a name is not the same as repairing what happened.
+
+The voices fall silent. The boat drifts onward.
+
+**On-screen learning line:** “Names and utterances matter in funerary texts; this island and its voices are dramatic invention.”  
+**Continuity delta:** farmer's identity becomes a recurring memory thread but remains unnamed; Pharaoh distinguishes recognition from restitution.  
+**Sound:** layered whispers, rowing rhythm underneath; farmer-memory pulse returns.  
+**End hook:** Henu unrolls a text marked with the number seventeen.
+
+## EP 057 · SPELL 17: THE QUESTION OF IDENTITY
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Spell 17 of the Book of the Dead is a specific composition with complex commentary and variants; do not invent its wording or reduce it to one simple definition.
+
+**INT. BOAT — NIGHT**
+
+Henu opens the papyrus. A heading is visible, but the text is partly obscured.
+
+**PHARAOH**  
+A spell that tells me who I am?
+
+**HENU**  
+A specific composition with layered explanations and a history of interpretation. We must read the version we have, not invent a summary and call it the text.
+
+**PHARAOH**  
+Then what can you tell me?
+
+**HENU**  
+That identity is a question these writings approach through divine names, images and explanations. The exact passage needs careful study.
+
+The Pharaoh looks at his broken cartouche.
+
+**PHARAOH**  
+I have spent my life being named by others.
+
+**HENU**  
+Now you must learn what those names mean.
+
+**On-screen learning line:** “Book of the Dead Spell 17 is a particular text with variants and complex interpretation; this scene does not quote it.”  
+**Continuity delta:** Spell 17 is introduced as a research anchor, not a freely paraphrased incantation; Pharaoh's name mystery remains open.  
+**Sound:** papyrus texture and a measured reading pulse; no pseudo-ancient recitation.  
+**End hook:** a mask appears on the water, facing the Pharaoh.
+
+## EP 058 · THE FACE BEHIND THE MASK
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Masks and funerary imagery must be tied to specific artifacts and periods; the face behind this mask is a dramatic metaphor.
+
+**EXT. WATER SURFACE — NIGHT**
+
+A mask floats above the water. Its features shift between a royal face and an ordinary human one.
+
+**PHARAOH**  
+Which face is mine?
+
+**HENU**  
+A mask can represent identity, transformation or protection in a particular context. It does not tell us that every dead person wore the same face.
+
+The Pharaoh reaches toward it. The water reflects his face without the crown.
+
+**PHARAOH**  
+I do not recognize myself.
+
+**HENU**  
+Then do not choose the face that flatters you.
+
+The mask sinks. The reflection remains.
+
+**On-screen learning line:** “Funerary masks and images vary by period, material and function; this shifting mask is a symbolic invention.”  
+**Continuity delta:** Pharaoh confronts identity without regalia; no mask is added to inventory; visual design remains unapproved pending artifact references.  
+**Sound:** the Pharaoh motif is stripped to breath and low string; water reflection produces a soft harmonic.  
+**End hook:** the ninth pulse sounds from beyond the island.
+
+## EP 059 · THE NINTH DIVISION
+**Runtime target:** 75–90 seconds  
+**Learning focus:** The ninth division belongs to a specific underworld composition; do not assume its beings or events from other hours.
+
+**EXT. NINTH DIVISION — NIGHT**
+
+The ninth pulse begins. The boat passes a row of figures holding lamps. Their lights point downward into the water.
+
+**PHARAOH**  
+They are searching beneath us.
+
+**HENU**  
+That is what the image shows. We need the source passage to know what they seek.
+
+**PHARAOH**  
+I would have ordered them to tell me.
+
+**HENU**  
+And now?
+
+The Pharaoh waits. One lamp turns toward the boat.
+
+**PHARAOH**  
+Now I ask what I can learn.
+
+The figure raises the lamp. A path appears below the surface.
+
+**On-screen learning line:** “The ninth division has its own textual imagery; this lamp scene is a cinematic interpretation pending exact source selection.”  
+**Continuity delta:** Pharaoh practices inquiry rather than command; ninth-division sequence begins; the source identity of the lamp-bearers remains unverified.  
+**Sound:** ninth pulse and submerged lamp tone; rowing rhythm continues.  
+**End hook:** a crocodile shape blocks the ford.
+
+## EP 060 · THE CROCODILE AT THE FORD
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Crocodile beings appear in varied Egyptian religious and funerary contexts; do not label every crocodile a monster or assign one universal role.
+
+**EXT. SUBMERGED FORD — NIGHT**
+
+A crocodile rises from the water. Its eyes reflect the lamps.
+
+The Pharaoh reaches for a weapon that is no longer there.
+
+**PHARAOH**  
+A threat.
+
+**HENU**  
+A being. Its role depends on the text and image. Do not decide before you understand.
+
+The crocodile opens its jaws. Inside, a small light glows.
+
+**PHARAOH**  
+It is guarding something.
+
+**HENU**  
+Perhaps. We must verify the source before naming it.
+
+The Pharaoh lowers his empty hand. The crocodile turns, revealing a narrow passage beneath its body.
+
+**On-screen learning line:** “Crocodile imagery has varied meanings in Egyptian religion; this ford encounter is invented pending source-specific research.”  
+**Continuity delta:** Pharaoh avoids automatic combat; crocodile's identity and function remain unverified; passage is revealed but not yet crossed.  
+**Sound:** water pressure and low breath; Apep motif is not used.  
+**End hook:** beneath the crocodile, a familiar blade glints in the mud.
+
+## EPISODES 056–060 CONTINUITY CHECK
+- EP 056 deepens the farmer thread without inventing the farmer's name.
+- EP 057 references Spell 17 without fabricating a translation or recitation; edition/variant research remains required.
+- EP 058 does not assign a period or artifact design to the mask; no asset lock is permitted.
+- EP 059 maintains source caution for the ninth division.
+- EP 060 keeps crocodile imagery distinct from Apep and leaves the identity unverified; the sword's possible return is only foreshadowed and must be reconciled before inventory changes.
+- Audio handoff: whispers/farmer pulse → papyrus reading pulse → stripped Pharaoh motif → ninth lamp tone → submerged breath and water pressure.
