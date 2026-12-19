@@ -661,3 +661,12 @@ Each episode's full script package will include: 1–2 minute runtime target; co
 
 ## Canon boundary
 This is a new independent world. It must not inherit the Phantom Kernel, D-7, Jelani, or Nexus Genesis cast, lore, chronology, or assets. It may share CinemaSwarm production infrastructure only.
+
+
+### EP 100 · Beyond the Hall
+The Pharaoh steps through the final threshold of judgment and sees the Field of Reeds not as a reward chest but as a new mode of existence he must learn to inhabit.
+**Learning beat:** Judgment, blessed status, and arrival in Aaru are related but distinct ideas in Egyptian funerary traditions.
+
+### EP 150 · Through the Dust
+The Pharaoh walks among the reeds as the camera rises toward the dawn; he understands that the journey's renewal continues through Ma'at, remembrance, and the recurring solar cycle.
+**Learning beat:** Series synthesis: Duat, Aaru, Zep Tepi, and daily renewal remain connected concepts, not interchangeable places.
