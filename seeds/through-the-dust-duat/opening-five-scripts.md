@@ -1294,3 +1294,181 @@ The Pharaoh cannot answer.
 - EP 029 shifts the ren theme toward care for others; the buried-name visual is labeled metaphor.
 - EP 030 challenges royal legacy while preserving the unassigned personal name; cartouche imagery is symbolic, not a claim about a damaged historical artifact.
 - Audio handoff: collective rhythm → rope ensemble → second-hour water pulse → sand texture/Henu interval → fractured royal motif.
+
+
+---
+
+## EP 031 · THE THIRD HOUR
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Each Amduat hour has its own scenes and beings; avoid turning the composition into a generic level ladder.
+
+**EXT. THIRD HOUR REGION — NIGHT**
+
+A procession moves beside the solar barque. Some figures carry burdens. Others walk without them.
+
+The Pharaoh watches a figure stop to help another lift a vessel.
+
+**PHARAOH**  
+Are they being punished?
+
+**HENU**  
+You do not know that from the image alone.
+
+**PHARAOH**  
+Then what do I know?
+
+**HENU**  
+That this hour has its own beings and actions. We must read the scene before assigning its meaning.
+
+The procession passes. The Pharaoh steps aside to let them through.
+
+**PHARAOH**  
+I used to make others move for me.
+
+**HENU**  
+You are learning to notice who is already moving.
+
+**On-screen learning line:** “The Amduat's hours contain distinct scenes; interpretation must follow the composition rather than guess from spectacle.”  
+**Continuity delta:** Pharaoh's attention shifts from command to observation; third-hour sequence begins; no figure is assigned a moral status without source support.  
+**Sound:** measured procession rhythm; the Pharaoh motif now leaves space for other voices.  
+**End hook:** heat shimmers across the water ahead.
+
+## EP 032 · THE LAKE OF FIRE
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Fire imagery in funerary texts is context-dependent and may have different functions; do not label every flame as evil.
+
+**EXT. FIRE LAKE — NIGHT**
+
+A red glow rises from a lake. Flames move across the surface without consuming the water.
+
+The Pharaoh steps back.
+
+**PHARAOH**  
+A lake of fire. It can only destroy.
+
+**HENU**  
+Can you read the scene from here?
+
+Henu points to figures standing safely beside the flame. Others approach it with offerings.
+
+**PHARAOH**  
+Some are not fleeing.
+
+**HENU**  
+Fire can carry different meanings in different compositions. We must not flatten every image into one danger.
+
+The Pharaoh studies the lake before choosing a path around it.
+
+**On-screen learning line:** “Fire imagery in Egyptian funerary compositions is varied; its function depends on textual and visual context.”  
+**Continuity delta:** Pharaoh suspends first judgment and reads visual context; the lake's precise source remains UNVERIFIED pending selected reference.  
+**Sound:** low crackle blended with the water motif; no horror sting.  
+**End hook:** figures at the far bank raise lamps toward the flames.
+
+## EP 033 · THE ONES WHO GUARD THE FLAME
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Dangerous or powerful imagery can have protective, punitive, regenerative or other roles depending on source context.
+
+**EXT. FIRE LAKE — CONTINUOUS**
+
+The lamp-bearers turn toward the travelers. Their flames do not spread; they hold steady.
+
+**FIRST GUARDIAN**  
+What do you call the fire?
+
+**PHARAOH**  
+A threat.
+
+**SECOND GUARDIAN**  
+What does it protect?
+
+The Pharaoh looks again. The flames form a boundary around a dark passage.
+
+**PHARAOH**  
+The way beyond it.
+
+Henu does not confirm.
+
+**HENU**  
+You have observed a function in this scene. We still need the text that gives it meaning.
+
+The guardians lower their lamps. A path becomes visible.
+
+**On-screen learning line:** “The meaning of fire must be read in its specific funerary context; this guardian exchange is dramatic invention.”  
+**Continuity delta:** Pharaoh learns to separate observation from interpretation; path opens provisionally, source attribution remains open.  
+**Sound:** crackle resolves into a steady lamp-tone; the fire motif becomes protective rather than threatening.  
+**End hook:** a human voice crosses the lake from the living world.
+
+## EP 034 · A VOICE FROM THE TOMB
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The living and dead remain connected through remembrance, recitation and offerings in Egyptian funerary practice.
+
+**EXT. FAR BANK — NIGHT**
+
+The Pharaoh hears a voice through the stone.
+
+**DAUGHTER (V.O.)**  
+May bread be given to the one whose name I speak.
+
+The Pharaoh turns. The voice is not a figure. It comes through a thin line of light in the wall.
+
+**PHARAOH**  
+My daughter.
+
+**HENU**  
+You hear a recitation from the living. Do not mistake the voice for proof that she has crossed into this place.
+
+The Pharaoh places his hand against the stone.
+
+**PHARAOH**  
+She remembers me.
+
+**HENU**  
+And remembrance is an act. It must be sustained.
+
+The voice fades, but a small line of light remains.
+
+**On-screen learning line:** “Offerings and recitations connected the living with the deceased; this voice is a dramatic representation of that relationship.”  
+**Continuity delta:** daughter's voice recurs without showing her or assigning new biography; the Pharaoh's desire to reach her deepens but does not redirect the cosmological journey.  
+**Sound:** the living-world voice is dry and intimate; the score drops out beneath the recitation, then returns as a warm sustained note.  
+**End hook:** a loaf appears beside the light, untouched.
+
+## EP 035 · BREAD FOR THE UNSEEN
+**Runtime target:** 75–90 seconds  
+**Learning focus:** Food offerings and ritual sustenance are central to funerary relationships; the scene is not a literal proof that the dead eat ordinary food in the same way as the living.
+
+**EXT. OFFERING STONE — NIGHT**
+
+A loaf rests beside a vessel of water. The Pharaoh reaches for it, then stops.
+
+**PHARAOH**  
+Is this for me?
+
+**HENU**  
+It is an offering. Its meaning is larger than your hunger.
+
+**PHARAOH**  
+Then who receives it?
+
+**HENU**  
+The deceased, the ka, the relationship sustained by the living. The rite makes provision present.
+
+The Pharaoh looks at the bread. He remembers the farmer's empty granary.
+
+**PHARAOH**  
+I made offerings in my name while others went without.
+
+Henu says nothing.
+
+The Pharaoh places the loaf back on the stone, untouched.
+
+**On-screen learning line:** “Food offerings sustained the deceased within funerary practice and the continuing relationship with the living.”  
+**Continuity delta:** Pharaoh connects royal offerings with earthly provision and inequality; the loaf is not added to inventory; the farmer obligation remains active.  
+**Sound:** grain rustle, water pour, a quiet return of the ka motif.  
+**End hook:** the next hour begins with a stone door opening inward.
+
+## EPISODES 031–035 CONTINUITY CHECK
+- EP 031 continues the third-hour sequence and refuses unsupported moral labeling of the procession.
+- EP 032–033 show context-dependent fire imagery and keep the exact source attribution open pending selected composition review.
+- EP 034 reuses the daughter's voice established in EP 004; no apparition or unapproved biography is added.
+- EP 035 links offering practice to the Pharaoh's remembered failure to provide for the living; the bread is not treated as an inventory item.
+- Audio handoff: procession rhythm → fire/water texture → protective lamp tone → living recitation and silence → grain/water and ka motif.
