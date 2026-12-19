@@ -914,3 +914,197 @@ The watcher steps aside. Henu joins him.
 - EP 019 carries forward the provision resource and incomplete ren; the loaf is spent and must not reappear in inventory without cause.
 - EP 020 advances the Pharaoh's restraint and marks the transition into a source-sensitive guardians passage.
 - Audio handoff: oar knock → silence and one note → gate rhythm → three-part motif → watcher silence and water/blade shimmer.
+
+
+---
+
+## EP 021 · A LAKE OF KNIVES
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Funerary compositions include dangerous regions and protective knowledge; this exact lake is a dramatic composite pending a specific source match.
+
+**EXT. BLACK LAKE — NIGHT**
+
+The passage ends at a lake. Narrow blades rise from the water like reeds. Their reflections point in every direction.
+
+The Pharaoh steps forward. A blade turns toward his shadow.
+
+**HENU**  
+Do not cross by force.
+
+**PHARAOH**  
+Then what protects us?
+
+Henu studies the shoreline markings.
+
+**HENU**  
+First, learn what this place is in the text we are using. A dangerous image is not permission to invent its rule.
+
+The Pharaoh notices a line of small signs carved above the water. He traces them without touching the lake.
+
+The blades stop turning.
+
+**PHARAOH**  
+The path is written here.
+
+**HENU**  
+A path, perhaps. We still have to read it correctly.
+
+**On-screen learning line:** “Dangerous lakes and regions appear in funerary imagery; this lake's exact design remains a dramatic synthesis until source-verified.”  
+**Continuity delta:** Pharaoh chooses observation over force; the group has not crossed yet; source-specific hazard rules remain unresolved.  
+**Sound:** metal resonance under water, a held low string, no percussion during the choice.  
+**End hook:** the ferryman recognizes one of the signs and turns away.
+
+## EP 022 · THE FERRYMAN'S PRICE
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Passage, provision and ethical responsibility; this ferryman's demand is fictional and pays off the farmer memory.
+
+**EXT. BLACK LAKE SHORE — NIGHT**
+
+The ferryman holds out his hand.
+
+**FERRYMAN**  
+You may cross. Leave what you owe.
+
+The Pharaoh offers the gold seal.
+
+The ferryman lets it fall into the sand.
+
+**PHARAOH**  
+Then what do you ask?
+
+**FERRYMAN**  
+The tool you took from the farmer.
+
+The Pharaoh's face changes. The image of the empty granary returns.
+
+**PHARAOH**  
+I took his plough to meet a royal levy.
+
+**HENU**  
+You remember the act now. Not yet its repair.
+
+The Pharaoh opens his hand. The memory of the plough appears as a thin line of light.
+
+**PHARAOH**  
+I cannot return what I took.
+
+**FERRYMAN**  
+Then do not pretend the debt has vanished.
+
+The Pharaoh places the gold seal beside the line. It remains in the sand, not as payment, but as a record.
+
+**On-screen learning line:** “This ferryman's price is invented to dramatize restitution; it is not presented as a documented Egyptian rite.”  
+**Continuity delta:** the Pharaoh identifies the confiscated plough and royal levy; obligation is named but not resolved; gold seal is surrendered as a token, not a transaction.  
+**Sound:** the farmer-memory pulse returns, joined by a rough wooden scrape.  
+**End hook:** the lake parts, revealing a field of reeds far beyond the shore.
+
+## EP 023 · A FIELD WITHOUT DAWN
+**Runtime target:** 75–90 seconds  
+**Learning focus:** Aaru / Field of Reeds is a blessed afterlife landscape, not automatically the final chamber of every Duat itinerary.
+
+**EXT. FAR SHORE — NIGHT**
+
+Beyond the lake, reeds move in a wind the travelers cannot feel. Water glints between green fields. There is no sunrise.
+
+The Pharaoh steps toward it.
+
+**PHARAOH**  
+The Field of Reeds.
+
+**HENU**  
+An image of blessed existence. Do not assume every text places it at the end of one fixed road.
+
+The field fades. The blades return to the water.
+
+**PHARAOH**  
+It was there.
+
+**HENU**  
+A glimpse is not arrival.
+
+The Pharaoh looks back at the lake.
+
+**PHARAOH**  
+Then I must cross what remains.
+
+**On-screen learning line:** “Aaru is an idealized blessed afterlife landscape; its relation to Duat journeys varies by text and period.”  
+**Continuity delta:** Aaru is visually seeded as a future destination, but the Pharaoh has not entered it; the lake crossing remains ahead.  
+**Sound:** a brief Aaru motif appears as distant reed breath, then withdraws into the lake's metallic resonance.  
+**End hook:** a great vessel casts a shadow across the stars.
+
+## EP 024 · THE SOLAR BOAT
+**Runtime target:** 80–95 seconds  
+**Learning focus:** The solar barque and nocturnal journey are central to selected underworld compositions; keep source contexts distinct.
+
+**EXT. BLACK LAKE — NIGHT**
+
+The great vessel emerges from the dark. Its prow catches a line of gold light. Figures stand in ordered positions along its deck.
+
+**PHARAOH**  
+The boat of Ra.
+
+**HENU**  
+A solar barque in the tradition we are following. Its crew and route belong to the text, not to our guesses.
+
+The Pharaoh watches the vessel pass. The light reveals a narrow channel through the blades.
+
+**PHARAOH**  
+It shows us a way.
+
+**HENU**  
+It reveals an order. We still have to travel our own passage.
+
+The ferryman guides their boat into the channel.
+
+**On-screen learning line:** “The nocturnal solar journey is depicted in distinct funerary compositions, including the Amduat.”  
+**Continuity delta:** solar-barque imagery becomes an active parallel guide; the Pharaoh's boat enters the safe channel without joining the divine crew.  
+**Sound:** solar motif returns in fuller form; boat percussion aligns with the water pulse.  
+**End hook:** the channel closes behind them as a vast coil moves beneath the surface.
+
+## EP 025 · THE ENEMY IN THE COIL
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Apep/Apophis opposes solar order in relevant traditions; ritual protection and collective action matter more than a conventional boss fight.
+
+**EXT. CHANNEL BENEATH THE SOLAR BARQUE — NIGHT**
+
+The water rises. A coil moves under the boat, large enough to lift the channel.
+
+The Pharaoh draws his sword.
+
+**PHARAOH**  
+I can cut it.
+
+Henu catches his wrist.
+
+**HENU**  
+This is not an enemy you can conquer with a blade.
+
+The coil surfaces. A dark serpent form stretches across the stars. The solar crew raises its hands in coordinated recitation.
+
+**PHARAOH**  
+What do they do?
+
+**HENU**  
+They protect the passage and sustain the sun's journey. We must learn the rite in its own context.
+
+The ferryman braces the oar. Henu begins a measured utterance, but stops before the words he cannot verify.
+
+The Pharaoh lowers his sword and takes the other side of the oar.
+
+**PHARAOH**  
+Then we hold the boat together.
+
+The coil tightens.
+
+**On-screen learning line:** “Apep is a force opposing solar order in relevant Egyptian traditions; this encounter is not a monster duel.”  
+**Continuity delta:** Pharaoh chooses cooperation over violence; solar protection is framed as ritual/collective action; no unverified spell is quoted.  
+**Sound:** Apep motif disrupts the pulse; crew voices enter as rhythm, not fabricated ancient-language recitation.  
+**End hook:** the water darkens, and the sword slips from the Pharaoh's hand.
+
+## EPISODES 021–025 CONTINUITY CHECK
+- EP 021's lake is explicitly a composite hazard, not falsely attributed to a named text.
+- EP 022 pays off the farmer's confiscated plough and royal levy; restitution remains unresolved and cannot be erased by a gold payment.
+- EP 023 foreshadows Aaru without prematurely moving the Pharaoh there.
+- EP 024 makes the solar barque a parallel guide, not a vessel the Pharaoh can claim.
+- EP 025 treats Apep as a threat to solar order and rejects a conventional sword-boss solution; no unverified ritual formula is quoted.
+- Audio handoff: metallic lake → farmer-memory wood scrape → distant reed motif → solar barque motif → disrupted pulse and collective voices.
