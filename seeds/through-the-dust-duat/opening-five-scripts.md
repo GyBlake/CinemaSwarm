@@ -4449,3 +4449,152 @@ The forms turn toward a distant lotus of light.
 - EP 124 keeps Atum and the Ennead within the Heliopolitan tradition.
 - EP 125 introduces the Ogdoad in its Hermopolitan textual context and avoids treating it as a simplistic rival complete myth.
 - Audio handoff: primordial breath → water drone/four paired tones → mound harmonic → Atum generative phrase → distinct Ogdoad paired tones.
+
+
+---
+
+## EP 126 · THE HEART OF PTAH
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The Memphite theology of Ptah's creative agency through heart/thought and tongue/speech is known especially through the Shabaka Stone; its date and textual history are debated.
+
+**VISION — MEMPHITE TEMPLE IMAGE**
+
+A stone inscription glows. The name Ptah appears above a seated figure. The Pharaoh hears a thought before he hears a voice.
+
+**PHARAOH**  
+Creation begins in the heart?
+
+**HENU**  
+In the Memphite theology preserved on the Shabaka Stone, Ptah's heart and tongue express creative thought and speech.
+
+**PHARAOH**  
+Then the word gives form.
+
+**HENU**  
+That is the teaching of this text. Its date, archaizing style and claims about an earlier source are matters of scholarship.
+
+The Pharaoh studies the inscription, not the figure.
+
+**On-screen learning line:** “The Shabaka Stone presents Ptah's creative agency through heart and tongue; its textual history is debated.”  
+**Continuity delta:** Memphite creation strand is introduced as distinct; Ptah's creative speech is not merged with Atum's generative act or the Ogdoad's primordial conditions.  
+**Sound:** a struck-stone tone becomes a voiced harmonic; no invented ancient-language quotation.  
+**End hook:** the three creation images appear together.
+
+## EP 127 · THREE CREATION STORIES
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Heliopolitan, Hermopolitan and Memphite creation materials are distinct traditions that can overlap without being forced into one uniform account.
+
+**VISION — THREE PANELS**
+
+The mound, the eight primordial forms, and Ptah's inscribed stone stand side by side.
+
+**PHARAOH**  
+Which one is true?
+
+**HENU**  
+That question assumes they must be identical or that only one can exist. These traditions developed in different contexts and emphasize different powers and processes.
+
+**PHARAOH**  
+Atum. The Ogdoad. Ptah.
+
+**HENU**  
+Three frames. Study each in its own evidence.
+
+The Pharaoh steps between the panels. None disappears.
+
+**On-screen learning line:** “Heliopolitan, Hermopolitan and Memphite materials are distinct creation traditions; comparison must preserve their differences.”  
+**Continuity delta:** Pharaoh learns comparative cosmology without forcing synthesis; all three traditions remain separately labeled in the canon.  
+**Sound:** three motifs play in counterpoint with no single one swallowing the others.  
+**End hook:** the panels darken, leaving one word suspended: Ma'at.
+
+## EP 128 · THE FIRST ORDER
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Ma'at is associated with truth, rightness and cosmic/social order; its role in creation traditions must be sourced and not reduced to a universal slogan.
+
+**VISION — EMERGING WORLD**
+
+The primordial water recedes. Land, light and distinct forms emerge. The Pharaoh sees paths form between them.
+
+**PHARAOH**  
+The world takes shape.
+
+**HENU**  
+In many Egyptian frameworks, creation is also the establishment of order. Ma'at is central to how order, rightness and truth are understood.
+
+**PHARAOH**  
+Then order is not merely control.
+
+**HENU**  
+No. A king may claim to uphold it. His actions must still be measured against it.
+
+The Pharaoh looks at the path and remembers the empty granary.
+
+**On-screen learning line:** “Ma'at relates to truth, rightness and order; its theological role must be read in the relevant source context.”  
+**Continuity delta:** Pharaoh connects cosmic order to responsibility in earthly rule; the farmer's harm remains part of his self-understanding.  
+**Sound:** three creation motifs settle into a balanced but living rhythm; farmer pulse remains audible.  
+**End hook:** a dark current enters the newly formed land.
+
+## EP 129 · THE FIRST DISORDER
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Isfet is commonly discussed in relation to disorder/chaos opposed to Ma'at; avoid reducing it to a single monster or simplistic moral category.
+
+**VISION — LAND AND DARK CURRENT**
+
+A dark current moves against the emerging order. It does not take a face.
+
+**PHARAOH**  
+Is this Apep?
+
+**HENU**  
+Do not make every form of disorder the same being. Isfet is a concept of disorder and disruption; Apep is a particular mythic adversary in solar traditions.
+
+**PHARAOH**  
+Then disorder has many forms.
+
+**HENU**  
+And order must be maintained through more than force.
+
+The Pharaoh watches the current. He places a stone to redirect the water, but the current returns elsewhere.
+
+**On-screen learning line:** “Isfet and Apep are not interchangeable: one is a broad concept of disorder, the other a specific mythic adversary.”  
+**Continuity delta:** Pharaoh distinguishes Isfet from Apep; cosmic order is shown as ongoing maintenance rather than a final victory; no new monster is introduced.  
+**Sound:** a dark current disrupts the balanced creation motif without reusing Apep's specific theme.  
+**End hook:** the water begins to move in a new direction.
+
+## EP 130 · THE WORK OF RENEWAL
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Renewal is ongoing in Egyptian cosmological and funerary thought; the First Time is a model of primordial order, not a repeatable time-travel destination.
+
+**VISION — LAND AND WATER**
+
+The Pharaoh and Henu stand beside the current. The Pharaoh moves one stone. Water returns to a dry channel.
+
+**PHARAOH**  
+The work is never finished.
+
+**HENU**  
+The First Time is the primordial model of creation and order. Renewal is not a door you pass through once and leave behind.
+
+**PHARAOH**  
+Then what does it ask of me?
+
+**HENU**  
+To sustain what should continue. To repair what you can. To know what you cannot undo.
+
+The Pharaoh looks toward the distant Field of Reeds.
+
+**PHARAOH**  
+I can carry that lesson back into the life I have now.
+
+**On-screen learning line:** “Zep Tepi is primordial First Time; renewal is an ongoing theme, not a literal time loop or portal.”  
+**Continuity delta:** Pharaoh integrates creation-order with ongoing responsibility; no time travel or reset occurs; the farmer obligation remains a continuing ethical memory.  
+**Sound:** dark current resolves into the full ensemble, with the farmer motif retained rather than erased.  
+**End hook:** dust rises from the field and forms a familiar doorway.
+
+## EPISODES 126–130 CONTINUITY CHECK
+- EP 126 treats Ptah's heart/tongue theology as Shabaka Stone material with scholarly date/history caveats.
+- EP 127 compares three traditions without merging them.
+- EP 128 connects Ma'at and order to responsibility while avoiding a context-free universal claim.
+- EP 129 explicitly distinguishes Isfet from Apep.
+- EP 130 rejects time travel and reset mechanics; renewal remains ongoing and ethical responsibility persists.
+- Audio handoff: Ptah stone/voice → three counterpoint motifs → balanced order → distinct disorder current → integrated ensemble with farmer pulse.
