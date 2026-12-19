@@ -3,10 +3,10 @@
 **World ID:** world-through-the-dust-duat  
 **Production target:** 150 episodes × 1–2 minutes; 3 seasons × 50 episodes  
 **Working branch:** world/through-the-dust-duat-150ep-20261218  
-**Current phase:** Phase 3 — episode screenplay gestation  
+**Current phase:** Phase 4 — storyboard production  
 **Status:** ACTIVE / DEVELOPMENT INCOMPLETE
 
-**Latest audit:** Phase 0 PASS. Phase 1 conceptual world genesis PASS (not specialist historical sign-off). Phase 2 PASS: three seasons, 150-entry roster, and 150 sequential dependency entries verified. Phase 3 IN PROGRESS: EP001–100 first-draft scripts present and structurally audited in order; all 100 contain runtime, learning, continuity delta, sound and cliffhanger fields. Season I and Season II each have a 50-entry state ledger. Season III scripts remain. Detailed source/human review and rendered timing remain outstanding.
+**Latest audit:** Phase 0 PASS. Phase 1 conceptual world genesis PASS (not specialist historical sign-off). Phase 2 PASS: three seasons, 150-entry roster, and 150 sequential dependency entries verified. Phase 3 IN PROGRESS: EP001–150 first-draft scripts present and structurally audited in order; all 150 contain runtime, learning, continuity delta, sound and cliffhanger/final-image fields. Three season state ledgers each contain 50 entries. Phase 3 first-draft gate PASS. Specialist source review, Creator decisions, rendered timing and final approvals remain outstanding. Phase 4 storyboard production IN PROGRESS.
 
 ## Governing definition of gestation
 
