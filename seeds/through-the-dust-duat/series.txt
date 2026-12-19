@@ -1,0 +1,50 @@
+SERIES TITLE: Through the Dust: The Pharaoh's Passage
+WORLD ID: world-through-the-dust-duat
+FORMAT: 150 episodes; 3 seasons of 50; 1–2 minutes each.
+GENRE: Ancient Egyptian mythological adventure, gamified educational micro-drama.
+CANON STATUS: New independent world seed. Fictional composite Pharaoh; no historical identity assigned.
+
+PREMISE
+A deceased Pharaoh must cross the Duat and reach the Field of Reeds. He travels through dangerous regions, guarded gates, waterways, divine encounters, and moral trials. His survival depends less on force than on knowledge: names, spells, ritual preparation, memory, offerings, cooperation, and alignment with Ma'at. The audience learns ancient Egyptian funerary cosmology through each encounter.
+
+SERIES LEARNING PROMISE
+By the finale, viewers should understand:
+- The Duat as a complex and historically variable realm of the dead.
+- The ba, ka, ren, shadow, heart, and akh as distinct aspects/concepts in Egyptian personhood.
+- The nocturnal solar journey, solar barque, twelve divisions/hours in the Amduat and Book of Gates.
+- Gatekeepers, guardians, divine names, dangerous regions, Sokar, Apep, and the solar-Osirian renewal.
+- The Book of the Dead as a collection of spells and ritual aids, not one literal map.
+- Ma'at, the weighing of the heart, Thoth, Osiris, and Ammit.
+- Aaru / the Field of Reeds as an idealized blessed afterlife.
+- Zep Tepi as primordial First Time and creation-order, not a district of the Duat.
+
+HISTORICAL METHOD
+This is a fictional composite journey, not a claim that all Egyptians in every era shared one uniform afterlife map. Cross-period material must be labeled in writer's notes. The Duat is not one fixed dungeon. The Amduat, Book of Gates, Book of the Dead, and Pyramid Texts are distinct bodies of material. “Transmigration” is a modern dramatic framing, not a claim that ancient Egyptian religion used one single doctrine identical to reincarnation elsewhere. The Field of Reeds is not automatically the same thing as the Duat's last chamber. Zep Tepi is primordial time, not a physical location or time machine.
+
+PROTAGONIST
+The Pharaoh: fictional, deceased, unnamed pending Creator approval. Formerly accustomed to command. His arc moves from royal entitlement to truth, humility, Ma'at, and transformed existence. His royal title does not grant automatic passage.
+
+CORE COMPANION
+Henu: invented deceased lector-priest and guide. He knows funerary texts but has forgotten a key part of his own name. He is explicitly fictional, not a historical priest or deity.
+
+GAMIFIED MECHANIC
+Episode loop: Hook → Encounter → Choice/Puzzle → Knowledge → Consequence → Cliffhanger.
+Progression attributes: Ren (name/identity), Memory, Ma'at (ethical balance, not a points meter), Provision, Ritual Knowledge, Allies.
+Rewards: accurate names, correct ritual knowledge, cooperation, restitution, memory recovery, and ethical action. Combat is rare; Apep is a cosmological adversary, not a boss to defeat with a sword. Judgment is not a videogame morality score.
+
+VISUAL LANGUAGE
+Cinematic ancient Egyptian mythic realism; use period-appropriate architecture, tomb art, papyri, amulets, ritual objects, boats, stars, deserts, waterways, and divine iconography. No generic medieval fantasy armor, no generic dungeon corridors, no indiscriminate monster mash. Visual designs should be source-informed and reviewed by Egyptology research before lock.
+
+SOUND
+Continuous evolving score; percussion, breath, low strings, reed textures, water, wind, boat creak, ritual recitation, silence. Music is central to emotional continuity. Do not use generic stock "Egyptian" clichés.
+
+SEASON MAP
+S1 EP001–050: The Departure / The Twelve Watches.
+S2 EP051–100: The Trials / The Weighing.
+S3 EP101–150: The Field of Reeds / The First Time.
+
+PRODUCTION RULE
+Every episode gets a 1–2 minute script, learning beat, source note, encounter mechanic, character-state delta, camera and performance direction, sound cues, continuity check, and cliffhanger. Human review required before publication.
+
+WORLD ISOLATION
+Do not import The Transmigration of the Phantom Kernel, D-7, Jelani, Nexus Genesis, or their characters, lore, assets, or timelines. CinemaSwarm infrastructure may be shared; canon may not.
