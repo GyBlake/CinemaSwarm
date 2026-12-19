@@ -648,6 +648,10 @@ The Pharaoh walks among the reeds as the camera rises toward the dawn; he unders
 **Learning beat:** Series synthesis: Duat, Aaru, Zep Tepi, and daily renewal remain connected concepts, not interchangeable places.
 
 
+## Additional research anchor for the creation episodes
+8. University College London, Digital Egypt, “Gods and goddesses in ancient Egypt: creation”: https://www.ucl.ac.uk/museums-static/digitalegypt/religion/deitiescreation.html
+   - Distinguishes multiple creation motifs and cautions that no single ancient Egyptian narrative combines all creation accounts.
+
 ## Production contract
 Each episode's full script package will include: 1–2 minute runtime target; cold open; scene action; dialogue; on-screen educational concept; source/period note; gamified encounter mechanic; character-state delta; visual motif; camera plan; music/ambience/foley cues; continuity references; final hook; and review status. Continuous score is a narrative layer, not disposable background. Visual identities, props, costumes, symbols, and locations must remain stable across episodes.
 
