@@ -710,3 +710,207 @@ One attendant lowers a hand. A narrow path of light appears between the boats.
 - EP 014 keeps the Pharaoh's passage parallel to, not identical with, the solar barque's journey.
 - EP 015 avoids inventing names for attendants; recognition is grounded in visible roles and source evidence.
 - Audio continuity: alternating text motifs → solar motif → twelve varied pulses → distant barque → three role motifs returning to water.
+
+
+---
+
+## EP 016 · THE OAR THAT REMEMBERS
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Memory and ethical responsibility are connected in the story's game system; the oar is dramatic invention.
+
+**EXT. BOAT — NIGHT**
+
+The carved oar lies across the Pharaoh's knees. He lifts it. It does not move.
+
+**PHARAOH**  
+It is wood. Why will it not row?
+
+The image of a farmer's empty granary flickers along its grain.
+
+**HENU**  
+What did you promise when the stores were full?
+
+**PHARAOH**  
+I promised the villages would be supplied.
+
+**HENU**  
+And were they?
+
+The Pharaoh grips the oar. The boat drifts backward.
+
+**PHARAOH**  
+I signed the order. I did not see the delivery.
+
+**HENU**  
+A command is not the same as its consequence.
+
+The Pharaoh releases the oar. It floats toward the ferryman.
+
+**PHARAOH**  
+Then I must remember what happened after my words left the throne.
+
+The oar turns once, then rests within reach.
+
+**On-screen learning line:** “Memory is a dramatic progression mechanic here; the speaking oar is invented, not an ancient Egyptian artifact.”  
+**Continuity delta:** the Pharaoh's broken promise to the villages becomes a named unresolved obligation; he begins to distinguish intention from consequence.  
+**Sound:** the oar's wooden knock interrupts the Pharaoh motif; the farmer-memory pulse returns.  
+**End hook:** the wind rises, but no sound comes from the sails.
+
+## EP 017 · THE SAND THAT EATS SOUND
+**Runtime target:** 75–90 seconds  
+**Learning focus:** Speech, names and ritual utterance matter in funerary texts; the sound-swallowing sand is a fictional puzzle.
+
+**EXT. SILENT DUNES — NIGHT**
+
+The boat reaches a dune field. The ferryman speaks, but no voice emerges. Henu's mouth moves in silence.
+
+The Pharaoh shouts. Nothing.
+
+He looks at the carved oar. Its mark glows.
+
+**PHARAOH**  
+(whispering, unheard)  
+What is this place?
+
+Henu writes in the sand: *Do not waste a name.*
+
+The Pharaoh studies the mark on the oar and the broken cartouche on his wrist. He speaks his daughter's name, softly. A single note returns.
+
+The sand parts.
+
+**HENU**  
+Some funerary compositions give great importance to speech, names and correct utterance. This silence is our trial, not a universal region.
+
+The Pharaoh nods. He chooses not to force the missing royal name.
+
+**On-screen learning line:** “Names and ritual utterance are important in selected funerary texts; this soundless dune is dramatic invention.”  
+**Continuity delta:** Pharaoh learns restraint around incomplete knowledge; the daughter's name is remembered but her biography remains unassigned.  
+**Sound:** almost total silence; one returned note becomes the next episode's gate tone.  
+**End hook:** the note travels into a stone doorway.
+
+## EP 018 · THE FIRST GATE
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The Book of Gates presents guarded passages and named guardians; this formal gate is distinct from the earlier unnamed threshold.
+
+**EXT. STONE GATE — NIGHT**
+
+The note enters a carved gate. Figures line the lintel. The Pharaoh recognizes the guardian's posture from the earlier threshold, but not its identity.
+
+**PHARAOH**  
+We have faced a gate before.
+
+**HENU**  
+A threshold barred your way. This is the first formal gate in the Book of Gates sequence we are studying. Keep the two encounters distinct.
+
+A guardian steps forward.
+
+**GUARDIAN**  
+Name the passage you seek.
+
+The Pharaoh studies the carved scene. He does not guess.
+
+**PHARAOH**  
+I know this is a guarded passage. I do not yet know the name required here.
+
+The guardian lowers its staff, not in welcome but in acknowledgment.
+
+**GUARDIAN**  
+Then learn before you speak.
+
+A narrow line of light opens along the stone.
+
+**On-screen learning line:** “The Book of Gates is a distinct funerary composition featuring guarded gates and named beings.”  
+**Continuity delta:** earlier threshold remains a dramatic preliminary encounter; EP018 begins a separately sourced Book of Gates-inspired sequence. Guardian identity/name remains UNVERIFIED pending selected source passage.  
+**Sound:** returned note becomes a measured gate rhythm; stone resonance joins the low strings.  
+**End hook:** three marks illuminate on the gate.
+
+## EP 019 · THREE QUESTIONS AT THE THRESHOLD
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Knowledge progression requires understanding and context, not random guessing or combat.
+
+**EXT. STONE GATE — CONTINUOUS**
+
+Three marks shine: a boat, a name-sign, and a pair of hands.
+
+**GUARDIAN**  
+What carries you? What identifies you? What do you owe?
+
+The Pharaoh reaches toward the boat.
+
+**PHARAOH**  
+Provision.
+
+He touches the name-sign.
+
+**PHARAOH**  
+The ren. Though mine is not yet whole.
+
+He hesitates at the hands.
+
+**PHARAOH**  
+What I have taken. What I have failed to give.
+
+The gate trembles.
+
+**HENU**  
+You have not solved the question by saying the right words. You have begun to understand why they matter.
+
+The Pharaoh places the loaf beside the threshold.
+
+The third mark brightens.
+
+**On-screen learning line:** “This three-part puzzle is an original teaching device linking provision, identity and responsibility.”  
+**Continuity delta:** Pharaoh connects three previously introduced concepts; the shared loaf is expended as an offering/provision choice; farmer obligation remains unresolved.  
+**Sound:** three rhythmic marks resolve into one sustained note; the score does not become a victory fanfare.  
+**End hook:** the gate opens only wide enough for one person.
+
+## EP 020 · THE WATCHERS WHO DO NOT SLEEP
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Guardians in funerary compositions have specific roles; respect for the dead is a series theme, not a universal rule assigned to every guardian.
+
+**INT. PASSAGE OF WATCHERS — NIGHT**
+
+The Pharaoh enters. Henu remains behind the line of light. Rows of silent figures stand beside the passage.
+
+One figure holds a vessel. Another protects a sealed doorway.
+
+The Pharaoh reaches toward the vessel.
+
+**HENU**  
+Wait.
+
+The Pharaoh withdraws his hand.
+
+**PHARAOH**  
+I thought it was an offering.
+
+**HENU**  
+You do not take what has not been given.
+
+The nearest watcher turns its head. The vessel remains untouched.
+
+**PHARAOH**  
+Then tell me what each one guards.
+
+**HENU**  
+We must read the scene, not invent its answer.
+
+The Pharaoh studies the figures. He notices that one watches the doorway while another faces the path behind them.
+
+**PHARAOH**  
+They guard the passage itself.
+
+The watcher steps aside. Henu joins him.
+
+**On-screen learning line:** “Funerary guardians have roles within specific compositions; this passage and its watchers are a dramatic synthesis pending source selection.”  
+**Continuity delta:** Pharaoh demonstrates restraint without claiming full knowledge; the formal gate passage is entered; source-specific watcher identities remain open.  
+**Sound:** vessel resonance, cloth movement, measured footfalls; the score leaves space for silence.  
+**End hook:** beyond the watchers, water glitters beneath a field of blades.
+
+## EPISODES 016–020 CONTINUITY CHECK
+- EP 016 pays off the farmer/granary memory seeded in EP 007 and the promise revealed in EP 008; it remains unresolved for the judgment arc.
+- EP 017 uses speech/name motifs without assigning an attested name to an invented region.
+- EP 018 explicitly distinguishes the earlier narrative threshold from the formal Book of Gates-inspired sequence, preventing a false chronology.
+- EP 019 carries forward the provision resource and incomplete ren; the loaf is spent and must not reappear in inventory without cause.
+- EP 020 advances the Pharaoh's restraint and marks the transition into a source-sensitive guardians passage.
+- Audio handoff: oar knock → silence and one note → gate rhythm → three-part motif → watcher silence and water/blade shimmer.
