@@ -1985,3 +1985,178 @@ The stars shift. A new gate appears beyond the ridge.
 - EP 049 reinforces that the Duat is inhabited and ordered in selected compositions.
 - EP 050 closes the season's first major arc without falsely claiming the Pharaoh has completed the Amduat or reached Aaru; farmer debt, Henu's name, and later night divisions remain open.
 - Audio handoff: solar/shadow motif → partial name interval → seventh pulse/crew rhythm → inhabited night textures → seven-pulse season theme with Henu's unresolved interval.
+
+
+---
+
+# SEASON II — THE TRIALS / THE WEIGHING
+
+## EP 051 · THE GATE OF MANY NAMES
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Named gates and guardians belong to specific funerary compositions; the series must identify the textual frame before using names.
+
+**EXT. NEW GATE — NIGHT**
+
+The gate from the previous horizon opens into a wall of carved names. Some are legible. Others have been worn away.
+
+The Pharaoh studies them.
+
+**PHARAOH**  
+If I learn every name, will every door open?
+
+**HENU**  
+No. Knowledge is not ownership. A name has a place, a bearer and a context.
+
+**PHARAOH**  
+Then how do I know which one to speak?
+
+**HENU**  
+By reading the composition before you speak.
+
+The Pharaoh notices that one name is repeated beside a boat, another beside a guarded threshold.
+
+**PHARAOH**  
+The same word does not make the same role.
+
+Henu nods.
+
+**On-screen learning line:** “Gate names and guardian names must be read within their specific funerary text and context.”  
+**Continuity delta:** Season II begins with the Pharaoh applying source-context discipline; his own ren remains incomplete; Henu's missing line remains unresolved.  
+**Sound:** the season theme carries the open Henu interval into a layered name motif.  
+**End hook:** one carved name changes when the Pharaoh looks away.
+
+## EP 052 · THE WRONG NAME
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Correct invocation in funerary texts is context-dependent; guessing can misidentify a being or passage.
+
+**EXT. NAME WALL — CONTINUOUS**
+
+The Pharaoh speaks the name he saw.
+
+The gate shudders. The carved boat turns into a serpent.
+
+**PHARAOH**  
+That was the name.
+
+**HENU**  
+You saw a sign. You did not read its context.
+
+The Pharaoh looks again. The name belongs to a figure in another register.
+
+**PHARAOH**  
+I used the right sound in the wrong place.
+
+**HENU**  
+A name without understanding can become an error.
+
+The Pharaoh steps back and studies the whole wall.
+
+**On-screen learning line:** “Names in funerary compositions are not interchangeable passwords; identification depends on context and source.”  
+**Continuity delta:** Pharaoh's first confident application of source-reading fails; he learns to inspect the whole scene before invoking a name.  
+**Sound:** name motif fractures; the serpent timbre is brief and does not reuse Apep's theme.  
+**End hook:** a hidden register opens beneath the wall.
+
+## EP 053 · THE EIGHTH DIVISION
+**Runtime target:** 75–90 seconds  
+**Learning focus:** The eighth division belongs to the continuing nocturnal sequence; its beings and actions must be sourced to the chosen composition.
+
+**INT. EIGHTH DIVISION — NIGHT**
+
+The hidden register unfolds into a new landscape. Figures move through a dark channel, carrying a long coil of rope.
+
+**PHARAOH**  
+Is this another hour?
+
+**HENU**  
+The sequence continues. We must identify the composition and its own eighth division before naming these beings.
+
+The Pharaoh watches the rope pass from one figure to another.
+
+**PHARAOH**  
+They are keeping something from falling.
+
+**HENU**  
+That is what you can observe. The source must tell us more.
+
+The Pharaoh takes his place at the edge of the channel, waiting for the right moment to help.
+
+**On-screen learning line:** “The eighth division is part of a specific underworld sequence; its details cannot be borrowed from another composition.”  
+**Continuity delta:** Pharaoh applies observation-first learning; eighth-division sequence begins; figures remain unnamed until source verification.  
+**Sound:** eighth pulse enters as a rope-and-water rhythm; the open name motif remains underneath.  
+**End hook:** the rope leads to oars moving against the current.
+
+## EP 054 · THE OARSMEN OF THE DEEP
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Underworld compositions depict organized crews and labor; this rowing scene is a dramatized image until tied to a specific passage.
+
+**EXT. DEEP CHANNEL — NIGHT**
+
+Oars rise and fall in the dark. The rowers never look toward the Pharaoh.
+
+**PHARAOH**  
+They row against the current.
+
+**HENU**  
+They work within the order of this scene. Do not assume their task is the same in every text.
+
+The Pharaoh takes an oar. He pulls too early. The boat turns sideways.
+
+**ROWER**  
+Wait for the rhythm.
+
+The Pharaoh listens. The oars rise together. He joins the next stroke.
+
+The boat straightens.
+
+**PHARAOH**  
+I thought strength would move it.
+
+**HENU**  
+Strength without timing only breaks the pattern.
+
+**On-screen learning line:** “Organized crews and labor appear in funerary imagery; this specific rowing encounter is a teaching dramatization.”  
+**Continuity delta:** Pharaoh learns timing and cooperation; the ferryman/crew relationship advances; no new divine crew identity is assigned.  
+**Sound:** oar strokes establish a new repeating rhythm that carries into the next episode.  
+**End hook:** the current reverses beneath the boat.
+
+## EP 055 · A RIVER THAT FLOWS UPWARD
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Underworld waters may follow cosmological rather than ordinary terrestrial logic; this reverse current is a visual metaphor.
+
+**EXT. REVERSED WATERWAY — NIGHT**
+
+The river climbs a slope of black stone. Droplets rise from the surface and vanish into the stars.
+
+**PHARAOH**  
+Water cannot flow upward.
+
+**HENU**  
+Not in the world you measured from your throne.
+
+**PHARAOH**  
+Is this how the Duat works?
+
+**HENU**  
+This is our image of a hidden waterway. Other compositions describe their own regions. Do not turn this one vision into a universal law.
+
+The Pharaoh watches the rowers adapt their strokes.
+
+**PHARAOH**  
+Then the rule is to observe before I command.
+
+**HENU**  
+That rule has served you well so far.
+
+The current carries them upward.
+
+**On-screen learning line:** “The reversed river is a dramatic visualization of otherworldly cosmology, not a universal Egyptian map feature.”  
+**Continuity delta:** Pharaoh applies adaptive cooperation; the crew rhythm is retained; the source-specific identity of the river remains UNVERIFIED.  
+**Sound:** rowing rhythm inverts, then resolves into the established water motif.  
+**End hook:** voices rise from an island where no one is visible.
+
+## EPISODES 051–055 CONTINUITY CHECK
+- EP 051 carries forward the incomplete Pharaoh ren and Henu's missing line; no names are invented.
+- EP 052 dramatizes a mistaken contextual reading without turning the gate into a password game.
+- EP 053–055 continue the later-night sequence but keep all unnamed beings and unusual geography unverified until source mapping.
+- The rowing rhythm is added to the score and must continue through the next waterway sequence.
+- Season I's unresolved farmer debt, lost sword and abandoned crown remain active continuity items; none is silently restored.
