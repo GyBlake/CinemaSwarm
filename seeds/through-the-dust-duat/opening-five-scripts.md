@@ -518,3 +518,195 @@ That is a beginning. Not yet an answer.
 - EP 009 explicitly labels the double river as dramatic synthesis and reinforces that the Duat is not one universal map.
 - EP 010 deepens Henu's already-established presence instead of introducing him for the first time; his missing line parallels the Pharaoh's incomplete name.
 - Audio handoff: water motif → wind interruption → shared pulse → layered celestial water → Henu's unresolved musical interval.
+
+
+---
+
+## EP 011 · NOT ONE UNDERWORLD
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Egyptian funerary compositions are distinct and historically variable; no single universal Duat map.
+
+**EXT. CELESTIAL WATERWAY — NIGHT**
+
+The boat passes a stone wall covered in images. Henu unrolls two sheets. One shows a river procession. The other shows a sequence of guarded gates.
+
+**PHARAOH**  
+Which one is the true road?
+
+**HENU**  
+Both preserve ways of understanding passage. They are not the same composition.
+
+He lays them side by side.
+
+**HENU**  
+This one is the Amduat. This one is the Book of Gates. Their images, order and purposes differ.
+
+**PHARAOH**  
+Then why do they both show the hidden realm?
+
+**HENU**  
+Because one question can be approached through more than one sacred text.
+
+The Pharaoh looks from one image to the other.
+
+**PHARAOH**  
+And the road we travel?
+
+**HENU**  
+A story assembled from sources. We must never pretend it is every Egyptian's map.
+
+The boat passes between the two images. Each remains visible, separate.
+
+**On-screen learning line:** “The Amduat and Book of Gates are distinct funerary compositions, not interchangeable maps.”  
+**Continuity delta:** Pharaoh gains a source-comparison rule; the series' composite route is explicitly named as dramatic architecture.  
+**Sound:** two related but distinct musical phrases alternate without merging; water motif continues beneath both.  
+**End hook:** the wall opens into a chamber whose ceiling is filled with stars.
+
+## EP 012 · THE HIDDEN CHAMBER
+**Runtime target:** 75–90 seconds  
+**Learning focus:** The Amduat's hidden-realm and nocturnal solar journey imagery must be taught from its own context.
+
+**INT. STAR-CEILING CHAMBER — NIGHT**
+
+The boat glides into a chamber. Figures line the walls, their bodies arranged in registers. A sun disk moves through the painted darkness.
+
+The Pharaoh reaches toward the wall. The figures stir, but the paint does not peel.
+
+**PHARAOH**  
+Are they prisoners?
+
+**HENU**  
+Do not name them before you understand their place.
+
+Henu points to the solar disk.
+
+**HENU**  
+The Amduat describes the sun's passage through the hours of night. Its beings and regions belong to a carefully ordered composition.
+
+**PHARAOH**  
+Then the sun travels where I travel?
+
+**HENU**  
+Your journey may be shown beside its journey. That does not make you the sun.
+
+A band of stars brightens overhead. The Pharaoh steps back, seeing the chamber as a text made visible.
+
+**On-screen learning line:** “The Amduat is a royal funerary composition centered on the sun god's nocturnal journey.”  
+**Continuity delta:** the Pharaoh learns to distinguish his personal passage from the solar cycle; the chamber's imagery is tagged Amduat-specific.  
+**Sound:** a low solar motif emerges from the water theme; no generic magical shimmer.  
+**End hook:** twelve lights appear along the ceiling.
+
+## EP 013 · TWELVE DIVISIONS
+**Runtime target:** 80–95 seconds  
+**Learning focus:** The Amduat organizes the nocturnal journey into twelve hours/divisions; other compositions have their own structures.
+
+**INT. STAR-CEILING CHAMBER — CONTINUOUS**
+
+Twelve lights ignite in a line. The boat's shadow moves from the first toward the second.
+
+**PHARAOH**  
+Twelve doors?
+
+**HENU**  
+Twelve hours in this composition. Do not confuse an hour with a gate.
+
+The Pharaoh counts the lights. One flickers out, then returns.
+
+**PHARAOH**  
+If one goes dark, does the sun fail?
+
+**HENU**  
+The image teaches a passage with order, danger and renewal. The divisions are not twelve identical rooms.
+
+Henu turns the other scroll toward him.
+
+**HENU**  
+And the Book of Gates also has twelve divisions, but its scenes and arrangement are its own.
+
+The Pharaoh studies both. He no longer tries to force them into one diagram.
+
+**On-screen learning line:** “The Amduat's twelve-hour structure is specific to that composition; the Book of Gates is related but distinct.”  
+**Continuity delta:** the twelve-hour framework becomes a tracked learning concept; gate count and hour count are not conflated.  
+**Sound:** twelve soft pulses, each varied; the twelfth carries into the next scene.  
+**End hook:** the first light moves onto the water and becomes a distant boat.
+
+## EP 014 · THE FIRST WATCH
+**Runtime target:** 75–90 seconds  
+**Learning focus:** The nocturnal solar journey provides a cosmological frame; the Pharaoh's route is not identical to Ra's.
+
+**EXT. WATERWAY BENEATH THE STARS — NIGHT**
+
+A luminous barque moves across the dark. Its light reaches the Pharaoh's boat, but does not stop.
+
+**PHARAOH**  
+The sun has entered the hidden realm.
+
+**HENU**  
+In the Amduat's account, the sun travels through the night and is renewed.
+
+**PHARAOH**  
+Then I will follow it. It knows the way.
+
+The ferryman blocks the bow with his pole.
+
+**FERRYMAN**  
+A light is not a command.
+
+The Pharaoh looks again. The solar barque moves with its own crew and purpose.
+
+**HENU**  
+You may learn from the journey. You cannot claim its place as yours.
+
+The Pharaoh lowers his hand. Their boat turns to follow at a respectful distance.
+
+**On-screen learning line:** “The nocturnal solar journey is a major theme of the Amduat and other underworld compositions.”  
+**Continuity delta:** Pharaoh accepts guidance without claiming divine identity; solar journey becomes a parallel cosmological strand.  
+**Sound:** solar motif expands, then recedes into the established boat rhythm.  
+**End hook:** silhouettes aboard the distant barque turn toward the Pharaoh.
+
+## EP 015 · NAMES OF THE CREW
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Names and roles of divine beings matter in specific funerary compositions; avoid generic password puzzles.
+
+**EXT. SOLAR BARQUE — NIGHT**
+
+The Pharaoh's boat draws near, but never touches the solar vessel. Three attendants stand at its edge.
+
+**FIRST ATTENDANT**  
+What do you see?
+
+**PHARAOH**  
+A crew.
+
+**SECOND ATTENDANT**  
+That is not a name.
+
+The Pharaoh looks to Henu, then back at the figures. He studies their positions and what each carries.
+
+**PHARAOH**  
+You guide the vessel. You protect its passage. You keep watch.
+
+The attendants remain silent.
+
+**HENU**  
+Names and functions are connected in these texts. But do not invent a name because you want a door to open.
+
+The Pharaoh bows, not as a king but as a learner.
+
+**PHARAOH**  
+Then teach me what this image can truly tell me.
+
+One attendant lowers a hand. A narrow path of light appears between the boats.
+
+**On-screen learning line:** “Funerary texts preserve names and roles of beings encountered in specific compositions; identify the source before naming them.”  
+**Continuity delta:** Pharaoh shifts from guessing to evidence-based recognition; no unsupported divine names are assigned to unnamed attendants.  
+**Sound:** three distinct rhythmic figures resolve into the water motif; no triumphant reward cue.  
+**End hook:** an oar drifts into the Pharaoh's boat, carved with a familiar mark.
+
+## EPISODES 011–015 CONTINUITY CHECK
+- EP 011 formalizes the source distinction established in EP 009 and does not collapse the Amduat and Book of Gates.
+- EP 012 assigns the star chamber to an Amduat-inspired dramatic visualization, not a literal universal location.
+- EP 013 distinguishes twelve hours/divisions from twelve gates and preserves the separate structure of the Book of Gates.
+- EP 014 keeps the Pharaoh's passage parallel to, not identical with, the solar barque's journey.
+- EP 015 avoids inventing names for attendants; recognition is grounded in visible roles and source evidence.
+- Audio continuity: alternating text motifs → solar motif → twelve varied pulses → distant barque → three role motifs returning to water.
