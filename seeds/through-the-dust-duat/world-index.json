@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0.0",
+  "world_id": "world-through-the-dust-duat",
+  "title": "Through the Dust: The Pharaoh's Passage",
+  "format": {
+    "episodes": 150,
+    "seasons": 3,
+    "episodes_per_season": 50,
+    "episode_duration_minutes": {
+      "min": 1,
+      "max": 2
+    }
+  },
+  "status": "new_independent_world_seed",
+  "premise": "A deceased fictional Pharaoh crosses the Duat through knowledge-driven trials on the way to Aaru, the Field of Reeds, while learning how afterlife traditions and creation cosmologies relate without collapsing them into one map.",
+  "canon_boundary": {
+    "fictional_pharaoh": true,
+    "historical_identity": "unassigned",
+    "separate_from": [
+      "world-transmigration-phantom-kernel",
+      "world-pelagic-crown-jelani",
+      "world-nexus-genesis"
+    ]
+  },
+  "season_map": [
+    {
+      "season": 1,
+      "range": "001-050",
+      "title": "The Departure / The Twelve Watches",
+      "focus": [
+        "death",
+        "funerary preparation",
+        "personhood",
+        "Duat geography",
+        "solar barque",
+        "Amduat",
+        "Book of Gates"
+      ]
+    },
+    {
+      "season": 2,
+      "range": "051-100",
+      "title": "The Trials / The Weighing",
+      "focus": [
+        "names",
+        "spells",
+        "ba",
+        "ka",
+        "shadow",
+        "akh",
+        "offerings",
+        "shabtis",
+        "heart weighing",
+        "Ma'at",
+        "Osiris",
+        "Thoth",
+        "Ammit"
+      ]
+    },
+    {
+      "season": 3,
+      "range": "101-150",
+      "title": "The Field of Reeds / The First Time",
+      "focus": [
+        "Aaru",
+        "afterlife landscape",
+        "solar and Osirian renewal",
+        "Zep Tepi",
+        "Heliopolitan cosmogony",
+        "Hermopolitan cosmogony",
+        "Memphite theology",
+        "Ma'at and Isfet"
+      ]
+    }
+  ],
+  "mechanics": {
+    "loop": [
+      "hook",
+      "encounter",
+      "choice_or_puzzle",
+      "knowledge",
+      "consequence",
+      "cliffhanger"
+    ],
+    "attributes": [
+      "ren",
+      "memory",
+      "maat",
+      "provision",
+      "ritual_knowledge",
+      "allies"
+    ],
+    "progression": "Knowledge, names, preparation, cooperation, restitution, and ethical action; combat is not the default solution."
+  },
+  "entities": [
+    {
+      "id": "pharaoh",
+      "name": "The Pharaoh",
+      "type": "fictional_composite_human",
+      "status": "name_unassigned"
+    },
+    {
+      "id": "henu",
+      "name": "Henu",
+      "type": "fictional_deceased_lector_priest",
+      "status": "working_character"
+    }
+  ],
+  "key_terms": [
+    "Duat",
+    "ba",
+    "ka",
+    "ren",
+    "akh",
+    "Ma'at",
+    "Aaru",
+    "Amduat",
+    "Book of Gates",
+    "Book of the Dead",
+    "Pyramid Texts",
+    "Zep Tepi",
+    "Nun",
+    "Benben",
+    "Atum",
+    "Ogdoad",
+    "Ptah",
+    "Isfet",
+    "Apep",
+    "Ammit",
+    "shabti"
+  ],
+  "historical_guardrails": [
+    "Do not present Egyptian afterlife beliefs as one uniform system across all eras.",
+    "Do not conflate Amduat, Book of Gates, Book of the Dead, and Pyramid Texts.",
+    "Treat transmigration as modern series framing, not a direct ancient Egyptian doctrinal label.",
+    "Aaru is not simply a Duat chamber.",
+    "Zep Tepi is primordial First Time, not a physical Duat district.",
+    "Heart weighing is not a simplistic points-based morality test."
+  ],
+  "source_urls": [
+    "https://www.metmuseum.org/art/collection/search/551100",
+    "https://www.metmuseum.org/art/collection/search/550898",
+    "https://collezionepapiri.museoegizio.it/en-GB/document/158/",
+    "https://www.globalegyptianmuseum.org/glossary.aspx?id=373",
+    "https://www.youtube.com/watch?v=IhEA2UBUoHM",
+    "https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/research/publications/pdfs/quest-for-immortality.pdf",
+    "https://revistas.usp.br/revmae/en/article/view/228499"
+  ],
+  "production_gates": [
+    "world_genesis",
+    "season_architecture",
+    "episode_scripts",
+    "storyboards",
+    "assets",
+    "render_edit",
+    "continuity",
+    "narrative_qa",
+    "canon_qa",
+    "visual_qa",
+    "delivery_archive"
+  ]
+}
