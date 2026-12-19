@@ -2494,3 +2494,163 @@ Henu closes the page.
 - EP 064 shows the ba traveling and returning; it is not treated as a separate replacement person.
 - EP 065 introduces akh as a concept/state, not a game reward; Henu's incomplete line remains unresolved.
 - Audio handoff: altered metal lake → shadow under ba motif → ka harmonic → ba travel/return → layered personhood motif with Henu interval open.
+
+
+---
+
+## EP 066 · THE NAMES OF THE DEAD
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Names and remembrance are central to funerary identity; the series' chorus of names is a dramatic device, not a single attested rite.
+
+**EXT. DARK REGISTER — NIGHT**
+
+Names rise from the sand as points of light. Some are clear. Others flicker.
+
+**PHARAOH**  
+They are all calling.
+
+**HENU**  
+They are names. Do not assume every voice belongs to one place or one text.
+
+The Pharaoh listens. He recognizes none of them.
+
+**PHARAOH**  
+Must I remember them all?
+
+**HENU**  
+You must learn that the dead are not an anonymous mass.
+
+The Pharaoh speaks no name. He bows his head as the lights pass.
+
+**On-screen learning line:** “The ren is a significant part of identity and remembrance; this chorus is an invented teaching image.”  
+**Continuity delta:** Pharaoh's respect for other identities deepens; no new names are assigned or added to his own memory; Henu's name remains incomplete.  
+**Sound:** layered name tones pass from left to right; the Pharaoh motif listens rather than leads.  
+**End hook:** one light stops before a door with no handle.
+
+## EP 067 · THE FALSE DOOR
+**Runtime target:** 75–90 seconds  
+**Learning focus:** Funerary texts and tomb imagery include thresholds and protective devices; this deceptive door is an invented puzzle.
+
+**INT. DARK REGISTER — NIGHT**
+
+A door appears in the wall. It bears the Pharaoh's cartouche, whole and shining.
+
+**PHARAOH**  
+My name is restored.
+
+He reaches for it. The surface turns to dust.
+
+**HENU**  
+A sign that flatters you is not proof.
+
+The Pharaoh examines the wall. A smaller opening lies beside the false door, unmarked.
+
+**PHARAOH**  
+The true way does not carry my title.
+
+**HENU**  
+It carries the next step.
+
+He enters the small opening. The wall closes behind him.
+
+**On-screen learning line:** “This false door is a dramatic puzzle; do not confuse it with specific Egyptian false-door architectural or funerary forms without artifact references.”  
+**Continuity delta:** Pharaoh rejects a false restoration of his name; his ren remains partial; no physical cartouche or door artifact is claimed as historical.  
+**Sound:** false door produces a hollow royal echo; true opening is quiet and close.  
+**End hook:** a room of offering tables appears.
+
+## EP 068 · THE HOUSE OF OFFERINGS
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Offerings and tomb cult sustained relationships with the deceased; practices varied by period, status and context.
+
+**INT. HOUSE OF OFFERINGS — NIGHT**
+
+Tables hold bread, beer, water, incense and fruit. The Pharaoh looks across them.
+
+**PHARAOH**  
+All this for the dead?
+
+**HENU**  
+Offerings were part of ongoing care and remembrance. Their forms and practices changed across time.
+
+**PHARAOH**  
+I had tables like these.
+
+**HENU**  
+And you must remember who supplied them, and who did not receive enough.
+
+The Pharaoh sees the farmer's empty granary reflected in a water bowl.
+
+**PHARAOH**  
+I fed my name. I failed my people.
+
+Henu does not answer. The Pharaoh sets one cup aside, not as payment but as acknowledgment.
+
+**On-screen learning line:** “Funerary offerings sustained the deceased and the relationship between living and dead; practices were not identical in every period.”  
+**Continuity delta:** Pharaoh states the provisioning failure plainly; the debt is acknowledged but restitution is not yet complete; offering imagery remains distinct from carried supplies.  
+**Sound:** bread, water and incense textures return; farmer pulse becomes part of the ka motif.  
+**End hook:** a tenth pulse sounds beneath the offering table.
+
+## EP 069 · THE TENTH DIVISION
+**Runtime target:** 75–90 seconds  
+**Learning focus:** The tenth division belongs to the specific nocturnal composition; avoid genericizing its beings and actions.
+
+**EXT. TENTH DIVISION — NIGHT**
+
+The tenth pulse rises. The channel narrows between tall figures holding long staffs.
+
+**PHARAOH**  
+What do they guard?
+
+**HENU**  
+We must read the selected division. Their form alone is not enough to name their task.
+
+The Pharaoh watches their staffs point toward the current, not toward the travelers.
+
+**PHARAOH**  
+They are directing the water.
+
+**HENU**  
+That is an observation. The text must tell us what it means.
+
+The Pharaoh waits. The figures lower their staffs together.
+
+**On-screen learning line:** “The tenth division has its own source-specific imagery; this scene is a cinematic interpretation pending exact passage selection.”  
+**Continuity delta:** tenth-division sequence begins; Pharaoh continues evidence-first reading; staff-bearing figures remain unnamed.  
+**Sound:** tenth pulse joins the water rhythm; low staff strikes create measured accents.  
+**End hook:** the water rises around figures trapped beneath the surface.
+
+## EP 070 · THE DROWNED ONES
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Water and danger imagery vary across funerary texts; the drowned figures are not assigned one universal theological meaning.
+
+**EXT. RISING WATER — NIGHT**
+
+Figures struggle beneath the surface. The Pharaoh reaches toward them.
+
+**PHARAOH**  
+They are drowning. We must save them.
+
+**HENU**  
+Look at the scene. Are they being punished, protected, transformed, or shown in another condition?
+
+The Pharaoh studies the surrounding signs. The figures are arranged in ordered rows, not scattered.
+
+**PHARAOH**  
+I cannot tell.
+
+**HENU**  
+Then say that. Uncertainty is better than a false answer.
+
+The Pharaoh lowers himself to the water's edge, waiting for the next sign.
+
+**On-screen learning line:** “Water-related dangers and beings require source-specific interpretation; this scene is not a universal account of the drowned dead.”  
+**Continuity delta:** Pharaoh learns to state uncertainty; no rescue or judgment is assigned without evidence; tenth-division sequence remains open.  
+**Sound:** water rises around a held silence; the score returns only when the next sign appears.  
+**End hook:** a serpent-shaped light rises from the deep, surrounded by women holding stars.
+
+## EPISODES 066–070 CONTINUITY CHECK
+- EP 066 reinforces remembrance without inventing a universal name-chanting rite.
+- EP 067 refuses to restore the Pharaoh's name through a flattering illusion; the partial ren state remains.
+- EP 068 explicitly acknowledges the provisioning failure; restitution is still outstanding.
+- EP 069–070 continue the tenth-division sequence while preserving uncertainty about unnamed beings and water imagery.
+- Audio handoff: name chorus → hollow royal echo/quiet opening → offering table textures → tenth pulse → rising water and silence.
