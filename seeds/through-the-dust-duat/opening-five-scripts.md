@@ -4142,3 +4142,157 @@ The Pharaoh stands between the two horizons, neither claiming nor fleeing.
 - EP 114 distinguishes Osirian regeneration from the solar journey.
 - EP 115 uses paired horizons as dramatic synthesis, not a universal map.
 - Audio handoff: upward star register → fixed-star tones → solar/stars counterpoint → Osirian stillness → three distinct motifs in counterpoint.
+
+
+---
+
+## EP 116 · THE NAME COMPLETE
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The ren is part of identity and remembrance; completing understanding of the concept does not authorize inventing the Pharaoh's personal name.
+
+**INT. HOUSE OF ETERNITY — NIGHT**
+
+The broken cartouche appears on a wall. Its signs are still blank, but the oval is whole.
+
+**PHARAOH**  
+The shape is complete. The name is not written.
+
+**HENU**  
+You understand now that the ren is more than a sound. It is tied to identity and remembrance.
+
+**PHARAOH**  
+Then I can know what a name means without claiming a name I have not recovered.
+
+Henu nods.
+
+**PHARAOH**  
+I will not fill the blank with a lie.
+
+The cartouche glows, whole but empty.
+
+**On-screen learning line:** “The ren is a dimension of identity; the Pharaoh's actual personal name remains intentionally unassigned pending Creator approval.”  
+**Continuity delta:** Pharaoh's understanding of the ren reaches a new level, but no personal name is revealed or invented; cartouche's symbolic frame is restored, its signs remain blank.  
+**Sound:** the incomplete name motif resolves harmonically without adding a syllable; Henu's interval remains open.  
+**End hook:** the empty cartouche becomes a doorway.
+
+## EP 117 · THE HOUSE OF ETERNITY
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Tombs and funerary spaces were designed for ritual, remembrance and continued relationship; architecture varies by period and status.
+
+**INT. HOUSE OF ETERNITY — CONTINUOUS**
+
+The doorway opens into a tomb chamber. Painted walls show offerings, boats and figures facing the deceased.
+
+**PHARAOH**  
+A house for eternity.
+
+**HENU**  
+A modern phrase often used to describe a tomb. It is a place of burial, ritual, memory and ongoing care.
+
+**PHARAOH**  
+I thought it was built to preserve my greatness.
+
+**HENU**  
+It also held the means by which others remembered and sustained you.
+
+The Pharaoh studies the offering scene, then the workers painted beside it.
+
+**On-screen learning line:** “Tombs were ritual and commemorative spaces; their forms and programs changed across time and status.”  
+**Continuity delta:** Pharaoh reinterprets tomb architecture as relational and ritual space, not only a monument to kingship; historical period of the tomb remains unassigned.  
+**Sound:** stone resonance and offering-table motif; no grand royal fanfare.  
+**End hook:** one painted figure begins to move along the wall.
+
+## EP 118 · THE PAINTED JOURNEY
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Tomb paintings and funerary vignettes are not mere decoration; their imagery can function with texts and ritual practice.
+
+**INT. PAINTED CHAMBER — NIGHT**
+
+The painted figure walks along a river. Other images remain still: a boat, a gate, a field, a table.
+
+**PHARAOH**  
+The wall is moving.
+
+**HENU**  
+The movement is our way of showing how images and texts guide understanding. The actual painting is a fixed artifact within its tomb context.
+
+**PHARAOH**  
+Then the picture is not only a memory.
+
+**HENU**  
+It can participate in ritual meaning. We must study the object and its placement.
+
+The Pharaoh watches the figure return to its painted place.
+
+**On-screen learning line:** “Funerary imagery can work with texts and ritual settings; this animated wall is a cinematic teaching device.”  
+**Continuity delta:** Pharaoh learns to read image, text and placement together; the animated wall is labeled invention; no artifact is falsely identified.  
+**Sound:** pigment-brush texture and papyrus rustle; the painted figure's movement follows the score rather than adding a new motif.  
+**End hook:** the wall divides into several different scrolls.
+
+## EP 119 · THE BOOK IS NOT A MAP
+**Runtime target:** 85–100 seconds  
+**Learning focus:** The Book of the Dead is a collection of spells with variable contents, not one mandatory itinerary or single uniform book.
+
+**INT. SCROLL CHAMBER — NIGHT**
+
+Several scrolls open across a table. Their order and illustrations differ.
+
+**PHARAOH**  
+Which one contains the whole journey?
+
+**HENU**  
+There is no single copy that must contain every spell in one fixed order. The Book of the Dead is a collection. Copies vary.
+
+**PHARAOH**  
+Then each scroll is chosen?
+
+**HENU**  
+Selections, arrangement and production differ. The owner, period and context matter.
+
+The Pharaoh compares two vignettes. One shows a gate. Another shows an offering table.
+
+**PHARAOH**  
+A book can guide without being a map.
+
+**On-screen learning line:** “The Book of the Dead, or Coming Forth by Day, is a variable collection of spells, not one universal travel map.”  
+**Continuity delta:** Pharaoh understands the Book of the Dead as a corpus; no fixed itinerary is assigned; episode source notes must name the specific spell/version used.  
+**Sound:** layered papyrus, page turns and two separate motif fragments; no single scroll theme dominates.  
+**End hook:** the scrolls open onto different landscapes.
+
+## EP 120 · THE MANY DUATS
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Egyptian afterlife cosmologies varied by period, text and context; the series' route is an explicitly labeled dramatic synthesis.
+
+**INT. SCROLL CHAMBER — CONTINUOUS**
+
+The scrolls unfold into separate landscapes: a solar river, guarded gates, a starry sky, a field of reeds.
+
+**PHARAOH**  
+I thought I had crossed one underworld.
+
+**HENU**  
+You have traveled one story. The sources preserve many ways of describing the hidden realm and the afterlife.
+
+**PHARAOH**  
+Then the Duat is not one map.
+
+**HENU**  
+Not one map shared by every period and every text.
+
+The Pharaoh steps between the images without merging them.
+
+**PHARAOH**  
+I can carry the differences without forcing them into sameness.
+
+**On-screen learning line:** “Duat imagery varies across Egyptian periods and funerary compositions; this series' route is a labeled synthesis.”  
+**Continuity delta:** Pharaoh articulates the core historical distinction of the series; all source-specific worlds remain separate; creation traditions are foreshadowed but not yet entered.  
+**Sound:** separate solar, gate, stellar and Aaru motifs play in counterpoint, never collapsed into one generic theme.  
+**End hook:** a scroll shows the words “First Time.”
+
+## EPISODES 116–120 CONTINUITY CHECK
+- EP 116 does not invent the Pharaoh's personal name; the title refers to understanding the ren, not a Creator-approved reveal.
+- EP 117 keeps the tomb's historical period unassigned and frames it as ritual/commemorative space.
+- EP 118 distinguishes cinematic animation from the fixed artifact.
+- EP 119 treats the Book of the Dead as a variable corpus; no single universal itinerary is implied.
+- EP 120 states the central source principle: one narrative journey, multiple distinct funerary cosmologies.
+- Audio handoff: resolved-but-empty name motif → tomb stone/offerings → painted movement → scroll/page layers → four distinct cosmological motifs in counterpoint.
