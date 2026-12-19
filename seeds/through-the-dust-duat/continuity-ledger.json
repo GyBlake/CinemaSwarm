@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -37,7 +37,8 @@
     "visual_sound_bible": "present_directional_draft_v0.1.0",
     "season_architecture": "present_draft_v0.1.0_audited_3_seasons_150_roster",
     "episode_dependency_map": "present_first_pass_150_sequential_entries_audited",
-    "screenplay_batch_001_010": "present_first_draft_10_scripts_ordered_runtime_targets_present"
+    "screenplay_batch_001_010": "present_first_draft_10_scripts_ordered_runtime_targets_present",
+    "screenplay_batch_001_035": "present_first_draft_35_scripts_ordered_required_sections_verified"
   },
   "not_verified_as_complete": [
     "world_bible",
@@ -60,8 +61,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "Phase 2 audited: three season headings, 150 episode roster entries, 150 sequential dependency entries. Phase 3: scripts EP001–010 drafted and structural audit passed.",
-  "next_required_dependency": "continue sequential screenplay batches from EP011 onward; audit each batch for 1–2 minute runtime target, source note, game mechanic, state delta, camera/sound direction, cliffhanger and adjacent continuity",
+  "last_verified_work_unit": "EP001-035 screenplay drafts structurally audited in order with runtime, learning, continuity delta, sound and hook fields",
+  "next_required_dependency": "continue sequential scripts EP036 onward; preserve source distinctions and propagate state changes",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -84,10 +85,11 @@
     "caveat": "Architecture and first-pass dependency mapping passed; per-episode screenplay continuity remains to be proven."
   },
   "phase_3_progress": {
-    "scripts_drafted": 10,
-    "scripts_remaining": 140,
+    "scripts_drafted": 35,
+    "scripts_remaining": 115,
     "script_status": "first_draft_not_approved_or_rendered",
-    "latest_batch": "001-010",
-    "structural_audit": "PASS"
+    "latest_batch": "031-035",
+    "structural_audit": "PASS",
+    "audited_through_episode": 35
   }
 }
