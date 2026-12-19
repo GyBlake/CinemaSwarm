@@ -291,3 +291,230 @@ The boat drifts closer.
 - Metropolitan Museum of Art, Amduat Papyrus of Djedmutesankh: https://www.metmuseum.org/art/collection/search/550898
 - Museo Egizio, Cat. 1781: https://collezionepapiri.museoegizio.it/en-GB/document/158/
 - National Gallery of Art, *The Quest for Immortality*: https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/research/publications/pdfs/quest-for-immortality.pdf
+
+
+---
+
+## EP 006 · A NAME IS A DOOR
+**Runtime target:** 75–90 seconds  
+**Learning focus:** The ren as a dimension of identity and recognition; invocation is contextual, not a universal password mechanic.
+
+**EXT. FIRST GATE — NIGHT**
+
+The boat touches a bank of black stone. A narrow gate rises from the sand. No handle. No seam.
+
+A guardian with a jackal-like silhouette watches from the lintel. Its face is still.
+
+**GUARDIAN**  
+Who approaches?
+
+**PHARAOH**  
+The King of the Two Lands.
+
+The gate does not move.
+
+**HENU**  
+That is a title. It is not the whole of you.
+
+The Pharaoh looks down. His cartouche is visible in the dust, but the center is blank.
+
+**PHARAOH**  
+I know my throne. My armies. My victories.
+
+**HENU**  
+You have named what you possessed.
+
+The Pharaoh studies the blank cartouche. A sound rises: his daughter's voice, distant, speaking the missing name-sign, but the final syllable breaks.
+
+**PHARAOH**  
+I remember the sound. Not the name.
+
+**GUARDIAN**  
+Then you are not ready to claim passage.
+
+The gate remains shut. The Pharaoh does not strike it. He kneels and traces the broken cartouche in the sand.
+
+**On-screen learning line:** “The ren, or name, is a significant dimension of identity and remembrance.”  
+**Continuity delta:** Pharaoh recognizes that his personal name is incomplete in memory; gate remains closed; no final name is assigned.  
+**Sound:** the low water motif narrows to a single breath; stone resonance on the guardian's words.  
+**End hook:** one missing sign glows beneath the Pharaoh's hand.
+
+## EP 007 · THE DUST ROAD
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Desert and threshold imagery; this road is a dramatic route, not a universal ancient Egyptian map.
+
+**EXT. DUST ROAD — CONTINUOUS**
+
+The glowing sign sinks into the ground. The bank breaks apart into a road of fine ash.
+
+The Pharaoh steps forward. Each footprint fills with an image: a farmer's empty granary, a village gate closed, a line of workers waiting in the heat.
+
+He stops.
+
+**PHARAOH**  
+These are not my memories.
+
+**HENU**  
+Not all memory belongs to the one who remembers it.
+
+A footprint shows the Pharaoh's hand accepting tribute. Another shows a child carrying a jar through a dry courtyard.
+
+**PHARAOH**  
+I ordered the stores counted. I was told the people were fed.
+
+**HENU**  
+You were told what reached your throne.
+
+The road shifts. A gust erases the images, but the Pharaoh's footprints remain.
+
+**PHARAOH**  
+Can I go back?
+
+**HENU**  
+You can look. You cannot make the past un-happen.
+
+The Pharaoh turns away from the gate and follows the road.
+
+**On-screen learning line:** “Desert and threshold imagery shape this series' passage; this particular road is dramatic invention, not a universal Duat map.”  
+**Continuity delta:** Pharaoh's first concrete memory of a possible earthly injustice surfaces; it is unresolved and must return during judgment.  
+**Sound:** dry wind interrupts the water motif; a muted pulse begins beneath each footprint.  
+**End hook:** a pole strikes stone somewhere beyond the dunes.
+
+## EP 008 · THE FIRST FERRYMAN
+**Runtime target:** 75–90 seconds  
+**Learning focus:** Provision, offerings and ritual preparedness; gold is not a substitute for what sustains passage.
+
+**EXT. RIVERBANK — NIGHT**
+
+A ferryman stands beside a narrow boat. The Pharaoh approaches, holding a small gold seal.
+
+**PHARAOH**  
+Take this. It bears my royal mark.
+
+The ferryman does not reach for it.
+
+**FERRYMAN**  
+What will keep you on the crossing?
+
+**PHARAOH**  
+Gold buys a boat.
+
+**FERRYMAN**  
+Gold does not row.
+
+Henu places a small loaf, a jar of water and a folded strip of linen on the bank. The Pharaoh studies them.
+
+**PHARAOH**  
+These are offerings.
+
+**HENU**  
+And signs of preparation. The living and the dead remain connected through acts of provision and remembrance.
+
+The Pharaoh sets down his seal. He divides the bread, placing half beside the water.
+
+**PHARAOH**  
+Then let the crossing be shared.
+
+The ferryman takes the pole.
+
+**FERRYMAN**  
+Now you have brought something besides a title.
+
+**On-screen learning line:** “Offerings and provision mattered within Egyptian funerary practice; this boatman's exchange is a fictional teaching scene.”  
+**Continuity delta:** provision becomes a tracked resource; Pharaoh voluntarily shares rather than purchases passage. The unresolved farmer memory remains active.  
+**Sound:** bread cloth, water against hull, pole scrape; first clear pulse of the Pharaoh's motif softens.  
+**End hook:** the river flows away from the stars.
+
+## EP 009 · THE RIVER BENEATH THE RIVER
+**Runtime target:** 80–95 seconds  
+**Learning focus:** Waterways and celestial geography as recurring images in funerary cosmologies; the scene is a composite visualization.
+
+**EXT. CELESTIAL WATERWAY — NIGHT**
+
+The boat leaves the bank. Above them, stars move like reflections. Then the reflections continue beneath the hull.
+
+The Pharaoh leans over. A second river glides under the first, carrying points of light.
+
+**PHARAOH**  
+There are two skies.
+
+**HENU**  
+There are images of passage that do not obey the map you knew in life.
+
+A distant boat appears. Its occupants face the dark, not the travelers.
+
+**PHARAOH**  
+Is this the Duat?
+
+**HENU**  
+A way of seeing it. Different texts describe the hidden realm in different ways. Do not mistake one image for every account.
+
+The Pharaoh watches a star pass beneath the keel.
+
+**PHARAOH**  
+Then which way is forward?
+
+Henu points to the moving stars.
+
+**HENU**  
+Follow what is in motion. Ask what text has taught you to see.
+
+The current turns. A low shape rises ahead.
+
+**On-screen learning line:** “Waterways and celestial routes are important images in Egyptian funerary compositions; this exact double river is dramatic synthesis.”  
+**Continuity delta:** Pharaoh learns to ask which source tradition informs a vision; route becomes explicitly composite rather than a fixed map.  
+**Sound:** water motif widens into layered reed and low-string tones; stars produce a faint glass resonance.  
+**End hook:** a figure waits on a floating platform, holding a rolled papyrus.
+
+## EP 010 · HENU THE SCRIBE
+**Runtime target:** 85–100 seconds  
+**Learning focus:** Funerary knowledge and recitation; texts are aids within specific traditions, not interchangeable magic passwords.
+
+**EXT. FLOATING PLATFORM — NIGHT**
+
+The figure steps into the boat. It is Henu, but older in the face than the Pharaoh has seen him before. He carries a papyrus roll.
+
+**PHARAOH**  
+You were already beside me.
+
+**HENU**  
+I have been beside you. That does not mean you have seen all of me.
+
+He opens the papyrus. A line of writing ends in an empty space.
+
+**PHARAOH**  
+You know the words. Finish them.
+
+Henu tries. Nothing comes.
+
+**HENU**  
+I know the text. I have lost the final line.
+
+**PHARAOH**  
+Then how can you guide me?
+
+**HENU**  
+By telling you where my knowledge ends.
+
+The Pharaoh looks at the blank line, then at his own broken cartouche.
+
+**PHARAOH**  
+Perhaps a name can be carried by more than one memory.
+
+Henu closes the scroll.
+
+**HENU**  
+That is a beginning. Not yet an answer.
+
+**On-screen learning line:** “Funerary compositions preserve ritual knowledge, but texts differ and must be read in context.”  
+**Continuity delta:** Henu's missing line/name becomes a parallel mystery; Pharaoh and Henu begin a reciprocal learning relationship.  
+**Sound:** Henu's motif appears with a missing musical interval; the Pharaoh's motif answers but does not complete it.  
+**End hook:** the papyrus writes one word by itself: “Remember.”
+
+## EPISODES 006–010 CONTINUITY CHECK
+- EP 006's blank cartouche carries forward the unnamed Pharaoh rule; no personal name is invented.
+- EP 007 plants a concrete injustice memory for later return in the judgment arc.
+- EP 008 introduces provision as a resource and sharing as a changed behavior; the farmer memory remains unresolved.
+- EP 009 explicitly labels the double river as dramatic synthesis and reinforces that the Duat is not one universal map.
+- EP 010 deepens Henu's already-established presence instead of introducing him for the first time; his missing line parallels the Pharaoh's incomplete name.
+- Audio handoff: water motif → wind interruption → shared pulse → layered celestial water → Henu's unresolved musical interval.
