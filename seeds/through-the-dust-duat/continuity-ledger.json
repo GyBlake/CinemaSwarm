@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -58,7 +58,8 @@
     "environment_design_bible": "present_draft",
     "sfx_ambience_cue_sheet": "present_150_episode_entries",
     "audio_recording_mix_spec": "present",
-    "music_research_provenance": "present"
+    "music_research_provenance": "present",
+    "production_progress_log": "present_and_audited"
   },
   "not_verified_as_complete": [
     "world_bible",
@@ -81,8 +82,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "Phase 5 planning expanded with 150 SFX/ambience cue entries, recording/mix specification, and museum/scholarly music provenance memo",
-  "next_required_dependency": "secure approval for a 90-second instrumental prototype at estimated 13.08 credits or identify a no-cost recording route; then produce prototype, voice tests, SFX and mixes",
+  "last_verified_work_unit": "Progress log created and audited against phase ledger; daily automation is active with immediate run requested and sequential continuation instructions",
+  "next_required_dependency": "resolve audio prototype credit gate (90 seconds estimated 13.08 credits) and continue Phase 5; no further phase advancement until audio gate passes",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
