@@ -534,7 +534,7 @@ function App() {
               {page === "Asset Library" && <AssetLibrary data={data} urls={assetUrls} characters={data.characters} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} onSave={commit} />}
               {page === "Sound Studio" && <SoundStudio data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={importFiles} />}
               {page === "Review & Governance" && <ReviewGovernance data={data} onSave={commit} />}
-              {page === "Sitemap" && <SiteMap onNavigate={navigate} counts={counts} page={page} />}
+              {page === "Sitemap" && <SiteMap data={data} onCreate={openCreate} onNavigate={navigate} counts={counts} page={page} />}
               {page === "Cloud & Sync" && <CloudWorkspace
                 config={cloudConfig}
                 session={cloudSession}
@@ -567,7 +567,7 @@ function App() {
 }
 
 
-function SiteMap({ onNavigate, counts, page }) {
+function SiteMap({ data, onCreate, onNavigate, counts, page }) {
   const [activePhase, setActivePhase] = useState("ALL");
   const metrics = {
     Worlds: { value: counts.worlds, unit: "worlds" },
@@ -642,22 +642,42 @@ function SiteMap({ onNavigate, counts, page }) {
       <section className="canonical-world-map" aria-labelledby="canonical-world-map-title">
         <div className="canonical-world-map-heading">
           <div>
-            <span className="production-map-stage-kicker">ONE PROJECT / FOUR CANONICAL WORLDS</span>
-            <h2 id="canonical-world-map-title">CinemaSwarm world portfolio</h2>
-            <p>One production workspace and shared workflow. Each world keeps its own canon, cast, episodes, assets and continuity records.</p>
+            <span className="production-map-stage-kicker">ONE PROJECT / UNLIMITED STORY ESTATES</span>
+            <h2 id="canonical-world-map-title">CinemaSwarm story estates</h2>
+            <p>Every microdrama is an independent digital estate inside one Studio. Its canon, cast, timelines, episodes, scripts, boards, media, sound, decisions and continuity stay scoped to that story while shared tools serve every estate.</p>
           </div>
-          <span className="production-map-stage-count">4 WORLDS</span>
+          <button type="button" className="button-primary" onClick={() => onCreate("world")}>＋ Create story from scratch</button>
         </div>
         <div className="canonical-world-map-grid">
-          {CINEMASWARM_CANONICAL_WORLDS.map((world, index) => (
-            <button type="button" className="canonical-world-map-card" key={world.id} onClick={() => onNavigate(world.route)}>
-              <span className="canonical-world-map-card-index">WORLD 0{index + 1}</span>
-              <strong>{world.title}</strong>
-              <span>{world.subtitle}</span>
-              <small>{world.source}</small>
-              <span className="canonical-world-map-card-link">OPEN WORLD REGISTRY ↗</span>
-            </button>
-          ))}
+          {data.worlds.map((world, index) => {
+            const episodes = data.episodes.filter((item) => item.worldId === world.id);
+            const episodeIds = new Set(episodes.map((item) => item.id));
+            const panels = data.panels.filter((item) => episodeIds.has(item.episodeId));
+            const panelIds = new Set(panels.map((item) => item.id));
+            const characters = data.characters.filter((item) => item.worldId === world.id);
+            const assets = data.assets.filter((item) => item.worldId === world.id || episodeIds.has(item.episodeId) || panelIds.has(item.panelId));
+            const cues = data.cues.filter((item) => item.worldId === world.id || episodeIds.has(item.episodeId) || panelIds.has(item.panelId));
+            const title = world.displayTitle || world.name || "Untitled story";
+            return (
+              <button type="button" className="canonical-world-map-card" key={world.id} onClick={() => onNavigate("Worlds")}>
+                <span className="canonical-world-map-card-index">ESTATE {String(index + 1).padStart(2, "0")} · {world.status || "DRAFT"}</span>
+                <strong>{title}</strong>
+                <span>{world.logline || world.genre || "Story premise not yet established."}</span>
+                <small>{characters.length} cast · {episodes.length} episodes · {panels.length} panels · {assets.length} assets · {cues.length} sound cues</small>
+                <span className="canonical-world-map-card-link">OPEN STORY ESTATE ↗</span>
+              </button>
+            );
+          })}
+          <button type="button" className="canonical-world-map-card canonical-world-map-create" onClick={() => onCreate("world")}>
+            <span className="canonical-world-map-card-index">NEW ESTATE</span>
+            <strong>Start a new microdrama</strong>
+            <span>Begin with a premise, or bring an existing story package. CinemaSwarm creates a separate story estate for its canon and production records.</span>
+            <span className="canonical-world-map-card-link">＋ CREATE STORY ↗</span>
+          </button>
+        </div>
+        <div className="story-estate-contract">
+          <b>Every estate owns its context</b>
+          <span>World bible + canon · character identities + relationships · season and episode graph · scripts + storyboards · visual and audio assets · production decisions · continuity history · source provenance.</span>
         </div>
       </section>
 
