@@ -43,8 +43,14 @@ function App() {
   }
 
   useEffect(() => {
-    initializeDatabase().then((workspace) => {
+    initializeDatabase().then(async (workspace) => {
       setData(workspace);
+      const savedWorldId = await getWorkspacePreference("activeWorldId");
+      const selectedWorld = workspace.worlds.find((world) => world.id === savedWorldId) || workspace.worlds[0] || null;
+      setActiveWorldId(selectedWorld?.id || "");
+      if (selectedWorld && selectedWorld.id !== savedWorldId) {
+        await setWorkspacePreference("activeWorldId", selectedWorld.id);
+      }
       setReady(true);
     }).catch((err) => {
       setError(err.message || "The local workspace could not be opened.");
@@ -98,11 +104,23 @@ function App() {
 
   useEffect(() => {
     const urls = {};
+    const ownedUrls = [];
     data.assets.forEach((asset) => {
-      if (asset.blob instanceof Blob) urls[asset.id] = URL.createObjectURL(asset.blob);
+      if (asset.blob && typeof URL.createObjectURL === "function") {
+        try {
+          const objectUrl = URL.createObjectURL(asset.blob);
+          urls[asset.id] = objectUrl;
+          ownedUrls.push(objectUrl);
+          return;
+        } catch {
+          // A malformed or unavailable binary should not prevent other artwork from loading.
+        }
+      }
+      const fallbackUrl = asset.previewUrl || asset.imageUrl || asset.dataUrl || asset.url || asset.src;
+      if (typeof fallbackUrl === "string" && fallbackUrl.trim()) urls[asset.id] = fallbackUrl;
     });
     setAssetUrls(urls);
-    return () => Object.values(urls).forEach((url) => URL.revokeObjectURL(url));
+    return () => ownedUrls.forEach((url) => URL.revokeObjectURL(url));
   }, [data.assets]);
 
   useEffect(() => {
@@ -235,7 +253,10 @@ function App() {
   async function commit(store, record, message = "Changes saved") {
     try {
       await saveRecord(store, record);
-      if (store === "worlds") setActiveWorldId(record.id);
+      if (store === "worlds") {
+        setActiveWorldId(record.id);
+        await setWorkspacePreference("activeWorldId", record.id);
+      }
       await rebuildWorldContextIndexes();
       await refresh();
       setToast(message);
@@ -478,12 +499,14 @@ function App() {
     assets: data.assets.length, cues: data.cues.length,
     reviewQueue: data.reviews.filter((review) => review.status === "Not reviewed" || review.status === "Needs changes").length
   };
+  const activeWorld = data.worlds.find((world) => world.id === activeWorldId) || data.worlds[0] || null;
 
   function openCreate(kind, record = null) { setModal({ kind, record }); }
 
-  function openEstate(worldId) {
+  async function openEstate(worldId) {
     setActiveWorldId(worldId);
-    navigate("Worlds");
+    await setWorkspacePreference("activeWorldId", worldId);
+    navigate("Overview");
   }
 
   return (
@@ -493,7 +516,11 @@ function App() {
           <div className="brand-mark">CS</div>
           <div><strong>CINEMASWARM</strong><small>PRODUCTION STUDIO</small></div>
         </div>
-        <div className="workspace-switch"><span className="live-dot" /> JELANI · SEASON 01 <span className="chevron">⌄</span></div>
+        <button type="button" className="workspace-switch" onClick={() => navigate("Worlds")} aria-label="Choose a story estate">
+          <span className="live-dot" />
+          <span className="workspace-switch-copy"><b>{activeWorld?.displayTitle || activeWorld?.name || "Choose a story estate"}</b><small>{activeWorld ? "ACTIVE STORY ESTATE" : "NO ESTATE SELECTED"}</small></span>
+          <span className="chevron">⌄</span>
+        </button>
         <div className="nav-caption">PRODUCTION WORKSPACE</div>
         <nav className="studio-navigation" aria-label="Studio navigation">
           {NAV_GROUPS.map((group) => (
@@ -536,8 +563,8 @@ function App() {
           {!ready ? <div className="loading-state"><div className="loader" /><span>Opening production workspace…</span></div> : (
             <>
               {error && <div className="error-banner"><span>{error}</span><button onClick={() => setError("")}>Dismiss</button></div>}
-              {page === "Overview" && <Overview data={data} urls={assetUrls} counts={counts} onNavigate={navigate} onCreate={openCreate} />}
-              {page === "Worlds" && <Worlds data={data} activeWorldId={activeWorldId} onCreate={openCreate} onSave={commit} onDelete={remove} />}
+              {page === "Overview" && <Overview data={data} urls={assetUrls} counts={counts} activeWorldId={activeWorldId} onNavigate={navigate} onCreate={openCreate} />}
+              {page === "Worlds" && <Worlds data={data} urls={assetUrls} activeWorldId={activeWorldId} onCreate={openCreate} onOpenEstate={openEstate} onSave={commit} onDelete={remove} />}
               {page === "Characters" && <Characters data={data} urls={assetUrls} onCreate={openCreate} onDelete={remove} />}
               {page === "Episodes" && <Episodes data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
               {page === "Script" && <Screenplay data={data} onSave={commit} />}
@@ -815,13 +842,14 @@ function PageHeader({ eyebrow, title, description, actions }) {
   </div>;
 }
 
-function Overview({ data, urls, counts, onNavigate, onCreate }) {
-  const world = data.worlds[0];
-  const episode = [...data.episodes].sort((a, b) => b.number - a.number)[0];
-  const latestPanels = [...data.panels].sort((a, b) => a.number - b.number).slice(0, 3);
+function Overview({ data, urls, counts, activeWorldId, onNavigate, onCreate }) {
+  const world = data.worlds.find((item) => item.id === activeWorldId) || data.worlds[0] || null;
+  const worldEpisodes = data.episodes.filter((item) => !world || item.worldId === world.id);
+  const episode = [...worldEpisodes].sort((a, b) => b.number - a.number)[0];
+  const latestPanels = [...data.panels].filter((panel) => !episode || panel.episodeId === episode.id).sort((a, b) => a.number - b.number).slice(0, 3);
   const reviewed = data.reviews.filter((item) => item.status === "Pass").length;
   const reviewTotal = data.reviews.length;
-  const heroAsset = data.assets.find((asset) => asset.kind === "Image" && asset.imageApprovalStatus === "Approved" && urls[asset.id]);
+  const heroAsset = data.assets.find((asset) => asset.kind === "Image" && asset.imageApprovalStatus === "Approved" && urls[asset.id] && (!world || asset.worldId === world.id || worldEpisodes.some((episodeItem) => episodeItem.id === asset.episodeId)));
   return <>
     <PageHeader eyebrow="CREATIVE PRODUCTION / WORKSPACE" title="Studio overview" description="The production desk for worlds, episodes, images, sound, and continuity." actions={<><button className="button-secondary" onClick={() => onNavigate("Panel Board")}>Open panel board ↗</button><button className="button-primary" onClick={() => onCreate("episode")}>＋ New episode</button></>} />
     <section className="overview-hero">
@@ -870,7 +898,7 @@ function Metric({ label, value, note }) {
   return <div className="metric-card"><span>{label}</span><b>{String(value).padStart(2, "0")}</b><small>{note}</small></div>;
 }
 
-function Worlds({ data, activeWorldId, onCreate, onSave, onDelete }) {
+function Worlds({ data, urls, activeWorldId, onCreate, onOpenEstate, onSave, onDelete }) {
   const orderedWorlds = [...data.worlds].sort((a, b) => Number(b.id === activeWorldId) - Number(a.id === activeWorldId));
   return <>
     <PageHeader eyebrow="FOUNDATION / CONTINUITY" title="Worlds" description="Every microdrama owns an independent story estate. Its canon, cast, episodes, media, source material and continuity stay indexed to that world inside the shared Studio." actions={<button className="button-primary" onClick={() => onCreate("world")}>＋ Create story</button>} />
@@ -879,7 +907,13 @@ function Worlds({ data, activeWorldId, onCreate, onSave, onDelete }) {
       const episodes = data.episodes.filter((item) => item.worldId === world.id).sort((a, b) => (a.number || 0) - (b.number || 0));
       const panels = data.panels.filter((panel) => episodes.some((episode) => episode.id === panel.episodeId));
       const sourceCount = world.sourceDossier?.documents?.length || 0;
+      const episodeIds = new Set(episodes.map((episode) => episode.id));
+      const coverAsset = data.assets.find((asset) => asset.kind === "Image" && urls[asset.id] && (asset.worldId === world.id || episodeIds.has(asset.episodeId) || panels.some((panel) => panel.id === asset.panelId)));
       return <article className={"world-card world-card-accordion " + (world.id === activeWorldId ? "world-card-active-estate" : "")} key={world.id}>
+        <div className={"world-cover-art world-cover-art-" + (index % 4)} aria-label={world.name + " story artwork"}>
+          {coverAsset && <img src={urls[coverAsset.id]} alt={coverAsset.name || (world.name + " artwork")} />}
+          <div className="world-cover-overlay"><span>{world.genre || "STORY WORLD"}</span><small>{coverAsset ? "REGISTERED ARTWORK" : "STORY ESTATE"}</small></div>
+        </div>
         <div className="world-card-top"><span className="world-emblem">W{String(index + 1).padStart(2, "0")}</span><span className="status-label">{world.status || "Draft"}</span></div>
         <div className="eyebrow">WORLD SEED / {world.genre || "Genre not yet specified"}</div>
         <h2>{world.displayTitle || world.name}</h2>
@@ -925,7 +959,7 @@ function Worlds({ data, activeWorldId, onCreate, onSave, onDelete }) {
             </div>
           </details>
         </div>
-        <div className="card-actions"><button className="button-secondary" onClick={() => onCreate("world", world)}>Edit world bible</button><button className="subtle-danger" onClick={() => onDelete("worlds", world.id)}>Delete</button></div>
+        <div className="card-actions"><button className="button-primary" onClick={() => onOpenEstate(world.id)}>{world.id === activeWorldId ? "Open active estate" : "Open estate"} ↗</button><button className="button-secondary" onClick={() => onCreate("world", world)}>Edit bible</button><button className="subtle-danger" onClick={() => onDelete("worlds", world.id)}>Delete</button></div>
       </article>;
     })}</div> : <EmptyState title="No worlds seeded" body="Start by defining the world's genre, premise, and rules. Episodes and assets can then inherit that context." action="Create world" onClick={() => onCreate("world")} />}
   </>;
