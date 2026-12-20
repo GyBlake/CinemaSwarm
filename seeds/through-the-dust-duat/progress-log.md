@@ -1,8 +1,10 @@
 # Through the Dust — Production Progress Log
 
-**Last updated:** 2026-12-18  
+**Last updated:** 2026-12-19  
 **Branch:** world/through-the-dust-duat-150ep-20261218  
 **Status:** ACTIVE / Phase 5 Audio-Music / no finished audiovisual episodes claimed.
+
+**Latest audit commit:** d988f06ef0ab55abd2969ef6391d17e477a1dc8f
 
 ## Verified completed gates
 
@@ -68,3 +70,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Balance verified after rejection: 10 credits. Billing rounds the 13.08 estimate to 14 credits.
 - Result: no job ID, no generated audio, no credit spend. Phase 5 remains IN PROGRESS / BLOCKED at actual music generation; no false PASS recorded.
 - Next eligible work: continue no-cost production preparation and QA for asset creation while preserving the dependency gate. Do not submit a cheaper or altered generation without fresh approval.
+
+
+## 2026-12-19 · repository and Studio integration audit
+
+- Re-read the target branch before edits. Audited branch head at start: `a2472986afa1b945c38028fe02f8b82ab7f1f030`; production-control reconciliation committed as `d988f06ef0ab55abd2969ef6391d17e477a1dc8f`.
+- Reconciled the stale Phase 4 report: repository contains 30 storyboard packets, EP001–150, 750 textual shot rows. These are written shot plans, not illustrated storyboard panels.
+- Confirmed Phase 5 remains blocked at actual audio generation. The generator returned a 10-credit balance and a rounded 14-credit cost for the approved 90-second prototype; no job ID, no generated audio, and no credit spend. No alternate model or duration was submitted.
+- Studio integration audit: `studio-ui/src/navigation.js` includes the Duat world in the canonical map, and `studio-ui/src/db.js` has an idempotent Duat registry migration. However, the full source import bundle has no Duat source paths, and the full-import `worldDefinitions` omits Duat. Therefore the Studio registry can display the world shell, but the native Studio estate is not populated with its source dossier or 150 episode/shot records. The source branch alone does not prove the hosted site has deployed this code.
+- No playable masters, approved generated assets, or published episodes were found or claimed by this audit.
+- Next dependency: implement an additive, idempotent Duat Studio source import that preserves existing worlds and local records, then add tests proving 150 episodes, 3 × 50 season allocation, source dossier coverage, 750 shot-plan records, and world-isolated context indexing. Continue no-cost asset and QA preparation while audio generation remains blocked.
