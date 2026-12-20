@@ -675,7 +675,7 @@ function SiteMap({ data, onCreate, onOpenEstate, onNavigate, counts, page }) {
                 <span className="canonical-world-map-card-index">ESTATE {String(index + 1).padStart(2, "0")} · {world.status || "DRAFT"}</span>
                 <strong>{title}</strong>
                 <span>{world.logline || world.genre || "Story premise not yet established."}</span>
-                <small>{characters.length} cast · {episodes.length} episodes · {panels.length} panels · {assets.length} assets · {cues.length} sound cues</small>
+                <small>{characters.length} cast · {episodes.length}{world.episodeTarget ? " / " + world.episodeTarget : ""} episodes · {panels.length} panels · {assets.length} assets · {cues.length} sound cues · {world.contextIndex?.entryCount || 0} indexed context records</small>
                 <span className="canonical-world-map-card-link">OPEN STORY ESTATE ↗</span>
               </button>
             );
