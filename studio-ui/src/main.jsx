@@ -357,6 +357,7 @@ function App() {
             mime: file.type || metadata.mime || "application/octet-stream",
             size: file.size,
             blob: file,
+            worldId: activeWorldId || "",
             episodeId: "",
             panelId: "",
             tags: Array.isArray(metadata.tags) ? metadata.tags.filter((tag) => typeof tag === "string").slice(0, 30) : [],
@@ -376,6 +377,7 @@ function App() {
           });
           count += 1;
         }
+        await rebuildWorldContextIndexes();
         await refresh();
         setToast(count + " recovered image" + (count === 1 ? "" : "s") + " imported · existing workspace preserved");
       } catch (err) {
@@ -390,7 +392,7 @@ function App() {
       try {
         await saveRecord("assets", {
           id: uid("asset"), name: file.name, kind, mime: file.type || "application/octet-stream",
-          size: file.size, blob: file, episodeId: "", panelId: "", tags: [],
+          size: file.size, blob: file, worldId: activeWorldId || "", episodeId: "", panelId: "", tags: [],
           ...(kind === "Image" ? { assetRole: "Storyboard frame", imageApprovalStatus: "Pending review", imageApprovalHistory: [] } : {}),
           source: "Local import", status: "Registered", createdAt: stamp()
         });
@@ -568,7 +570,7 @@ function App() {
         </div>
       </main>
 
-      {modal && <EditorModal modal={modal} data={data} onClose={() => setModal(null)} onCommit={commit} />}
+      {modal && <EditorModal modal={modal} data={data} activeWorldId={activeWorldId} onClose={() => setModal(null)} onCommit={commit} />}
       {commandOpen && <CommandPalette page={page} query={commandQuery} setQuery={setCommandQuery} onNavigate={navigate} onClose={() => setCommandOpen(false)} />}
       {toast && <div className="toast" role="status">{toast}</div>}
     </div>
@@ -1858,10 +1860,10 @@ function ReviewLane({ review, onSave }) {
   return <div className="review-lane"><div className="review-lane-head"><div><span className="review-discipline">{review.discipline}</span><small>{review.reviewer}</small></div><select className={"select-control review-select " + statusClass(status)} value={status} onChange={(e) => setStatus(e.target.value)}><option>Not reviewed</option><option>Pass</option><option>Needs changes</option><option>Blocked</option></select></div><textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Record evidence, continuity observations, or required corrections…" rows="2" /><div className="review-lane-foot"><small>Updated {prettyDate(review.updatedAt)}</small><button className="button-secondary" onClick={() => onSave("reviews", { ...review, status, notes, updatedAt: stamp() }, "Review decision recorded")}>Save decision</button></div></div>;
 }
 
-function EditorModal({ modal, data, onClose, onCommit }) {
+function EditorModal({ modal, data, activeWorldId, onClose, onCommit }) {
   const record = modal.record;
   const kind = modal.kind;
-  const [form, setForm] = useState(() => getInitialForm(kind, record, data));
+  const [form, setForm] = useState(() => getInitialForm(kind, record, data, activeWorldId));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const set = (key, value) => setForm((current) => ({ ...current, [key]: value }));
@@ -1910,7 +1912,7 @@ function EditorModal({ modal, data, onClose, onCommit }) {
     <div className="modal-header"><div><span className="eyebrow">STUDIO REGISTRY</span><h2 id="modal-title">{titles[kind]}</h2></div><button className="icon-button" onClick={onClose} aria-label="Close">×</button></div>
     <form onSubmit={submit}>
       {kind === "world" && <><Field label="World name" value={form.name} onChange={(v) => set("name", v)} required placeholder="e.g. Jelani" /><Field label="Genre / tonal identity" value={form.genre} onChange={(v) => set("genre", v)} placeholder="Genre, setting, and tone" /><Field label="World logline" value={form.logline} onChange={(v) => set("logline", v)} required textarea rows={2} placeholder="What is this world about?" /><Field label="Canon and invariants" value={form.canon} onChange={(v) => set("canon", v)} textarea rows={5} placeholder="Character truths, world rules, forbidden contradictions…" /><Field label="Canon guardrails (one per line)" value={form.canonRules || ""} onChange={(v) => set("canonRules", v)} textarea rows={5} placeholder="Rules that each panel must preserve…" /><Field label="Status" value={form.status} onChange={(v) => set("status", v)} select options={["Draft", "Active", "On hold", "Archived"]} /></>}
-      {kind === "character" && <><Field label="Character name" value={form.name} onChange={(v) => set("name", v)} required placeholder="Name" /><Field label="Role / story position" value={form.role} onChange={(v) => set("role", v)} placeholder="Occupation, rank, or narrative role" /><Field label="Invariant identity and traits" value={form.identity} onChange={(v) => set("identity", v)} textarea rows={4} placeholder="What remains true across the season?" /><Field label="Canonical appearance" value={form.canonicalAppearance} onChange={(v) => set("canonicalAppearance", v)} textarea rows={3} placeholder="Approved visual reference, immutable features, exclusions…" /><Field label="Voice / performance reference" value={form.voice} onChange={(v) => set("voice", v)} textarea rows={2} placeholder="Approved voice ID, delivery, accent, cadence, performance notes…" /><Field label="Abilities / capabilities" value={form.abilities} onChange={(v) => set("abilities", v)} textarea rows={3} placeholder="Established abilities and progression rules…" /><Field label="Relationships" value={form.relationships} onChange={(v) => set("relationships", v)} textarea rows={3} placeholder="Explicit relationships and their state…" /><MultiSelectField label="Canonical reference assets" value={form.referenceAssetIds || []} onChange={(v) => set("referenceAssetIds", v)} options={data.assets.filter((asset) => ["Image", "File"].includes(asset.kind)).map((asset) => ({ value: asset.id, label: asset.name }))} help="Select approved images or reference documents. Keep appearance unset until an approved source is attached." /><div className="form-grid"><Field label="Baseline wardrobe" value={form.baselineWardrobe} onChange={(v) => set("baselineWardrobe", v)} textarea rows={2} placeholder="Not established until approved" /><Field label="Baseline equipment" value={form.baselineEquipment} onChange={(v) => set("baselineEquipment", v)} textarea rows={2} placeholder="Not established until approved" /></div><Field label="Canon notes / reference IDs" value={form.notes} onChange={(v) => set("notes", v)} textarea rows={3} placeholder="Link approved image, voice, or source records by ID…" /><Field label="Status" value={form.status} onChange={(v) => set("status", v)} select options={["Draft", "Active", "On hold", "Archived"]} /></>}
+      {kind === "character" && <><Field label="Story estate" value={form.worldId} onChange={(v) => set("worldId", v)} select options={data.worlds.map((w) => ({ value: w.id, label: w.displayTitle || w.name }))} required /><Field label="Character name" value={form.name} onChange={(v) => set("name", v)} required placeholder="Name" /><Field label="Role / story position" value={form.role} onChange={(v) => set("role", v)} placeholder="Occupation, rank, or narrative role" /><Field label="Invariant identity and traits" value={form.identity} onChange={(v) => set("identity", v)} textarea rows={4} placeholder="What remains true across the season?" /><Field label="Canonical appearance" value={form.canonicalAppearance} onChange={(v) => set("canonicalAppearance", v)} textarea rows={3} placeholder="Approved visual reference, immutable features, exclusions…" /><Field label="Voice / performance reference" value={form.voice} onChange={(v) => set("voice", v)} textarea rows={2} placeholder="Approved voice ID, delivery, accent, cadence, performance notes…" /><Field label="Abilities / capabilities" value={form.abilities} onChange={(v) => set("abilities", v)} textarea rows={3} placeholder="Established abilities and progression rules…" /><Field label="Relationships" value={form.relationships} onChange={(v) => set("relationships", v)} textarea rows={3} placeholder="Explicit relationships and their state…" /><MultiSelectField label="Canonical reference assets" value={form.referenceAssetIds || []} onChange={(v) => set("referenceAssetIds", v)} options={data.assets.filter((asset) => ["Image", "File"].includes(asset.kind)).map((asset) => ({ value: asset.id, label: asset.name }))} help="Select approved images or reference documents. Keep appearance unset until an approved source is attached." /><div className="form-grid"><Field label="Baseline wardrobe" value={form.baselineWardrobe} onChange={(v) => set("baselineWardrobe", v)} textarea rows={2} placeholder="Not established until approved" /><Field label="Baseline equipment" value={form.baselineEquipment} onChange={(v) => set("baselineEquipment", v)} textarea rows={2} placeholder="Not established until approved" /></div><Field label="Canon notes / reference IDs" value={form.notes} onChange={(v) => set("notes", v)} textarea rows={3} placeholder="Link approved image, voice, or source records by ID…" /><Field label="Status" value={form.status} onChange={(v) => set("status", v)} select options={["Draft", "Active", "On hold", "Archived"]} /></>}
       {kind === "characterState" && <><Field label="Character" value={form.characterId} onChange={(v) => set("characterId", v)} select options={data.characters.map((character) => ({ value: character.id, label: character.name }))} required /><Field label="Episode" value={form.episodeId} onChange={(v) => { set("episodeId", v); set("panelId", ""); }} select options={data.episodes.map((episode) => ({ value: episode.id, label: "E" + String(episode.number).padStart(2, "0") + " · " + episode.title }))} required /><Field label="Panel / scene" value={form.panelId || ""} onChange={(v) => set("panelId", v)} select options={[{ value: "", label: "Episode-level state" }, ...data.panels.filter((panel) => !form.episodeId || panel.episodeId === form.episodeId).map((panel) => ({ value: panel.id, label: "P" + String(panel.number).padStart(3, "0") + " · " + panel.title }))]} /><Field label="Wardrobe / visual state" value={form.wardrobe} onChange={(v) => set("wardrobe", v)} textarea rows={2} placeholder="Current clothing, condition, changes, continuity notes…" /><Field label="Body condition" value={form.bodyCondition} onChange={(v) => set("bodyCondition", v)} textarea rows={2} placeholder="Injuries, fatigue, physical condition, transformation…" /><Field label="Equipment" value={form.equipment} onChange={(v) => set("equipment", v)} textarea rows={2} placeholder="Weapons, tools, armor, worn equipment…" /><Field label="Carried items" value={form.carriedItems} onChange={(v) => set("carriedItems", v)} textarea rows={2} placeholder="Items currently held or carried…" /><Field label="State change / continuity notes" value={form.changeNotes} onChange={(v) => set("changeNotes", v)} textarea rows={3} placeholder="What changed from the prior logged state? Cite the story beat…" /><MultiSelectField label="Continuity evidence assets" value={form.assetIds || []} onChange={(v) => set("assetIds", v)} options={data.assets.map((asset) => ({ value: asset.id, label: asset.name }))} help="Attach image or document evidence supporting this exact state." /></>}
 
       {kind === "episode" && <><Field label="World" value={form.worldId} onChange={(v) => set("worldId", v)} select options={data.worlds.map((w) => ({ value: w.id, label: w.name }))} required /><div className="form-grid"><Field label="Episode number" value={form.number} onChange={(v) => set("number", v)} type="number" required /><Field label="Target runtime" value={form.targetRuntime} onChange={(v) => set("targetRuntime", v)} placeholder="6–8 min" /></div><Field label="Episode title" value={form.title} onChange={(v) => set("title", v)} required placeholder="Episode title" /><Field label="Synopsis" value={form.synopsis} onChange={(v) => set("synopsis", v)} textarea rows={4} placeholder="Episode-level dramatic movement" /><Field label="Production status" value={form.status} onChange={(v) => set("status", v)} select options={["Seed", "Writing", "In production", "Review", "Approved", "On hold"]} /></>}
@@ -1922,14 +1924,14 @@ function EditorModal({ modal, data, onClose, onCommit }) {
   </section></div>;
 }
 
-function getInitialForm(kind, record, data) {
+function getInitialForm(kind, record, data, activeWorldId = "") {
   if (record) return { ...record };
   if (kind === "world") return { name: "", genre: "", logline: "", canon: "", canonRules: "", status: "Draft" };
-  if (kind === "character") return { name: "", role: "", identity: "", canonicalAppearance: "", voice: "", abilities: "", relationships: "", referenceAssetIds: [], baselineWardrobe: "", baselineEquipment: "", notes: "", status: "Draft" };
-  if (kind === "characterState") return { characterId: data.characters[0]?.id || "", episodeId: data.episodes[0]?.id || "", panelId: "", wardrobe: "", bodyCondition: "", equipment: "", carriedItems: "", changeNotes: "", assetIds: [] };
-  if (kind === "episode") return { worldId: data.worlds[0]?.id || "", number: String(data.episodes.length + 1), title: "", synopsis: "", targetRuntime: "6–8 min", status: "Seed" };
+  if (kind === "character") return { worldId: activeWorldId || data.worlds[0]?.id || "", name: "", role: "", identity: "", canonicalAppearance: "", voice: "", abilities: "", relationships: "", referenceAssetIds: [], baselineWardrobe: "", baselineEquipment: "", notes: "", status: "Draft" };
+  if (kind === "characterState") return { characterId: data.characters.find((item) => item.worldId === activeWorldId)?.id || data.characters[0]?.id || "", episodeId: data.episodes.find((item) => item.worldId === activeWorldId)?.id || data.episodes[0]?.id || "", panelId: "", wardrobe: "", bodyCondition: "", equipment: "", carriedItems: "", changeNotes: "", assetIds: [] };
+  if (kind === "episode") return { worldId: activeWorldId || data.worlds[0]?.id || "", number: String(data.episodes.filter((item) => item.worldId === (activeWorldId || data.worlds[0]?.id)).length + 1), title: "", synopsis: "", targetRuntime: "6–8 min", status: "Seed" };
   if (kind === "panel") {
-    const episodeId = data.episodes[0]?.id || "";
+    const episodeId = data.episodes.find((item) => item.worldId === activeWorldId)?.id || data.episodes[0]?.id || "";
     const used = data.panels.filter((p) => p.episodeId === episodeId).map((p) => p.number);
     return { episodeId, number: String(Math.max(0, ...used) + 1), title: "", beat: "", shot: "", audio: "", status: "Planned" };
   }
