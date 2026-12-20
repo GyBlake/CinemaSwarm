@@ -7,10 +7,13 @@ test("full source import registers three isolated worlds and is idempotent", asy
   const first = await initializeDatabase();
   const worlds = new Map(first.worlds.map((world) => [world.id, world]));
 
-  assert.equal(worlds.size, 3);
+  assert.equal(worlds.size, 4);
   assert.ok(worlds.has("world-jelani"));
   assert.ok(worlds.has("world-nexus-genesis"));
   assert.ok(worlds.has("world-transmigration-phantom-kernel"));
+  assert.ok(worlds.has("world-through-the-dust-duat"));
+  assert.equal(worlds.get("world-through-the-dust-duat").episodeTarget, 150);
+  assert.equal(worlds.get("world-through-the-dust-duat").seasonCount, 3);
 
   const jelani = worlds.get("world-jelani");
   const nexus = worlds.get("world-nexus-genesis");
