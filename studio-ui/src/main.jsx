@@ -23,6 +23,7 @@ function App() {
   const [error, setError] = useState("");
   const [toast, setToast] = useState("");
   const [modal, setModal] = useState(null);
+  const [activeWorldId, setActiveWorldId] = useState("");
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
   const [assetUrls, setAssetUrls] = useState({});
@@ -477,6 +478,11 @@ function App() {
 
   function openCreate(kind, record = null) { setModal({ kind, record }); }
 
+  function openEstate(worldId) {
+    setActiveWorldId(worldId);
+    navigate("Worlds");
+  }
+
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -528,7 +534,7 @@ function App() {
             <>
               {error && <div className="error-banner"><span>{error}</span><button onClick={() => setError("")}>Dismiss</button></div>}
               {page === "Overview" && <Overview data={data} urls={assetUrls} counts={counts} onNavigate={navigate} onCreate={openCreate} />}
-              {page === "Worlds" && <Worlds data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
+              {page === "Worlds" && <Worlds data={data} activeWorldId={activeWorldId} onCreate={openCreate} onSave={commit} onDelete={remove} />}
               {page === "Characters" && <Characters data={data} urls={assetUrls} onCreate={openCreate} onDelete={remove} />}
               {page === "Episodes" && <Episodes data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
               {page === "Script" && <Screenplay data={data} onSave={commit} />}
@@ -537,7 +543,7 @@ function App() {
               {page === "Asset Library" && <AssetLibrary data={data} urls={assetUrls} characters={data.characters} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} onSave={commit} />}
               {page === "Sound Studio" && <SoundStudio data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={importFiles} />}
               {page === "Review & Governance" && <ReviewGovernance data={data} onSave={commit} />}
-              {page === "Sitemap" && <SiteMap data={data} onCreate={openCreate} onNavigate={navigate} counts={counts} page={page} />}
+              {page === "Sitemap" && <SiteMap data={data} onCreate={openCreate} onOpenEstate={openEstate} onNavigate={navigate} counts={counts} page={page} />}
               {page === "Cloud & Sync" && <CloudWorkspace
                 config={cloudConfig}
                 session={cloudSession}
@@ -570,7 +576,7 @@ function App() {
 }
 
 
-function SiteMap({ data, onCreate, onNavigate, counts, page }) {
+function SiteMap({ data, onCreate, onOpenEstate, onNavigate, counts, page }) {
   const [activePhase, setActivePhase] = useState("ALL");
   const metrics = {
     Worlds: { value: counts.worlds, unit: "worlds" },
@@ -652,7 +658,7 @@ function SiteMap({ data, onCreate, onNavigate, counts, page }) {
           <button type="button" className="button-primary" onClick={() => onCreate("world")}>＋ Create story from scratch</button>
         </div>
         <div className="canonical-world-map-grid">
-          {data.worlds.map((world, index) => {
+          {orderedWorlds.map((world, index) => {
             const episodes = data.episodes.filter((item) => item.worldId === world.id);
             const episodeIds = new Set(episodes.map((item) => item.id));
             const panels = data.panels.filter((item) => episodeIds.has(item.episodeId));
@@ -662,7 +668,7 @@ function SiteMap({ data, onCreate, onNavigate, counts, page }) {
             const cues = data.cues.filter((item) => item.worldId === world.id || episodeIds.has(item.episodeId) || panelIds.has(item.panelId));
             const title = world.displayTitle || world.name || "Untitled story";
             return (
-              <button type="button" className="canonical-world-map-card" key={world.id} onClick={() => onNavigate("Worlds")}>
+              <button type="button" className="canonical-world-map-card" key={world.id} onClick={() => onOpenEstate(world.id)}>
                 <span className="canonical-world-map-card-index">ESTATE {String(index + 1).padStart(2, "0")} · {world.status || "DRAFT"}</span>
                 <strong>{title}</strong>
                 <span>{world.logline || world.genre || "Story premise not yet established."}</span>
@@ -861,7 +867,8 @@ function Metric({ label, value, note }) {
   return <div className="metric-card"><span>{label}</span><b>{String(value).padStart(2, "0")}</b><small>{note}</small></div>;
 }
 
-function Worlds({ data, onCreate, onSave, onDelete }) {
+function Worlds({ data, activeWorldId, onCreate, onSave, onDelete }) {
+  const orderedWorlds = [...data.worlds].sort((a, b) => Number(b.id === activeWorldId) - Number(a.id === activeWorldId));
   return <>
     <PageHeader eyebrow="FOUNDATION / CONTINUITY" title="Worlds" description="Every microdrama owns an independent story estate. Its canon, cast, episodes, media, source material and continuity stay indexed to that world inside the shared Studio." actions={<button className="button-primary" onClick={() => onCreate("world")}>＋ Create story</button>} />
     {data.worlds.length ? <div className="world-grid">{data.worlds.map((world, index) => {
@@ -869,7 +876,7 @@ function Worlds({ data, onCreate, onSave, onDelete }) {
       const episodes = data.episodes.filter((item) => item.worldId === world.id).sort((a, b) => (a.number || 0) - (b.number || 0));
       const panels = data.panels.filter((panel) => episodes.some((episode) => episode.id === panel.episodeId));
       const sourceCount = world.sourceDossier?.documents?.length || 0;
-      return <article className="world-card world-card-accordion" key={world.id}>
+      return <article className={"world-card world-card-accordion " + (world.id === activeWorldId ? "world-card-active-estate" : "")} key={world.id}>
         <div className="world-card-top"><span className="world-emblem">W{String(index + 1).padStart(2, "0")}</span><span className="status-label">{world.status || "Draft"}</span></div>
         <div className="eyebrow">WORLD SEED / {world.genre || "Genre not yet specified"}</div>
         <h2>{world.displayTitle || world.name}</h2>
