@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { getWorkspacePreference, initializeDatabase, readWorkspace, removeRecord, saveRecord, setWorkspacePreference } from "./db.js";
+import { getWorkspacePreference, initializeDatabase, readWorkspace, rebuildWorldContextIndexes, removeRecord, saveRecord, setWorkspacePreference } from "./db.js";
 import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
 import { unpackStudioAssetPack } from "./asset-pack.js";
 import { MEDIA_TASKS, buildMediaBrief, formatHiggsfieldHandoff } from "./media-engine.js";
@@ -234,6 +234,7 @@ function App() {
   async function commit(store, record, message = "Changes saved") {
     try {
       await saveRecord(store, record);
+      await rebuildWorldContextIndexes();
       await refresh();
       setToast(message);
       return true;
@@ -1862,6 +1863,12 @@ function EditorModal({ modal, data, onClose, onCommit }) {
     setError("");
     const store = { world: "worlds", character: "characters", characterState: "characterStates", episode: "episodes", panel: "panels", cue: "cues" }[kind];
     const payload = { ...form, id: record?.id || uid(kind), createdAt: record?.createdAt || stamp(), updatedAt: stamp() };
+    if (kind === "world" && !record) {
+      payload.estateType = "microdrama";
+      payload.estateVersion = 1;
+      payload.createdFrom = "scratch";
+      payload.estateStatus = "initialized";
+    }
     if (kind === "cue") {
       payload.startSeconds = Math.max(0, Number(form.startSeconds || 0));
       payload.durationSeconds = Math.max(1, Number(form.durationSeconds || 60));
