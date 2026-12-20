@@ -871,7 +871,7 @@ function Worlds({ data, activeWorldId, onCreate, onSave, onDelete }) {
   const orderedWorlds = [...data.worlds].sort((a, b) => Number(b.id === activeWorldId) - Number(a.id === activeWorldId));
   return <>
     <PageHeader eyebrow="FOUNDATION / CONTINUITY" title="Worlds" description="Every microdrama owns an independent story estate. Its canon, cast, episodes, media, source material and continuity stay indexed to that world inside the shared Studio." actions={<button className="button-primary" onClick={() => onCreate("world")}>＋ Create story</button>} />
-    {data.worlds.length ? <div className="world-grid">{data.worlds.map((world, index) => {
+    {data.worlds.length ? <div className="world-grid">{orderedWorlds.map((world, index) => {
       const characters = data.characters.filter((item) => item.worldId === world.id);
       const episodes = data.episodes.filter((item) => item.worldId === world.id).sort((a, b) => (a.number || 0) - (b.number || 0));
       const panels = data.panels.filter((panel) => episodes.some((episode) => episode.id === panel.episodeId));
