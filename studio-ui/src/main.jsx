@@ -863,7 +863,7 @@ function Metric({ label, value, note }) {
 
 function Worlds({ data, onCreate, onSave, onDelete }) {
   return <>
-    <PageHeader eyebrow="FOUNDATION / CONTINUITY" title="Worlds" description="Each universe is an isolated world card. Expand the sections to inspect its bible, canon, cast, episodes, and complete imported source material." actions={<button className="button-primary" onClick={() => onCreate("world")}>＋ Create world</button>} />
+    <PageHeader eyebrow="FOUNDATION / CONTINUITY" title="Worlds" description="Every microdrama owns an independent story estate. Its canon, cast, episodes, media, source material and continuity stay indexed to that world inside the shared Studio." actions={<button className="button-primary" onClick={() => onCreate("world")}>＋ Create story</button>} />
     {data.worlds.length ? <div className="world-grid">{data.worlds.map((world, index) => {
       const characters = data.characters.filter((item) => item.worldId === world.id);
       const episodes = data.episodes.filter((item) => item.worldId === world.id).sort((a, b) => (a.number || 0) - (b.number || 0));
@@ -874,7 +874,7 @@ function Worlds({ data, onCreate, onSave, onDelete }) {
         <div className="eyebrow">WORLD SEED / {world.genre || "Genre not yet specified"}</div>
         <h2>{world.displayTitle || world.name}</h2>
         <p className="world-logline">{world.logline || "No world logline has been added yet."}</p>
-        <div className="world-card-stats"><span>{characters.length} cast records</span><span>{episodes.length} episodes</span><span>{panels.length} panels</span><span>{sourceCount} source documents</span></div>
+        <div className="world-card-stats"><span>{characters.length} cast records</span><span>{episodes.length} episodes</span><span>{panels.length} panels</span><span>{sourceCount} source documents</span><span>{world.contextIndex?.entryCount || 0} indexed context records</span></div>
         <div className="world-card-sections">
           <details className="world-info-dropdown">
             <summary><span>World overview</span><small>Premise, genre, status and identity</small></summary>
