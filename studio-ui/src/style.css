@@ -696,3 +696,64 @@ button:disabled{opacity:.55;cursor:wait}
   .command-palette{max-height:82vh}
 }
 @media(prefers-reduced-motion:reduce){.sitemap-card{transition:none}.sitemap-card:hover{transform:none}}
+
+
+/* Canonical project-to-world hierarchy in the Studio sitemap */
+.canonical-world-map {
+  margin: 0 0 28px;
+  padding: 24px;
+  border: 1px solid var(--line, rgba(255,255,255,.12));
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+}
+.canonical-world-map-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+.canonical-world-map-heading h2 { margin: 7px 0 6px; }
+.canonical-world-map-heading p { max-width: 760px; margin: 0; color: var(--muted, #9a9aa5); }
+.canonical-world-map-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.canonical-world-map-card {
+  display: flex;
+  min-height: 190px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--line, rgba(255,255,255,.12));
+  border-radius: 14px;
+  background: rgba(0,0,0,.12);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .18s ease, transform .18s ease, background .18s ease;
+}
+.canonical-world-map-card:hover,
+.canonical-world-map-card:focus-visible {
+  border-color: var(--accent, rgba(220,190,130,.65));
+  background: rgba(255,255,255,.055);
+  transform: translateY(-2px);
+  outline: none;
+}
+.canonical-world-map-card-index,
+.canonical-world-map-card small,
+.canonical-world-map-card-link { color: var(--muted, #9a9aa5); font-size: .68rem; letter-spacing: .09em; }
+.canonical-world-map-card strong { font-size: 1rem; line-height: 1.3; }
+.canonical-world-map-card > span:not(.canonical-world-map-card-index):not(.canonical-world-map-card-link) { color: var(--muted, #9a9aa5); font-size: .84rem; line-height: 1.4; }
+.canonical-world-map-card small { margin-top: auto; letter-spacing: .02em; }
+.canonical-world-map-card-link { color: var(--accent, #d9bd83); }
+@media (max-width: 1050px) {
+  .canonical-world-map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .canonical-world-map { padding: 16px; }
+  .canonical-world-map-heading { flex-direction: column; }
+  .canonical-world-map-grid { grid-template-columns: 1fr; }
+}
