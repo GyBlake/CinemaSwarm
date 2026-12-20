@@ -235,6 +235,7 @@ function App() {
   async function commit(store, record, message = "Changes saved") {
     try {
       await saveRecord(store, record);
+      if (store === "worlds") setActiveWorldId(record.id);
       await rebuildWorldContextIndexes();
       await refresh();
       setToast(message);
@@ -1935,7 +1936,7 @@ function getInitialForm(kind, record, data, activeWorldId = "") {
     const used = data.panels.filter((p) => p.episodeId === episodeId).map((p) => p.number);
     return { episodeId, number: String(Math.max(0, ...used) + 1), title: "", beat: "", shot: "", audio: "", status: "Planned" };
   }
-  return { title: "", category: "Ambience", episodeId: data.episodes[0]?.id || "", panelId: "", notes: "", assetId: "", startSeconds: "0", durationSeconds: "60", gainDb: "-18", fadeInSeconds: "2", fadeOutSeconds: "3", loop: false, duckUnderDialogue: true, status: "Briefed" };
+  return { title: "", category: "Ambience", episodeId: data.episodes.find((item) => item.worldId === activeWorldId)?.id || data.episodes[0]?.id || "", panelId: "", notes: "", assetId: "", startSeconds: "0", durationSeconds: "60", gainDb: "-18", fadeInSeconds: "2", fadeOutSeconds: "3", loop: false, duckUnderDialogue: true, status: "Briefed" };
 }
 
 function MultiSelectField({ label, value = [], onChange, options = [], help }) {
