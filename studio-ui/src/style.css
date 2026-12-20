@@ -757,3 +757,22 @@ button:disabled{opacity:.55;cursor:wait}
   .canonical-world-map-heading { flex-direction: column; }
   .canonical-world-map-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Story-estate portfolio: every microdrama is a first-class, isolated workspace. */
+.story-estate-contract {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line, rgba(255,255,255,.12));
+  border-radius: 12px;
+  background: rgba(255,255,255,.025);
+}
+.story-estate-contract b { font-size: .82rem; }
+.story-estate-contract span { color: var(--muted, #9a9aa5); font-size: .8rem; line-height: 1.55; }
+.canonical-world-map-create {
+  border-style: dashed;
+  background: rgba(255,255,255,.018);
+}
+.canonical-world-map-create .canonical-world-map-card-link { color: var(--accent, #d9bd83); }
