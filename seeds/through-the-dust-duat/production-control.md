@@ -3,10 +3,10 @@
 **World ID:** world-through-the-dust-duat  
 **Production target:** 150 episodes × 1–2 minutes; 3 seasons × 50 episodes  
 **Working branch:** world/through-the-dust-duat-150ep-20261218  
-**Current phase:** Phase 4 — storyboard production  
+**Current phase:** Phase 5 — audio/music  
 **Status:** ACTIVE / DEVELOPMENT INCOMPLETE
 
-**Latest audit:** Phase 0 PASS. Phase 1 conceptual world genesis PASS (not specialist historical sign-off). Phase 2 PASS: three seasons, 150-entry roster, and 150 sequential dependency entries verified. Phase 3 IN PROGRESS: EP001–150 first-draft scripts present and structurally audited in order; all 150 contain runtime, learning, continuity delta, sound and cliffhanger/final-image fields. Three season state ledgers each contain 50 entries. Phase 3 first-draft gate PASS. Specialist source review, Creator decisions, rendered timing and final approvals remain outstanding. Phase 4 storyboard production IN PROGRESS: textual storyboard drafts for EP001–100 textual storyboard drafts are present in twenty audited packets (500 shot rows). Visual panels, model sheets and historical iconographic approval remain outstanding.
+**Latest repository audit:** The working branch currently resolves to `a2472986afa1b945c38028fe02f8b82ab7f1f030`. Phase 4 evidence is 30 textual storyboard packets covering EP001–150, 750 shot rows. The earlier statement that only EP001–100 / 500 rows existed was stale and is superseded. This is a textual-board gate only; no illustrated panels or approved visual assets are implied. Phase 5 has complete planning documents but no recorded music, voice, SFX, or mixed audio masters. The 90-second score prototype is blocked: the connected generator reported 10 available credits against a rounded 14-credit charge; no job was created and no credits were spent. The Studio code has a Duat world registry migration, but its full source-dossier importer currently omits the Duat world and its 150 episode records. A registry entry is not equivalent to an imported production estate.
 
 ## Governing definition of gestation
 
@@ -68,6 +68,13 @@ Never represent UNMEASURED or BLOCKED as PASS. Distinguish repository artifacts 
 - The opening five are first-pass scripts, not approved or rendered masters.
 - No claim is made here that storyboards, final assets, audio masters, rendered episodes, or delivery packages exist.
 - Keep this world separate from Phantom Kernel, Jelani, Nexus Genesis, and all other world canons.
+
+## Studio integration audit (2026-12-19)
+
+- Verified: `studio-ui/src/db.js` contains an idempotent `duat-world-registry-v1` migration that registers `world-through-the-dust-duat` without overwriting an existing world.
+- Verified gap: the subsequent `full-world-source-import-v1` `worldDefinitions` array includes Jelani, Nexus Genesis, and Phantom Kernel, but omits Duat. The source import bundle `studio-ui/src/seeds/world-source-import-v1.js` contains no `seeds/through-the-dust-duat/` paths. Consequently the current code does not embed the Duat dossier or materialize its 150 episodes, scripts, 750 shot plans, characters, cues, and asset metadata as native Studio records.
+- `studio-ui/src/navigation.js` lists the Duat world in the canonical world map, but navigation/map presence is not proof of populated Studio records.
+- The branch source does not establish that the private hosted CinemaSwarm site has been updated. No deployment was performed or verified in this audit.
 
 ## Daily execution protocol
 
