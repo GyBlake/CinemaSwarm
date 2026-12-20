@@ -4,7 +4,7 @@ import { getWorkspacePreference, initializeDatabase, readWorkspace, removeRecord
 import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
 import { unpackStudioAssetPack } from "./asset-pack.js";
 import { MEDIA_TASKS, buildMediaBrief, formatHiggsfieldHandoff } from "./media-engine.js";
-import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, PRODUCTION_MAP_DEPENDENCIES, PRODUCTION_MAP_NODES, PRODUCTION_MAP_STAGES, ROUTES, pageFromPath, pathForPage } from "./navigation.js";
+import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, PRODUCTION_MAP_DEPENDENCIES, PRODUCTION_MAP_NODES, PRODUCTION_MAP_STAGES, CINEMASWARM_CANONICAL_WORLDS, ROUTES, pageFromPath, pathForPage } from "./navigation.js";
 import { createCloudProject, getCloudConfig, getCloudSession, listCloudProjects, pushWorkspaceSnapshot, sendMagicLink, signOutCloud, subscribeToCloudAuth } from "./cloud.js";
 import "./style.css";
 import "./skin.css";
@@ -638,6 +638,28 @@ function SiteMap({ onNavigate, counts, page }) {
         <span><i className="legend-current" /> Current destination</span>
         <span className="map-legend-hint">Select a node to open its workspace ↗</span>
       </div>
+
+      <section className="canonical-world-map" aria-labelledby="canonical-world-map-title">
+        <div className="canonical-world-map-heading">
+          <div>
+            <span className="production-map-stage-kicker">ONE PROJECT / FOUR CANONICAL WORLDS</span>
+            <h2 id="canonical-world-map-title">CinemaSwarm world portfolio</h2>
+            <p>One production workspace and shared workflow. Each world keeps its own canon, cast, episodes, assets and continuity records.</p>
+          </div>
+          <span className="production-map-stage-count">4 WORLDS</span>
+        </div>
+        <div className="canonical-world-map-grid">
+          {CINEMASWARM_CANONICAL_WORLDS.map((world, index) => (
+            <button type="button" className="canonical-world-map-card" key={world.id} onClick={() => onNavigate(world.route)}>
+              <span className="canonical-world-map-card-index">WORLD 0{index + 1}</span>
+              <strong>{world.title}</strong>
+              <span>{world.subtitle}</span>
+              <small>{world.source}</small>
+              <span className="canonical-world-map-card-link">OPEN WORLD REGISTRY ↗</span>
+            </button>
+          ))}
+        </div>
+      </section>
 
       <div className="production-map-stages">
         {PRODUCTION_MAP_STAGES.map((stage) => {
