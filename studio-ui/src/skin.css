@@ -871,3 +871,62 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:fo
   .world-card-accordion .card-actions { flex-wrap: wrap; }
   .world-card-accordion .card-actions .button-primary { flex: 1 1 100%; }
 }
+
+
+/* Readability pass: larger targets, calmer density, clearer hierarchy */
+.nav-item { min-height: 44px; font-size: 12px; }
+.button-primary, .button-secondary, .button-light {
+  min-height: 40px;
+  padding: 10px 16px;
+  font-size: 11px;
+}
+.page-heading h1 { font-size: clamp(28px, 3vw, 38px); }
+.page-heading p { font-size: 12px; line-height: 1.8; }
+.section-heading h2 { font-size: 20px; }
+.world-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+.world-card-accordion {
+  min-height: 410px;
+  padding: 18px 18px 16px !important;
+}
+.world-cover-art {
+  height: 176px;
+  margin: -18px -18px 17px;
+}
+.world-card-accordion h2 {
+  max-width: none;
+  min-height: 0;
+  font-size: 23px !important;
+  line-height: 1.15;
+}
+.world-card-accordion .world-logline {
+  min-height: 56px;
+  font-size: 10px;
+  line-height: 1.7;
+}
+.world-card-stats span {
+  padding: 5px 8px;
+  font-size: 8px;
+}
+.world-info-dropdown > summary {
+  min-height: 38px;
+  padding: 9px 11px !important;
+  font-size: 10px;
+}
+.world-info-dropdown > summary small { font-size: 8px; }
+.world-info-content { font-size: 10px; line-height: 1.75; }
+.world-card-accordion .card-actions { gap: 8px; margin-top: 13px; }
+.world-card-accordion .card-actions button {
+  min-height: 38px;
+  padding: 8px 9px;
+  font-size: 9px;
+}
+.production-map-node { cursor: pointer; }
+@media (max-width: 760px) {
+  .world-grid { grid-template-columns: minmax(0, 1fr); }
+  .world-card-accordion { min-height: 0; }
+  .world-cover-art { height: 160px; }
+  .nav-item { min-height: 40px; font-size: 10px; }
+}
