@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import "fake-indexeddb/auto";
-import { initializeDatabase } from "./db.js";
+import { initializeDatabase, listRecords, rebuildWorldContextIndexes, saveRecord } from "./db.js";
 
 test("full source import registers three isolated worlds and is idempotent", async () => {
   const first = await initializeDatabase();
@@ -54,4 +54,42 @@ test("full source import registers three isolated worlds and is idempotent", asy
     characters: second.characters.length,
     phantomDocuments: second.worlds.find((world) => world.id === "world-transmigration-phantom-kernel").sourceDossier.documents.length
   }, counts);
+});
+
+
+test("new microdrama estates automatically receive isolated context indexes", async () => {
+  await initializeDatabase();
+  const worldId = "world-test-microdrama-estate";
+  await saveRecord("worlds", {
+    id: worldId,
+    name: "The Glass Orchard",
+    genre: "speculative mystery",
+    logline: "A cartographer discovers a city growing inside a glass fruit.",
+    canon: "The city changes only when remembered.",
+    status: "Draft",
+    estateType: "microdrama",
+    estateVersion: 1,
+    createdFrom: "scratch"
+  });
+  await saveRecord("episodes", {
+    id: "episode-glass-orchard-001",
+    worldId,
+    number: 1,
+    title: "The First Seed",
+    synopsis: "A cartographer maps the impossible orchard."
+  });
+  await saveRecord("characters", {
+    id: "character-glass-orchard-cartographer",
+    worldId,
+    name: "Mara",
+    role: "Cartographer",
+    identity: "She remembers every street she has mapped."
+  });
+  await rebuildWorldContextIndexes();
+  const estate = (await listRecords("worlds")).find((world) => world.id === worldId);
+  assert.equal(estate.contextIndex.status, "indexed");
+  assert.ok(estate.contextIndex.terms.cartographer.includes("episode-glass-orchard-001"));
+  assert.ok(estate.contextIndex.terms.mara.includes("character-glass-orchard-cartographer"));
+  assert.equal(estate.contextIndex.coverage.episodes, 1);
+  assert.equal(estate.contextIndex.coverage.characters, 1);
 });
