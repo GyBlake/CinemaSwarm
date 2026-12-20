@@ -13,7 +13,8 @@ const emptyWorkspace = {
 
 test("fresh workspace imports Jelani World Seed 001 without replacing legacy production records", async () => {
   const workspace = await initializeDatabase();
-  assert.equal(workspace.worlds.length, 3);
+  assert.equal(workspace.worlds.length, 4);
+  assert.ok(workspace.worlds.some((item) => item.id === "world-through-the-dust-duat"), "the Duat story estate is registered alongside the original worlds");
   const world = workspace.worlds.find((item) => item.id === "world-jelani");
   assert.equal(world.displayTitle, "Jelani: The Abyssal Sovereign");
   assert.equal(world.seedVersion, "1.0");
