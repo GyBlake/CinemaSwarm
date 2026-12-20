@@ -317,6 +317,7 @@ function App() {
         }
       }
       await removeRecord(store, id);
+      await rebuildWorldContextIndexes();
       await refresh();
       setToast("Record and dependent items deleted");
     } catch (err) {
@@ -397,8 +398,9 @@ function App() {
         setError("Could not store " + file.name + ": " + (err.message || "storage error"));
       }
     }
+    await rebuildWorldContextIndexes();
     await refresh();
-    setToast(count + " asset" + (count === 1 ? "" : "s") + " registered in this browser");
+    setToast(count + " asset" + (count === 1 ? "" : "s") + " registered in this browser and indexed to its story estate");
   }
 
   function exportWorkspace() {
