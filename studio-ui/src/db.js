@@ -181,10 +181,10 @@ export async function rebuildWorldContextIndexes() {
       add("source-document", { id: "source:" + document.path, path: document.path }, document.path, document.content || "", { sourcePath: document.path });
     }
 
-    const termMap = {};
+    const termMap = Object.create(null);
     for (const entry of entries) {
       for (const term of entry.tokens) {
-        if (!termMap[term]) termMap[term] = [];
+        if (!Object.hasOwn(termMap, term)) termMap[term] = [];
         termMap[term].push(entry.id);
       }
     }
