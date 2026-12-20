@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -15,7 +15,7 @@
     "1_world_genesis": "pass",
     "2_season_architecture": "pass",
     "3_episode_scripts": "pass",
-    "4_storyboards": "pass_textual_shot_plans_visual_direction_and_model_specs_present",
+    "4_storyboards": "pass_textual_storyboard_drafts_150_episodes_750_shot_rows_visual_panels_unmeasured",
     "5_audio_music": "in_progress",
     "6_assets": "unmeasured",
     "7_render_edit": "unmeasured",
@@ -63,15 +63,14 @@
     "dialogue_recording_sides": "present_150_episodes_728_labeled_lines"
   },
   "not_verified_as_complete": [
-    "world_bible",
-    "season_bibles",
-    "150_complete_scripts",
-    "150_storyboards",
-    "approved_character_and_environment_assets",
-    "episode_music_and_audio_masters",
-    "rendered_episode_masters",
-    "completed_continuity_and_qa",
-    "delivery_archive"
+    "specialist historical sign-off and Creator-controlled canon decisions",
+    "approved final scripts and rendered timing",
+    "illustrated storyboard panels and approved visual references",
+    "approved character/environment/prop assets",
+    "recorded episode music, voice, SFX and mixed audio masters",
+    "rendered episode masters",
+    "completed end-to-end continuity and narrative/historical/visual/technical QA",
+    "delivery packages and verified 150-episode archive"
   ],
   "continuity_ledgers": {
     "canon_registry": "present_v0.1.0",
@@ -83,8 +82,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "Dialogue recording sides extracted and corrected: 728 labeled lines across 150 episodes and 21 speaker labels; no voice masters recorded",
-  "next_required_dependency": "resolve audio generation credits for original score prototype; then test voice generation costs and begin recorded music/voice/SFX production",
+  "last_verified_work_unit": "Reconciled Phase 4 coverage at 150 episodes / 30 packets / 750 textual shot rows; audited Studio Duat registry versus missing full source import.",
+  "next_required_dependency": "Implement and test complete additive Duat Studio source import; retain Phase 5 external audio generation blocker and do not substitute unapproved generation settings.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -136,10 +135,9 @@
     "shot_rows": 750,
     "packets": 30,
     "textual_board_audit": "PASS",
-    "visual_direction_bible": "present",
-    "character_model_specs": "present",
-    "environment_design_bible": "present",
-    "status": "PASS_FOR_DRAFT_STORYBOARD_AND_VISUAL_DIRECTION"
+    "illustrated_panels": "UNMEASURED",
+    "approved_visual_assets": "UNMEASURED",
+    "scope_note": "Textual shot plans are not illustrated boards or rendered media."
   },
   "phase_5_progress": {
     "status": "in_progress",
@@ -156,8 +154,12 @@
       "model": "ElevenLabs Music v2.5 via Higgsfield",
       "prototype_duration_seconds": 90,
       "estimated_cost_credits": 13.08,
+      "rounded_charge_credits": 14,
+      "available_balance_credits": 10,
       "job_submitted": false,
-      "blocker": "Explicit approval required before spending generation credits."
+      "job_id": null,
+      "credits_spent": 0,
+      "blocker": "Insufficient available credits; no generated audio exists."
     },
     "sfx_ambience_cue_entries": 150,
     "audio_recording_mix_spec": "present",
@@ -167,5 +169,25 @@
       "labeled_lines": 728,
       "speaker_roster": 21
     }
+  },
+  "phase_4_audit": {
+    "result": "PASS_TEXTUAL_DRAFT_GATE",
+    "checks": {
+      "episodes": 150,
+      "packets": 30,
+      "shot_rows": 750,
+      "season_scope": "3 × 50 preserved"
+    },
+    "caveat": "Illustrated panels, approved references and final visual continuity remain unmeasured."
+  },
+  "studio_integration_audit": {
+    "date": "2026-12-19",
+    "duat_world_registry": "present_idempotent_migration_v1",
+    "canonical_world_map": "present",
+    "source_dossier_import": "FAIL_MISSING_DUAT_FROM_WORLD_SOURCE_IMPORT_BUNDLE_AND_WORLD_DEFINITIONS",
+    "native_episode_records": "NOT_IMPORTED",
+    "native_storyboard_panel_records": "NOT_IMPORTED",
+    "hosted_deployment": "UNVERIFIED",
+    "next_action": "Additive idempotent Duat source import and tests; preserve all existing world estates."
   }
 }
