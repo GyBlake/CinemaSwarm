@@ -32,6 +32,13 @@ export const SITEMAP_SECTIONS = [
  * Row order describes the real hand-off sequence. Reverse rows read right-to-left
  * on wide screens and return to logical top-to-bottom order on narrow screens.
  */
+export const CINEMASWARM_CANONICAL_WORLDS = [
+  { id: "world-nexus-genesis", title: "Nexus Genesis", subtitle: "The world that remembers its origins", source: "Nexus Genesis seed package", route: "Worlds" },
+  { id: "world-transmigration-phantom-kernel", title: "The Transmigration of the Phantom Kernel", subtitle: "Independent myth-tech science-fiction universe", source: "Phantom Kernel source dossier", route: "Worlds" },
+  { id: "world-through-the-dust-duat", title: "Through the Dust: Duat", subtitle: "The Pharaoh's Passage · 150-episode production", source: "Three-season production dossier", route: "Worlds" },
+  { id: "world-jelani", title: "The Pelagic Crown: Jelani", subtitle: "Afro-Caribbean mythic maritime saga", source: "Jelani world seed and production records", route: "Worlds" }
+];
+
 export const PRODUCTION_MAP_STAGES = [
   {
     id: "01",
