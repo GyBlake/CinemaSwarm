@@ -10,6 +10,12 @@ import "./style.css";
 import "./skin.css";
 
 const EMPTY = { worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: [] };
+const STORY_COVER_ART = {
+  "world-nexus-genesis": "/artwork/world-nexus-genesis.svg",
+  "world-transmigration-phantom-kernel": "/artwork/world-transmigration-phantom-kernel.svg",
+  "world-through-the-dust-duat": "/artwork/world-through-the-dust-duat.svg",
+  "world-jelani": "/artwork/world-jelani.svg"
+};
 const uid = (prefix) => prefix + "-" + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2));
 const stamp = () => new Date().toISOString();
 const prettyDate = (value) => value ? new Date(value).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "—";
@@ -850,6 +856,7 @@ function Overview({ data, urls, counts, activeWorldId, onNavigate, onCreate }) {
   const reviewed = data.reviews.filter((item) => item.status === "Pass").length;
   const reviewTotal = data.reviews.length;
   const heroAsset = data.assets.find((asset) => asset.kind === "Image" && asset.imageApprovalStatus === "Approved" && urls[asset.id] && (!world || asset.worldId === world.id || worldEpisodes.some((episodeItem) => episodeItem.id === asset.episodeId)));
+  const heroImage = heroAsset ? urls[heroAsset.id] : (world?.coverImage || STORY_COVER_ART[world?.id] || "");
   return <>
     <PageHeader eyebrow="CREATIVE PRODUCTION / WORKSPACE" title="Studio overview" description="The production desk for worlds, episodes, images, sound, and continuity." actions={<><button className="button-secondary" onClick={() => onNavigate("Panel Board")}>Open panel board ↗</button><button className="button-primary" onClick={() => onCreate("episode")}>＋ New episode</button></>} />
     <section className="overview-hero">
@@ -861,7 +868,7 @@ function Overview({ data, urls, counts, activeWorldId, onNavigate, onCreate }) {
         <div className="hero-logline">{world?.logline || "A world seed becomes the source of truth for every scene and asset."}</div>
         <button className="button-light" onClick={() => onNavigate("Worlds")}>World bible <span>↗</span></button>
       </div>
-      <div className={"hero-art" + (heroAsset ? " has-hero-image" : "")}>{heroAsset && <img className="hero-art-image" src={urls[heroAsset.id]} alt={heroAsset.name || "Approved production still"} />}<div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-sun" /><div className="art-horizon" /><div className="art-coordinates">WORLD SEED · 001<br />MARITIME / MYTHIC</div><div className="art-caption">A WORLD IN MOTION</div></div>
+      <div className={"hero-art" + (heroImage ? " has-hero-image" : "")}>{heroImage && <img className="hero-art-image" src={heroImage} alt={heroAsset?.name || ((world?.name || "Story") + " cover artwork")} onError={(event) => { event.currentTarget.style.display = "none"; }} />}<div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-sun" /><div className="art-horizon" /><div className="art-coordinates">{world?.name || "STORY ESTATE"}<br />WORLD / SEASON 01</div><div className="art-caption">A WORLD IN MOTION</div></div>
     </section>
     <section className="metric-grid">
       <Metric label="WORLD REGISTRY" value={counts.worlds} note="Canonical world seeds" />
@@ -909,9 +916,10 @@ function Worlds({ data, urls, activeWorldId, onCreate, onOpenEstate, onSave, onD
       const sourceCount = world.sourceDossier?.documents?.length || 0;
       const episodeIds = new Set(episodes.map((episode) => episode.id));
       const coverAsset = data.assets.find((asset) => asset.kind === "Image" && urls[asset.id] && (asset.worldId === world.id || episodeIds.has(asset.episodeId) || panels.some((panel) => panel.id === asset.panelId)));
+      const coverSrc = coverAsset ? urls[coverAsset.id] : (world.coverImage || STORY_COVER_ART[world.id] || "");
       return <article className={"world-card world-card-accordion " + (world.id === activeWorldId ? "world-card-active-estate" : "")} key={world.id}>
         <div className={"world-cover-art world-cover-art-" + (index % 4)} aria-label={world.name + " story artwork"}>
-          {coverAsset && <img src={urls[coverAsset.id]} alt={coverAsset.name || (world.name + " artwork")} />}
+          {coverSrc && <img src={coverSrc} alt={coverAsset?.name || (world.name + " cover artwork")} onError={(event) => { event.currentTarget.style.display = "none"; }} />}
           <div className="world-cover-overlay"><span>{world.genre || "STORY WORLD"}</span><small>{coverAsset ? "REGISTERED ARTWORK" : "STORY ESTATE"}</small></div>
         </div>
         <div className="world-card-top"><span className="world-emblem">W{String(index + 1).padStart(2, "0")}</span><span className="status-label">{world.status || "Draft"}</span></div>
