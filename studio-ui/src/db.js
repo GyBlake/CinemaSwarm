@@ -852,6 +852,7 @@ export async function initializeDatabase() {
     });
   }
 
+  await rebuildWorldContextIndexes();
   return Object.fromEntries(await Promise.all(STORES.map(async name => [name, await listRecords(name)])));
 }
 
