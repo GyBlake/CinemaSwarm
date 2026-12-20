@@ -115,6 +115,104 @@ export async function removeRecord(storeName, id) {
   });
 }
 
+
+/**
+ * Rebuild deterministic, world-scoped context indexes from the local workspace.
+ * Every record is resolved through its world/episode/panel/character relationships.
+ * This is a searchable provenance index, not an embedding or semantic-vector claim.
+ */
+export async function rebuildWorldContextIndexes() {
+  const storeNames = ["worlds", "characters", "episodes", "panels", "characterStates", "assets", "cues", "reviews"];
+  const records = await Promise.all(storeNames.map((name) => listRecords(name)));
+  const [worlds, characters, episodes, panels, characterStates, assets, cues, reviews] = records;
+  const episodeById = new Map(episodes.map((item) => [item.id, item]));
+  const panelById = new Map(panels.map((item) => [item.id, item]));
+  const characterById = new Map(characters.map((item) => [item.id, item]));
+  const panelEpisode = (panelId) => episodeById.get(panelById.get(panelId)?.episodeId);
+  const resolveWorldId = (record) => record.worldId
+    || episodeById.get(record.episodeId)?.worldId
+    || panelEpisode(record.panelId)?.worldId
+    || characterById.get(record.characterId)?.worldId
+    || (record.characterId ? characterById.get(record.characterId)?.worldId : "")
+    || "";
+
+  const tokenize = (value) => Array.from(new Set(
+    String(value || "").toLocaleLowerCase().normalize("NFKC").match(/[\p{L}\p{N}][\p{L}\p{N}_'-]{2,}/gu) || []
+  )).slice(0, 500);
+
+  for (const world of worlds) {
+    const entries = [];
+    const add = (type, record, title, body, refs = {}) => {
+      const text = [title, body].filter(Boolean).join("\n").trim();
+      if (!text) return;
+      entries.push({
+        id: record.id,
+        type,
+        title: String(title || record.name || record.title || record.path || type),
+        text: text.slice(0, 2400),
+        tokens: tokenize(text),
+        ...refs
+      });
+    };
+
+    add("world", world, world.displayTitle || world.name, [world.genre, world.logline, world.canon, world.canonRules].filter(Boolean).join("\n"));
+    for (const item of characters.filter((x) => x.worldId === world.id)) {
+      add("character", item, item.name, [item.role, item.identity, item.canonicalAppearance, item.voice, item.abilities, item.relationships, item.notes].join("\n"), { characterId: item.id });
+    }
+    for (const item of episodes.filter((x) => x.worldId === world.id)) {
+      add("episode", item, item.title, [item.synopsis, item.script, item.productionNote].join("\n"), { episodeId: item.id });
+    }
+    for (const item of panels.filter((x) => episodeById.get(x.episodeId)?.worldId === world.id)) {
+      add("panel", item, item.title, [item.beat, item.shot, item.audio, item.notes].join("\n"), { episodeId: item.episodeId, panelId: item.id });
+    }
+    for (const item of characterStates.filter((x) => resolveWorldId(x) === world.id)) {
+      add("character-state", item, item.title || "Character continuity state", [characterById.get(item.characterId)?.name, item.wardrobe, item.bodyCondition, item.equipment, item.carriedItems, item.changeNotes].join("\n"), { episodeId: item.episodeId, panelId: item.panelId, characterId: item.characterId });
+    }
+    for (const item of assets.filter((x) => resolveWorldId(x) === world.id)) {
+      add("asset", item, item.name || item.filename || "Media asset", [item.category, item.description, item.prompt, item.notes, item.provenance].join("\n"), { episodeId: item.episodeId, panelId: item.panelId, characterId: item.characterId });
+    }
+    for (const item of cues.filter((x) => resolveWorldId(x) === world.id)) {
+      add("sound-cue", item, item.title || item.name || "Sound cue", [item.category, item.notes, item.description].join("\n"), { episodeId: item.episodeId, panelId: item.panelId });
+    }
+    for (const item of reviews.filter((x) => panelEpisode(x.panelId)?.worldId === world.id)) {
+      add("review", item, item.discipline + " review", [item.status, item.notes].join("\n"), { panelId: item.panelId, episodeId: panelById.get(item.panelId)?.episodeId });
+    }
+    for (const document of world.sourceDossier?.documents || []) {
+      add("source-document", { id: "source:" + document.path, path: document.path }, document.path, document.content || "", { sourcePath: document.path });
+    }
+
+    const termMap = {};
+    for (const entry of entries) {
+      for (const term of entry.tokens) {
+        if (!termMap[term]) termMap[term] = [];
+        termMap[term].push(entry.id);
+      }
+    }
+    await saveRecord("worlds", {
+      ...world,
+      contextIndex: {
+        version: 1,
+        strategy: "deterministic-local-full-text",
+        status: "indexed",
+        indexedAt: new Date().toISOString(),
+        entryCount: entries.length,
+        terms: termMap,
+        entries: entries.map(({ tokens, ...entry }) => entry),
+        coverage: {
+          characters: entries.filter((x) => x.type === "character").length,
+          episodes: entries.filter((x) => x.type === "episode").length,
+          panels: entries.filter((x) => x.type === "panel").length,
+          assets: entries.filter((x) => x.type === "asset").length,
+          soundCues: entries.filter((x) => x.type === "sound-cue").length,
+          sourceDocuments: entries.filter((x) => x.type === "source-document").length,
+          reviews: entries.filter((x) => x.type === "review").length
+        }
+      }
+    });
+  }
+  return worlds.length;
+}
+
 export async function initializeDatabase() {
   const db = await openDatabase();
   const initialized = await new Promise((resolve, reject) => {
