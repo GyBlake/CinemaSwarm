@@ -530,6 +530,44 @@ export async function initializeDatabase() {
   }
 
 
+  // Register the Duat production world without overwriting an existing workspace record.
+  const duatRegistryApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-world-registry-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read Duat registry metadata."));
+  });
+  if (!duatRegistryApplied) {
+    const existingWorlds = await listRecords("worlds");
+    const duatExists = existingWorlds.some((world) => world.id === "world-through-the-dust-duat");
+    const tx = db.transaction(["worlds", "meta"], "readwrite");
+    if (!duatExists) {
+      tx.objectStore("worlds").put({
+        id: "world-through-the-dust-duat",
+        name: "Through the Dust: Duat",
+        displayTitle: "Through the Dust: The Pharaoh's Passage",
+        genre: "Mythic historical fantasy · Egyptian cosmology · Cinematic epic",
+        logline: "A three-season, 150-episode passage through Duat, structured around a continuous world bible, cast canon, episode slate and production continuity.",
+        canon: "The canonical production source is the Through the Dust world package on the CinemaSwarm production branch. Preserve its world bible, character bible, cosmology source matrix, season architecture, episode dependency map, state ledgers, visual direction, audio plans, continuity ledger and production register as one world-bound dossier. Do not represent written shot plans or cue sheets as rendered media.",
+        canonRules: "Keep all 150 episodes in three seasons of 50. Preserve the source package's documented cosmology and provenance. Distinguish scripts, textual shot plans, generated assets, rendered media and verified continuity as separate production states.",
+        status: "In production",
+        seedSource: "seeds/through-the-dust-duat/",
+        seedImportStatus: "World registry entry created. The 150-episode production dossier remains in the canonical repository source package and is not yet imported as individual Studio episode records.",
+        episodeTarget: 150,
+        seasonCount: 3,
+        episodesPerSeason: 50,
+        sourceRef: "world/through-the-dust-duat-150ep-20261218",
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      });
+    }
+    tx.objectStore("meta").put({ id: "duat-world-registry-v1", version: 1, registeredWorldId: "world-through-the-dust-duat", migratedAt: new Date().toISOString() });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("Duat world registry migration failed."));
+      tx.onabort = () => reject(tx.error || new Error("Duat world registry migration was interrupted."));
+    });
+  }
+
   // Full source ingestion: preserve complete source text and structured indexes in each
   // world's dossier; create clip-level episode records only where the source defines them.
   const fullSourceImportApplied = await new Promise((resolve, reject) => {
