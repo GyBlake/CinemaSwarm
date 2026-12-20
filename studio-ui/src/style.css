@@ -776,3 +776,8 @@ button:disabled{opacity:.55;cursor:wait}
   background: rgba(255,255,255,.018);
 }
 .canonical-world-map-create .canonical-world-map-card-link { color: var(--accent, #d9bd83); }
+
+.world-card-active-estate {
+  border-color: var(--accent, rgba(220,190,130,.7));
+  box-shadow: 0 0 0 1px var(--accent, rgba(220,190,130,.25)), 0 14px 38px rgba(0,0,0,.18);
+}
