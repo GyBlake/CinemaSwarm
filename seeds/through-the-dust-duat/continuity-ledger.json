@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "1.9.7",
+  "version": "1.9.8",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -83,8 +83,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "Studio import now covers 150 episode architecture records, 760 textual shot plans, 150 draft/unmeasured continuity deltas and 300 planned audio cues; all actual media remains ungenerated.",
-  "next_required_dependency": "Verify full Studio imports via CI; then compile asset manifests and period-aware reference dossiers for character, environment and recurring props.",
+  "last_verified_work_unit": "Studio native estate includes 150 episode architecture records, 760 textual shot plans, 150 draft continuity deltas, 300 audio cue plans and a 43-item reusable asset plan; no generated media.",
+  "next_required_dependency": "Verify all Studio imports via CI, then prepare source-linked reference dossiers and shot-to-asset mappings; do not generate period-specific visuals until creator locks and source references are resolved.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -295,5 +295,27 @@
       "failure": "Legacy workspace seed test assumed the sole character-state record was at index zero. The new 150 Duat state records make record ordering non-deterministic for that assertion."
     },
     "repair": "Changed the legacy Jelani state assertion to search by its stable panelId instead of relying on array order."
+  },
+  "asset_plan_import_audit": {
+    "result": "IMPLEMENTED_PENDING_CI",
+    "assetPlanFile": "studio-ui/src/seeds/duat-asset-plan-v1.js",
+    "reusableAssets": 43,
+    "byFamily": {
+      "characters": 8,
+      "environments": 19,
+      "props": 8,
+      "motifs": 8
+    },
+    "assetLibraryRecord": "duat-asset-plan-v1",
+    "shotRows": 760,
+    "shotAssetMappings": 0,
+    "generatedMedia": 0,
+    "approvedMedia": 0,
+    "checks": [
+      "family counts match source register",
+      "all plans marked not-generated and not-approved",
+      "plan document attached to Duat world and Asset Library",
+      "no shot-to-asset links invented"
+    ]
   }
 }
