@@ -1613,7 +1613,7 @@ export async function initializeDatabase() {
       gameMechanic: !ep005.gameMechanic?.stateFlags ? DUAT_PRODUCTION_PACKET_005_V1.gameMechanic : (ep005.gameMechanic || DUAT_PRODUCTION_PACKET_005_V1.gameMechanic),
       visualDirection: ep005.visualDirection || DUAT_PRODUCTION_PACKET_005_V1.visualDirection,
       assetDependencies: ep005.assetDependencies || DUAT_PRODUCTION_PACKET_005_V1.assetDependencies,
-      continuityAudit: ep005.continuityAudit || DUAT_PRODUCTION_PACKET_005_V1.continuity,
+      continuityAudit: { ...(ep005.continuityAudit || DUAT_PRODUCTION_PACKET_005_V1.continuity), incomingHandoffStatus: "PASS_EP004_TO_EP005", crossEpisodeStatus: "UNMEASURED_PENDING_EP006" },
       scriptAudit: { ...ep005.scriptAudit, productionPacketStatus: "draft", gameMechanicPacketStatus: "draft-not-playtested", visualDirectionPacketStatus: "draft-not-art-approved", incomingHandoffStatus: "PASS_EP004_TO_EP005", crossEpisodeContinuityStatus: "UNMEASURED_PENDING_EP006" },
       updatedAt: now
     });
@@ -1731,7 +1731,7 @@ export async function initializeDatabase() {
       gameMechanic: !ep006.gameMechanic?.stateFlags ? DUAT_PRODUCTION_PACKET_006_V1.gameMechanic : (ep006.gameMechanic || DUAT_PRODUCTION_PACKET_006_V1.gameMechanic),
       visualDirection: ep006.visualDirection || DUAT_PRODUCTION_PACKET_006_V1.visualDirection,
       assetDependencies: ep006.assetDependencies || DUAT_PRODUCTION_PACKET_006_V1.assetDependencies,
-      continuityAudit: ep006.continuityAudit || DUAT_PRODUCTION_PACKET_006_V1.continuity,
+      continuityAudit: { ...(ep006.continuityAudit || DUAT_PRODUCTION_PACKET_006_V1.continuity), incomingHandoffStatus: "PASS_EP005_TO_EP006_VISUAL_BRIDGE", crossEpisodeStatus: "UNMEASURED_PENDING_EP007" },
       scriptAudit: { ...ep006.scriptAudit, productionPacketStatus: "draft", gameMechanicPacketStatus: "draft-not-playtested", visualDirectionPacketStatus: "draft-not-art-approved", incomingHandoffStatus: "PASS_EP005_TO_EP006_VISUAL_BRIDGE", crossEpisodeContinuityStatus: "UNMEASURED_PENDING_EP007" },
       updatedAt: now
     });
