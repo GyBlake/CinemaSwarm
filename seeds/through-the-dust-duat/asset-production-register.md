@@ -15,7 +15,7 @@ This register converts the approved draft visual direction, character specificat
 | Environment masters | ENV-001 through ENV-019 | Environment bible; source-specific visual references | Spatial logic and source tradition labeled; no false claim of a universal Duat map |
 | Recurring props | Blank cartouche, papyrus with missing line, offering table, loaf, gold seal, sword, crown, ritual vessels, shabti figures, scales/feather/heart apparatus | Character and episode continuity ledgers; artifact references | Exact episode state, ownership, damage and availability preserved |
 | Motif / graphic elements | M-PHARAOH, M-HENU, M-BA, M-KA, M-APEP, M-MAAT, M-AARU, M-ZEPTEPI | Visual direction bible; score bible | Visual motif remains consistent and does not turn concepts into literal game UI |
-| Episode-specific inserts | 750 planned shots across 150 storyboard episodes | Storyboard packets 001–150 | Each shot maps to an asset ID, episode, state and continuity predecessor |
+| Episode-specific inserts | 760 planned shots across 150 storyboard episodes | Storyboard packets 001–150 | Each shot maps to an asset ID, episode, state and continuity predecessor |
 | Titles / learning graphics | Terms, source labels and brief learning inserts | Canon registry; cosmology source matrix | Accurate spelling, period/context labels, no invented hieroglyphs |
 
 ## Environment master queue
@@ -103,7 +103,7 @@ Every asset record must include:
 
 ## Current gate
 
-- Textual storyboards: 150 episodes / 750 planned shots, draft.
+- Textual storyboards: 150 episodes / 760 planned shots, draft.
 - Character model specifications: 8 registered, draft.
 - Environment specifications: 19 registered, draft.
 - Asset generation jobs: 0 verified in this register.
@@ -121,4 +121,9 @@ Every asset record must include:
 - [ ] Period-specific reference packet approved.
 - [ ] Generated asset IDs and results attached.
 - [ ] Character / environment consistency tests passed.
-- [ ] Shot-to-asset mapping audited across all 750 planned shots.
+- [ ] Shot-to-asset mapping audited across all 760 planned shots.
+
+
+## 2026-12-20 · Machine-readable asset queue
+
+A 43-item reusable asset plan is now registered in the Studio world estate and Asset Library as a JSON plan document: 8 character identity masters, 19 environment masters, 8 recurring props and 8 visual motifs. Every item is marked planned, not generated and not approved. The 760 shot records remain unmapped to reusable asset IDs until episode/shot dependency review. The JSON document is a planning artifact, not media.
