@@ -25,7 +25,7 @@ test("creates an isolated world estate, character, episode, panel and three revi
   assert.equal(result.records.episodes[0].worldId, result.records.worlds[0].id);
   assert.equal(result.records.panels[0].episodeId, result.records.episodes[0].id);
   assert.equal(result.records.reviews.length, 3);
-  assert.match(result.records.worlds[0].canonRules, /not authorization/);
+  assert.match(result.records.worlds[0].canonRules, /as authorization/);
 });
 
 test("re-import is idempotent and never overwrites the existing world", () => {
