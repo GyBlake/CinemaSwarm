@@ -274,3 +274,12 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - QA register source status updated for EP101–120 to PRESENT · UNREVIEWED (120/150 total). Final thirty scripts remain without annotations; all specialist, canon, visual and script approvals remain open.
 - No Studio migration, CI, media generation, recording, rendering or publishing was performed. All artifacts are repository research documents, not production media.
 - Next: annotate EP121–140, then complete EP141–150 and implement native Studio annotation import with idempotent tests.
+
+
+## 2026-12-20 · Script source annotations EP121–140
+
+- Added `script-source-annotations-121-140.md` for the creation/renewal arc. Research anchors include UCL's creation overview (which explicitly cautions against collapsing all motifs into one ancient narration), British Museum Shabaka Stone EA498 transcript, UCL Pyramid Texts, Book of the Dead 100/149 and dated tomb/offerings references.
+- The notes keep Heliopolitan, Hermopolitan and Memphite materials distinct but not artificially mutually exclusive; Zep Tepi is not a Duat district; the Shabaka Stone is dated to 710 BCE in the British Museum guide; Henu remains fictional; Pharaoh's name remains unassigned.
+- QA register source status updated for EP121–140 to PRESENT · UNREVIEWED (140/150 total). Final ten scripts remain to annotate.
+- No Studio import, CI, media generation, recording, rendering or publication was performed. These are source research documents only, not approval or production assets.
+- Next: annotate EP141–150, then import all 150 source annotations into the native Studio estate with stable episode links and idempotence/regression tests.
