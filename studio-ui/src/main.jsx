@@ -352,7 +352,7 @@ function App() {
       "Equipment: " + (character.baselineEquipment || ""),
       "Preserve the character's defining facial features, proportions, silhouette and recognizable identity. No text, logos or collage."
     ].filter(Boolean).join("\n").slice(0, 5800);
-    const response = await fetch("/api/worlds/avatar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt }) });
+    const response = await fetch("/api/worlds/avatar", { method: "POST", headers: { "Content-Type": "application/json", ...(cloudSession?.access_token ? { Authorization: "Bearer " + cloudSession.access_token } : {}) }, body: JSON.stringify({ prompt }) });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || !result.dataUrl) throw new Error(result.error || "Avatar regeneration failed.");
     const binary = atob(result.dataUrl.split(",")[1]);
