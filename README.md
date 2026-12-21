@@ -108,6 +108,34 @@ World Package (series.txt + world-index.json) -> Namespace/Isolation Check -> Re
 
 The specialist agents are delegated through the Agents SDK and are constructed only during a live run. The offline `--dry-run` prints the composed request and never calls an AI provider.
 
+## Prompt-to-world genesis
+
+CinemaSwarm Studio includes a prompt-to-world workflow at **Worlds → Generate from prompt**. A generation pass builds an editable world bible, named cast and NPC profiles, locations, factions, a season arc, episode synopses, and detailed scene records. Every scene includes dialogue/performance, camera and composition, lighting, visual and video-generation prompts, negative prompts, sound/music direction, and continuity in/out.
+
+The import gate rejects incomplete world packages. It requires at least four named characters, three locations, two factions, and the exact requested episode count. Every character must have a generated avatar image before the world is written to IndexedDB. The complete record bundle is saved in one IndexedDB transaction; if generation or an avatar fails, no partial world is imported.
+
+Generated worlds remain editable:
+- World bible fields, canon rules, locations, factions and season/episode architecture can be revised in the world editor.
+- Character biographies, motivations, appearance, wardrobe, equipment, voice, abilities, relationships and avatar prompts can be revised in character profiles.
+- Avatar images can be regenerated from the character editor; prior avatar assets remain in the library.
+- Episode arcs and scene-level dialogue, performance, camera, lighting, visual prompts, video prompts, negative prompts and audio direction can be edited before media production.
+
+### Server configuration
+
+Set these as **server-side Vercel environment variables** for the Studio project (Root Directory: `studio-ui`):
+
+- `OPENAI_API_KEY` — required; never expose this key in browser code.
+- `CINEMASWARM_WORLD_MODEL` — optional; defaults to `gpt-6.3-astra`.
+- `CINEMASWARM_IMAGE_MODEL` — optional; defaults to `gpt-image-2.6-flare`.
+
+The world endpoint uses the Responses API with Structured Outputs; the avatar endpoint uses the Images API. Image generation runs once per character during genesis and again when an avatar is regenerated, so provider usage may incur charges. The UI does not silently claim a missing image is complete.
+
+The initial genesis pass supports 3–12 episodes, each with at least three fully specified scenes. Longer seasons and multi-season sagas should be expanded in subsequent bounded batches rather than asking one response to emit an unbounded production bible.
+
+**Important production boundary:** character avatars are actually generated and stored locally during genesis. Scene video prompts are fully specified and ready for a connected video provider, but video clips are not rendered automatically by world genesis. Rendering remains a separate, explicit Generation Desk action.
+
+For local development, Vercel serverless routes under `studio-ui/api` require the Vercel development runtime (for example, `vercel dev`); plain Vite `npm run dev` serves the frontend only unless an API proxy is configured.
+
 ## Current engineering limitations
 
 - Agent responses are free-form text. A strict machine-validated packet schema is planned.
