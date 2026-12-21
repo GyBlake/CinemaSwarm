@@ -42,6 +42,10 @@ export const DUAT_ASSET_PLAN_V1 = {
         "material",
         "provenance",
         "uncertainty"
+      ],
+      "referenceIds": [
+        "REF-EMB-001",
+        "REF-EMB-002"
       ]
     },
     {
@@ -99,6 +103,10 @@ export const DUAT_ASSET_PLAN_V1 = {
         "material",
         "provenance",
         "uncertainty"
+      ],
+      "referenceIds": [
+        "REF-DUAT-001",
+        "REF-BOAT-002"
       ]
     },
     {
@@ -118,6 +126,11 @@ export const DUAT_ASSET_PLAN_V1 = {
         "material",
         "provenance",
         "uncertainty"
+      ],
+      "referenceIds": [
+        "REF-AMDUAT-001",
+        "REF-AMDUAT-002",
+        "REF-BOAT-001"
       ]
     },
     {
@@ -137,6 +150,9 @@ export const DUAT_ASSET_PLAN_V1 = {
         "material",
         "provenance",
         "uncertainty"
+      ],
+      "referenceIds": [
+        "REF-BG-001"
       ]
     },
     {
@@ -232,6 +248,10 @@ export const DUAT_ASSET_PLAN_V1 = {
         "material",
         "provenance",
         "uncertainty"
+      ],
+      "referenceIds": [
+        "REF-BD-001",
+        "REF-BD-002"
       ]
     },
     {
@@ -251,6 +271,10 @@ export const DUAT_ASSET_PLAN_V1 = {
         "material",
         "provenance",
         "uncertainty"
+      ],
+      "referenceIds": [
+        "REF-BD-001",
+        "REF-BD-002"
       ]
     },
     {
@@ -289,6 +313,9 @@ export const DUAT_ASSET_PLAN_V1 = {
         "material",
         "provenance",
         "uncertainty"
+      ],
+      "referenceIds": [
+        "REF-CREATION-001"
       ]
     },
     {
@@ -308,6 +335,9 @@ export const DUAT_ASSET_PLAN_V1 = {
         "material",
         "provenance",
         "uncertainty"
+      ],
+      "referenceIds": [
+        "REF-CREATION-001"
       ]
     },
     {
@@ -327,6 +357,9 @@ export const DUAT_ASSET_PLAN_V1 = {
         "material",
         "provenance",
         "uncertainty"
+      ],
+      "referenceIds": [
+        "REF-CREATION-001"
       ]
     },
     {
@@ -346,6 +379,11 @@ export const DUAT_ASSET_PLAN_V1 = {
         "material",
         "provenance",
         "uncertainty"
+      ],
+      "referenceIds": [
+        "REF-PTAH-001",
+        "REF-MEMPHIS-001",
+        "REF-CREATION-001"
       ]
     },
     {
@@ -410,6 +448,9 @@ export const DUAT_ASSET_PLAN_V1 = {
         "period/material-culture frame",
         "visual identity approval",
         "voice identity where applicable"
+      ],
+      "referenceIds": [
+        "REF-BA-001"
       ]
     },
     {
@@ -565,7 +606,11 @@ export const DUAT_ASSET_PLAN_V1 = {
       "status": "planned",
       "mediaStatus": "not-generated",
       "approvalStatus": "not-approved",
-      "requiredStateVariants": "Only where explicitly required by episode continuity."
+      "requiredStateVariants": "Only where explicitly required by episode continuity.",
+      "referenceIds": [
+        "REF-SHABTI-001",
+        "REF-SHABTI-002"
+      ]
     },
     {
       "id": "M-PHARAOH",
@@ -659,6 +704,31 @@ export const DUAT_ASSET_PLAN_V1 = {
     "seeds/through-the-dust-duat/asset-production-register.md",
     "seeds/through-the-dust-duat/character-model-sheets.md",
     "seeds/through-the-dust-duat/environment-design-bible.md",
-    "seeds/through-the-dust-duat/visual-direction-bible.md"
-  ]
+    "seeds/through-the-dust-duat/visual-direction-bible.md",
+    "seeds/through-the-dust-duat/visual-reference-register-v1.md"
+  ],
+  "referenceCoverage": {
+    "assetsWithReferenceLinks": 12,
+    "totalReusableAssets": 43,
+    "unreferencedAssets": 31,
+    "referenceIds": [
+      "REF-BA-001",
+      "REF-EMB-001",
+      "REF-EMB-002",
+      "REF-DUAT-001",
+      "REF-BOAT-002",
+      "REF-AMDUAT-001",
+      "REF-AMDUAT-002",
+      "REF-BOAT-001",
+      "REF-BG-001",
+      "REF-BD-001",
+      "REF-BD-002",
+      "REF-CREATION-001",
+      "REF-PTAH-001",
+      "REF-MEMPHIS-001",
+      "REF-SHABTI-001",
+      "REF-SHABTI-002"
+    ],
+    "rule": "References are contextual examples, not universal period approvals; all remaining assets require their own source packets."
+  }
 };
