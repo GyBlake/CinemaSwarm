@@ -39,7 +39,7 @@
 - **State delta:** amulet motif introduced; ba returns to the Pharaoh.  
 - **Sound handoff:** water, linen tension, resin bowl, one deep drum pulse.  
 - **Next hook:** the amulet glows after the chamber is sealed.
-- **Audit:** STRUCTURAL PASS / LOCAL CONTINUITY PASS / EP003→EP004 UNMEASURED / CANON REVIEW UNMEASURED
+- **Audit:** STRUCTURAL PASS / LOCAL CONTINUITY PASS / EP003→EP004 HANDOFF PASS / CANON REVIEW UNMEASURED
 
 
 #### EP002→EP003 continuity bridge
@@ -55,7 +55,17 @@
 - **State delta:** sensory perception returns; daughter is introduced through voice only.  
 - **Sound handoff:** ritual recitation, incense hiss, the first audible breath in the series.  
 - **Next hook:** the daughter's voice repeats the name, but one sign is missing.
-- **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
+- **Audit:** STRUCTURAL PASS / LOCAL CONTINUITY PASS / EP004→EP005 UNMEASURED / CANON REVIEW UNMEASURED
+
+
+#### EP003→EP004 continuity bridge
+- The sealed body and amulet motif from EP003 persist into the tomb chapel.
+- The ba's return remains established; it is not replaced by the daughter's voice.
+- Henu retains the papyrus.
+- The Opening of the Mouth is a separate funerary rite, not a medical procedure.
+- The daughter is introduced by voice only; the name remains incomplete.
+- The instrument's exact identity and any recited ancient formula remain open pending source review.
+- **Audit:** HANDOFF PASS. EP004 does not undo the sealed-body state.
 
 ### EP 005 · THE TWO COMPANIONS
 - **Runtime target:** 85–105 seconds  
