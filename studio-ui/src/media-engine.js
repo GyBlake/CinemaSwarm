@@ -24,7 +24,25 @@ export function buildMediaBrief(input, workspace) {
     throw new Error("The selected panel must belong to the selected episode.");
   }
 
-  const selectedAssets = unique(input.referenceAssetIds || [])
+  const sceneCharacterNames = new Set((panel?.characterNames || []).map((name) => String(name).trim().toLocaleLowerCase()));
+  const sceneCharacterIds = sceneCharacterNames.size
+    ? workspace.characters.filter((character) =>
+      sceneCharacterNames.has(String(character.name).trim().toLocaleLowerCase()) &&
+      (!episode?.worldId || !character.worldId || character.worldId === episode.worldId)
+    ).map((character) => character.id)
+    : [];
+  const selectedCharacterIds = unique([...(input.characterIds || []), ...sceneCharacterIds]);
+  const characterRecords = selectedCharacterIds
+    .map((id) => workspace.characters.find((character) => character.id === id))
+    .filter(Boolean);
+  if (episode?.worldId && characterRecords.some((character) => character.worldId && character.worldId !== episode.worldId)) {
+    throw new Error("The selected character belongs to a different world than this episode.");
+  }
+  const automaticReferenceIds = characterRecords.flatMap((character) => [
+    character.avatarAssetId,
+    ...(character.referenceAssetIds || [])
+  ]).filter(Boolean);
+  const selectedAssets = unique([...(input.referenceAssetIds || []), ...automaticReferenceIds])
     .map((id) => workspace.assets.find((asset) => asset.id === id))
     .filter(Boolean)
     .map((asset) => ({
@@ -36,21 +54,18 @@ export function buildMediaBrief(input, workspace) {
       providerUploadRequired: true
     }));
 
-  const characters = unique(input.characterIds || [])
-    .map((id) => workspace.characters.find((character) => character.id === id))
-    .filter(Boolean)
-    .map((character) => ({
-      characterId: character.id,
-      name: character.name,
-      identity: character.identity || character.description || "",
-      appearance: character.canonicalAppearance || character.appearance || character.visualDescription || "",
-      wardrobe: character.baselineWardrobe || "",
-      equipment: character.baselineEquipment || "",
-      voice: character.voice || character.voiceDescription || "",
-      approvedReferenceAssetIds: (character.referenceAssetIds || []).filter((id) =>
-        selectedAssets.some((asset) => asset.assetId === id && asset.approval === "Approved")
-      )
-    }));
+  const characters = characterRecords.map((character) => ({
+    characterId: character.id,
+    name: character.name,
+    identity: character.identity || character.description || "",
+    appearance: character.canonicalAppearance || character.appearance || character.visualDescription || "",
+    wardrobe: character.baselineWardrobe || "",
+    equipment: character.baselineEquipment || "",
+    voice: character.voice || character.voiceDescription || "",
+    approvedReferenceAssetIds: (character.referenceAssetIds || []).filter((id) =>
+      selectedAssets.some((asset) => asset.assetId === id && asset.approval === "Approved")
+    )
+  }));
 
   return {
     format: "cinemaswarm-higgsfield-media-brief",
@@ -65,6 +80,10 @@ export function buildMediaBrief(input, workspace) {
       id: panel.id, number: panel.number, title: panel.title,
       beat: panel.beat || "", shot: panel.shot || "", audio: panel.audio || "",
       dialogue: panel.dialogue || "", performance: panel.performance || "",
+      visualPrompt: panel.visualPrompt || "", videoPrompt: panel.videoPrompt || "", negativePrompt: panel.negativePrompt || "",
+      camera: panel.camera || "", composition: panel.composition || "", lighting: panel.lighting || "",
+      soundDesign: panel.soundDesign || "", musicDirection: panel.musicDirection || "",
+      durationSeconds: panel.durationSeconds || null, locationName: panel.locationName || "",
       continuityNotes: panel.continuityNotes || ""
     } : null,
     characters,
@@ -102,6 +121,9 @@ export function formatHiggsfieldHandoff(brief) {
     "",
     "TASK GUIDANCE",
     task.guidance,
+    "",
+    "SCENE GENERATION BRIEF",
+    brief.panel ? [brief.panel.locationName ? "Location: " + brief.panel.locationName : "", "Duration: " + (brief.panel.durationSeconds || "Provider default") + " seconds", "Visual prompt: " + brief.panel.visualPrompt, "Video prompt: " + brief.panel.videoPrompt, "Negative prompt: " + brief.panel.negativePrompt, "Camera: " + brief.panel.camera, "Composition: " + brief.panel.composition, "Lighting: " + brief.panel.lighting, "Sound design: " + brief.panel.soundDesign, "Music direction: " + brief.panel.musicDirection].filter(Boolean).join("\n") : "No scene selected.",
     "",
     "CHARACTER CONTINUITY",
     ...brief.characters.map((character) => [

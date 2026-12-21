@@ -3,8 +3,8 @@ import { JELANI_CASTING_REFERENCE, JELANI_E01_SCREENPLAY } from "./seeds/jelani-
 import { WORLD_SOURCE_IMPORTS, WORLD_SOURCE_METADATA } from "./seeds/world-source-import-v1.js";
 
 const DB_NAME = "cinemaswarm-studio";
-const DB_VERSION = 4;
-const STORES = ["worlds", "characters", "episodes", "panels", "characterStates", "assets", "cues", "reviews"];
+const DB_VERSION = 5;
+const STORES = ["worlds", "characters", "episodes", "panels", "characterStates", "assets", "cues", "reviews", "productionRuns"];
 
 const seed = {
   worlds: [{
@@ -102,6 +102,22 @@ export async function saveRecord(storeName, record) {
     tx.oncomplete = () => resolve(record);
     tx.onerror = () => reject(tx.error || new Error("Could not save record."));
     tx.onabort = () => reject(tx.error || new Error("Save was interrupted."));
+  });
+}
+
+export async function saveWorkspaceBundle(bundle) {
+  const allowed = STORES.filter((name) => Array.isArray(bundle?.[name]) && bundle[name].length);
+  if (!allowed.length) throw new Error("The generated world package contains no records to save.");
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(allowed, "readwrite");
+    for (const storeName of allowed) {
+      const store = tx.objectStore(storeName);
+      for (const record of bundle[storeName]) store.put(record);
+    }
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error || new Error("The complete world could not be saved."));
+    tx.onabort = () => reject(tx.error || new Error("World save was interrupted; no partial bundle was committed."));
   });
 }
 

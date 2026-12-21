@@ -1,16 +1,18 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { getWorkspacePreference, initializeDatabase, readWorkspace, removeRecord, saveRecord, setWorkspacePreference } from "./db.js";
+import { getWorkspacePreference, initializeDatabase, readWorkspace, removeRecord, saveRecord, saveWorkspaceBundle, setWorkspacePreference } from "./db.js";
 import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
 import { unpackStudioAssetPack } from "./asset-pack.js";
 import { buildNexusSeedImport } from "./nexus-seed-import.js";
+import { buildCompleteWorldImport, validateCompleteWorldSeed } from "./world-generation.js";
 import { MEDIA_TASKS, buildMediaBrief, formatHiggsfieldHandoff } from "./media-engine.js";
+import { evaluateProductionRun } from "./production-orchestrator.js";
 import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, PRODUCTION_MAP_DEPENDENCIES, PRODUCTION_MAP_NODES, PRODUCTION_MAP_STAGES, ROUTES, pageFromPath, pathForPage } from "./navigation.js";
 import { createCloudProject, getCloudConfig, getCloudSession, listCloudProjects, pushWorkspaceSnapshot, sendMagicLink, signOutCloud, subscribeToCloudAuth } from "./cloud.js";
 import "./style.css";
 import "./skin.css";
 
-const EMPTY = { worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: [] };
+const EMPTY = { worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: [], productionRuns: [] };
 const uid = (prefix) => prefix + "-" + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2));
 const stamp = () => new Date().toISOString();
 const prettyDate = (value) => value ? new Date(value).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "—";
@@ -340,6 +342,73 @@ function App() {
     }
   }
 
+  async function handleRegenerateAvatar(character) {
+    if (!character?.id) throw new Error("Save the character profile before generating its avatar.");
+    const prompt = [
+      character.avatarPrompt || "",
+      "Character: " + character.name + ".",
+      "Identity: " + (character.identity || ""),
+      "Appearance: " + (character.canonicalAppearance || ""),
+      "Wardrobe: " + (character.baselineWardrobe || ""),
+      "Equipment: " + (character.baselineEquipment || ""),
+      "Preserve the character's defining facial features, proportions, silhouette and recognizable identity. No text, logos or collage."
+    ].filter(Boolean).join("\n").slice(0, 5800);
+    const response = await fetch("/api/worlds/avatar", { method: "POST", headers: { "Content-Type": "application/json", ...(cloudSession?.access_token ? { Authorization: "Bearer " + cloudSession.access_token } : {}) }, body: JSON.stringify({ prompt }) });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.dataUrl) throw new Error(result.error || "Avatar regeneration failed.");
+    const binary = atob(result.dataUrl.split(",")[1]);
+    const blob = new Blob([Uint8Array.from(binary, (char) => char.charCodeAt(0))], { type: result.mime || "image/png" });
+    const assetId = uid("avatar");
+    const asset = {
+      id: assetId, name: character.name + " · avatar revision", kind: "Image", mime: result.mime || "image/png",
+      size: blob.size, blob, episodeId: "", panelId: "", tags: ["character-avatar", "regenerated"],
+      assetRole: "Character avatar", characterId: character.id, imageApprovalStatus: "Pending review",
+      imageApprovalNotes: "Regenerated from the character editor; creator review required.", imageApprovalHistory: [],
+      source: "CinemaSwarm avatar regeneration", sourcePrompt: prompt, status: "Generated · pending creator review", createdAt: stamp()
+    };
+    const updated = { ...character, avatarPrompt: prompt, avatarAssetId: assetId, avatarStatus: "Generated · pending creator review", referenceAssetIds: [...new Set([...(character.referenceAssetIds || []), assetId])], updatedAt: stamp() };
+    await saveWorkspaceBundle({ assets: [asset], characters: [updated] });
+    await refresh();
+    setToast("New avatar generated for " + character.name + " · previous image preserved");
+    return updated;
+  }
+
+  async function handleGenerateWorldFromPrompt(prompt, episodeCount, onProgress) {
+    const workspace = await readWorkspace();
+    onProgress("Building the world bible, cast, factions, locations and episode architecture…");
+    const response = await fetch("/api/worlds/generate", {
+      method: "POST", headers: { "Content-Type": "application/json", ...(cloudSession?.access_token ? { Authorization: "Bearer " + cloudSession.access_token } : {}) },
+      body: JSON.stringify({ prompt, episodeCount })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "World generation could not start.");
+    const seed = result.seed;
+    const audit = validateCompleteWorldSeed(seed, { expectedEpisodes: episodeCount });
+    if (workspace.worlds.some((world) => world.worldId === seed.worldId)) throw new Error("This generated world ID already exists. Generate a fresh world revision.");
+    const avatarAssets = [];
+    for (let index = 0; index < seed.characters.length; index++) {
+      const character = seed.characters[index];
+      onProgress("Generating avatar " + (index + 1) + " of " + seed.characters.length + " · " + character.name + "…");
+      const avatarResponse = await fetch("/api/worlds/avatar", {
+        method: "POST", headers: { "Content-Type": "application/json", ...(cloudSession?.access_token ? { Authorization: "Bearer " + cloudSession.access_token } : {}) },
+        body: JSON.stringify({ prompt: character.avatarPrompt })
+      });
+      const avatarResult = await avatarResponse.json().catch(() => ({}));
+      if (!avatarResponse.ok || !avatarResult.dataUrl) throw new Error("Avatar generation failed for " + character.name + ". Nothing was imported. " + (avatarResult.error || ""));
+      const binary = atob(avatarResult.dataUrl.split(",")[1]);
+      const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+      avatarAssets.push({ characterId: character.id, mime: avatarResult.mime || "image/png", blob: new Blob([bytes], { type: avatarResult.mime || "image/png" }) });
+    }
+    onProgress("Auditing completeness and saving the complete world package…");
+    const plan = buildCompleteWorldImport(seed, avatarAssets, stamp());
+    plan.records.productionRuns = [{ id: "production-run-" + plan.records.worlds[0].id, worldId: plan.records.worlds[0].id, status: "Active", createdAt: stamp(), updatedAt: stamp(), stageStates: {} }];
+    await saveWorkspaceBundle(plan.records);
+    await refresh();
+    navigate("Worlds");
+    const totals = Object.values(plan.records).reduce((sum, records) => sum + records.length, 0);
+    setToast("World generated · " + audit.characterCount + " characters with avatars · " + audit.episodeCount + " episodes · " + audit.sceneCount + " fully directed scenes · " + totals + " records saved");
+  }
+
   async function handleNexusSeedImport(seed) {
     try {
       const workspace = await readWorkspace();
@@ -572,9 +641,10 @@ function App() {
             <>
               {error && <div className="error-banner"><span>{error}</span><button onClick={() => setError("")}>Dismiss</button></div>}
               {page === "Overview" && <Overview data={data} urls={assetUrls} counts={counts} onNavigate={navigate} onCreate={openCreate} />}
-              {page === "Worlds" && <Worlds data={data} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={handleNexusSeedFile} />}
+              {page === "Worlds" && <Worlds data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={handleNexusSeedFile} onGenerate={handleGenerateWorldFromPrompt} />}
               {page === "Characters" && <Characters data={data} urls={assetUrls} onCreate={openCreate} onDelete={remove} />}
               {page === "Episodes" && <Episodes data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
+              {page === "Production Run" && <ProductionRun data={data} onSave={commit} onNavigate={navigate} />}
               {page === "Script" && <Screenplay data={data} onSave={commit} />}
               {page === "Panel Board" && <PanelBoard data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onExport={exportShotList} />}
               {page === "Generation Desk" && <GenerationDesk data={data} onSave={commit} />}
@@ -606,7 +676,7 @@ function App() {
         </div>
       </main>
 
-      {modal && <EditorModal modal={modal} data={data} onClose={() => setModal(null)} onCommit={commit} />}
+      {modal && <EditorModal modal={modal} data={data} urls={assetUrls} onClose={() => setModal(null)} onCommit={commit} onRegenerateAvatar={handleRegenerateAvatar} />}
       {commandOpen && <CommandPalette page={page} query={commandQuery} setQuery={setCommandQuery} onNavigate={navigate} onClose={() => setCommandOpen(false)} />}
       {toast && <div className="toast" role="status">{toast}</div>}
     </div>
@@ -863,21 +933,25 @@ function Metric({ label, value, note }) {
   return <div className="metric-card"><span>{label}</span><b>{String(value).padStart(2, "0")}</b><small>{note}</small></div>;
 }
 
-function Worlds({ data, onCreate, onSave, onDelete, onImport }) {
+function Worlds({ data, urls, onCreate, onSave, onDelete, onImport, onGenerate }) {
   const nexusSeedInputRef = useRef(null);
+  const [genesisOpen, setGenesisOpen] = useState(false);
   return <>
-    <PageHeader eyebrow="FOUNDATION / CONTINUITY" title="Worlds" description="Each universe is an isolated world card. Expand the sections to inspect its bible, canon, cast, episodes, and complete imported source material." actions={<><button className="button-secondary" onClick={() => nexusSeedInputRef.current?.click()}>Import Nexus seed ↥</button><button className="button-primary" onClick={() => onCreate("world")}>＋ Create world</button><input ref={nexusSeedInputRef} type="file" accept=".json,application/json" hidden onChange={(event) => { onImport(event.target.files?.[0]); event.target.value = ""; }} /></>} />
+    <PageHeader eyebrow="FOUNDATION / CONTINUITY" title="Worlds" description="Each universe is an isolated world card. Expand the sections to inspect its bible, canon, cast, episodes, and complete imported source material." actions={<><button className="button-secondary" onClick={() => nexusSeedInputRef.current?.click()}>Import Nexus seed ↥</button><button className="button-secondary" onClick={() => onCreate("world")}>＋ Blank world</button><button className="button-primary" onClick={() => setGenesisOpen(true)}>✧ Generate from prompt</button><input ref={nexusSeedInputRef} type="file" accept=".json,application/json" hidden onChange={(event) => { onImport(event.target.files?.[0]); event.target.value = ""; }} /></>} />
+    {genesisOpen && <WorldGenesisModal onClose={() => setGenesisOpen(false)} onGenerate={onGenerate} />}
     {data.worlds.length ? <div className="world-grid">{data.worlds.map((world, index) => {
       const characters = data.characters.filter((item) => item.worldId === world.id);
       const episodes = data.episodes.filter((item) => item.worldId === world.id).sort((a, b) => (a.number || 0) - (b.number || 0));
       const panels = data.panels.filter((panel) => episodes.some((episode) => episode.id === panel.episodeId));
       const sourceCount = world.sourceDossier?.documents?.length || 0;
+      const avatarCount = characters.filter((character) => character.avatarAssetId && urls?.[character.avatarAssetId]).length;
+      const videoBriefCount = panels.filter((panel) => String(panel.videoPrompt || "").trim().length > 80).length;
       return <article className="world-card world-card-accordion" key={world.id}>
         <div className="world-card-top"><span className="world-emblem">W{String(index + 1).padStart(2, "0")}</span><span className="status-label">{world.status || "Draft"}</span></div>
         <div className="eyebrow">WORLD SEED / {world.genre || "Genre not yet specified"}</div>
         <h2>{world.displayTitle || world.name}</h2>
         <p className="world-logline">{world.logline || "No world logline has been added yet."}</p>
-        <div className="world-card-stats"><span>{characters.length} cast records</span><span>{episodes.length} episodes</span><span>{panels.length} panels</span><span>{sourceCount} source documents</span></div>
+        <div className="world-card-stats"><span>{characters.length} cast records</span><span>{avatarCount}/{characters.length} avatars</span><span>{episodes.length} episodes</span><span>{videoBriefCount}/{panels.length} video briefs</span><span>{sourceCount} source documents</span></div>
         <div className="world-card-sections">
           <details className="world-info-dropdown">
             <summary><span>World overview</span><small>Premise, genre, status and identity</small></summary>
@@ -885,7 +959,7 @@ function Worlds({ data, onCreate, onSave, onDelete, onImport }) {
               <p><b>World identity</b><br />{world.name}</p>
               <p><b>Genre / tonal identity</b><br />{world.genre || "Not specified"}</p>
               <p><b>Premise / logline</b><br />{world.logline || "Not specified"}</p>
-              {world.seedImportStatus && <p><b>Import status</b><br />{world.seedImportStatus}</p>}
+              {world.generationStatus && <p><b>Generation status</b><br />{world.generationStatus}</p>}{world.seedImportStatus && <p><b>Import status</b><br />{world.seedImportStatus}</p>}
               {world.seedSource && <p><b>Seed source</b><br /><code>{world.seedSource}</code></p>}
             </div>
           </details>
@@ -897,6 +971,13 @@ function Worlds({ data, onCreate, onSave, onDelete, onImport }) {
             <summary><span>Canon guardrails</span><small>{world.canonRules.split(/\r?\n/).filter(Boolean).length} preservation rules</small></summary>
             <div className="world-info-content"><ol>{world.canonRules.split(/\r?\n/).filter(Boolean).map((rule, ruleIndex) => <li key={ruleIndex}>{rule}</li>)}</ol></div>
           </details>}
+          {(world.locations?.length || world.factions?.length) ? <details className="world-info-dropdown">
+            <summary><span>Locations & factions</span><small>{world.locations?.length || 0} locations · {world.factions?.length || 0} factions</small></summary>
+            <div className="world-info-content">
+              <h4>Locations</h4>{(world.locations || []).map((location) => <article className="world-scene-row" key={location.id}><b>{location.name}</b><small>{location.region}</small><p>{location.description}</p></article>)}
+              <h4>Factions</h4>{(world.factions || []).map((faction) => <article className="world-scene-row" key={faction.id}><b>{faction.name}</b><p>{faction.purpose}</p></article>)}
+            </div>
+          </details> : null}
           {world.seedData && <details className="world-info-dropdown">
             <summary><span>Canonical production dossier</span><small>World seed and production manifest</small></summary>
             <div className="world-info-content"><WorldSeedDossier seed={world.seedData} /></div>
@@ -908,13 +989,13 @@ function Worlds({ data, onCreate, onSave, onDelete, onImport }) {
           <details className="world-info-dropdown">
             <summary><span>Cast & characters</span><small>{characters.length} linked records</small></summary>
             <div className="world-info-content">
-              {characters.length ? <div className="world-linked-list">{characters.map((character) => <article key={character.id}><b>{character.name}</b><small>{character.role || "Role not specified"} · {character.status || "Draft"}</small><p>{character.identity || "No identity summary recorded."}</p></article>)}</div> : <p>No characters are linked to this world yet.</p>}
+              {characters.length ? <div className="world-linked-list">{characters.map((character) => <article className="world-cast-row" key={character.id}>{character.avatarAssetId && urls[character.avatarAssetId] ? <img src={urls[character.avatarAssetId]} alt={character.name + " avatar"} /> : <div className="world-cast-fallback">◉</div>}<div className="world-cast-copy"><b>{character.name}</b><small>{character.role || "Role not specified"} · {character.status || "Draft"} · {character.avatarStatus || "Avatar not generated"}</small><p>{character.identity || "Identity profile unavailable."}</p><button className="inline-link" onClick={() => onCreate("character", character)}>Edit character ↗</button></div></article>)}</div> : <p>No characters are linked to this world yet.</p>}
             </div>
           </details>
           <details className="world-info-dropdown">
             <summary><span>Episodes & production</span><small>{episodes.length} episodes · {panels.length} panels</small></summary>
             <div className="world-info-content">
-              {episodes.length ? <div className="world-linked-list">{episodes.map((episode) => <article key={episode.id}><b>E{String(episode.number || 0).padStart(2, "0")} · {episode.title}</b><small>{episode.status || "Seed"} · {episode.targetRuntime || "Runtime unset"}</small><p>{episode.synopsis || "No synopsis recorded."}</p></article>)}</div> : <p>No episodes are linked to this world yet.</p>}
+              {episodes.length ? <div className="world-linked-list">{episodes.map((episode) => <article key={episode.id}><b>E{String(episode.number || 0).padStart(2, "0")} · {episode.title}</b><small>{episode.status || "Seed"} · {episode.targetRuntime || "Runtime unset"}</small><p>{episode.synopsis || "No synopsis recorded."}</p><button className="inline-link" onClick={() => onCreate("episode", episode)}>Edit episode ↗</button>{panels.filter((panel) => panel.episodeId === episode.id).map((panel) => <div className="world-scene-row" key={panel.id}><span>SCENE {String(panel.number).padStart(2, "0")}</span><b>{panel.title}</b><small>{panel.videoPrompt ? "Video prompt ready" : "Scene direction missing"}</small><button className="inline-link" onClick={() => onCreate("panel", panel)}>Edit scene ↗</button></div>)}</article>)}</div> : <p>No episodes are linked to this world yet.</p>}
             </div>
           </details>
         </div>
@@ -924,6 +1005,33 @@ function Worlds({ data, onCreate, onSave, onDelete, onImport }) {
   </>;
 }
 
+
+function WorldGenesisModal({ onClose, onGenerate }) {
+  const [prompt, setPrompt] = useState("");
+  const [episodeCount, setEpisodeCount] = useState("6");
+  const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState("");
+  const [error, setError] = useState("");
+  async function submit(event) {
+    event.preventDefault(); setBusy(true); setError(""); setProgress("Preparing world genesis…");
+    try { await onGenerate(prompt, Number(episodeCount), setProgress); onClose(); }
+    catch (err) { setError(err.message || "World generation failed. No partial world was imported."); }
+    finally { setBusy(false); }
+  }
+  return <div className="modal-backdrop genesis-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget && !busy) onClose(); }}>
+    <section className="editor-modal genesis-modal" role="dialog" aria-modal="true" aria-labelledby="genesis-title">
+      <div className="modal-header"><div><span className="eyebrow">WORLD GENESIS / COMPLETE PACKAGE</span><h2 id="genesis-title">Create a world from a prompt</h2></div><button className="icon-button" disabled={busy} onClick={onClose} aria-label="Close">×</button></div>
+      <form onSubmit={submit}>
+        <label className="form-field"><span>Describe the world you want</span><textarea rows={7} minLength={20} maxLength={12000} required value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="A mythic Afro-Caribbean science-fantasy archipelago where a young fisher discovers an ancient system beneath the sea. Describe the people, conflicts, cultures, visual language, tone, and story you want…" /></label>
+        <label className="form-field"><span>Initial episode package</span><select value={episodeCount} onChange={(event) => setEpisodeCount(event.target.value)}><option value="3">3 episodes · proof of world</option><option value="6">6 episodes · pilot arc</option><option value="9">9 episodes · extended arc</option><option value="12">12 episodes · complete season</option></select></label>
+        <div className="genesis-includes"><b>Included in this generation</b><div>World bible · named cast and NPCs · character biographies · voice profiles · avatar images · locations · factions · season arc · episode synopses · detailed scenes · camera and lighting direction · video prompts · sound and music direction · continuity handoffs.</div><small>Every character avatar is generated before import. If an avatar or required scene field fails, the world is not partially saved. Sign in to the CinemaSwarm Cloud workspace; image and model usage may incur charges on the configured provider account.</small></div>
+        {busy && <div className="genesis-progress"><span className="loader" /><div><b>Gestating your world</b><small>{progress}</small></div></div>}
+        {error && <div className="form-error">{error}</div>}
+        <div className="modal-actions"><button type="button" className="button-secondary" disabled={busy} onClick={onClose}>Cancel</button><button type="submit" className="button-primary" disabled={busy || prompt.trim().length < 20}>{busy ? "Generating…" : "Generate complete world →"}</button></div>
+      </form>
+    </section>
+  </div>;
+}
 
 function WorldSourceDossier({ dossier, worldIndex }) {
   const [open, setOpen] = useState(false);
@@ -1060,16 +1168,22 @@ function Characters({ data, urls, onCreate, onDelete }) {
       const referenceAssets = data.assets.filter((asset) => (character.referenceAssetIds || []).includes(asset.id));
       const primaryReference = referenceAssets.find((asset) => asset.id === character.visualIdentityLock?.referenceAssetId || asset.approvalStatus === "APPROVED PRIMARY CASTING IDENTITY");
       return <article className="character-card" key={character.id}>
-        <div className="character-card-head"><div className="character-avatar">♙</div><div className="character-title"><span className="eyebrow">CHARACTER / CANON PROFILE</span><h2>{character.name}</h2><p>{character.role || "Role not yet specified"}</p></div><span className="status-label">{character.status || "Draft"}</span></div>
+        <div className="character-card-head"><div className="character-avatar">{character.avatarAssetId && urls[character.avatarAssetId] ? <img src={urls[character.avatarAssetId]} alt={character.name + " avatar"} /> : "♙"}</div><div className="character-title"><span className="eyebrow">CHARACTER / CANON PROFILE</span><h2>{character.name}</h2><p>{character.role || "Role not yet specified"}</p></div><span className="status-label">{character.status || "Draft"}</span></div>
         <div className="character-identity"><span>INVARIANT IDENTITY</span><p>{character.identity || "Identity not yet recorded."}</p></div>
-        {character.visualIdentityLock ? <div className="approved-casting-card">
-          {primaryReference && urls[primaryReference.id] && <img src={urls[primaryReference.id]} alt="Approved Jelani casting identity reference" />}
-          <div><span>APPROVED PRIMARY CASTING IDENTITY</span><b>{primaryReference?.name || "Jelani casting reference"}</b>
-            <p>Use as the face and actor-identity anchor. Preserve recognizable facial proportions, skin tone, eyes, loc pattern and glasses. Wardrobe is not invariant.</p>
-            <small>Original SHA-256 · {character.visualIdentityLock.originalSha256}</small>
-            <small>Wardrobe scope · royal-vision image only; not opening fisherman clothing.</small>
+        {character.avatarAssetId && urls[character.avatarAssetId] ? <div className="approved-casting-card generated-avatar-card">
+          <img src={urls[character.avatarAssetId]} alt={character.name + " generated character avatar"} />
+          <div><span>GENERATED CHARACTER AVATAR · PENDING CREATOR REVIEW</span><b>{character.name}</b>
+            <p>{character.canonicalAppearance || "Generated from the character's current appearance brief."}</p>
+            <small>Avatar image is present. Approve or regenerate it before canon lock.</small>
           </div>
-        </div> : <div className="visual-reference-pending"><b>VISUAL IDENTITY REFERENCE NOT APPROVED</b><span>No creator-approved casting image is linked to this profile yet. Do not invent a canonical face or reuse another character's reference.</span></div>}
+        </div> : character.visualIdentityLock ? <div className="approved-casting-card">
+          {primaryReference && urls[primaryReference.id] && <img src={urls[primaryReference.id]} alt="Approved primary casting identity reference" />}
+          <div><span>APPROVED PRIMARY CASTING IDENTITY</span><b>{primaryReference?.name || "Primary casting reference"}</b>
+            <p>Use as the face and actor-identity anchor. Preserve recognizable features. Wardrobe remains a separate mutable state.</p>
+            <small>Original SHA-256 · {character.visualIdentityLock.originalSha256}</small>
+          </div>
+        </div> : <div className="visual-reference-pending"><b>VISUAL IDENTITY REFERENCE NOT APPROVED</b><span>No generated or creator-approved avatar is linked to this profile. Generate an avatar from the character editor before production.</span></div>}
+
         <div className="character-profile-grid">
           <ProfileFact label="CANONICAL APPEARANCE" value={character.canonicalAppearance} />
           <ProfileFact label="VOICE / PERFORMANCE" value={character.voice} />
@@ -1166,6 +1280,57 @@ function CloudWorkspace({
       </div>
     </>}
     <div className="cloud-boundary-note"><b>Sync boundary</b><p>This first connection is deliberately one-way: local records are pushed to a selected cloud project. It does not yet pull remote changes, reconcile concurrent edits, or delete remote records. Keep the ZIP backup before migrating important work.</p></div>
+  </>;
+}
+
+function ProductionRun({ data, onSave, onNavigate }) {
+  const [worldId, setWorldId] = useState(data.worlds[0]?.id || "");
+  useEffect(() => {
+    if (!data.worlds.some((world) => world.id === worldId)) setWorldId(data.worlds[0]?.id || "");
+  }, [data.worlds, worldId]);
+  const world = data.worlds.find((item) => item.id === worldId);
+  const run = data.productionRuns.find((item) => item.worldId === worldId);
+  const stages = world ? evaluateProductionRun(worldId, data, run || {}) : [];
+  const complete = stages.filter((stage) => stage.status === "complete").length;
+  async function startRun() {
+    if (!world) return;
+    await onSave("productionRuns", {
+      id: "production-run-" + world.id,
+      worldId: world.id,
+      status: "Active",
+      createdAt: stamp(),
+      updatedAt: stamp(),
+      stageStates: {}
+    }, "Production run created for " + (world.displayTitle || world.name));
+  }
+  async function recordArchive() {
+    if (!run || !stages.slice(0, -1).every((stage) => stage.status === "complete")) return;
+    const location = window.prompt("Enter the verified backup filename, archive path, or cloud snapshot reference. Do not mark this complete until the backup exists.");
+    if (!location?.trim()) return;
+    await onSave("productionRuns", {
+      ...run,
+      status: "Archived",
+      updatedAt: stamp(),
+      stageStates: { ...(run.stageStates || {}), archive: { location: location.trim(), completedAt: stamp() } }
+    }, "Archive receipt recorded");
+  }
+  return <>
+    <PageHeader eyebrow="PRODUCTION / END-TO-END CONTROL" title="Production run" description="One world, one production ledger. Every gate is calculated from that world's own records and linked media. No phantom episodes from other worlds." actions={world ? <button className="button-secondary" onClick={() => onNavigate("Worlds")}>Open world</button> : null} />
+    {!data.worlds.length ? <EmptyState title="Generate a world first" body="A production run is created automatically when prompt-to-world genesis completes. You can also start one for an existing world." action="Go to Worlds" onClick={() => onNavigate("Worlds")} /> : <>
+      <div className="production-run-toolbar">
+        <label><span className="toolbar-label">WORLD ESTATE</span><select className="select-control" value={worldId} onChange={(event) => setWorldId(event.target.value)}>{data.worlds.map((item) => <option key={item.id} value={item.id}>{item.displayTitle || item.name}</option>)}</select></label>
+        <div className="production-run-progress"><b>{complete}/{stages.length}</b><span>GATES COMPLETE</span><div className="production-progress-track"><i style={{ width: (complete / Math.max(1, stages.length) * 100) + "%" }} /></div></div>
+        {!run && <button className="button-primary" onClick={startRun}>＋ Start production run</button>}
+      </div>
+      {run ? <div className="production-run-summary"><div><span className="eyebrow">ACTIVE WORLD</span><h2>{world.displayTitle || world.name}</h2><p>{world.logline || "No logline recorded."}</p></div><div className="production-run-state"><b>{run.status === "Archived" && stages.at(-1)?.status !== "complete" ? "Active · archive outdated" : (run.status || "Active")}</b><small>Created {prettyDate(run.createdAt)}</small></div></div> : <div className="production-run-empty"><b>No run ledger exists for this world yet.</b><p>Start a run to track this world's episodes, shots, media, sound, QA and archive independently.</p></div>}
+      <div className="production-stage-list">{stages.map((stage, index) => <article className={"production-stage production-stage-" + stage.status} key={stage.id}>
+        <div className="production-stage-number">{String(index + 1).padStart(2, "0")}</div>
+        <div className="production-stage-copy"><div className="production-stage-title"><h3>{stage.label}</h3><span className={"status-label " + (stage.status === "complete" ? "status-approved" : stage.status === "blocked" ? "status-revision" : "status-pending")}>{stage.status === "complete" ? "Complete" : stage.status === "blocked" ? "Blocked by earlier gate" : "Ready for work"}</span></div><p>{stage.instruction}</p><small>{stage.detail}</small><div className="production-stage-meter"><i style={{ width: (Math.min(stage.count, stage.total) / Math.max(1, stage.total) * 100) + "%" }} /></div></div>
+        <div className="production-stage-actions"><span>{Math.min(stage.count, stage.total)}/{stage.total}</span><button className="button-secondary" onClick={() => onNavigate(stage.page)}>{stage.page === "Asset Library" ? "Open assets" : "Open workspace"}</button></div>
+      </article>)}</div>
+      <div className="production-run-footer"><div><b>Completion rule</b><p>Gates are not marked complete by clicking a button. CinemaSwarm checks linked records and media. Final archive requires a verified backup location entered after QA passes.</p></div><button className="button-primary" disabled={!run || !stages.slice(0, -1).every((stage) => stage.status === "complete") || stages.at(-1)?.status === "complete"} onClick={recordArchive}>Record verified archive</button></div>
+      <div className="production-run-boundary"><b>Provider boundary</b><p>Rendering, voice/music generation and final editing are still external manual handoffs in this branch. This ledger tracks their real imported outputs; it does not pretend to submit provider jobs or render episodes automatically.</p></div>
+    </>}
   </>;
 }
 
@@ -1854,7 +2019,7 @@ function ReviewLane({ review, onSave }) {
   return <div className="review-lane"><div className="review-lane-head"><div><span className="review-discipline">{review.discipline}</span><small>{review.reviewer}</small></div><select className={"select-control review-select " + statusClass(status)} value={status} onChange={(e) => setStatus(e.target.value)}><option>Not reviewed</option><option>Pass</option><option>Needs changes</option><option>Blocked</option></select></div><textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Record evidence, continuity observations, or required corrections…" rows="2" /><div className="review-lane-foot"><small>Updated {prettyDate(review.updatedAt)}</small><button className="button-secondary" onClick={() => onSave("reviews", { ...review, status, notes, updatedAt: stamp() }, "Review decision recorded")}>Save decision</button></div></div>;
 }
 
-function EditorModal({ modal, data, onClose, onCommit }) {
+function EditorModal({ modal, data, urls, onClose, onCommit, onRegenerateAvatar }) {
   const record = modal.record;
   const kind = modal.kind;
   const [form, setForm] = useState(() => getInitialForm(kind, record, data));
@@ -1868,6 +2033,26 @@ function EditorModal({ modal, data, onClose, onCommit }) {
     setError("");
     const store = { world: "worlds", character: "characters", characterState: "characterStates", episode: "episodes", panel: "panels", cue: "cues" }[kind];
     const payload = { ...form, id: record?.id || uid(kind), createdAt: record?.createdAt || stamp(), updatedAt: stamp() };
+    if (kind === "world") {
+      try {
+        payload.themes = String(form.themesText || "").split(/\r?\n/).map((item) => item.trim()).filter(Boolean);
+        payload.locations = JSON.parse(form.locationsJson || "[]");
+        payload.factions = JSON.parse(form.factionsJson || "[]");
+        if (![payload.locations, payload.factions].every(Array.isArray)) throw new Error("Locations and factions must each be JSON arrays.");
+      } catch (err) {
+        setError("Check the structured world data: " + err.message); setBusy(false); return;
+      }
+      if (payload.seedData?.world) {
+        payload.seedData = { ...payload.seedData, world: {
+          ...payload.seedData.world, name: payload.name, genre: payload.genre, logline: payload.logline,
+          premise: payload.premise, tone: payload.tone, visualStyle: payload.visualStyle,
+          historicalAndCulturalFrame: payload.historicalAndCulturalFrame, worldHistory: payload.worldHistory,
+          geography: payload.geography, cosmology: payload.cosmology, technologyOrMagic: payload.technologyOrMagic,
+          socialSystems: payload.socialSystems, themes: payload.themes, canonRules: String(payload.canonRules || "").split(/\r?\n/).filter(Boolean),
+          narrativeEngine: payload.narrativeEngine, keyArtPrompt: payload.keyArtPrompt
+        }, locations: payload.locations, factions: payload.factions };
+      }
+    }
     if (kind === "cue") {
       payload.startSeconds = Math.max(0, Number(form.startSeconds || 0));
       payload.durationSeconds = Math.max(1, Number(form.durationSeconds || 60));
@@ -1899,12 +2084,34 @@ function EditorModal({ modal, data, onClose, onCommit }) {
   return <div className="modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}><section className="editor-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div className="modal-header"><div><span className="eyebrow">STUDIO REGISTRY</span><h2 id="modal-title">{titles[kind]}</h2></div><button className="icon-button" onClick={onClose} aria-label="Close">×</button></div>
     <form onSubmit={submit}>
-      {kind === "world" && <><Field label="World name" value={form.name} onChange={(v) => set("name", v)} required placeholder="e.g. Jelani" /><Field label="Genre / tonal identity" value={form.genre} onChange={(v) => set("genre", v)} placeholder="Genre, setting, and tone" /><Field label="World logline" value={form.logline} onChange={(v) => set("logline", v)} required textarea rows={2} placeholder="What is this world about?" /><Field label="Canon and invariants" value={form.canon} onChange={(v) => set("canon", v)} textarea rows={5} placeholder="Character truths, world rules, forbidden contradictions…" /><Field label="Canon guardrails (one per line)" value={form.canonRules || ""} onChange={(v) => set("canonRules", v)} textarea rows={5} placeholder="Rules that each panel must preserve…" /><Field label="Status" value={form.status} onChange={(v) => set("status", v)} select options={["Draft", "Active", "On hold", "Archived"]} /></>}
-      {kind === "character" && <><Field label="Character name" value={form.name} onChange={(v) => set("name", v)} required placeholder="Name" /><Field label="Role / story position" value={form.role} onChange={(v) => set("role", v)} placeholder="Occupation, rank, or narrative role" /><Field label="Invariant identity and traits" value={form.identity} onChange={(v) => set("identity", v)} textarea rows={4} placeholder="What remains true across the season?" /><Field label="Canonical appearance" value={form.canonicalAppearance} onChange={(v) => set("canonicalAppearance", v)} textarea rows={3} placeholder="Approved visual reference, immutable features, exclusions…" /><Field label="Voice / performance reference" value={form.voice} onChange={(v) => set("voice", v)} textarea rows={2} placeholder="Approved voice ID, delivery, accent, cadence, performance notes…" /><Field label="Abilities / capabilities" value={form.abilities} onChange={(v) => set("abilities", v)} textarea rows={3} placeholder="Established abilities and progression rules…" /><Field label="Relationships" value={form.relationships} onChange={(v) => set("relationships", v)} textarea rows={3} placeholder="Explicit relationships and their state…" /><MultiSelectField label="Canonical reference assets" value={form.referenceAssetIds || []} onChange={(v) => set("referenceAssetIds", v)} options={data.assets.filter((asset) => ["Image", "File"].includes(asset.kind)).map((asset) => ({ value: asset.id, label: asset.name }))} help="Select approved images or reference documents. Keep appearance unset until an approved source is attached." /><div className="form-grid"><Field label="Baseline wardrobe" value={form.baselineWardrobe} onChange={(v) => set("baselineWardrobe", v)} textarea rows={2} placeholder="Not established until approved" /><Field label="Baseline equipment" value={form.baselineEquipment} onChange={(v) => set("baselineEquipment", v)} textarea rows={2} placeholder="Not established until approved" /></div><Field label="Canon notes / reference IDs" value={form.notes} onChange={(v) => set("notes", v)} textarea rows={3} placeholder="Link approved image, voice, or source records by ID…" /><Field label="Status" value={form.status} onChange={(v) => set("status", v)} select options={["Draft", "Active", "On hold", "Archived"]} /></>}
+      {kind === "world" && <>
+        <Field label="World name" value={form.name} onChange={(v) => set("name", v)} required />
+        <Field label="Genre / tonal identity" value={form.genre} onChange={(v) => set("genre", v)} />
+        <Field label="Logline" value={form.logline} onChange={(v) => set("logline", v)} required textarea rows={2} />
+        <Field label="Premise" value={form.premise} onChange={(v) => set("premise", v)} textarea rows={4} />
+        <div className="form-grid"><Field label="Tone" value={form.tone} onChange={(v) => set("tone", v)} /><Field label="Visual style" value={form.visualStyle} onChange={(v) => set("visualStyle", v)} /></div>
+        <Field label="Themes (one per line)" value={form.themesText} onChange={(v) => set("themesText", v)} textarea rows={3} />
+        <Field label="Historical / cultural frame" value={form.historicalAndCulturalFrame} onChange={(v) => set("historicalAndCulturalFrame", v)} textarea rows={3} />
+        <Field label="World history" value={form.worldHistory} onChange={(v) => set("worldHistory", v)} textarea rows={4} />
+        <Field label="Geography" value={form.geography} onChange={(v) => set("geography", v)} textarea rows={3} />
+        <Field label="Cosmology" value={form.cosmology} onChange={(v) => set("cosmology", v)} textarea rows={3} />
+        <Field label="Technology / magic rules" value={form.technologyOrMagic} onChange={(v) => set("technologyOrMagic", v)} textarea rows={3} />
+        <Field label="Social systems" value={form.socialSystems} onChange={(v) => set("socialSystems", v)} textarea rows={3} />
+        <Field label="Narrative engine" value={form.narrativeEngine} onChange={(v) => set("narrativeEngine", v)} textarea rows={3} />
+        <Field label="Key art generation prompt" value={form.keyArtPrompt} onChange={(v) => set("keyArtPrompt", v)} textarea rows={4} />
+        <Field label="Canon and invariants" value={form.canon} onChange={(v) => set("canon", v)} textarea rows={4} />
+        <Field label="Canon guardrails (one per line)" value={form.canonRules || ""} onChange={(v) => set("canonRules", v)} textarea rows={5} />
+        <details className="advanced-world-data"><summary>Advanced structured world data · locations and factions</summary>
+          <Field label="Locations JSON" value={form.locationsJson} onChange={(v) => set("locationsJson", v)} textarea rows={8} />
+          <Field label="Factions JSON" value={form.factionsJson} onChange={(v) => set("factionsJson", v)} textarea rows={6} />
+        </details>
+        <Field label="Status" value={form.status} onChange={(v) => set("status", v)} select options={["Draft", "Active", "On hold", "Archived"]} />
+      </>}
+      {kind === "character" && <>{form.avatarAssetId && urls?.[form.avatarAssetId] && <div className="character-avatar-editor"><img src={urls[form.avatarAssetId]} alt={form.name + " generated avatar"} /><span>Generated avatar · pending creator review</span></div>}<Field label="Character name" value={form.name} onChange={(v) => set("name", v)} required placeholder="Name" /><Field label="Avatar generation prompt" value={form.avatarPrompt} onChange={(v) => set("avatarPrompt", v)} textarea rows={4} /><button type="button" className="button-secondary" disabled={busy} onClick={async () => { setBusy(true); setError(""); try { const next = await onRegenerateAvatar(form); setForm(next); } catch (err) { setError(err.message || "Avatar regeneration failed."); } finally { setBusy(false); } }}>↻ Regenerate avatar</button><Field label="Role / story position" value={form.role} onChange={(v) => set("role", v)} placeholder="Occupation, rank, or narrative role" /><Field label="Invariant identity and traits" value={form.identity} onChange={(v) => set("identity", v)} textarea rows={4} placeholder="What remains true across the season?" /><Field label="Biography" value={form.biography} onChange={(v) => set("biography", v)} textarea rows={4} /><Field label="Motivation" value={form.motivation} onChange={(v) => set("motivation", v)} textarea rows={2} /><Field label="Core conflict" value={form.conflict} onChange={(v) => set("conflict", v)} textarea rows={3} /><Field label="Character arc" value={form.characterArc} onChange={(v) => set("characterArc", v)} textarea rows={3} /><Field label="Canonical appearance" value={form.canonicalAppearance} onChange={(v) => set("canonicalAppearance", v)} textarea rows={3} placeholder="Approved visual reference, immutable features, exclusions…" /><Field label="Voice / performance reference" value={form.voice} onChange={(v) => set("voice", v)} textarea rows={2} placeholder="Approved voice ID, delivery, accent, cadence, performance notes…" /><Field label="Abilities / capabilities" value={form.abilities} onChange={(v) => set("abilities", v)} textarea rows={3} placeholder="Established abilities and progression rules…" /><Field label="Relationships" value={form.relationships} onChange={(v) => set("relationships", v)} textarea rows={3} placeholder="Explicit relationships and their state…" /><MultiSelectField label="Canonical reference assets" value={form.referenceAssetIds || []} onChange={(v) => set("referenceAssetIds", v)} options={data.assets.filter((asset) => ["Image", "File"].includes(asset.kind)).map((asset) => ({ value: asset.id, label: asset.name }))} help="Select approved images or reference documents. Keep appearance unset until an approved source is attached." /><div className="form-grid"><Field label="Baseline wardrobe" value={form.baselineWardrobe} onChange={(v) => set("baselineWardrobe", v)} textarea rows={2} placeholder="Not established until approved" /><Field label="Baseline equipment" value={form.baselineEquipment} onChange={(v) => set("baselineEquipment", v)} textarea rows={2} placeholder="Not established until approved" /></div><Field label="Canon notes / reference IDs" value={form.notes} onChange={(v) => set("notes", v)} textarea rows={3} placeholder="Link approved image, voice, or source records by ID…" /><Field label="Status" value={form.status} onChange={(v) => set("status", v)} select options={["Draft", "Active", "On hold", "Archived"]} /></>}
       {kind === "characterState" && <><Field label="Character" value={form.characterId} onChange={(v) => set("characterId", v)} select options={data.characters.map((character) => ({ value: character.id, label: character.name }))} required /><Field label="Episode" value={form.episodeId} onChange={(v) => { set("episodeId", v); set("panelId", ""); }} select options={data.episodes.map((episode) => ({ value: episode.id, label: "E" + String(episode.number).padStart(2, "0") + " · " + episode.title }))} required /><Field label="Panel / scene" value={form.panelId || ""} onChange={(v) => set("panelId", v)} select options={[{ value: "", label: "Episode-level state" }, ...data.panels.filter((panel) => !form.episodeId || panel.episodeId === form.episodeId).map((panel) => ({ value: panel.id, label: "P" + String(panel.number).padStart(3, "0") + " · " + panel.title }))]} /><Field label="Wardrobe / visual state" value={form.wardrobe} onChange={(v) => set("wardrobe", v)} textarea rows={2} placeholder="Current clothing, condition, changes, continuity notes…" /><Field label="Body condition" value={form.bodyCondition} onChange={(v) => set("bodyCondition", v)} textarea rows={2} placeholder="Injuries, fatigue, physical condition, transformation…" /><Field label="Equipment" value={form.equipment} onChange={(v) => set("equipment", v)} textarea rows={2} placeholder="Weapons, tools, armor, worn equipment…" /><Field label="Carried items" value={form.carriedItems} onChange={(v) => set("carriedItems", v)} textarea rows={2} placeholder="Items currently held or carried…" /><Field label="State change / continuity notes" value={form.changeNotes} onChange={(v) => set("changeNotes", v)} textarea rows={3} placeholder="What changed from the prior logged state? Cite the story beat…" /><MultiSelectField label="Continuity evidence assets" value={form.assetIds || []} onChange={(v) => set("assetIds", v)} options={data.assets.map((asset) => ({ value: asset.id, label: asset.name }))} help="Attach image or document evidence supporting this exact state." /></>}
 
-      {kind === "episode" && <><Field label="World" value={form.worldId} onChange={(v) => set("worldId", v)} select options={data.worlds.map((w) => ({ value: w.id, label: w.name }))} required /><div className="form-grid"><Field label="Episode number" value={form.number} onChange={(v) => set("number", v)} type="number" required /><Field label="Target runtime" value={form.targetRuntime} onChange={(v) => set("targetRuntime", v)} placeholder="6–8 min" /></div><Field label="Episode title" value={form.title} onChange={(v) => set("title", v)} required placeholder="Episode title" /><Field label="Synopsis" value={form.synopsis} onChange={(v) => set("synopsis", v)} textarea rows={4} placeholder="Episode-level dramatic movement" /><Field label="Production status" value={form.status} onChange={(v) => set("status", v)} select options={["Seed", "Writing", "In production", "Review", "Approved", "On hold"]} /></>}
-      {kind === "panel" && <><Field label="Episode" value={form.episodeId} onChange={(v) => set("episodeId", v)} select options={data.episodes.map((e) => ({ value: e.id, label: "E" + String(e.number).padStart(2, "0") + " · " + e.title }))} required /><div className="form-grid"><Field label="Panel number" value={form.number} onChange={(v) => set("number", v)} type="number" required /><Field label="Production status" value={form.status} onChange={(v) => set("status", v)} select options={["Planned", "In progress", "Ready for review", "Approved", "Blocked"]} /></div><Field label="Panel title" value={form.title} onChange={(v) => set("title", v)} required placeholder="A clear dramatic beat" /><Field label="Story beat" value={form.beat} onChange={(v) => set("beat", v)} textarea rows={3} placeholder="What changes in this panel?" /><Field label="Camera / staging direction" value={form.shot} onChange={(v) => set("shot", v)} textarea rows={3} placeholder="Framing, movement, blocking, performance…" /><Field label="Sound / music direction" value={form.audio} onChange={(v) => set("audio", v)} textarea rows={3} placeholder="Ambience, score, dialogue space, transitions…" /></>}
+      {kind === "episode" && <><Field label="World" value={form.worldId} onChange={(v) => set("worldId", v)} select options={data.worlds.map((w) => ({ value: w.id, label: w.name }))} required /><div className="form-grid"><Field label="Episode number" value={form.number} onChange={(v) => set("number", v)} type="number" required /><Field label="Target runtime" value={form.targetRuntime} onChange={(v) => set("targetRuntime", v)} placeholder="6–8 min" /></div><Field label="Episode title" value={form.title} onChange={(v) => set("title", v)} required placeholder="Episode title" /><Field label="Logline" value={form.logline} onChange={(v) => set("logline", v)} textarea rows={2} /><Field label="Synopsis" value={form.synopsis} onChange={(v) => set("synopsis", v)} textarea rows={4} placeholder="Episode-level dramatic movement" /><Field label="Emotional arc" value={form.emotionalArc} onChange={(v) => set("emotionalArc", v)} textarea rows={3} /><Field label="Opening state" value={form.openingState} onChange={(v) => set("openingState", v)} textarea rows={2} /><Field label="Closing state" value={form.closingState} onChange={(v) => set("closingState", v)} textarea rows={2} /><Field label="Production status" value={form.status} onChange={(v) => set("status", v)} select options={["Generated · editable", "Seed", "Writing", "In production", "Review", "Approved", "On hold"]} /></>}
+      {kind === "panel" && <><Field label="Episode" value={form.episodeId} onChange={(v) => set("episodeId", v)} select options={data.episodes.map((e) => ({ value: e.id, label: "E" + String(e.number).padStart(2, "0") + " · " + e.title }))} required /><div className="form-grid"><Field label="Panel number" value={form.number} onChange={(v) => set("number", v)} type="number" required /><Field label="Production status" value={form.status} onChange={(v) => set("status", v)} select options={["Generated · editable", "Planned", "In progress", "Ready for review", "Approved", "Blocked"]} /></div><Field label="Panel title" value={form.title} onChange={(v) => set("title", v)} required placeholder="A clear dramatic beat" /><Field label="Story beat" value={form.beat} onChange={(v) => set("beat", v)} textarea rows={3} placeholder="What changes in this panel?" /><Field label="Camera / staging direction" value={form.shot} onChange={(v) => set("shot", v)} textarea rows={4} placeholder="Framing, movement, blocking, performance…" /><Field label="Camera" value={form.camera} onChange={(v) => set("camera", v)} textarea rows={2} /><Field label="Composition / blocking" value={form.composition} onChange={(v) => set("composition", v)} textarea rows={2} /><Field label="Lighting" value={form.lighting} onChange={(v) => set("lighting", v)} textarea rows={2} /><Field label="Visual generation prompt" value={form.visualPrompt} onChange={(v) => set("visualPrompt", v)} textarea rows={4} /><Field label="Video generation prompt" value={form.videoPrompt} onChange={(v) => set("videoPrompt", v)} textarea rows={6} /><Field label="Negative prompt / continuity exclusions" value={form.negativePrompt} onChange={(v) => set("negativePrompt", v)} textarea rows={3} /><Field label="Dialogue" value={form.dialogue} onChange={(v) => set("dialogue", v)} textarea rows={4} /><Field label="Performance direction" value={form.performance} onChange={(v) => set("performance", v)} textarea rows={3} /><Field label="Continuity in / out" value={form.continuityNotes} onChange={(v) => set("continuityNotes", v)} textarea rows={3} /><Field label="Sound design" value={form.soundDesign} onChange={(v) => set("soundDesign", v)} textarea rows={3} /><Field label="Music direction" value={form.musicDirection} onChange={(v) => set("musicDirection", v)} textarea rows={3} /><Field label="Sound / music direction" value={form.audio} onChange={(v) => set("audio", v)} textarea rows={3} placeholder="Ambience, score, dialogue space, transitions…" /></>}
       {kind === "cue" && <><Field label="Cue title" value={form.title} onChange={(v) => set("title", v)} required placeholder="Harbor ambience / theme / dialogue…" /><Field label="Category" value={form.category} onChange={(v) => set("category", v)} select options={["Ambience", "Score", "Dialogue", "Foley", "Transition"]} /><Field label="Episode" value={form.episodeId} onChange={(v) => { set("episodeId", v); set("panelId", ""); }} select options={data.episodes.map((e) => ({ value: e.id, label: "E" + String(e.number).padStart(2, "0") + " · " + e.title }))} /><Field label="Panel" value={form.panelId} onChange={(v) => set("panelId", v)} select options={[{ value: "", label: "Not panel-specific" }, ...data.panels.filter((p) => !form.episodeId || p.episodeId === form.episodeId).map((p) => ({ value: p.id, label: "P" + String(p.number).padStart(3, "0") + " · " + p.title }))]} /><div className="form-divider"><span>TIMING / MIX INTENT</span></div><div className="form-grid three-fields"><Field label="Start (seconds)" value={form.startSeconds ?? 0} onChange={(v) => set("startSeconds", v)} type="number" min="0" step="1" /><Field label="Duration (seconds)" value={form.durationSeconds ?? 60} onChange={(v) => set("durationSeconds", v)} type="number" min="1" step="1" /><Field label="Gain (dB)" value={form.gainDb ?? -18} onChange={(v) => set("gainDb", v)} type="number" min="-60" max="12" step="0.5" /></div><div className="form-grid two-fields"><Field label="Fade in (seconds)" value={form.fadeInSeconds ?? 0} onChange={(v) => set("fadeInSeconds", v)} type="number" min="0" step="0.5" /><Field label="Fade out (seconds)" value={form.fadeOutSeconds ?? 0} onChange={(v) => set("fadeOutSeconds", v)} type="number" min="0" step="0.5" /></div><div className="form-toggle-row"><label><input type="checkbox" checked={Boolean(form.loop)} onChange={(e) => set("loop", e.target.checked)} /><span>Loop to fill the cue duration</span></label><label><input type="checkbox" checked={Boolean(form.duckUnderDialogue)} onChange={(e) => set("duckUnderDialogue", e.target.checked)} /><span>Duck under dialogue</span></label></div><Field label="Production notes" value={form.notes} onChange={(v) => set("notes", v)} textarea rows={4} placeholder="Describe tone, dynamics, entrances, ducking, and transitions…" /><Field label="Linked audio asset" value={form.assetId} onChange={(v) => set("assetId", v)} select options={[{ value: "", label: "No file linked" }, ...data.assets.filter((a) => a.kind === "Audio").map((a) => ({ value: a.id, label: a.name }))]} /><Field label="Cue status" value={form.status} onChange={(v) => set("status", v)} select options={["Briefed", "Asset linked", "In edit", "Ready for mix", "Approved"]} /></>}
       {error && <div className="form-error">{error}</div>}
       <div className="modal-actions"><button type="button" className="button-secondary" onClick={onClose}>Cancel</button><button type="submit" className="button-primary" disabled={busy}>{busy ? "Saving…" : "Save record"}</button></div>
@@ -1913,9 +2120,17 @@ function EditorModal({ modal, data, onClose, onCommit }) {
 }
 
 function getInitialForm(kind, record, data) {
-  if (record) return { ...record };
-  if (kind === "world") return { name: "", genre: "", logline: "", canon: "", canonRules: "", status: "Draft" };
-  if (kind === "character") return { name: "", role: "", identity: "", canonicalAppearance: "", voice: "", abilities: "", relationships: "", referenceAssetIds: [], baselineWardrobe: "", baselineEquipment: "", notes: "", status: "Draft" };
+  if (record) {
+    const initial = { ...record };
+    if (kind === "world") return {
+      ...initial, themesText: Array.isArray(record.themes) ? record.themes.join("\n") : "",
+      locationsJson: JSON.stringify(record.locations || [], null, 2),
+      factionsJson: JSON.stringify(record.factions || [], null, 2),
+    };
+    return initial;
+  }
+  if (kind === "world") return { name: "", genre: "", logline: "", premise: "", tone: "", visualStyle: "", themesText: "", historicalAndCulturalFrame: "", worldHistory: "", geography: "", cosmology: "", technologyOrMagic: "", socialSystems: "", narrativeEngine: "", keyArtPrompt: "", locationsJson: "[]", factionsJson: "[]", canon: "", canonRules: "", status: "Draft" };
+  if (kind === "character") return { name: "", role: "", identity: "", biography: "", motivation: "", conflict: "", characterArc: "", canonicalAppearance: "", voice: "", abilities: "", relationships: "", referenceAssetIds: [], baselineWardrobe: "", baselineEquipment: "", notes: "", status: "Draft" };
   if (kind === "characterState") return { characterId: data.characters[0]?.id || "", episodeId: data.episodes[0]?.id || "", panelId: "", wardrobe: "", bodyCondition: "", equipment: "", carriedItems: "", changeNotes: "", assetIds: [] };
   if (kind === "episode") return { worldId: data.worlds[0]?.id || "", number: String(data.episodes.length + 1), title: "", synopsis: "", targetRuntime: "6–8 min", status: "Seed" };
   if (kind === "panel") {
