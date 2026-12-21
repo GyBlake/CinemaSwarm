@@ -40,7 +40,7 @@ test("fresh workspace imports Jelani World Seed 001 without replacing legacy pro
   assert.equal(pilot.screenplay.runtimeSeconds, null, "the source does not establish a locked pilot runtime");
   assert.equal(pilot.screenplay.scenes[5].dialogue.length, 3);
   assert.match(pilot.screenplay.scenes[7].internalThought, /find my own/);
-  assert.equal(workspace.assets.length, 1);
+  assert.equal(workspace.assets.length, 2, "Jelani casting preview and Duat asset plan document are registered");
   assert.equal(workspace.assets[0].id, "asset-jelani-casting-v1");
   assert.equal(workspace.assets[0].approvalStatus, "APPROVED PRIMARY CASTING IDENTITY");
   assert.equal(workspace.assets[0].imageApprovalStatus, "Approved");
@@ -66,7 +66,7 @@ test("fresh workspace imports Jelani World Seed 001 without replacing legacy pro
 
   const repeated = await initializeDatabase();
   assert.equal(repeated.characters.length, workspace.characters.length, "world and cast imports must be idempotent");
-  assert.equal(repeated.assets.length, 1, "approved casting preview must not duplicate");
+  assert.equal(repeated.assets.length, 2, "approved casting preview and Duat asset plan must not duplicate");
   assert.equal(repeated.assets[0].imageApprovalStatus, "Approved", "the casting reference must remain approved after repeat initialization");
   assert.equal(repeated.assets[0].imageApprovalHistory.length, 1, "the approval migration must not duplicate history entries");
   assert.equal(repeated.episodes.find((episode) => episode.id === "jelani-s01-e01").screenplay.scenes.length, 8, "screenplay import must be idempotent");
