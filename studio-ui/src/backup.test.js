@@ -169,9 +169,11 @@ test("version 1 backup migrates forward with empty character registries", async 
   const result = await restoreWorkspaceBackup(new Blob([bytes]));
   assert.equal(result.characters, 0);
   assert.equal(result.characterStates, 0);
+  assert.equal(result.agents, 0);
   const restored = await readWorkspace();
   assert.deepEqual(restored.characters, []);
   assert.deepEqual(restored.characterStates, []);
+  assert.deepEqual(restored.agents, []);
 });
 
 
