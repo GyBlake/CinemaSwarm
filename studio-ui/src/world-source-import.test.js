@@ -242,7 +242,7 @@ test("Through the Dust imports the EP001 production packet with explicit unappro
   assert.equal(episode.productionPacket.visualDirection.status, "draft-not-art-approved");
   assert.equal(episode.productionPacket.visualDirection.storyboardPanelIds.length, 6);
   assert.equal(episode.productionPacket.continuity.localStatus, "PASS");
-  assert.equal(episode.productionPacket.continuity.crossEpisodeStatus, "UNMEASURED_PENDING_EP002");
+  assert.equal(episode.productionPacket.continuity.crossEpisodeStatus, "PASS_EP001_TO_EP002");
   assert.equal(episode.productionPacket.acceptance.scriptApproval, "NOT_APPROVED");
   assert.equal(episode.productionPacket.acceptance.generatedMedia, 0);
   assert.ok(episode.assetDependencies.some((item) => item.id === "ONE-SHOT-CUP-001"));
