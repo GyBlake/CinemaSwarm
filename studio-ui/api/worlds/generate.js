@@ -20,6 +20,20 @@ function guardRequest(req, res, limit, windowMs) {
   return true;
 }
 
+async function authorizeRequest(req) {
+  const supabaseUrl = String(process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "").replace(/\\/$/, "");
+  const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+  if (!supabaseUrl || !publishableKey) return process.env.CINEMASWARM_GENESIS_ALLOW_PUBLIC === "true" ? true : null;
+  const token = String(req.headers.authorization || "").replace(/^Bearer\\s+/i, "").trim();
+  if (!token) return false;
+  try {
+    const response = await fetch(supabaseUrl + "/auth/v1/user", {
+      headers: { apikey: publishableKey, Authorization: "Bearer " + token }
+    });
+    return response.ok;
+  } catch { return false; }
+}
+
 const json = (res, status, payload) => {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -42,6 +56,9 @@ function extractText(response) {
 export default async function handler(req, res) {
   if (!guardRequest(req, res, 4, 30 * 60 * 1000)) return;
   if (req.method !== "POST") return json(res, 405, { error: "Use POST to generate a world." });
+  const authorized = await authorizeRequest(req);
+  if (authorized === null) return json(res, 503, { error: "Configure Supabase authentication or explicitly enable public generation on a protected deployment." });
+  if (!authorized) return json(res, 401, { error: "Sign in to the CinemaSwarm workspace before using AI generation." });
   if (!process.env.OPENAI_API_KEY) return json(res, 503, { error: "World generation is not configured. Add OPENAI_API_KEY to the server environment; never place it in browser code." });
 
   const prompt = typeof req.body?.prompt === "string" ? req.body.prompt.trim() : "";
