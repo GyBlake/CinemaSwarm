@@ -1520,17 +1520,19 @@ export async function initializeDatabase() {
     const ep004 = episodes.find((item) => item.id === "duat-s1-e004");
     if (!ep004 || ep004.productionPacket?.id !== DUAT_PRODUCTION_PACKET_004_V1.id) throw new Error("EP004 mechanic reconciliation requires the imported production packet.");
     const currentMechanic = ep004.gameMechanic;
-    const promoteSpecificMechanic = !currentMechanic || currentMechanic.id === "DUAT-GM-004";
     const specificMechanic = {
       ...DUAT_PRODUCTION_PACKET_004_V1.gameMechanic,
+      ...(currentMechanic?.id === "SENSE-01" ? currentMechanic : {}),
       ...(ep004.productionPacket.gameMechanic || {}),
       id: "SENSE-01",
       name: "Faculties Return",
       status: "draft-not-playtested",
       isHistoricalClaim: false
     };
-    const genericDraft = promoteSpecificMechanic ? currentMechanic : ep004.genericGameMechanicDraft;
-    const nextMechanic = promoteSpecificMechanic ? specificMechanic : currentMechanic;
+    const genericDraft = currentMechanic && currentMechanic.id !== "SENSE-01"
+      ? currentMechanic
+      : ep004.genericGameMechanicDraft;
+    const nextMechanic = specificMechanic;
     const now = new Date().toISOString();
     const tx = db.transaction(["episodes", "meta"], "readwrite");
     tx.objectStore("episodes").put({
