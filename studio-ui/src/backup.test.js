@@ -70,7 +70,9 @@ test("fresh workspace imports Jelani World Seed 001 without replacing legacy pro
   assert.equal(repeated.assets[0].imageApprovalStatus, "Approved", "the casting reference must remain approved after repeat initialization");
   assert.equal(repeated.assets[0].imageApprovalHistory.length, 1, "the approval migration must not duplicate history entries");
   assert.equal(repeated.episodes.find((episode) => episode.id === "jelani-s01-e01").screenplay.scenes.length, 8, "screenplay import must be idempotent");
-  assert.equal(repeated.panels.length, 11, "re-opening the Studio must not duplicate panels");
+  assert.equal(repeated.panels.length, 771, "re-opening the Studio must not duplicate legacy or Duat panels");
+  assert.equal(repeated.characterStates.length, 151, "re-opening the Studio must not duplicate episode continuity states");
+  assert.equal(repeated.cues.filter((cue) => cue.id.startsWith("duat-score-e") || cue.id.startsWith("duat-sfx-e")).length, 300, "re-opening the Studio must not duplicate Duat audio cue plans");
   assert.equal(repeated.reviews.length, 33, "re-opening the Studio must not duplicate review gates");
 });
 
