@@ -17,6 +17,20 @@ function guardRequest(req, res, limit, windowMs) {
   return true;
 }
 
+async function authorizeRequest(req) {
+  const supabaseUrl = String(process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "").replace(/\\/$/, "");
+  const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+  if (!supabaseUrl || !publishableKey) return process.env.CINEMASWARM_GENESIS_ALLOW_PUBLIC === "true" ? true : null;
+  const token = String(req.headers.authorization || "").replace(/^Bearer\\s+/i, "").trim();
+  if (!token) return false;
+  try {
+    const response = await fetch(supabaseUrl + "/auth/v1/user", {
+      headers: { apikey: publishableKey, Authorization: "Bearer " + token }
+    });
+    return response.ok;
+  } catch { return false; }
+}
+
 const json = (res, status, payload) => {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -27,6 +41,9 @@ const json = (res, status, payload) => {
 export default async function handler(req, res) {
   if (!guardRequest(req, res, 24, 60 * 60 * 1000)) return;
   if (req.method !== "POST") return json(res, 405, { error: "Use POST to generate a character avatar." });
+  const authorized = await authorizeRequest(req);
+  if (authorized === null) return json(res, 503, { error: "Configure Supabase authentication or explicitly enable public generation on a protected deployment." });
+  if (!authorized) return json(res, 401, { error: "Sign in to the CinemaSwarm workspace before using AI generation." });
   if (!process.env.OPENAI_API_KEY) return json(res, 503, { error: "Avatar generation is not configured. Add OPENAI_API_KEY to the server environment." });
   const prompt = typeof req.body?.prompt === "string" ? req.body.prompt.trim() : "";
   if (prompt.length < 30 || prompt.length > 6000) return json(res, 400, { error: "Avatar prompt must contain 30–6,000 characters." });
