@@ -1,5 +1,5 @@
 export const NAV_GROUPS = [
-  { label: "PLAN", items: [["Overview", "◈"], ["Worlds", "◎"], ["Characters", "♙"], ["Episodes", "▤"], ["Script", "✎"], ["Panel Board", "▦"]] },
+  { label: "PLAN", items: [["Overview", "◈"], ["Worlds", "◎"], ["Characters", "♙"], ["Episodes", "▤"], ["Production Run", "⇥"], ["Script", "✎"], ["Panel Board", "▦"]] },
   { label: "CREATE", items: [["Generation Desk", "✧"], ["Asset Library", "▧"], ["Sound Studio", "♫"]] },
   { label: "MANAGE", items: [["Review & Governance", "✓"], ["Cloud & Sync", "☁"], ["Sitemap", "⌘"]] }
 ];
@@ -21,7 +21,7 @@ export function pathForPage(label) {
 }
 
 export const SITEMAP_SECTIONS = [
-  { key: "PLAN", title: "Plan the world", description: "Establish the source of truth before production begins.", pages: ["Overview", "Worlds", "Characters", "Episodes", "Script", "Panel Board"] },
+  { key: "PLAN", title: "Plan the world", description: "Establish the source of truth before production begins.", pages: ["Overview", "Worlds", "Characters", "Episodes", "Production Run", "Script", "Panel Board"] },
   { key: "CREATE", title: "Make the media", description: "Generate, organize and shape the visual and audio language.", pages: ["Generation Desk", "Asset Library", "Sound Studio"] },
   { key: "MANAGE", title: "Protect and deliver", description: "Review canon, manage project state and understand the workspace.", pages: ["Review & Governance", "Cloud & Sync", "Sitemap"] }
 ];
@@ -84,6 +84,7 @@ export const PRODUCTION_MAP_NODES = {
   "Worlds": { detail: "World bible, premise, genre, institutions and canon guardrails.", input: "World seed", output: "Canon for cast + episodes", icon: "◎" },
   "Characters": { detail: "Cast identity anchors, voice references and continuity state.", input: "World canon", output: "Cast continuity", icon: "♙" },
   "Episodes": { detail: "Season order, episode structure, synopsis and production status.", input: "World + cast", output: "Episode outline", icon: "▤" },
+  "Production Run": { detail: "World-scoped production checklist, dependencies, media evidence and archive status.", input: "Generated world + episodes", output: "Verified production package", icon: "⇥" },
   "Script": { detail: "Scenes, dialogue, performance, blocking and camera direction.", input: "Episode outline", output: "Scenes + dialogue", icon: "✎" },
   "Panel Board": { detail: "Shot-by-shot storyboards, beats, framing and visual continuity.", input: "Script scenes", output: "Shot briefs", icon: "▦" },
   "Generation Desk": { detail: "Image, video, audio and 3D generation planning and handoff.", input: "Shot briefs", output: "Media generation jobs", icon: "✧" },
@@ -114,6 +115,7 @@ export const PAGE_DESCRIPTIONS = {
   "Worlds": "World bible, premise, genre and canon guardrails.",
   "Characters": "Cast profiles, identity anchors, voice and continuity.",
   "Episodes": "Season structure, episode order and production status.",
+  "Production Run": "Track every production gate for one world, from genesis to archive.",
   "Script": "Scenes, dialogue, performance and camera direction.",
   "Panel Board": "Shot-by-shot storyboards, beats and visual continuity.",
   "Generation Desk": "Compile and hand off image, video, audio and 3D work.",
