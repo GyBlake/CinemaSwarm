@@ -127,8 +127,11 @@ Set these as **server-side Vercel environment variables** for the Studio project
 - `OPENAI_API_KEY` — required; never expose this key in browser code.
 - `CINEMASWARM_WORLD_MODEL` — optional; defaults to `gpt-6.3-astra`.
 - `CINEMASWARM_IMAGE_MODEL` — optional; defaults to `gpt-image-2.6-flare`.
+- `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` (or the existing `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY`) — used by the server to validate the signed-in user's bearer token.
+- `CINEMASWARM_GENESIS_ALLOW_PUBLIC=true` — only for a deployment protected by Vercel Deployment Protection when Supabase auth is intentionally unavailable. Do not enable this on an unrestricted public deployment.
 
-The world endpoint uses the Responses API with Structured Outputs; the avatar endpoint uses the Images API. Image generation runs once per character during genesis and again when an avatar is regenerated, so provider usage may incur charges. The UI does not silently claim a missing image is complete.
+
+When Supabase is configured, both generation endpoints require a valid signed-in user session. Without Supabase, public generation is disabled unless explicitly enabled for a deployment protected by Vercel Deployment Protection. Requests also receive same-origin checks and best-effort per-IP rate limits. The world endpoint uses the Responses API with Structured Outputs; the avatar endpoint uses the Images API. Image generation runs once per character during genesis and again when an avatar is regenerated, so provider usage may incur charges. The UI does not silently claim a missing image is complete.
 
 The initial genesis pass supports 3–12 episodes, each with at least three fully specified scenes. Longer seasons and multi-season sagas should be expanded in subsequent bounded batches rather than asking one response to emit an unbounded production bible.
 
