@@ -93,3 +93,10 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - CI run `50717406484` was queued for the test commit. No local test runner was available through this repository connection; CI is the executable verification path.
 - Phase status: Studio episode-estate import implemented; verification pending CI. Phase 5 actual audio remains blocked by the documented 10-credit balance versus 14-credit rounded cost. Phase 6–9 remain unmeasured. No storyboard panels, generated assets, audio masters, rendered episodes or published episodes are claimed.
 - Next goal: audit and import storyboard shot records into native Studio panels with exact episode linkage; then create explicit per-episode character/world continuity records. Preserve the paid-generation approval boundary.
+
+
+## 2026-12-20 · CI repair
+
+- The first GitHub Actions run (`50717406484`) executed 43 Studio tests: 41 passed, 1 skipped, 1 failed. The new Duat estate regression test passed. The failure was an existing backup-seed assertion hard-coded to 12 total episodes; the additive import correctly increased the workspace total to 162 (12 existing + 150 Duat).
+- Repaired `studio-ui/src/backup.test.js` to assert the new 162 total and explicitly check 150 Duat episode records. This preserves the original seed assertions and verifies the additional estate rather than weakening the test.
+- Updated continuity ledger to v1.9.1 and recorded the failed CI result and repair. A new CI run is required before the import can pass.
