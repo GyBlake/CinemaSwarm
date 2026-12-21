@@ -123,3 +123,8 @@ A fresh parse of all 30 canonical storyboard packets found 760 markdown shot row
 ## 2026-12-20 continuity data import
 
 The Studio estate now receives 150 episode-linked draft continuity records from the three season state ledgers. These preserve the authored state deltas, learning beats, sound handoffs and next hooks while retaining the source audits as UNMEASURED for final canon continuity. They are not a completed end-to-end continuity audit. CI verification is pending.
+
+
+## 2026-12-20 audio cue-plan population
+
+Studio now imports 150 score cue plans and 150 SFX/ambience cue plans with provisional timing and cross-episode handoff notes. The score plan preserves the approximately 90% continuous-music target and motif evolution. These are editorial plans only: no music, voice, SFX or mixed audio masters are present. Actual generation remains blocked by the documented credit shortfall; no alternate model or spend was attempted. CI verification is pending.
