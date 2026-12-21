@@ -233,3 +233,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - QA register source status updated for EP041–060 to PRESENT · UNREVIEWED (60/150 total). This does not imply specialist approval, script approval, visual approval, completed mechanics or continuity sign-off.
 - No CI run, Studio import, generation, recording, render or publication was performed in this work unit. All evidence links are research anchors only; specialist review remains mandatory.
 - Next eligible dependency: annotate EP061–080, then add an idempotent native Studio import for the accumulated annotation batches and verify with tests.
+
+
+## 2026-12-20 · Script source annotations EP061–080
+
+- Added `script-source-annotations-061-080.md` for EP061–080. Anchors include Book of the Dead Chapters 100, 105 and 125B–C, British Museum ba-figure EA61884, Met heart scarabs and Amduat manuscript witnesses.
+- Preserved distinctions among ba, ka, shadow and akh; between Amduat solar hours and Book of the Dead judgment material; and between archaeological false doors and the episode's fictional deceptive threshold. The crocodile, mask, serpent-goddess and other unassigned visual designs remain unverified.
+- Recorded cross-episode flags: EP062's speaking shadow is a personification; EP067 terminology requires a real false-door reference if used archaeologically; EP074 needs a period-specific Khepri witness; sword retrieval after EP062's discovery must be explicit; EP080's admission needs reconciliation against the selected Chapter 125 witness.
+- QA register updated for EP061–080: source annotation PRESENT · UNREVIEWED (80/150 total). No specialist approval, script approval, game-mechanic playtest or continuity pass is implied.
+- No CI, Studio migration, media generation, recording, rendering or publishing was performed. Research anchors are not a substitute for Egyptologist review.
+- Next: annotate EP081–100, then implement native Studio source-dossier import and idempotence tests; reconcile the Season I/II transition and open continuity flags.
