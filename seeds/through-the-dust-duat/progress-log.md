@@ -128,3 +128,12 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Added a regression test for complete episode coverage, required state/learning/hook fields, source dossier retention and idempotence. Updated the existing workspace seed test to account for the 150 additional character-state records.
 - The native Studio data layer now has 150 episode records, 760 textual storyboard panels, two cast profiles and 150 draft continuity deltas. These remain planning/continuity data, not approved final scripts or media.
 - CI verification of the latest full migration is pending; earlier failures identified stale hard-coded workspace counts for episodes and panels. Those baseline assertions have been updated to reflect the additive Duat records.
+
+
+## 2026-12-20 · Audio cue plans populated in Studio
+
+- Added `studio-ui/src/seeds/duat-audio-cue-seed-v1.js` from the canonical 150-episode music cue sheet, SFX/ambience cue sheet and provisional audio timing map.
+- Generated 300 episode-linked Studio cue records: 150 continuous-score plans and 150 SFX/ambience plans. Score plans retain the series-wide evolving motif handoff and approximately 90% musical-presence target; cue notes preserve provisional timing windows.
+- Added idempotent `duat-audio-cue-import-v1` migration and regression tests. All cue records explicitly remain Planned / not recorded with null asset IDs. No generated or recorded audio is claimed.
+- Corrected the continuity ledger's stale storyboard count from 750 to 760 after parsing all 30 packet files. Native Studio panels cover EP001–150.
+- The complete native Studio import verification is pending CI. The earlier insufficient-credit blocker remains unchanged for actual score generation.
