@@ -25,14 +25,14 @@
 
 | Shot | Time | Frame / camera | Action and performance | Sound / transition |
 |---|---:|---|---|---|
-| 1 | 0–10s | Wide frontal view of black stone threshold | Cartouche worn smooth; gatekeeper blocks path | Low stone resonance, no music |
+| 1 | 0–10s | Wide establishing view from inside the Threshold Hall; the open royal-chamber entrance is behind Pharaoh and Henu, the separate black-stone inner gate is ahead | Henu still carries the rolled papyrus; the ba is off-screen, not absent; cartouche worn smooth; gatekeeper blocks the inner passage | Low stone resonance; papyrus scrape begins the pulse |
 | 2 | 10–22s | Medium on gatekeeper, static | Gatekeeper requests the name; Pharaoh answers with title | Gatekeeper voice centered; Pharaoh's royal motif briefly appears |
 | 3 | 22–35s | Over-shoulder from Pharaoh to Henu | Pharaoh asks Henu to tell it; Henu refuses to substitute another's memory | Henu motif appears with missing interval |
 | 4 | 35–52s | Close-up on Pharaoh's mouth and cartouche | He attempts a name; signs flicker and go dark | A syllable begins then cuts to silence |
 | 5 | 52–72s | Tight close-up, shallow focus | Pharaoh admits he has forgotten; Henu remains present, not comforting prematurely | Single breath; no triumphant cue |
 | 6 | 72–88s | Insert on blank cartouche; slow rack focus to dark doorway | Gate remains closed; title is not accepted as personal name | Stone hum carries into EP003 |
 
-**Continuity locks:** no personal name invented; title is not ren; gate remains closed; Henu's knowledge is bounded.
+**Continuity locks:** EP001's doorway is the hall entrance; the black-stone door is a separate inner gate; Henu still carries the papyrus; the ba is off-screen, not absent; no personal name invented; title is not ren; gate remains closed; Henu's knowledge is bounded.
 **Learning insert:** “Ren: name as a dimension of identity and remembrance.”
 **Open visual research:** cartouche form and writing direction must be period-checked before final art.
 
