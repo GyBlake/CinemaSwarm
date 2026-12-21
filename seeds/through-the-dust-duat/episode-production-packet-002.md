@@ -109,7 +109,7 @@ The ba remains a continuity entity but is not an on-screen asset dependency in t
 - Ba off-screen rather than removed: PASS.
 - No personal name invented: PASS.
 - Gate remains closed: PASS.
-- EP002→EP003 state propagation: UNMEASURED.
+- EP002→EP003 handoff: PASS. The inner gate remains closed while the embalming-house cross-cut shows the living body being prepared; Henu and the papyrus persist; the ba returns.
 - Specialist historical, canon and visual approval: UNMEASURED.
 
 ## 7. Acceptance status
@@ -121,8 +121,8 @@ The ba remains a continuity entity but is not an on-screen asset dependency in t
 | Visual direction specified | DRAFT · NOT ART-APPROVED |
 | EP001→EP002 handoff | PASS |
 | Local continuity checks | PASS |
-| EP002→EP003 continuity | UNMEASURED |
+| EP002→EP003 continuity | PASS |
 | Script approval | NOT APPROVED |
 | Generated assets / rendered media | NONE |
 
-**Next dependency:** import this packet into Studio, then reconcile the EP002 outgoing state with EP003's liminal cross-cut.
+**Next dependency:** reconcile EP003's outgoing state with EP004's Opening of the Mouth sequence.
