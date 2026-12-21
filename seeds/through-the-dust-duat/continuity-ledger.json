@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -192,7 +192,7 @@
     "next_action": "Additive idempotent Duat source import and tests; preserve all existing world estates."
   },
   "studio_import_audit": {
-    "result": "PASS_PENDING_CI",
+    "result": "REPAIR_IN_PROGRESS",
     "branch_head_before_change": "e658e361cce1b4b6fd71615ce184bf596384df0b",
     "migration": "duat-production-import-v1",
     "expected": {
@@ -210,6 +210,12 @@
       "Episode records are architecture imported from the dependency map, not completed scripts.",
       "No storyboard panel records are imported in this work unit.",
       "No generated assets, recorded audio, rendered masters or published episodes are created."
-    ]
+    ],
+    "first_ci_run": {
+      "id": 50717406484,
+      "conclusion": "failure",
+      "failure": "Pre-existing workspace seed test expected 12 episodes; additive Duat import correctly produced 162 total (12 existing + 150 Duat). New Duat import regression test passed."
+    },
+    "repair": "Updated the baseline workspace seed assertion to include the 150 imported Duat episodes and explicitly verify the Duat count."
   }
 }
