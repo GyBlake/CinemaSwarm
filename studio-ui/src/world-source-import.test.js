@@ -365,6 +365,37 @@ test("Through the Dust imports EP003, its society template and the EP002-to-EP00
 });
 
 
+test("Through the Dust imports EP008 shared-provision packet and closes the EP007 pole-strike hook", async () => {
+  const first = await initializeDatabase();
+  const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
+  const ep007 = first.episodes.find((item) => item.id === "duat-s1-e007");
+  const ep008 = first.episodes.find((item) => item.id === "duat-s1-e008");
+  assert.equal(ep007.continuityAudit.crossEpisodeStatus, "PASS_EP007_TO_EP008");
+  assert.equal(ep008.productionPacket.id, "duat-production-packet-e008-v1");
+  assert.equal(ep008.scriptSourceAnnotation.id, "duat-source-note-e008");
+  assert.equal(ep008.gameMechanic.id, "PROVISION-01");
+  assert.equal(ep008.gameMechanic.status, "draft-not-playtested");
+  assert.equal(ep008.gameMechanic.isHistoricalClaim, false);
+  assert.equal(ep008.gameMechanic.stateFlags.gold_seal_not_accepted, true);
+  assert.equal(ep008.gameMechanic.stateFlags.bread_shared, true);
+  assert.equal(ep008.gameMechanic.stateFlags.farmer_memory_unresolved, true);
+  assert.equal(ep008.visualDirection.status, "draft-not-art-approved");
+  assert.equal(ep008.visualDirection.storyboardPanelIds.length, 6);
+  assert.ok(ep008.assetDependencies.some((item) => item.id === "CHR-008"));
+  assert.ok(ep008.assetDependencies.some((item) => item.id === "ONE-SHOT-WATER-JAR-EP008-001"));
+  assert.ok(ep008.assetDependencies.some((item) => item.id === "ONE-SHOT-LINEN-STRIP-EP008-001"));
+  assert.equal(ep008.continuityAudit.incomingHandoffStatus, "PASS_EP007_TO_EP008");
+  assert.equal(ep008.continuityAudit.crossEpisodeStatus, "UNMEASURED_PENDING_EP009");
+  assert.equal(ep008.productionPacket.acceptance.generatedMedia, 0);
+  assert.equal(world.assetPlan.oneShotAssetCount, world.assetPlan.oneShotAssets.length);
+  assert.equal(world.assetPlan.oneShotAssetCount, 16);
+  assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-production-packet-008.md"));
+  const repeated = await initializeDatabase();
+  assert.equal(repeated.episodes.find((item) => item.id === "duat-s1-e008").gameMechanic.id, "PROVISION-01");
+  assert.equal(repeated.worlds.find((item) => item.id === "world-through-the-dust-duat").assetPlan.oneShotAssetCount, 16);
+});
+
+
 test("Through the Dust imports EP007 witness-trail packet and preserves unresolved injustice", async () => {
   const first = await initializeDatabase();
   const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
@@ -386,7 +417,7 @@ test("Through the Dust imports EP007 witness-trail packet and preserves unresolv
   assert.ok(ep007.assetDependencies.some((item) => item.id === "ONE-SHOT-WORKERS-QUEUE-EP007-001"));
   assert.equal(ep006.continuityAudit.crossEpisodeStatus, "UNMEASURED_EP006_TO_EP007_CAUSE");
   assert.equal(ep007.continuityAudit.incomingHandoffStatus, "PASS_EP006_TO_EP007_VISUAL_BRIDGE");
-  assert.equal(ep007.continuityAudit.crossEpisodeStatus, "UNMEASURED_PENDING_EP008");
+  assert.equal(ep007.continuityAudit.crossEpisodeStatus, "PASS_EP007_TO_EP008");
   assert.equal(ep007.productionPacket.acceptance.generatedMedia, 0);
   assert.equal(world.assetPlan.oneShotAssetCount, world.assetPlan.oneShotAssets.length);
   assert.ok(world.assetPlan.oneShotAssets.some((item) => item.id === "ONE-SHOT-GRANARY-EMPTY-EP007-001"));
@@ -442,7 +473,7 @@ test("Through the Dust imports EP005 ba/ka distinction and verifies the EP004-to
   assert.equal(ep005.visualDirection.status, "draft-not-art-approved");
   assert.equal(ep005.visualDirection.storyboardPanelIds.length, 6);
   assert.ok(ep005.assetDependencies.some((item) => item.id === "CHR-004"));
-  assert.ok(ep005.assetDependencies.some((item) => item.id === "CHR-008"));
+  assert.ok(ep005.assetDependencies.some((item) => item.id === "ONE-SHOT-BOATMAN-EP005-001"));
   assert.equal(ep005.continuityAudit.incomingHandoffStatus, "PASS_EP004_TO_EP005");
   assert.equal(ep005.continuityAudit.crossEpisodeStatus, "UNMEASURED_EP005_TO_EP006_TERMS");
   assert.equal(ep005.productionPacket.acceptance.generatedMedia, 0);
