@@ -142,6 +142,12 @@ export const DUAT_PRODUCTION_PACKET_005_V1 = {
       "id": "PRP-007",
       "name": "Offering table",
       "status": "planned-not-generated-not-approved"
+    },
+    {
+      "id": "ONE-SHOT-BOATMAN-EP005-001",
+      "name": "Unnamed far-bank boatman",
+      "status": "planned-not-generated-not-approved",
+      "reusable": false
     }
   ],
   "continuity": {
