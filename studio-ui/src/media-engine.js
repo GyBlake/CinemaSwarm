@@ -65,6 +65,10 @@ export function buildMediaBrief(input, workspace) {
       id: panel.id, number: panel.number, title: panel.title,
       beat: panel.beat || "", shot: panel.shot || "", audio: panel.audio || "",
       dialogue: panel.dialogue || "", performance: panel.performance || "",
+      visualPrompt: panel.visualPrompt || "", videoPrompt: panel.videoPrompt || "", negativePrompt: panel.negativePrompt || "",
+      camera: panel.camera || "", composition: panel.composition || "", lighting: panel.lighting || "",
+      soundDesign: panel.soundDesign || "", musicDirection: panel.musicDirection || "",
+      durationSeconds: panel.durationSeconds || null, locationName: panel.locationName || "",
       continuityNotes: panel.continuityNotes || ""
     } : null,
     characters,
@@ -102,6 +106,9 @@ export function formatHiggsfieldHandoff(brief) {
     "",
     "TASK GUIDANCE",
     task.guidance,
+    "",
+    "SCENE GENERATION BRIEF",
+    brief.panel ? [brief.panel.locationName ? "Location: " + brief.panel.locationName : "", "Duration: " + (brief.panel.durationSeconds || "Provider default") + " seconds", "Visual prompt: " + brief.panel.visualPrompt, "Video prompt: " + brief.panel.videoPrompt, "Negative prompt: " + brief.panel.negativePrompt, "Camera: " + brief.panel.camera, "Composition: " + brief.panel.composition, "Lighting: " + brief.panel.lighting, "Sound design: " + brief.panel.soundDesign, "Music direction: " + brief.panel.musicDirection].filter(Boolean).join("\n") : "No scene selected.",
     "",
     "CHARACTER CONTINUITY",
     ...brief.characters.map((character) => [
