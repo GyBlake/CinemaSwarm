@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -14,14 +14,14 @@
     "0_nucleus": "pass",
     "1_world_genesis": "pass",
     "2_season_architecture": "pass",
-    "3_episode_scripts": "150_first_pass_drafts_present; external_source_annotations_20_of_150; explicit_game_mechanics_0; script_visual_direction_0; continuity_QA_unmeasured",
+    "3_episode_scripts": "150_first_pass_drafts; 20_source_annotations_present_unreviewed; EP001_game_mechanic_and_visual_direction_draft; EP001_local_continuity_pass; EP001_to_EP002_continuity_unmeasured; 149_packets_open",
     "4_storyboards": "textual_draft_gate_150_episodes_760_shots; illustrated_panels_unmeasured; script_approval_pending",
     "5_audio_music": "150_score_and_150_sfx_plans_imported; no_recorded_audio; generation_credit_blocked",
     "6_assets": "43_asset_plans; 16_reference_linked; 27_open; no_generated_media",
     "7_render_edit": "unmeasured",
     "8_continuity_qa": "unmeasured",
     "9_delivery_archive": "unmeasured",
-    "studio_native_estate_import": "150_episodes_760_shots_150_state_deltas_300_audio_plans_43_asset_plans_20_source_annotations_imported; EP001_packet_import_implemented_pending_CI"
+    "studio_native_estate_import": "PASS_CI_50720045667; 150_episodes_760_shots_150_state_deltas_300_audio_plans_43_asset_plans_20_source_annotations_EP001_production_packet"
   },
   "verified_existing_artifacts": {
     "series_brief": "present_draft",
@@ -383,14 +383,15 @@
     "crossEpisodeContinuity": "unmeasured pending EP002",
     "scriptApproval": "not-approved",
     "generatedMedia": 0,
-    "studioImport": "implemented-pending-CI",
+    "studioImport": "PASS_CI_50720045667",
     "nativeFields": [
       "productionPacket",
       "gameMechanic",
       "visualDirection",
       "continuityAudit",
       "productionPacketStatus"
-    ]
+    ],
+    "assetRegistryCupId": "ONE-SHOT-CUP-001"
   },
   "updated_at": "2026-12-20",
   "studio_native_estate_import": "PASS_CI_50719111484; source_annotation_import_pending_CI"
