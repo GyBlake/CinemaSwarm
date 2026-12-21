@@ -1,10 +1,10 @@
 # Through the Dust — Production Progress Log
 
-**Last updated:** 2026-12-19  
+**Last updated:** 2026-12-20  
 **Branch:** world/through-the-dust-duat-150ep-20261218  
-**Status:** ACTIVE / Phase 5 Audio-Music / no finished audiovisual episodes claimed.
+**Status:** ACTIVE / Phases 3–6 packet and asset gestation / no rendered audiovisual episodes claimed.
 
-**Latest audit commit:** d988f06ef0ab55abd2969ef6391d17e477a1dc8f
+**Latest CI-verified code state:** a8100c7ee9fe1ebb036e76340b3c5a64335715ac (GitHub Actions 50724401101, success).
 
 ## Verified completed gates
 
@@ -317,3 +317,18 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Season 1 state-ledger titles were restored against the canonical script headings (50/50 match).
 - No generated characters, environments, props, illustrated storyboards, recorded audio masters, rendered episodes or published masters are verified.
 - Next: build EP004's Opening of the Mouth packet and test the EP003→EP004 handoff; then move from text/metadata scaffolding into approved media generation.
+
+## 2026-12-20 · EP001–008 production packets, 150 mechanics and first native media preview
+
+- Native Studio now contains **150/150 episode source-annotation records**. All remain UNREVIEWED pending specialist review; provenance notes are not historical approval.
+- Native Studio now contains **150/150 game-mechanic draft records**. None are playtested or approved. EP001–008 have packet-specific mechanics: BA-01, REN-01, BODY-01, SENSE-01, COMPANIONS-01, REN-02, MEMORY-02 and PROVISION-01.
+- **EP001–EP008 production packets** are imported with episode-specific mechanics, visual-direction drafts and continuity contracts. All eight remain unapproved.
+- The storyboard estate remains **760 textual shot plans across 150 episodes**. Eight episodes now have packet-level visual direction; illustrated boards are not verified.
+- Continuity: EP001→EP002, EP002→EP003, EP003→EP004, EP004→EP005 and EP007→EP008 PASS. EP005→EP006 has a passing visual bridge but crossing terms remain UNMEASURED. EP006→EP007 has a passing visual bridge but the gate-to-road cause remains UNMEASURED. EP008→EP009 remains UNMEASURED.
+- The asset registry is now version **1.7.0**: 43 reusable plans (16 reference-linked, 27 open) and 16 one-shot dependencies. One actual image preview, ENV-003-THRESHOLD-HALL-CONCEPT-V1, is imported into the native Asset Library as **Pending review**. It is a 256×144 concept preview, not a final master, not historical reconstruction and not approved canon. No other generated assets are verified.
+- The Studio estate retains 150 episodes, 760 textual storyboard panels, 300 planned audio cues and one evidence-bound society template (SOC-EMBALMING-WORKCREW-001).
+- GitHub Actions run 50724401101 passed Studio tests, frontend build, Python compilation and Python tests after the packet, mechanic, asset-plan and concept-preview imports.
+- Still open: nine scene-heading reviews; specialist historical review; 142 episode-specific visual-direction packets; 142 detailed production packets; further character/environment/prop media; additional society templates; illustrated boards; recorded audio; rendered episode masters; end-to-end QA and archive.
+- Audio generation remains blocked by the previously verified 10-credit balance versus the 14-credit rounded charge. No job was submitted and no credits were spent.
+- **Next dependency:** continue with EP009 in sequence, reconcile the two unresolved transition questions without inventing answers, and expand the native character/companion, society and media registries. Do not mark planned assets or draft packets as approved.
+
