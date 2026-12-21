@@ -88,7 +88,7 @@ export function validateCompleteWorldSeed(seed, options = {}) {
   if (!Number.isSafeInteger(seed.revision) || seed.revision < 1) throw new TypeError("revision must be a positive integer");
   const w = seed.world;
   if (!w || typeof w !== "object") throw new TypeError("world is required");
-  for (const key of ["name", "genre", "logline", "premise", "tone", "visualStyle", "historicalAndCulturalFrame", "worldHistory", "geography", "cosmology", "technologyOrMagic", "socialSystems", "narrativeEngine", "keyArtPrompt"]) nonEmpty(w[key], "world." + key, 12);
+  nonEmpty(w.name, "world.name", 2);\n  for (const key of ["genre", "logline", "premise", "tone", "visualStyle", "historicalAndCulturalFrame", "worldHistory", "geography", "cosmology", "technologyOrMagic", "socialSystems", "narrativeEngine", "keyArtPrompt"]) nonEmpty(w[key], "world." + key, 12);
   list(w.themes, "world.themes", 3);
   list(w.canonRules, "world.canonRules", 5);
   const characters = list(seed.characters, "characters", 4);
@@ -114,21 +114,21 @@ export function validateCompleteWorldSeed(seed, options = {}) {
 
   const factions = list(seed.factions, "factions", 2);
   uniqueIds(factions, "factions");
-  for (const [i, f] of factions.entries()) { for (const key of ["name", "purpose", "structure", "visualIdentity"]) nonEmpty(f[key], "factions[" + i + "]." + key, 12); textList(f.resources, "factions[" + i + "].resources", 1); textList(f.relationships, "factions[" + i + "].relationships", 1); }
+  for (const [i, f] of factions.entries()) { nonEmpty(f.name, "factions[" + i + "].name", 2); for (const key of ["purpose", "structure", "visualIdentity"]) nonEmpty(f[key], "factions[" + i + "]." + key, 12); textList(f.resources, "factions[" + i + "].resources", 1); textList(f.relationships, "factions[" + i + "].relationships", 1); }
   const seasons = list(seed.seasons, "seasons", 1);
   uniqueIds(seasons, "seasons");
   const episodeIds = new Set();
   let episodeCount = 0;
   let sceneCount = 0;
   for (const [si, season] of seasons.entries()) {
-    for (const key of ["title", "premise", "arc", "finalePayoff"]) nonEmpty(season[key], "seasons[" + si + "]." + key, 12);
+    nonEmpty(season.title, "seasons[" + si + "].title", 2);\n    for (const key of ["premise", "arc", "finalePayoff"]) nonEmpty(season[key], "seasons[" + si + "]." + key, 12);
     const episodes = list(season.episodes, "seasons[" + si + "].episodes", 1);
     uniqueIds(episodes, "seasons[" + si + "].episodes");
     for (const [ei, episode] of episodes.entries()) {
       episodeCount++;
       if (episodeIds.has(episode.id)) throw new TypeError("Episode IDs must be globally unique: " + episode.id);
       episodeIds.add(episode.id);
-      for (const key of ["title", "logline", "synopsis", "emotionalArc", "openingState", "closingState"]) nonEmpty(episode[key], "episode." + key, 20);
+      nonEmpty(episode.title, "episode.title", 2);\n      for (const key of ["logline", "synopsis", "emotionalArc", "openingState", "closingState"]) nonEmpty(episode[key], "episode." + key, 20);
       const scenes = list(episode.scenes, "episode.scenes", 3);
       uniqueIds(scenes, "episode " + episode.id + " scenes");
       for (const [xi, scene] of scenes.entries()) {
