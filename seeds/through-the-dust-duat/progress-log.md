@@ -144,3 +144,12 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - CI run `50717909694` executed the new continuity import test successfully, but exposed another stale assumption in the legacy Jelani seed test: it expected the only character-state record to occupy array index zero.
 - The 150 new Duat state records make array ordering unsuitable as identity. Replaced the positional assertion with a stable lookup by the legacy Jelani panel ID. This preserves the original check without depending on storage ordering.
 - CI rerun is pending on the repaired commit. The earlier episode, panel and state-count regressions have been repaired; the complete suite has not yet passed on the current head.
+
+
+## 2026-12-20 · Reusable asset plan compiled
+
+- Parsed the canonical asset register, character model sheets, environment design bible and visual direction bible into `studio-ui/src/seeds/duat-asset-plan-v1.js`.
+- Registered 43 reusable asset plans: 8 character identity masters, 19 environment masters, 8 recurring props and 8 visual motifs. The world record receives the structured plan; the Asset Library receives a JSON plan file marked `Plan · no generated media`.
+- Every plan remains `planned`, `not-generated`, and `not-approved`. The 760 storyboard shots are explicitly unmapped to asset IDs until their dependencies are reviewed. No image, model, animation, voice or sound asset is claimed.
+- Added regression coverage for family counts, source attachment and the non-media boundary. The workspace backup test was updated for the additional plan document.
+- CI verification is pending. The existing historical period and visual identity approval locks remain open.
