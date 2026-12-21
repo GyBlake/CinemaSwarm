@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -14,14 +14,14 @@
     "0_nucleus": "pass",
     "1_world_genesis": "pass",
     "2_season_architecture": "pass",
-    "3_episode_scripts": "150_first_pass_drafts_unapproved; 150_source_annotations_present_unreviewed_and_imported; 0_explicit_game_mechanic_fields; 9_scene_headings_need_format_review; EP001_BA01_EP002_REN01_drafts; EP001_to_EP002_pass; EP002_to_EP003_pass; 147_packets_open",
+    "3_episode_scripts": "150_first_pass_drafts; 150_source_annotation_dossiers_present_unreviewed; 3_game_mechanic_and_visual_packets; EP001_EP002_EP003_local_continuity_pass; EP001_to_EP002_and_EP002_to_EP003_handoffs_pass; EP003_to_EP004_unmeasured; 147_packets_open",
     "4_storyboards": "textual_draft_gate_150_episodes_760_shots; illustrated_panels_unmeasured; script_approval_pending",
     "5_audio_music": "150_score_and_150_sfx_plans_imported; no_recorded_audio; generation_credit_blocked",
-    "6_assets": "43_reusable_asset_plans; 16_reference_linked; 27_open; 2_one_shot_assets_planned; no_generated_media",
+    "6_assets": "43_reusable_asset_plans; 16_reference_linked; 27_open; 5_one_shot_assets_planned; no_generated_media",
     "7_render_edit": "unmeasured",
-    "8_continuity_qa": "EP001_local_pass; EP002_local_pass; EP001_to_EP002_pass; EP002_to_EP003_unmeasured; remaining_chain_unmeasured",
+    "8_continuity_qa": "EP001_local_pass; EP002_local_pass; EP003_local_pass; EP001_to_EP002_pass; EP002_to_EP003_pass; EP003_to_EP004_unmeasured; remaining_chain_unmeasured",
     "9_delivery_archive": "unmeasured",
-    "studio_native_estate_import": "PASS_CI_50721314802; 150_episodes_760_textual_shots_150_state_deltas_300_audio_plans_43_reusable_asset_plans_150_source_annotations_8_source_documents; source_notes_unreviewed"
+    "studio_native_estate_import": "PASS_CI_50721314802; 150_source_annotations_imported; EP001_EP002_EP003_production_packets_imported; 43_reusable_assets; 5_one_shot_assets; 1_society_template"
   },
   "verified_existing_artifacts": {
     "series_brief": "present_draft",
@@ -416,17 +416,17 @@
     ],
     "incomingHandoff": "PASS_EP001_TO_EP002",
     "localContinuity": "PASS",
-    "crossEpisodeContinuity": "UNMEASURED_PENDING_EP003",
+    "crossEpisodeContinuity": "PASS_EP002_TO_EP003",
     "studioImport": "PASS_CI_50720718418",
     "generatedMedia": 0,
     "scriptApproval": "not-approved"
   },
   "source_annotation_coverage": {
-    "present": 80,
+    "present": 150,
     "total": 150,
     "specialistReview": "unmeasured",
-    "studioImported": 20,
-    "studioImportPending": 60
+    "studioImported": 150,
+    "importStatus": "PASS_CI_50721314802"
   },
   "studio_source_annotation_import_audit": {
     "result": "PASS",
@@ -445,5 +445,38 @@
       "repeat initialization idempotent"
     ],
     "caveat": "Repository source annotations are research notes, not Egyptologist approval or final script approval."
+  },
+  "episode_packet_progress_003": {
+    "episode": "duat-s1-e003",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-003.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "BODY-01 Preservation Thread; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "societyTemplate": "SOC-EMBALMING-WORKCREW-001; draft-evidence-bound",
+    "assetDependencies": [
+      "ENV-002",
+      "CHR-001",
+      "CHR-002",
+      "CHR-003",
+      "PRP-002",
+      "PRP-006",
+      "ONE-SHOT-AMULET-EP003-001",
+      "ONE-SHOT-RESIN-BOWL-EP003-001",
+      "ONE-SHOT-EMBALMING-WORKCREW-003"
+    ],
+    "incomingHandoff": "PASS_EP002_TO_EP003",
+    "localContinuity": "PASS",
+    "crossEpisodeContinuity": "UNMEASURED_PENDING_EP004",
+    "studioImport": "PASS_CI_50721314802",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved"
+  },
+  "society_template_progress": {
+    "count": 1,
+    "templates": [
+      "SOC-EMBALMING-WORKCREW-001"
+    ],
+    "status": "draft-evidence-bound"
   }
 }
