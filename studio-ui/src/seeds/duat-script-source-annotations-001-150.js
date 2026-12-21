@@ -37,6 +37,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "Smarthistory, Ancient Egyptian mortuary texts",
         "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/"
+      },
+      {
+        "label": "project cosmology/source matrix",
+        "path": "cosmology-source-matrix.md"
       }
     ],
     "dramaticInvention": "The damaged cartouche, the gatekeeper's refusal and the idea that speaking the name unlocks this specific gate are dramatic mechanics.",
@@ -135,6 +139,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "evidence": "SCHOLARLY INTERPRETATION — ren is treated as a dimension of personhood in the source matrix. No specific primary-text witness has yet been assigned to this episode's gate test.",
     "sources": [
       {
+        "label": "Project cosmology/source matrix",
+        "path": "cosmology-source-matrix.md"
+      },
+      {
         "label": "Smarthistory, Ancient Egyptian mortuary texts",
         "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/"
       }
@@ -154,6 +162,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "learningClaim": "Desert and threshold imagery can support a passage sequence, but it is not a literal universal map of the Duat.",
     "evidence": "DRAMATIC INVENTION — the ash road, memory-bearing footprints and its route are invented for the series. The source matrix explicitly cautions against turning threshold imagery into a fixed map.",
     "sources": [
+      {
+        "label": "Project cosmology/source matrix",
+        "path": "cosmology-source-matrix.md"
+      },
       {
         "label": "Smarthistory, Ancient Egyptian mortuary texts",
         "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/"
@@ -221,7 +233,16 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "title": "Henu the Scribe",
     "learningClaim": "The guide's knowledge is mediated through funerary texts and interpretation.",
     "evidence": "DRAMATIC INVENTION — Henu is a fictional deceased lector-priest. The canon registry explicitly states he is not an attested historical person or deity.",
-    "sources": [],
+    "sources": [
+      {
+        "label": "Canon registry",
+        "path": "canon-registry.md"
+      },
+      {
+        "label": "source map",
+        "path": "source-map.md"
+      }
+    ],
     "dramaticInvention": "Henu's biography, dialogue, personal relationship with the Pharaoh and exact knowledge.",
     "openReview": "Preserve Henu's fictional status. Papyrus is a material prop, not evidence that this fictional priest existed.",
     "status": "UNMEASURED · human/specialist review required",
@@ -244,6 +265,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "Museo Egizio lecture, Tales from the Other Side",
         "url": "https://www.youtube.com/watch?v=IhEA2UBUoHM"
+      },
+      {
+        "label": "project source matrix",
+        "path": "cosmology-source-matrix.md"
       }
     ],
     "dramaticInvention": "Henu's exact lesson and the visual demonstration.",
@@ -312,6 +337,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "The Met, Amduat Papyrus of Djedmutesankh",
         "url": "https://www.metmuseum.org/art/collection/search/550898"
+      },
+      {
+        "label": "project source matrix",
+        "path": "cosmology-source-matrix.md"
       }
     ],
     "dramaticInvention": "The watch sequence, its duration and its effect on the crew.",
@@ -328,7 +357,12 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "title": "Names of the Crew",
     "learningClaim": "The story uses names and roles to establish a cooperative crew.",
     "evidence": "DRAMATIC INVENTION — the named crew and their exact roles are fictional. No ancient crew roster is asserted.",
-    "sources": [],
+    "sources": [
+      {
+        "label": "Canon registry",
+        "path": "canon-registry.md"
+      }
+    ],
     "dramaticInvention": "Crew members, their names, roles, powers and relationships.",
     "openReview": "Keep fictional crew names separate from attested deities, gatekeepers and deceased persons in any future asset or dialogue.",
     "status": "UNMEASURED · human/specialist review required",
@@ -367,7 +401,12 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "title": "The Sand That Eats Sound",
     "learningClaim": "The sound-erasing sand is a dramatic obstacle.",
     "evidence": "DRAMATIC INVENTION — the sound-consuming sand, its physical rules and its route are not attributed to an ancient text.",
-    "sources": [],
+    "sources": [
+      {
+        "label": "Project cosmology/source matrix",
+        "path": "cosmology-source-matrix.md"
+      }
+    ],
     "dramaticInvention": "Entire hazard and its game rule.",
     "openReview": "Keep this clearly labeled as invention; any future sound mechanic must be fair and established before use.",
     "status": "UNMEASURED · human/specialist review required",
@@ -407,6 +446,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "learningClaim": "The threshold puzzle tests knowledge and invocation in the series' game grammar.",
     "evidence": "DRAMATIC INVENTION — the three-question sequence is not assigned to an ancient source in the current matrix.",
     "sources": [
+      {
+        "label": "Project canon registry",
+        "path": "canon-registry.md"
+      },
       {
         "label": "Global Egyptian Museum, Book of Gates",
         "url": "https://www.globalegyptianmuseum.org/glossary.aspx?id=373"
@@ -454,6 +497,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "UCL Digital Egypt, Book of the Dead chapters by number",
         "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bdbynumber.html"
+      },
+      {
+        "label": "project Amduat source anchors",
+        "path": "source-map.md"
       }
     ],
     "dramaticInvention": "The lake, blades, inscriptions and their response to observation.",
@@ -554,6 +601,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "The Met, Amduat Papyrus of Henettawy",
         "url": "https://www.metmuseum.org/art/collection/search/551100"
+      },
+      {
+        "label": "project cosmology/source matrix",
+        "path": "cosmology-source-matrix.md"
       }
     ],
     "dramaticInvention": "The coil lifting this boat, the ferryman's role and the interrupted unspoken recitation.",
@@ -598,6 +649,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "The Met, Amduat Papyrus of Djedmutesankh",
         "url": "https://www.metmuseum.org/art/collection/search/550898"
+      },
+      {
+        "label": "project visual direction bible",
+        "path": "visual-direction-bible.md"
       }
     ],
     "dramaticInvention": "Entire rope mechanism and its puzzle timing.",
@@ -642,6 +697,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "Smarthistory, Ancient Egyptian mortuary texts: an introduction",
         "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/"
+      },
+      {
+        "label": "project cosmology/source matrix",
+        "path": "cosmology-source-matrix.md"
       }
     ],
     "dramaticInvention": "Names trapped beneath sand and the Pharaoh shielding one from wind.",
@@ -662,6 +721,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "The Met collection, Egyptian Art",
         "url": "https://www.metmuseum.org/art/collection/search?department=10"
+      },
+      {
+        "label": "project canon registry",
+        "path": "canon-registry.md"
       }
     ],
     "dramaticInvention": "The cartouche cracking, its appearance in the Duat and its relation to the Pharaoh's moral reckoning.",
@@ -826,6 +889,14 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "The Met, Egyptian Art collection",
         "url": "https://www.metmuseum.org/art/collection/search?department=10"
+      },
+      {
+        "label": "project cosmology/source matrix",
+        "path": "cosmology-source-matrix.md"
+      },
+      {
+        "label": "project visual reference register",
+        "path": "visual-reference-register-v1.md"
       }
     ],
     "dramaticInvention": "The sandbank, the halted boat and the mound's pulse.",
@@ -846,6 +917,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "The Met, Amduat Papyrus of Djedmutesankh",
         "url": "https://www.metmuseum.org/art/collection/search/550898"
+      },
+      {
+        "label": "project cosmology/source matrix",
+        "path": "cosmology-source-matrix.md"
       }
     ],
     "dramaticInvention": "The faceless serpent, its circuit around the mound and its withdrawal.",
@@ -1042,6 +1117,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "Smarthistory, Ancient Egyptian mortuary texts: an introduction",
         "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/"
+      },
+      {
+        "label": "project cosmology/source matrix",
+        "path": "cosmology-source-matrix.md"
       }
     ],
     "dramaticInvention": "Shadow rising first, circling the body and speaking a syllable.",
@@ -1062,6 +1141,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "Smarthistory, Ancient Egyptian mortuary texts",
         "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/"
+      },
+      {
+        "label": "project source map",
+        "path": "source-map.md"
       }
     ],
     "dramaticInvention": "The recovered syllable, glowing sign and childhood writing memory.",
@@ -1254,6 +1337,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "The Met, Amduat Papyrus of Djedmutesankh",
         "url": "https://www.metmuseum.org/art/collection/search/550898"
+      },
+      {
+        "label": "project cosmology/source matrix",
+        "path": "cosmology-source-matrix.md"
       }
     ],
     "dramaticInvention": "Entire reverse-current encounter and its gameplay.",
@@ -1274,6 +1361,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "Smarthistory, Ancient Egyptian mortuary texts",
         "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/"
+      },
+      {
+        "label": "project canon registry",
+        "path": "canon-registry.md"
       }
     ],
     "dramaticInvention": "The island, voices and their ability to speak the farmer's name.",
@@ -1318,6 +1409,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "The Met, Egyptian Art collection",
         "url": "https://www.metmuseum.org/art/collection/search?department=10"
+      },
+      {
+        "label": "project visual reference register",
+        "path": "visual-reference-register-v1.md"
       }
     ],
     "dramaticInvention": "The floating mask, changing face and crownless reflection.",
@@ -1362,6 +1457,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "The Met, Egyptian Art collection",
         "url": "https://www.metmuseum.org/art/collection/search?department=10"
+      },
+      {
+        "label": "project cosmology/source matrix",
+        "path": "cosmology-source-matrix.md"
       }
     ],
     "dramaticInvention": "The ford encounter, crocodile's gesture and possible return of the lost sword.",
@@ -1379,6 +1478,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "learningClaim": "Repeated imagery in this series is a narrative echo and does not prove one fixed Duat geography.",
     "evidence": "DRAMATIC INVENTION — the repeated blade lake and its relation to the crocodile ford have no identified textual witness.",
     "sources": [
+      {
+        "label": "Project cosmology/source matrix",
+        "path": "cosmology-source-matrix.md"
+      },
       {
         "label": "UCL Digital Egypt, Book of the Dead chapters by number",
         "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bdbynumber.html"
@@ -1402,6 +1505,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "Smarthistory, Ancient Egyptian mortuary texts",
         "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/"
+      },
+      {
+        "label": "project cosmology/source matrix",
+        "path": "cosmology-source-matrix.md"
       }
     ],
     "dramaticInvention": "Shadow emerging from mud, pointing to the sword and staging a test.",
@@ -1494,6 +1601,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "Smarthistory, Ancient Egyptian mortuary texts",
         "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/"
+      },
+      {
+        "label": "project cosmology/source matrix",
+        "path": "cosmology-source-matrix.md"
       }
     ],
     "dramaticInvention": "Names rising as lights and passing as a chorus.",
@@ -1514,6 +1625,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "The Met, Egyptian Art collection",
         "url": "https://www.metmuseum.org/art/collection/search?department=10"
+      },
+      {
+        "label": "project visual reference register",
+        "path": "visual-reference-register-v1.md"
       }
     ],
     "dramaticInvention": "The false door, dust transformation and puzzle.",
@@ -1586,6 +1701,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "The Met, Amduat Papyrus of Djedmutesankh",
         "url": "https://www.metmuseum.org/art/collection/search/550898"
+      },
+      {
+        "label": "project cosmology/source matrix",
+        "path": "cosmology-source-matrix.md"
       }
     ],
     "dramaticInvention": "The rising water, submerged figures and their arrangement.",
@@ -2714,6 +2833,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "Smarthistory, Ancient Egyptian mortuary texts",
         "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/"
+      },
+      {
+        "label": "project canon registry",
+        "path": "canon-registry.md"
       }
     ],
     "dramaticInvention": "The cartouche's restoration without signs and its glow.",
@@ -2842,6 +2965,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "UCL Digital Egypt, Creation",
         "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/religion/deitiescreation.html"
+      },
+      {
+        "label": "project cosmology/source matrix",
+        "path": "cosmology-source-matrix.md"
       }
     ],
     "dramaticInvention": "The glowing words and scroll opening like a horizon.",
@@ -3026,6 +3153,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "The Met, Amduat Papyrus of Djedmutesankh",
         "url": "https://www.metmuseum.org/art/collection/search/550898"
+      },
+      {
+        "label": "project cosmology/source matrix",
+        "path": "cosmology-source-matrix.md"
       }
     ],
     "dramaticInvention": "The faceless current, Pharaoh placing a stone and water returning elsewhere.",
@@ -3046,6 +3177,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "UCL Digital Egypt, Creation",
         "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/religion/deitiescreation.html"
+      },
+      {
+        "label": "project cosmology/source matrix",
+        "path": "cosmology-source-matrix.md"
       }
     ],
     "dramaticInvention": "Pharaoh and Henu moving the stone and restoring the dry channel.",
@@ -3256,6 +3391,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "evidence": "DRAMATIC INVENTION — Henu is fictional and his missing name is a series device. The canon registry prohibits presenting him as an attested historical person or deity.",
     "sources": [
       {
+        "label": "Project canon registry",
+        "path": "canon-registry.md"
+      },
+      {
         "label": "Smarthistory, Ancient Egyptian mortuary texts",
         "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/"
       }
@@ -3282,6 +3421,10 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "Smarthistory, Ancient Egyptian mortuary texts",
         "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/"
+      },
+      {
+        "label": "project canon registry",
+        "path": "canon-registry.md"
       }
     ],
     "dramaticInvention": "The cartouche whole but empty and the final crownless walk.",
