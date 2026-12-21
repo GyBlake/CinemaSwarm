@@ -188,3 +188,26 @@ test("Through the Dust registers a reusable asset plan without inventing generat
   const repeated = await initializeDatabase();
   assert.equal(repeated.assets.filter((item) => item.id === "duat-asset-plan-v1").length, 1);
 });
+
+
+test("Through the Dust imports 150 first-pass scripts and links every storyboard panel without claiming script approval", async () => {
+  const first = await initializeDatabase();
+  const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
+  const episodes = first.episodes.filter((item) => item.worldId === "world-through-the-dust-duat").sort((a,b)=>a.number-b.number);
+  assert.equal(episodes.length, 150);
+  assert.ok(episodes.every((item) => item.canonicalScriptDraft && item.scriptWordCount > 0 && item.scriptStatus === "draft-incomplete-gate"));
+  assert.ok(episodes.every((item) => item.scriptAudit.hasDialogue && item.scriptAudit.hasLearningFocus && item.scriptAudit.hasContinuityDelta && item.scriptAudit.hasSoundDirection));
+  assert.equal(episodes.filter((item) => item.scriptAudit.hasEndHook).length, 149);
+  assert.equal(episodes.filter((item) => item.scriptAudit.hasFinalImage).length, 1);
+  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitSourceNote).length, 0);
+  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitGameMechanic).length, 0);
+  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitVisualDirection).length, 0);
+  assert.equal(episodes.filter((item) => item.scriptAudit.hasSceneHeading).length, 141);
+  assert.equal(episodes.reduce((sum,item)=>sum+item.storyboardPanelCount,0), 760);
+  assert.ok(episodes.every((item) => item.storyboardPanelIds.length === item.storyboardPanelCount));
+  assert.ok(world.sourceDossier.documents.some((doc) => doc.category === "150-episode-first-pass-screenplay-drafts"));
+  assert.equal(world.scriptAudit.episodes, 150);
+  assert.equal(world.scriptAudit.sourceNoteCount, 0);
+  const repeated = await initializeDatabase();
+  assert.equal(repeated.episodes.filter((item) => item.worldId === "world-through-the-dust-duat" && item.canonicalScriptDraft).length, 150);
+});
