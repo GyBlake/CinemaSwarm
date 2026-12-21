@@ -91,7 +91,8 @@ export function validateCompleteWorldSeed(seed, options = {}) {
   for (const key of ["name", "genre", "logline", "premise", "tone", "visualStyle", "historicalAndCulturalFrame", "worldHistory", "geography", "cosmology", "technologyOrMagic", "socialSystems", "narrativeEngine", "keyArtPrompt"]) nonEmpty(w[key], "world." + key, 12);
   list(w.themes, "world.themes", 3);
   list(w.canonRules, "world.canonRules", 5);
-  const characters = list(seed.characters, "characters", 4);\n  if (characters.length > 16) throw new TypeError("World cast exceeds the initial genesis limit of 16 avatar profiles.");
+  const characters = list(seed.characters, "characters", 4);
+  if (characters.length > 16) throw new TypeError("World cast exceeds the initial genesis limit of 16 avatar profiles.");
   uniqueIds(characters, "characters");
   for (const requiredKind of ["protagonist", "antagonist", "npc"]) if (!characters.some((character) => character.kind === requiredKind)) throw new TypeError("World cast must include at least one " + requiredKind + " profile with an avatar.");
   const characterNames = new Set();
