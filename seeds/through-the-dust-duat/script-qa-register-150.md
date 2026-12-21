@@ -163,7 +163,8 @@
 - Dialogue, learning focus, on-screen learning line, continuity delta and sound direction are present in all 150 sections.
 - 149 scripts have an explicit end hook; EP150 uses a final image.
 - 141 scripts contain a conventional scene heading; 9 need a scene-heading audit.
-- Source annotation dossiers: 20 / 150 present and UNREVIEWED; EP021–150 remain MISSING. These are provenance packets, not specialist approvals.
+- Source annotation dossiers: 80 / 150 present and UNREVIEWED; EP081–150 remain MISSING. These are provenance packets, not specialist approvals.
+- Native Studio source-annotation records: 20 / 80 imported (EP001–020); EP021–080 remain source-only pending import.
 - Game-mechanic production packets: 2 / 150 (EP001 BA-01 and EP002 REN-01); both are drafts and not playtested.
 - Episode visual-direction packets: 2 / 150 (EP001–002), both drafts and not art-approved. The 760 textual storyboard shots are separately linked to all 150 episode records.
 - Continuity QA: EP001 and EP002 local checks PASS; the EP001→EP002 handoff PASS; EP002→EP003 and the remaining episode chain remain UNMEASURED.
@@ -174,4 +175,4 @@ Each row can advance only when source provenance, explicit game mechanic, script
 
 ## Source annotation progress
 
-EP001–020 have source annotation dossiers in `script-source-annotations-001-020.md`; all remain UNMEASURED pending specialist review. EP021–150 remain MISSING. EP001–002 now have draft game-mechanic and visual-direction packets; neither is approved or playtested.
+EP001–080 have source annotation dossiers across four batch files; all remain UNMEASURED pending specialist review. EP081–150 remain MISSING. Only EP001–020 are imported as native Studio source-annotation records so far. EP001–002 have draft game-mechanic and visual-direction packets; neither is approved or playtested.
