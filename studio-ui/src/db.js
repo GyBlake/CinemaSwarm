@@ -1482,7 +1482,7 @@ export async function initializeDatabase() {
     tx.objectStore("episodes").put({
       ...ep004,
       productionPacket: ep004Packet,
-      gameMechanic: ep004.gameMechanic || DUAT_PRODUCTION_PACKET_004_V1.gameMechanic,
+      gameMechanic: ep004.gameMechanic?.id === "DUAT-GM-004" ? DUAT_PRODUCTION_PACKET_004_V1.gameMechanic : (ep004.gameMechanic || DUAT_PRODUCTION_PACKET_004_V1.gameMechanic),
       visualDirection: ep004.visualDirection || DUAT_PRODUCTION_PACKET_004_V1.visualDirection,
       assetDependencies: ep004.assetDependencies || DUAT_PRODUCTION_PACKET_004_V1.assetDependencies,
       continuityAudit: ep004.continuityAudit || DUAT_PRODUCTION_PACKET_004_V1.continuity,
