@@ -89,7 +89,7 @@ No generated image, model, animation, voice, sound master or rendered shot is cl
 **Carry-forward locks for EP002**
 - Keep the body in the royal chamber unless a transition explicitly accounts for it.
 - Carry Henu and his papyrus forward; do not silently drop the prop.
-- Reconcile EP002's threshold hall with the first doorway revealed here. It is the next passage in the same sequence unless the script explicitly establishes otherwise.
+- Resolved by the EP002 staging note: the doorway revealed here is the entrance into Threshold Hall; the black-stone door in EP002 is a separate inner gate. The establishing shot shows the entrance behind Pharaoh and Henu and the inner gate ahead.
 - Pharaoh's name remains unrecovered; no personal name, dynasty or reign may be inferred.
 - Do not turn the ba into a combat companion or independent problem-solver.
 
@@ -98,7 +98,7 @@ No generated image, model, animation, voice, sound master or rendered shot is cl
 - Henu's fictional status retained: PASS.
 - Threshold visible but not traversed: PASS.
 - Unassigned identity and period preserved: PASS.
-- Cross-episode state propagation: UNMEASURED pending EP002 reconciliation.
+- EP001→EP002 handoff: PASS. Henu's papyrus persists; the ba is off-screen rather than absent; Pharaoh has crossed only the hall entrance; the inner gate remains closed.
 - Specialist historical, canon and visual approval: UNMEASURED.
 
 ## 6. Acceptance status
@@ -109,8 +109,8 @@ No generated image, model, animation, voice, sound master or rendered shot is cl
 | Game mechanic specified | DRAFT · NOT PLAYTESTED |
 | Visual direction specified | DRAFT · NOT ART-APPROVED |
 | Local continuity checks | PASS |
-| EP002 continuity reconciliation | UNMEASURED |
+| EP002 continuity reconciliation | PASS |
 | Script approval | NOT APPROVED |
 | Generated assets / rendered media | NONE |
 
-**Next dependency:** import this packet into the native Studio episode record, then reconcile the EP001 outgoing state with EP002 before advancing the next script packet.
+**Next dependency:** reconcile EP002's outgoing state with EP003's liminal cross-cut.
