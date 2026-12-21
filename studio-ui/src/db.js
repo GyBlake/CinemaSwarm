@@ -2,6 +2,7 @@ import { JELANI_WORLD_SEED_001 } from "./seeds/jelani-world-seed-001.js";
 import { JELANI_CASTING_REFERENCE, JELANI_E01_SCREENPLAY } from "./seeds/jelani-production-v2.js";
 import { WORLD_SOURCE_IMPORTS, WORLD_SOURCE_METADATA } from "./seeds/world-source-import-v1.js";
 import { DUAT_EPISODE_SEED_V1, DUAT_SOURCE_DEPENDENCY_MAP_V1, DUAT_WORLD_INDEX_V1 } from "./seeds/duat-studio-seed-v1.js";
+import { DUAT_STORYBOARD_PANELS_001_020 } from "./seeds/duat-storyboard-panels-001-020.js";
 
 const DB_NAME = "cinemaswarm-studio";
 const DB_VERSION = 4;
@@ -880,6 +881,24 @@ export async function initializeDatabase() {
     for (const character of cast) if (!characterIds.has(character.id)) tx.objectStore("characters").put(character);
     tx.objectStore("meta").put({ id: "duat-production-import-v1", version: 1, worldId: "world-through-the-dust-duat", episodeCount: DUAT_EPISODE_SEED_V1.length, seasonCounts: [50, 50, 50], characterIds: cast.map((item) => item.id), importedAt: now });
     await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat production import failed.")); tx.onabort = () => reject(tx.error || new Error("Duat production import was interrupted.")); });
+  }
+
+  // Incremental import of the first approved textual storyboard packet range.
+  const duatStoryboardImportApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-storyboard-import-001-020-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read Duat storyboard import metadata."));
+  });
+  if (!duatStoryboardImportApplied) {
+    const [episodes, panels] = await Promise.all([listRecords("episodes"), listRecords("panels")]);
+    const episodeIds = new Set(episodes.filter((item) => item.worldId === "world-through-the-dust-duat").map((item) => item.id));
+    const panelIds = new Set(panels.map((item) => item.id));
+    const missingEpisodes = DUAT_STORYBOARD_PANELS_001_020.filter((item) => !episodeIds.has(item.episodeId));
+    if (missingEpisodes.length) throw new Error("Duat storyboard import requires its episode records; missing " + missingEpisodes.length + " episode links.");
+    const tx = db.transaction(["panels", "meta"], "readwrite");
+    for (const panel of DUAT_STORYBOARD_PANELS_001_020) if (!panelIds.has(panel.id)) tx.objectStore("panels").put(panel);
+    tx.objectStore("meta").put({ id: "duat-storyboard-import-001-020-v1", version: 1, episodeRange: "001-020", panelCount: DUAT_STORYBOARD_PANELS_001_020.length, importedAt: new Date().toISOString(), status: "textual-shot-plans-not-final-art" });
+    await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat storyboard import failed.")); tx.onabort = () => reject(tx.error || new Error("Duat storyboard import was interrupted.")); });
   }
 
   await rebuildWorldContextIndexes();
