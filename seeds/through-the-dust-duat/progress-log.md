@@ -204,3 +204,12 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Added idempotent `duat-episode-production-packet-001-v1` migration. It requires the existing EP001 record and its source annotation, attaches the packet to the native episode record and source dossier, and preserves any existing packet fields.
 - Added regression coverage for source-note linkage, the non-historical game abstraction, unapproved visual direction, local/global continuity statuses, the unplanned cup prop and zero generated media.
 - Verification: CI pending for the new Studio migration/test. No paid generation was attempted and no media is claimed.
+
+
+## 2026-12-20 · EP001 native packet verified
+
+- Consolidated the EP001 packet import into one idempotent migration and removed the superseded seed/test implementation that caused a duplicate declaration.
+- Normalized the cold-open cup dependency to the canonical asset ID `ONE-SHOT-CUP-001` in both the episode packet and reusable/one-shot asset registry.
+- GitHub Actions run `50720045667` passed: Studio tests, frontend build, Python compilation and Python tests.
+- EP001 packet is now present in the native Studio episode record. Source annotation remains unreviewed; game mechanic remains unplaytested; visual direction remains unapproved; local continuity checks pass; EP001→EP002 continuity remains UNMEASURED.
+- No generated images, 3D models, animation, recorded audio, or episode renders were produced.
