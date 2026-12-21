@@ -174,7 +174,7 @@ test("Through the Dust registers a reusable asset plan without inventing generat
   assert.equal(world.assetPlan.assets.filter((item) => item.family === "recurring-prop-master").length, 8);
   assert.equal(world.assetPlan.assets.filter((item) => item.family === "visual-motif").length, 8);
   assert.equal(world.assetPlan.shotCoverage.shotsMappedToAssetIds, 0);
-  assert.equal(world.assetPlan.referenceCoverage.assetsWithReferenceLinks, 12);
+  assert.equal(world.assetPlan.referenceCoverage.assetsWithReferenceLinks, 16);
   assert.equal(world.assetPlan.referenceCoverage.unreferencedAssets, 27);
   assert.ok(world.assetPlan.assets.find((item) => item.id === "ENV-006").referenceIds.includes("REF-AMDUAT-001"));
   assert.ok(world.assetPlan.assets.find((item) => item.id === "ENV-018").referenceIds.includes("REF-PTAH-001"));
