@@ -14,6 +14,7 @@ import { DUAT_CONTINUITY_STATE_SEED_V1, DUAT_CONTINUITY_SOURCE_DOCS_V1 } from ".
 import { DUAT_AUDIO_CUE_SEED_V1, DUAT_AUDIO_SOURCE_DOCS_V1 } from "./seeds/duat-audio-cue-seed-v1.js";
 import { DUAT_ASSET_PLAN_V1, DUAT_VISUAL_REFERENCE_REGISTER_V1 } from "./seeds/duat-asset-plan-v1.js";
 import { DUAT_SCRIPT_SEED_V1, DUAT_SCRIPT_SOURCE_V1, DUAT_SCRIPT_AUDIT_V1 } from "./seeds/duat-script-seed-v1.js";
+import { DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_020, DUAT_SCRIPT_SOURCE_ANNOTATION_DOCUMENT } from "./seeds/duat-script-source-annotations-001-020.js";
 
 const DB_NAME = "cinemaswarm-studio";
 const DB_VERSION = 4;
@@ -1083,6 +1084,30 @@ export async function initializeDatabase() {
     }
     tx.objectStore("meta").put({ id: "duat-script-import-v1", version: 1, worldId: "world-through-the-dust-duat", scripts: 150, words: DUAT_SCRIPT_AUDIT_V1.totalWords, storyboardPanelsLinked: 760, sourceNotes: DUAT_SCRIPT_AUDIT_V1.sourceNoteCount, gameMechanics: DUAT_SCRIPT_AUDIT_V1.gameMechanicCount, importedAt: now, status: "first-pass-drafts-not-approved" });
     await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat script import failed.")); tx.onabort = () => reject(tx.error || new Error("Duat script import interrupted.")); });
+  }
+
+  // Attach source provenance annotations for EP001–020; the remaining 130 stay explicitly unannotated.
+  const duatSourceAnnotationsApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-script-source-annotations-001-020-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read Duat source annotation metadata."));
+  });
+  if (!duatSourceAnnotationsApplied) {
+    const [worlds, episodes] = await Promise.all([listRecords("worlds"), listRecords("episodes")]);
+    const world = worlds.find((item) => item.id === "world-through-the-dust-duat");
+    const episodeMap = new Map(episodes.filter((item) => item.worldId === "world-through-the-dust-duat").map((item) => [item.id, item]));
+    if (!world || episodeMap.size !== 150) throw new Error("Duat source annotation import requires all 150 episode records.");
+    const notes = new Map(DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_020.map((item) => [item.episodeId, item]));
+    const docs = new Map((world.sourceDossier?.documents || []).map((item) => [item.path, item]));
+    docs.set("seeds/through-the-dust-duat/script-source-annotations-001-020.md", { path: "seeds/through-the-dust-duat/script-source-annotations-001-020.md", category: "episode-source-provenance-annotations", sourceRepository: "GyBlake/CinemaSwarm", sourceRef: "world/through-the-dust-duat-150ep-20261218", content: DUAT_SCRIPT_SOURCE_ANNOTATION_DOCUMENT });
+    const tx = db.transaction(["worlds", "episodes", "meta"], "readwrite");
+    tx.objectStore("worlds").put({ ...world, sourceDossier: { ...world.sourceDossier, documents: Array.from(docs.values()), completeness: "EP001–020 have source annotations pending specialist review; EP021–150 source annotations remain open." }, updatedAt: new Date().toISOString() });
+    for (const [episodeId, episode] of episodeMap) {
+      const note = notes.get(episodeId);
+      tx.objectStore("episodes").put({ ...episode, scriptSourceAnnotation: note || episode.scriptSourceAnnotation || null, scriptSourceAnnotationStatus: note ? "present-unreviewed" : (episode.scriptSourceAnnotationStatus || "MISSING"), scriptAudit: { ...episode.scriptAudit, sourceAnnotationStatus: note ? "present-unreviewed" : (episode.scriptAudit?.sourceAnnotationStatus || "missing") }, updatedAt: new Date().toISOString() });
+    }
+    tx.objectStore("meta").put({ id: "duat-script-source-annotations-001-020-v1", version: 1, worldId: "world-through-the-dust-duat", annotatedEpisodes: 20, unannotatedEpisodes: 130, reviewStatus: "UNMEASURED", importedAt: new Date().toISOString() });
+    await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat source annotation import failed.")); tx.onabort = () => reject(tx.error || new Error("Duat source annotation import interrupted.")); });
   }
 
   await rebuildWorldContextIndexes();
