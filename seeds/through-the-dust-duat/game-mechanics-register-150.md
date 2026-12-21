@@ -13,7 +13,7 @@
 | 5 | COMPANIONS-01 | Distinct Aspects | concept differentiation / relationship mapping | DRAFT · NOT PLAYTESTED |
 | 6 | REN-02 | Name as Recognition | memory / symbol observation / non-punitive threshold puzzle | DRAFT · NOT PLAYTESTED |
 | 7 | MEMORY-02 | Witness Trail | evidence observation / memory classification | DRAFT · NOT PLAYTESTED |
-| 8 | DUAT-GM-008 | Provision Stewardship | resource allocation / care | DRAFT · NOT PLAYTESTED |
+| 8 | PROVISION-01 | Shared Provision | cooperative resource stewardship / non-monetary choice | DRAFT · NOT PLAYTESTED |
 | 9 | DUAT-GM-009 | Current Reading | navigation / environmental observation | DRAFT · NOT PLAYTESTED |
 | 10 | DUAT-GM-010 | Memory Witness | memory / identity association | DRAFT · NOT PLAYTESTED |
 | 11 | DUAT-GM-011 | Concept Weaving | knowledge / relationship mapping | DRAFT · NOT PLAYTESTED |
@@ -236,14 +236,14 @@
 - **Acceptance:** understandable without prior specialist knowledge; no invented historical quotation, inscription or ritual step; failure or missed timing is recoverable without penalty; incoming/outgoing episode continuity is preserved; learning outcome is demonstrated, not scored as morality.
 
 ### EP008 · THE FIRST FERRYMAN
-- **Mechanic:** DUAT-GM-008 · Provision Stewardship (resource allocation / care).
+- **Mechanic:** PROVISION-01 · Shared Provision (cooperative resource stewardship / non-monetary choice).
 - **Learning alignment:** Provision, offerings and ritual preparedness; gold is not a substitute for what sustains passage.
-- **Player action:** Provision Stewardship interaction: Inspect the available provisions and the people or tasks depending on them. Allocate a portion to each stated need. Review whether the distribution leaves anyone excluded..
-- **Interaction:** Inspect the available provisions and the people or tasks depending on them. Allocate a portion to each stated need. Review whether the distribution leaves anyone excluded.
-- **Feedback:** The scene reflects the consequences of distribution without converting ethics into a score.
-- **Recovery:** Allocations can be reconsidered before resolution; no consumable is permanently lost.
-- **Continuity:** provision becomes a tracked resource; Pharaoh voluntarily shares rather than purchases passage. The unresolved farmer memory remains active.
-- **Boundary:** Modern game abstraction only. Not an ancient Egyptian ritual, historical practice, or attested game.
+- **Player action:** Inspect the gold seal and provisions, then divide the bread and place it beside the water..
+- **Interaction:** Observe Pharaoh offer gold seal; ferryman does not take it. Inspect loaf, water jar and folded linen Henu places on bank. Recognize gold and royal status do not perform the work of sustaining a crossing. Divide bread and place half beside water; no food is consumed or removed from world state. Observe ferryman take pole and prepare boat. Current begins to flow away from stars; crossing is permitted in this story scene.
+- **Feedback:** The ferryman prepares the boat after the shared provision action; no currency or score is awarded.
+- **Recovery:** Revisit the provisions and sharing choice; no resource is permanently consumed.
+- **Continuity:** {"provision_resource_introduced":true,"bread_shared":true,"water_provided":true,"linen_provided":true,"gold_seal_not_accepted":true,"ferryman_present":true,"crossing_permitted":true,"farmer_memory_unresolved":true,"current_flows_away_from_stars":true}
+- **Boundary:** Modern game abstraction; ferryman exchange and current reversal are dramatic invention.
 - **Acceptance:** understandable without prior specialist knowledge; no invented historical quotation, inscription or ritual step; failure or missed timing is recoverable without penalty; incoming/outgoing episode continuity is preserved; learning outcome is demonstrated, not scored as morality.
 
 ### EP009 · THE RIVER BENEATH THE RIVER
@@ -1811,7 +1811,7 @@
 
 ## Audit
 - Coverage: 150/150 episodes; unique mechanic IDs and episode links.
-- Canonical production packet mechanics preserved for EP001–007: BA-01 (Recognition and Return), REN-01 (Memory Witness), BODY-01 (Preservation Thread), SENSE-01 (Faculties Return), COMPANIONS-01 (Distinct Aspects), REN-02 (Name as Recognition), MEMORY-02 (Witness Trail).
+- Canonical production packet mechanics preserved for EP001–008: BA-01 (Recognition and Return), REN-01 (Memory Witness), BODY-01 (Preservation Thread), SENSE-01 (Faculties Return), COMPANIONS-01 (Distinct Aspects), REN-02 (Name as Recognition), MEMORY-02 (Witness Trail), PROVISION-01 (Shared Provision).
 - Status: all DRAFT · NOT PLAYTESTED; specification does not pass the gameplay gate.
 - Historical claims: none; each record explicitly labels itself a modern game abstraction.
 - Next: playtest EP001→EP010 before scaling the protocol; no mechanic is accepted solely because a record exists.
