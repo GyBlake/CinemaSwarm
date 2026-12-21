@@ -213,3 +213,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - GitHub Actions run `50720045667` passed: Studio tests, frontend build, Python compilation and Python tests.
 - EP001 packet is now present in the native Studio episode record. Source annotation remains unreviewed; game mechanic remains unplaytested; visual direction remains unapproved; local continuity checks pass; EP001→EP002 continuity remains UNMEASURED.
 - No generated images, 3D models, animation, recorded audio, or episode renders were produced.
+
+
+## 2026-12-20 · Script source annotations EP021–040
+
+- Added `script-source-annotations-021-040.md` for the next twenty first-pass scripts. The notes distinguish primary-text witnesses, material evidence, scholarly interpretation and dramatic invention, with direct source links for Book of the Dead Chapters 105, 125A–C and 126 and Met Amduat/heart-scarab objects.
+- Explicitly kept the blade lake, ferryman's price, rope mechanism, buried names, cracked cartouche, guardians, supernatural crown weight and other unverified scene devices in the dramatic-invention category. No unsupported scene was relabeled as an ancient rite.
+- Updated the 150-episode script QA register: source annotation is now PRESENT · UNREVIEWED for EP021–040 (40/150 total). Specialist review, script approval, full source-to-shot mapping, game-mechanic packet coverage and end-to-end continuity remain open.
+- Repository-only checks: verified the target branch and parent commit before editing; verified the 20 episode titles against the current screenplay; re-fetched the QA ledger before changing only EP021–040 source-status cells; created the annotation file on the requested branch. No CI run, Studio migration, media generation, recording, rendering or publication was performed in this work unit.
+- Historical-source distinction remains a hard gate: the Amduat papyri are manuscript witnesses, not proof that every invented episode location or action occurs in that composition. EP032 uses Chapter 126 only as a contextual example, not as attribution for the invented lake/guardians.
+- Next eligible dependency: audit and annotate EP041–060 with specific source witnesses, then import the accumulated source dossier into native Studio with idempotence and regression tests.
