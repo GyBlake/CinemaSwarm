@@ -122,7 +122,7 @@ No generated image, model, animation, voice, sound master or rendered shot is cl
 - Daughter voice-only: PASS.
 - Ba / daughter voice distinction: PASS.
 - No exact instrument or ritual text invented: PASS.
-- EP004→EP005 state propagation: UNMEASURED.
+- EP004→EP005 handoff: PASS. Pharaoh can hear the living daughter but cannot answer her; speech with Henu and liminal companions remains available; the incense hiss hands off to EP005's water texture.
 - Specialist historical, canon and visual approval: UNMEASURED.
 
 ## 7. Acceptance status
@@ -134,8 +134,8 @@ No generated image, model, animation, voice, sound master or rendered shot is cl
 | Visual direction specified | DRAFT · NOT ART-APPROVED |
 | EP003→EP004 handoff | PASS |
 | Local continuity checks | PASS |
-| EP004→EP005 continuity | UNMEASURED |
+| EP004→EP005 continuity | PASS |
 | Script approval | NOT APPROVED |
 | Generated assets / rendered media | NONE |
 
-**Next dependency:** import this packet into Studio, then reconcile EP004's outgoing sensory/name state with EP005's water transition.
+**Next dependency:** reconcile EP005's outgoing ba/ka and boatman state with EP006.
