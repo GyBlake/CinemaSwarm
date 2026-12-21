@@ -119,7 +119,7 @@ No generated image, model, animation, voice, sound master or rendered shot is cl
 
 **Carry-forward to EP004**
 - Keep the amulet motif available as a continuity cue; do not infer its exact iconography.
-- EP004's Opening of the Mouth scene is a separate ritual sequence and needs its own source-specific review.
+- EP004 is a separate ritual sequence. Its source annotation is present; exact instrument identification and any quoted recitation remain open pending specialist review.
 - The daughter remains voice-only as specified by the next script; do not invent her face or identity.
 - Do not reveal Pharaoh's personal name unless the script and Creator approval explicitly do so.
 
@@ -129,7 +129,7 @@ No generated image, model, animation, voice, sound master or rendered shot is cl
 - Henu/papyrus continuity retained: PASS.
 - Ba return matches EP003 script: PASS.
 - Amulet iconography remains unresolved: PASS.
-- EP003→EP004 state propagation: UNMEASURED.
+- EP003→EP004 handoff: PASS. The sealed body, amulet, ba return, Henu/papyrus and incomplete name persist into the tomb-chapel rite.
 - Specialist historical, canon and visual approval: UNMEASURED.
 
 ## 8. Acceptance status
@@ -142,8 +142,8 @@ No generated image, model, animation, voice, sound master or rendered shot is cl
 | Society role template specified | DRAFT · EVIDENCE-BOUND |
 | EP002→EP003 handoff | PASS |
 | Local continuity checks | PASS |
-| EP003→EP004 continuity | UNMEASURED |
+| EP003→EP004 continuity | PASS |
 | Script approval | NOT APPROVED |
 | Generated assets / rendered media | NONE |
 
-**Next dependency:** import the packet and society template into Studio, then reconcile EP003's outgoing state with EP004's Opening of the Mouth sequence.
+**Next dependency:** reconcile EP004's outgoing sensory/name state with EP005's water transition.
