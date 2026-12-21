@@ -125,7 +125,7 @@ export const AGENT_GOVERNANCE_V1 = {
       lifecycleState: "gestating",
       runtimeBindingStatus: "not-bound",
       primaryRole: "institutionalization-standardization-consultant",
-      roles: [{ id: "consultant", primary: true, activationCondition: "explicit-private-consulting-assignment" }],
+      roles: [{ id: "institutionalization-standardization-consultant", primary: true, activationCondition: "explicit-private-consulting-assignment" }],
       primaryDomain: "institutionalization-standardization",
       jurisdiction: {
         allowedDomains: ["institutionalization-standardization"],
