@@ -12,7 +12,7 @@ import { DUAT_STORYBOARD_PANELS_121_140 } from "./seeds/duat-storyboard-panels-1
 import { DUAT_STORYBOARD_PANELS_141_150 } from "./seeds/duat-storyboard-panels-141-150.js";
 import { DUAT_CONTINUITY_STATE_SEED_V1, DUAT_CONTINUITY_SOURCE_DOCS_V1 } from "./seeds/duat-continuity-seed-v1.js";
 import { DUAT_AUDIO_CUE_SEED_V1, DUAT_AUDIO_SOURCE_DOCS_V1 } from "./seeds/duat-audio-cue-seed-v1.js";
-import { DUAT_ASSET_PLAN_V1 } from "./seeds/duat-asset-plan-v1.js";
+import { DUAT_ASSET_PLAN_V1, DUAT_VISUAL_REFERENCE_REGISTER_V1 } from "./seeds/duat-asset-plan-v1.js";
 
 const DB_NAME = "cinemaswarm-studio";
 const DB_VERSION = 4;
@@ -994,6 +994,28 @@ export async function initializeDatabase() {
     tx.objectStore("assets").put(planAsset);
     tx.objectStore("meta").put({ id: "duat-asset-plan-import-v1", version: 1, worldId: "world-through-the-dust-duat", reusableAssetPlans: 43, generatedMedia: 0, importedAt: now, status: "plan-document-not-media" });
     await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat asset plan import failed.")); tx.onabort = () => reject(tx.error || new Error("Duat asset plan import interrupted.")); });
+  }
+
+  // Refresh the asset plan after reference research and attach the reference dossier to the Studio world.
+  const duatAssetPlanV2Applied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-asset-plan-import-v2");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read Duat asset plan v2 metadata."));
+  });
+  if (!duatAssetPlanV2Applied) {
+    const [worlds, assets] = await Promise.all([listRecords("worlds"), listRecords("assets")]);
+    const world = worlds.find((item) => item.id === "world-through-the-dust-duat");
+    const prior = assets.find((item) => item.id === "duat-asset-plan-v1");
+    if (!world || !prior) throw new Error("Duat world and existing asset plan document are required for plan refresh.");
+    const now = new Date().toISOString();
+    const blob = new Blob([JSON.stringify(DUAT_ASSET_PLAN_V1, null, 2)], { type: "application/json" });
+    const documents = new Map((world.sourceDossier?.documents || []).map((item) => [item.path, item]));
+    documents.set("seeds/through-the-dust-duat/visual-reference-register-v1.md", { path: "seeds/through-the-dust-duat/visual-reference-register-v1.md", category: "visual-reference-research", sourceRepository: "GyBlake/CinemaSwarm", sourceRef: "world/through-the-dust-duat-150ep-20261218", content: DUAT_VISUAL_REFERENCE_REGISTER_V1 });
+    const tx = db.transaction(["worlds", "assets", "meta"], "readwrite");
+    tx.objectStore("worlds").put({ ...world, assetPlan: DUAT_ASSET_PLAN_V1, sourceDossier: { ...world.sourceDossier, documents: Array.from(documents.values()), completeness: "Dependency map, three state ledgers, three audio cue/timing docs and visual reference register embedded. Actual media remains separate." }, updatedAt: now });
+    tx.objectStore("assets").put({ ...prior, blob, size: blob.size, updatedAt: now, status: "Plan · no generated media" });
+    tx.objectStore("meta").put({ id: "duat-asset-plan-import-v2", version: 2, worldId: "world-through-the-dust-duat", referenceLinks: DUAT_ASSET_PLAN_V1.referenceCoverage.assetsWithReferenceLinks, importedAt: now, status: "reference-linked-plan-document-not-media" });
+    await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat asset plan v2 refresh failed.")); tx.onabort = () => reject(tx.error || new Error("Duat asset plan v2 refresh interrupted.")); });
   }
 
   await rebuildWorldContextIndexes();
