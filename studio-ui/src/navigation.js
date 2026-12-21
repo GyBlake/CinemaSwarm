@@ -1,7 +1,7 @@
 export const NAV_GROUPS = [
   { label: "PLAN", items: [["Overview", "◈"], ["Worlds", "◎"], ["Characters", "♙"], ["Episodes", "▤"], ["Script", "✎"], ["Panel Board", "▦"]] },
   { label: "CREATE", items: [["Generation Desk", "✧"], ["Asset Library", "▧"], ["Sound Studio", "♫"]] },
-  { label: "MANAGE", items: [["Review & Governance", "✓"], ["Cloud & Sync", "☁"], ["Sitemap", "⌘"]] }
+  { label: "MANAGE", items: [["Agent Registry", "♧"], ["Review & Governance", "✓"], ["Cloud & Sync", "☁"], ["Sitemap", "⌘"]] }
 ];
 
 export const NAV = NAV_GROUPS.flatMap((group) => group.items);
@@ -23,7 +23,7 @@ export function pathForPage(label) {
 export const SITEMAP_SECTIONS = [
   { key: "PLAN", title: "Plan the world", description: "Establish the source of truth before production begins.", pages: ["Overview", "Worlds", "Characters", "Episodes", "Script", "Panel Board"] },
   { key: "CREATE", title: "Make the media", description: "Generate, organize and shape the visual and audio language.", pages: ["Generation Desk", "Asset Library", "Sound Studio"] },
-  { key: "MANAGE", title: "Protect and deliver", description: "Review canon, manage project state and understand the workspace.", pages: ["Review & Governance", "Cloud & Sync", "Sitemap"] }
+  { key: "MANAGE", title: "Protect and deliver", description: "Review canon, manage project state and understand the workspace.", pages: ["Agent Registry", "Review & Governance", "Cloud & Sync", "Sitemap"] }
 ];
 
 
@@ -82,7 +82,7 @@ export const PRODUCTION_MAP_STAGES = [
     description: "Narrative, canon and visual decisions protect the work. Cloud snapshots are explicit; this map remains the directory for the whole studio.",
     handoff: "Approved decisions inform an explicit, recoverable workspace snapshot.",
     crossfeed: "DELIVERY  Review decisions → Explicit Cloud snapshot",
-    pages: ["Review & Governance", "Cloud & Sync", "Sitemap"]
+    pages: ["Agent Registry", "Review & Governance", "Cloud & Sync", "Sitemap"]
   }
 ];
 
@@ -96,6 +96,7 @@ export const PRODUCTION_MAP_NODES = {
   "Generation Desk": { detail: "Image, video, audio and 3D generation planning and handoff.", input: "Shot briefs", output: "Media generation jobs", icon: "✧" },
   "Asset Library": { detail: "Find, approve, version and link the media used in production.", input: "Generated + imported media", output: "Registered production assets", icon: "▧" },
   "Sound Studio": { detail: "Arrange score, ambience, dialogue, Foley and sound cues.", input: "Panel audio direction", output: "Episode sound package", icon: "♫" },
+  "Agent Registry": { detail: "Govern agent identity, lifecycle, autonomy, permissions and bounded jurisdiction.", input: "Agent profiles + task domains", output: "Authorized agent capabilities", icon: "♧" },
   "Review & Governance": { detail: "Separate narrative, canon-integrity and visual-continuity decisions.", input: "Story + picture + sound", output: "Review decisions", icon: "✓" },
   "Cloud & Sync": { detail: "Account, cloud project and explicit local-to-cloud workspace snapshots.", input: "Reviewed workspace", output: "Recoverable cloud snapshot", icon: "☁" },
   "Sitemap": { detail: "The complete system map, production handoffs and direct route directory.", input: "All studio modules", output: "Direct navigation", icon: "⌘" }
@@ -113,6 +114,8 @@ export const PRODUCTION_MAP_DEPENDENCIES = [
   ["Generation Desk", "Asset Library"],
   ["Asset Library", "Review & Governance"],
   ["Sound Studio", "Review & Governance"],
+  ["Worlds", "Agent Registry"],
+  ["Agent Registry", "Review & Governance"],
   ["Review & Governance", "Cloud & Sync"]
 ];
 
@@ -126,6 +129,7 @@ export const PAGE_DESCRIPTIONS = {
   "Generation Desk": "Compile and hand off image, video, audio and 3D work.",
   "Asset Library": "Find, review and link the media used in production.",
   "Sound Studio": "Arrange score, ambience, dialogue and sound cues.",
+  "Agent Registry": "Agent identity, lifecycle, autonomy, permissions and jurisdiction boundaries.",
   "Review & Governance": "Narrative, canon and visual-continuity gates.",
   "Cloud & Sync": "Account, cloud project and explicit workspace sync.",
   "Sitemap": "The complete CinemaSwarm workspace map and route directory."
