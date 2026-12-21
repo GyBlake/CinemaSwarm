@@ -95,7 +95,7 @@ test("backup archive contains every workspace registry and original media bytes"
   assert.equal(manifest.version, 2);
   assert.equal(manifest.workspace.worlds[0].name, "Test world");
   assert.equal(manifest.mediaCount, 1);
-  const mediaPath = manifest.jelaniCastingAsset.blobPath;
+  const mediaPath = manifest.workspace.assets[0].blobPath;
   assert.ok(mediaPath.startsWith("media/"));
   assert.equal(new TextDecoder().decode(archive[mediaPath]), "cinemaswarm-media-payload");
   assert.equal("blob" in manifest.workspace.assets[0], false);
