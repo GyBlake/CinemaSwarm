@@ -170,3 +170,8 @@
 
 ## Completion rule
 Each row can advance only when source provenance, explicit game mechanic, script-level visual direction or approved storyboard linkage, incoming/outgoing state audit, and runtime/timing review are evidenced. Do not fill missing fields by guessing or by relabeling dramatic invention as historical fact.
+
+
+## Source annotation progress
+
+EP001–020 have source annotation dossiers in `script-source-annotations-001-020.md`; these remain UNMEASURED pending specialist review. EP021–150 remain MISSING. Explicit game mechanics remain unannotated for all 150 scripts.
