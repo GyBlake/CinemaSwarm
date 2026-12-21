@@ -474,6 +474,8 @@ test("Through the Dust imports EP005 ba/ka distinction and verifies the EP004-to
   assert.equal(ep005.visualDirection.storyboardPanelIds.length, 6);
   assert.ok(ep005.assetDependencies.some((item) => item.id === "CHR-004"));
   assert.ok(ep005.assetDependencies.some((item) => item.id === "ONE-SHOT-BOATMAN-EP005-001"));
+  assert.ok(!ep005.assetDependencies.some((item) => item.id === "CHR-008"));
+  assert.ok(ep005.productionPacket.assetDependencies.some((item) => item.id === "ONE-SHOT-BOATMAN-EP005-001"));
   assert.equal(ep005.continuityAudit.incomingHandoffStatus, "PASS_EP004_TO_EP005");
   assert.equal(ep005.continuityAudit.crossEpisodeStatus, "UNMEASURED_EP005_TO_EP006_TERMS");
   assert.equal(ep005.productionPacket.acceptance.generatedMedia, 0);
