@@ -129,6 +129,7 @@ export function validateCompleteWorldSeed(seed, options = {}) {
     uniqueIds(episodes, "seasons[" + si + "].episodes");
     for (const [ei, episode] of episodes.entries()) {
       episodeCount++;
+      if (!Number.isSafeInteger(episode.runtimeSeconds) || episode.runtimeSeconds < 30 || episode.runtimeSeconds > 1800) throw new TypeError("Episode " + episode.id + " needs a valid runtime.");
       if (episodeIds.has(episode.id)) throw new TypeError("Episode IDs must be globally unique: " + episode.id);
       episodeIds.add(episode.id);
       nonEmpty(episode.title, "episode.title", 2);
@@ -144,6 +145,9 @@ export function validateCompleteWorldSeed(seed, options = {}) {
         if (!locationIds.has(scene.locationId)) throw new TypeError("Scene " + scene.id + " references unknown location " + scene.locationId);
         if (!Number.isSafeInteger(scene.durationSeconds) || scene.durationSeconds < 5 || scene.durationSeconds > 180) throw new TypeError("Scene " + scene.id + " needs a valid 5–180 second duration");
       }
+      const sceneRuntime = scenes.reduce((total, scene) => total + scene.durationSeconds, 0);
+      const runtimeTolerance = Math.max(10, episode.runtimeSeconds * 0.2);
+      if (Math.abs(sceneRuntime - episode.runtimeSeconds) > runtimeTolerance) throw new TypeError("Episode " + episode.id + " scene durations do not cover its declared runtime.");
     }
   }
   const expected = Number(options.expectedEpisodes || 0);
