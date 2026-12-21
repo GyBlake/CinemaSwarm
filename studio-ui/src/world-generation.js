@@ -41,9 +41,18 @@ const factionSchema = object({
 });
 const sceneSchema = object({
   id: str, title: str, locationId: str, purpose: str, summary: str, action: str, participants: strings(1),
-  dialogue: str, performance: str, camera: str, composition: str, lighting: str, visualPrompt: str,
-  videoPrompt: str, negativePrompt: str, soundDesign: str, musicDirection: str, continuityIn: str,
-  continuityOut: str, durationSeconds: { type: "integer", minimum: 5, maximum: 180 }
+  dialogue: { type: "string", minLength: 1 },
+  performance: { type: "string", minLength: 40 },
+  camera: { type: "string", minLength: 35 },
+  composition: { type: "string", minLength: 35 },
+  lighting: { type: "string", minLength: 35 },
+  visualPrompt: { type: "string", minLength: 80 },
+  videoPrompt: { type: "string", minLength: 180 },
+  negativePrompt: { type: "string", minLength: 40 },
+  soundDesign: { type: "string", minLength: 35 },
+  musicDirection: { type: "string", minLength: 35 },
+  continuityIn: { type: "string", minLength: 30 },
+  continuityOut: { type: "string", minLength: 30 }, durationSeconds: { type: "integer", minimum: 5, maximum: 180 }
 });
 const episodeSchema = object({
   id: str, number: { type: "integer", minimum: 1 }, title: str, logline: str, synopsis: str,
@@ -117,7 +126,8 @@ export function validateCompleteWorldSeed(seed, options = {}) {
       uniqueIds(scenes, "episode " + episode.id + " scenes");
       for (const [xi, scene] of scenes.entries()) {
         sceneCount++;
-        for (const key of ["title", "purpose", "summary", "action", "dialogue", "performance", "camera", "composition", "lighting", "visualPrompt", "videoPrompt", "negativePrompt", "soundDesign", "musicDirection", "continuityIn", "continuityOut"]) nonEmpty(scene[key], "scene." + key, key === "dialogue" ? 1 : 20);
+        const sceneMinimums = { title: 2, purpose: 30, summary: 40, action: 60, dialogue: 1, performance: 40, camera: 35, composition: 35, lighting: 35, visualPrompt: 80, videoPrompt: 180, negativePrompt: 40, soundDesign: 35, musicDirection: 35, continuityIn: 30, continuityOut: 30 };
+        for (const [key, minimum] of Object.entries(sceneMinimums)) nonEmpty(scene[key], "scene." + key, minimum);
         list(scene.participants, "scene.participants", 1);
         for (const participant of scene.participants) if (!characterNames.has(participant)) throw new TypeError("Scene " + scene.id + " references unknown character " + participant);
         if (!locationIds.has(scene.locationId)) throw new TypeError("Scene " + scene.id + " references unknown location " + scene.locationId);
