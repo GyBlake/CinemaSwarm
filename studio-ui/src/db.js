@@ -1874,6 +1874,43 @@ export async function initializeDatabase() {
     });
   }
 
+
+  // Reconcile the world asset registry whenever its declared planVersion changes.
+  const assetPlanReconcileMeta = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-asset-plan-reconcile");
+    request.onsuccess = () => resolve(request.result || null);
+    request.onerror = () => reject(request.error || new Error("Could not read asset-plan reconciliation metadata."));
+  });
+  const targetAssetPlanVersion = DUAT_ASSET_PLAN_V1.planVersion || "unversioned";
+  if (assetPlanReconcileMeta?.planVersion !== targetAssetPlanVersion) {
+    const [worlds, assets] = await Promise.all([listRecords("worlds"), listRecords("assets")]);
+    const world = worlds.find((item) => item.id === "world-through-the-dust-duat");
+    const planAsset = assets.find((item) => item.id === "duat-asset-plan-v1");
+    if (!world || !planAsset) throw new Error("Asset-plan reconciliation requires the Duat world and asset-plan record.");
+    const updatedPlan = {
+      ...DUAT_ASSET_PLAN_V1,
+      assetCount: DUAT_ASSET_PLAN_V1.assets.length,
+      oneShotAssetCount: DUAT_ASSET_PLAN_V1.oneShotAssets.length
+    };
+    const planBlob = new Blob([JSON.stringify(updatedPlan, null, 2)], { type: "application/json" });
+    const now = new Date().toISOString();
+    const tx = db.transaction(["worlds", "assets", "meta"], "readwrite");
+    tx.objectStore("worlds").put({ ...world, assetPlan: updatedPlan, assetPlanUpdatedAt: now, updatedAt: now });
+    tx.objectStore("assets").put({ ...planAsset, blob: planBlob, size: planBlob.size, updatedAt: now });
+    tx.objectStore("meta").put({
+      id: "duat-asset-plan-reconcile",
+      planVersion: targetAssetPlanVersion,
+      assetCount: updatedPlan.assetCount,
+      oneShotAssetCount: updatedPlan.oneShotAssetCount,
+      reconciledAt: now
+    });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("Asset-plan reconciliation failed."));
+      tx.onabort = () => reject(tx.error || new Error("Asset-plan reconciliation interrupted."));
+    });
+  }
+
   await rebuildWorldContextIndexes();
   return Object.fromEntries(await Promise.all(STORES.map(async name => [name, await listRecords(name)])));
 }
