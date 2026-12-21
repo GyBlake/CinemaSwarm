@@ -10,6 +10,7 @@ import { DUAT_STORYBOARD_PANELS_081_100 } from "./seeds/duat-storyboard-panels-0
 import { DUAT_STORYBOARD_PANELS_101_120 } from "./seeds/duat-storyboard-panels-101-120.js";
 import { DUAT_STORYBOARD_PANELS_121_140 } from "./seeds/duat-storyboard-panels-121-140.js";
 import { DUAT_STORYBOARD_PANELS_141_150 } from "./seeds/duat-storyboard-panels-141-150.js";
+import { DUAT_CONTINUITY_STATE_SEED_V1, DUAT_CONTINUITY_SOURCE_DOCS_V1 } from "./seeds/duat-continuity-seed-v1.js";
 
 const DB_NAME = "cinemaswarm-studio";
 const DB_VERSION = 4;
@@ -926,6 +927,29 @@ export async function initializeDatabase() {
     for (const panel of incoming) if (!existingIds.has(panel.id)) tx.objectStore("panels").put(panel);
     tx.objectStore("meta").put({ id: "duat-storyboard-import-021-150-v1", version: 1, episodeRange: "021-150", panelCount: incoming.length, importedAt: new Date().toISOString(), status: "textual-shot-plans-not-final-art" });
     await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat storyboard remainder import failed.")); tx.onabort = () => reject(tx.error || new Error("Duat storyboard remainder import interrupted.")); });
+  }
+
+  // Import the authored per-episode state deltas as explicitly unmeasured continuity records.
+  const duatContinuityImportApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-continuity-import-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read Duat continuity import metadata."));
+  });
+  if (!duatContinuityImportApplied) {
+    const [worlds, episodes, characters, states] = await Promise.all([listRecords("worlds"), listRecords("episodes"), listRecords("characters"), listRecords("characterStates")]);
+    const world = worlds.find((item) => item.id === "world-through-the-dust-duat");
+    const episodeIds = new Set(episodes.filter((item) => item.worldId === "world-through-the-dust-duat").map((item) => item.id));
+    const characterIds = new Set(characters.filter((item) => item.worldId === "world-through-the-dust-duat").map((item) => item.id));
+    if (!world || !characterIds.has("duat-character-pharaoh")) throw new Error("Duat world and Pharaoh character are required before continuity import.");
+    if (DUAT_CONTINUITY_STATE_SEED_V1.some((item) => !episodeIds.has(item.episodeId))) throw new Error("Duat continuity state contains an unresolved episode reference.");
+    const stateIds = new Set(states.map((item) => item.id));
+    const docs = new Map((world.sourceDossier?.documents || []).map((item) => [item.path, item]));
+    for (const [path, content] of Object.entries(DUAT_CONTINUITY_SOURCE_DOCS_V1)) if (!docs.has(path)) docs.set(path, { path, category: "episode-character-and-world-state-ledger", sourceRepository: "GyBlake/CinemaSwarm", sourceRef: "world/through-the-dust-duat-150ep-20261218", content });
+    const tx = db.transaction(["worlds", "characterStates", "meta"], "readwrite");
+    tx.objectStore("worlds").put({ ...world, sourceDossier: { ...world.sourceDossier, documents: Array.from(docs.values()), completeness: "Dependency map and all three episode state ledgers embedded. State records remain draft/unmeasured." }, updatedAt: new Date().toISOString() });
+    for (const state of DUAT_CONTINUITY_STATE_SEED_V1) if (!stateIds.has(state.id)) tx.objectStore("characterStates").put(state);
+    tx.objectStore("meta").put({ id: "duat-continuity-import-v1", version: 1, worldId: "world-through-the-dust-duat", records: DUAT_CONTINUITY_STATE_SEED_V1.length, episodes: 150, importedAt: new Date().toISOString(), status: "draft-deltas-unmeasured" });
+    await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat continuity import failed.")); tx.onabort = () => reject(tx.error || new Error("Duat continuity import interrupted.")); });
   }
 
   await rebuildWorldContextIndexes();
