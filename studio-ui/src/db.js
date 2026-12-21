@@ -15,6 +15,7 @@ import { DUAT_AUDIO_CUE_SEED_V1, DUAT_AUDIO_SOURCE_DOCS_V1 } from "./seeds/duat-
 import { DUAT_ASSET_PLAN_V1, DUAT_VISUAL_REFERENCE_REGISTER_V1 } from "./seeds/duat-asset-plan-v1.js";
 import { DUAT_SCRIPT_SEED_V1, DUAT_SCRIPT_SOURCE_V1, DUAT_SCRIPT_AUDIT_V1 } from "./seeds/duat-script-seed-v1.js";
 import { DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_020, DUAT_SCRIPT_SOURCE_ANNOTATION_DOCUMENT } from "./seeds/duat-script-source-annotations-001-020.js";
+import { DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150, DUAT_SCRIPT_SOURCE_ANNOTATION_DOCUMENTS } from "./seeds/duat-script-source-annotations-001-150.js";
 import { DUAT_PRODUCTION_PACKET_001_V1, DUAT_PRODUCTION_PACKET_001_SOURCE } from "./seeds/duat-production-packet-001-v1.js";
 import { DUAT_PRODUCTION_PACKET_002_V1, DUAT_PRODUCTION_PACKET_002_SOURCE } from "./seeds/duat-production-packet-002-v1.js";
 
@@ -1112,6 +1113,65 @@ export async function initializeDatabase() {
     await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat source annotation import failed.")); tx.onabort = () => reject(tx.error || new Error("Duat source annotation import interrupted.")); });
   }
 
+
+  // Upgrade the partial EP001–020 provenance import to the complete 150-episode annotation dossier.
+  const duatFullSourceAnnotationsApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-script-source-annotations-001-150-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read complete Duat source annotation metadata."));
+  });
+  if (!duatFullSourceAnnotationsApplied) {
+    const [worlds, episodes] = await Promise.all([listRecords("worlds"), listRecords("episodes")]);
+    const world = worlds.find((item) => item.id === "world-through-the-dust-duat");
+    const episodeMap = new Map(episodes.filter((item) => item.worldId === "world-through-the-dust-duat").map((item) => [item.id, item]));
+    const notes = new Map(DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150.map((item) => [item.episodeId, item]));
+    if (!world || episodeMap.size !== 150 || notes.size !== 150) throw new Error("Complete Duat source annotation import requires 150 episodes and 150 unique notes.");
+    for (const episode of episodeMap.values()) {
+      if (!notes.has(episode.id)) throw new Error("Missing source annotation for " + episode.id + ".");
+    }
+    const docs = new Map((world.sourceDossier?.documents || []).map((item) => [item.path, item]));
+    for (const [sourcePath, content] of Object.entries(DUAT_SCRIPT_SOURCE_ANNOTATION_DOCUMENTS)) {
+      docs.set(sourcePath, { path: sourcePath, category: "episode-source-provenance-annotations", sourceRepository: "GyBlake/CinemaSwarm", sourceRef: "world/through-the-dust-duat-150ep-20261218", content });
+    }
+    const now = new Date().toISOString();
+    const tx = db.transaction(["worlds", "episodes", "meta"], "readwrite");
+    tx.objectStore("worlds").put({
+      ...world,
+      sourceDossier: {
+        ...world.sourceDossier,
+        documents: Array.from(docs.values()),
+        completeness: "EP001–150 have source annotations PRESENT · UNREVIEWED; Egyptologist/specialist review remains required."
+      },
+      scriptAudit: { ...world.scriptAudit, sourceNoteCount: 150, sourceNoteStatus: "present-unreviewed" },
+      updatedAt: now
+    });
+    for (const [episodeId, episode] of episodeMap) {
+      const canonicalNote = notes.get(episodeId);
+      const note = episode.scriptSourceAnnotation || canonicalNote;
+      tx.objectStore("episodes").put({
+        ...episode,
+        scriptSourceAnnotation: note,
+        scriptSourceAnnotationStatus: "present-unreviewed",
+        scriptAudit: { ...episode.scriptAudit, sourceAnnotationStatus: "present-unreviewed" },
+        updatedAt: now
+      });
+    }
+    tx.objectStore("meta").put({
+      id: "duat-script-source-annotations-001-150-v1",
+      version: 1,
+      worldId: "world-through-the-dust-duat",
+      annotatedEpisodes: 150,
+      unannotatedEpisodes: 0,
+      reviewStatus: "UNMEASURED",
+      importedDocuments: Object.keys(DUAT_SCRIPT_SOURCE_ANNOTATION_DOCUMENTS).length,
+      importedAt: now
+    });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("Complete Duat source annotation import failed."));
+      tx.onabort = () => reject(tx.error || new Error("Complete Duat source annotation import interrupted."));
+    });
+  }
 
   // Import EP001's source-linked game, visual, asset and continuity packet.
   const duatEpisodePacket001Applied = await new Promise((resolve, reject) => {
