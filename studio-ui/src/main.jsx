@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { getWorkspacePreference, initializeDatabase, readWorkspace, rebuildWorldContextIndexes, removeRecord, saveRecord, setWorkspacePreference } from "./db.js";
 import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
 import { unpackStudioAssetPack } from "./asset-pack.js";
+import { scopeWorkspaceToWorld } from "./world-scope.js";
 import { MEDIA_TASKS, buildMediaBrief, formatHiggsfieldHandoff } from "./media-engine.js";
 import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, PRODUCTION_MAP_DEPENDENCIES, PRODUCTION_MAP_NODES, PRODUCTION_MAP_STAGES, CINEMASWARM_CANONICAL_WORLDS, ROUTES, pageFromPath, pathForPage } from "./navigation.js";
 import { AGENT_GOVERNANCE_V1 } from "./seeds/agent-governance-v1.js";
@@ -509,6 +510,7 @@ function App() {
     agents: (data.agents || []).length
   };
   const activeWorld = data.worlds.find((world) => world.id === activeWorldId) || data.worlds[0] || null;
+  const estateData = scopeWorkspaceToWorld(data, activeWorld?.id || "");
 
   function openCreate(kind, record = null) { setModal({ kind, record }); }
 
@@ -556,7 +558,7 @@ function App() {
 
       <main className="main-area">
         <header className="topbar">
-          <div className="breadcrumbs"><button type="button" onClick={() => navigate("Overview")}>CinemaSwarm</button><span>/</span><strong>{page}</strong></div>
+          <div className="breadcrumbs"><button type="button" onClick={() => navigate("Overview")}>CinemaSwarm</button>{activeWorld && <><span>/</span><button type="button" onClick={() => navigate("Worlds")}>{activeWorld.displayTitle || activeWorld.name}</button></>}<span>/</span><strong>{page}</strong></div>
           <div className="topbar-actions">
             <button type="button" className="command-trigger" onClick={() => { setCommandOpen(true); setCommandQuery(""); }} aria-label="Open quick navigation"><span>⌕</span><span>Jump to…</span><kbd>⌘ K</kbd></button>
             <span className="local-pill"><i /> Local workspace</span>
@@ -574,15 +576,15 @@ function App() {
               {error && <div className="error-banner"><span>{error}</span><button onClick={() => setError("")}>Dismiss</button></div>}
               {page === "Overview" && <Overview data={data} urls={assetUrls} counts={counts} activeWorldId={activeWorldId} onNavigate={navigate} onCreate={openCreate} />}
               {page === "Worlds" && <Worlds data={data} urls={assetUrls} activeWorldId={activeWorldId} onCreate={openCreate} onOpenEstate={openEstate} onSave={commit} onDelete={remove} />}
-              {page === "Characters" && <Characters data={data} urls={assetUrls} onCreate={openCreate} onDelete={remove} />}
-              {page === "Episodes" && <Episodes data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
-              {page === "Script" && <Screenplay data={data} onSave={commit} />}
-              {page === "Panel Board" && <PanelBoard data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onExport={exportShotList} />}
-              {page === "Generation Desk" && <GenerationDesk data={data} onSave={commit} />}
-              {page === "Asset Library" && <AssetLibrary data={data} urls={assetUrls} characters={data.characters} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} onSave={commit} />}
-              {page === "Sound Studio" && <SoundStudio data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={importFiles} />}
+              {page === "Characters" && <Characters data={estateData} urls={assetUrls} onCreate={openCreate} onDelete={remove} activeWorld={activeWorld} />}
+              {page === "Episodes" && <Episodes data={estateData} activeWorld={activeWorld} onCreate={openCreate} onSave={commit} onDelete={remove} />}
+              {page === "Script" && <Screenplay data={estateData} onSave={commit} activeWorld={activeWorld} />}
+              {page === "Panel Board" && <PanelBoard data={estateData} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onExport={exportShotList} activeWorld={activeWorld} />}
+              {page === "Generation Desk" && <GenerationDesk data={estateData} onSave={commit} activeWorld={activeWorld} />}
+              {page === "Asset Library" && <AssetLibrary data={estateData} urls={assetUrls} characters={estateData.characters} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} onSave={commit} activeWorld={activeWorld} />}
+              {page === "Sound Studio" && <SoundStudio data={estateData} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={importFiles} activeWorld={activeWorld} />}
               {page === "Agent Registry" && <AgentRegistry data={data} onSave={commit} />}
-              {page === "Review & Governance" && <ReviewGovernance data={data} onSave={commit} />}
+              {page === "Review & Governance" && <ReviewGovernance data={estateData} onSave={commit} activeWorld={activeWorld} />}
               {page === "Sitemap" && <SiteMap data={data} onCreate={openCreate} onOpenEstate={openEstate} onNavigate={navigate} counts={counts} page={page} />}
               {page === "Cloud & Sync" && <CloudWorkspace
                 config={cloudConfig}
@@ -1112,9 +1114,9 @@ function WorldSeedDossier({ seed }) {
   </section>;
 }
 
-function Characters({ data, urls, onCreate, onDelete }) {
+function Characters({ data, urls, onCreate, onDelete, activeWorld }) {
   return <>
-    <PageHeader eyebrow="CAST / IDENTITY / CONTINUITY" title="Characters" description="Lock what must remain invariant. Log what changes from panel to panel." actions={<button className="button-primary" onClick={() => onCreate("character")}>＋ Create character</button>} />
+    <PageHeader eyebrow={"WORLD / " + (activeWorld?.displayTitle || activeWorld?.name || "STORY ESTATE") + " / CAST"} title="Characters" description="Lock this world’s identity anchors. Log what changes from panel to panel." actions={<button className="button-primary" onClick={() => onCreate("character")}>＋ Create character</button>} />
     <div className="character-principle"><span className="module-icon">♙</span><div><b>Identity is not wardrobe</b><p>Canonical appearance, voice, identity, abilities, and relationships belong to the character profile. Wardrobe, equipment, body condition, and carried items are logged against a specific episode or panel.</p></div></div>
     {data.characters.length ? <div className="character-grid">{data.characters.map((character) => {
       const states = data.characterStates.filter((state) => state.characterId === character.id).sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
@@ -1231,12 +1233,11 @@ function CloudWorkspace({
   </>;
 }
 
-function Episodes({ data, onCreate, onSave, onDelete }) {
-  const [worldFilter, setWorldFilter] = useState("All");
-  const episodes = data.episodes.filter((item) => worldFilter === "All" || item.worldId === worldFilter).sort((a, b) => a.number - b.number);
+function Episodes({ data, activeWorld, onCreate, onSave, onDelete }) {
+  const episodes = data.episodes.slice().sort((a, b) => a.number - b.number);
   return <>
-    <PageHeader eyebrow="PRODUCTION / SEASON MANAGEMENT" title="Episodes" description="Track each episode from premise through storyboard, sound, review, and assembly." actions={<button className="button-primary" onClick={() => onCreate("episode")}>＋ New episode</button>} />
-    <div className="toolbar-row"><span className="toolbar-label">{episodes.length} EPISODES REGISTERED</span><select className="select-control" value={worldFilter} onChange={(e) => setWorldFilter(e.target.value)}><option value="All">All worlds</option>{data.worlds.map((world) => <option key={world.id} value={world.id}>{world.name}</option>)}</select></div>
+    <PageHeader eyebrow={"WORLD / " + (activeWorld?.displayTitle || activeWorld?.name || "STORY ESTATE") + " / PRODUCTION"} title="Episodes" description="Track this world’s episodes from premise through storyboard, sound, review, and assembly." actions={<button className="button-primary" onClick={() => onCreate("episode")}>＋ New episode</button>} />
+    <div className="toolbar-row"><span className="toolbar-label">{episodes.length} EPISODES IN THIS ESTATE</span><span className="status-label">{activeWorld?.name || "No world selected"}</span></div>
     {episodes.length ? <div className="episode-list">{episodes.map((episode) => {
       const world = data.worlds.find((item) => item.id === episode.worldId);
       const panels = data.panels.filter((item) => item.episodeId === episode.id);
@@ -1250,8 +1251,8 @@ function Episodes({ data, onCreate, onSave, onDelete }) {
   </>;
 }
 
-function Screenplay({ data, onSave }) {
-  const episode = data.episodes.find((item) => item.id === "jelani-s01-e01") || data.episodes.find((item) => item.screenplay);
+function Screenplay({ data, onSave, activeWorld }) {
+  const episode = data.episodes.find((item) => item.screenplay);
   const screenplay = episode?.screenplay;
   const scenes = screenplay?.scenes || [];
   const exportScript = () => {
@@ -1271,7 +1272,7 @@ function Screenplay({ data, onSave }) {
     downloadText(lines.join("\n"), "Jelani_E01_The_Unclassified_Screenplay.txt", "text/plain");
   };
   return <>
-    <PageHeader eyebrow="WRITING ROOM / SCENE DESIGN / DIRECTOR OF PHOTOGRAPHY" title="Screenplay" description="A scene-by-scene working script, linked to Episode 01's storyboard panels and production camera plans." actions={<button className="button-primary" onClick={exportScript} disabled={!screenplay}>⇩ Export screenplay</button>} />
+    <PageHeader eyebrow={"WORLD / " + (activeWorld?.displayTitle || activeWorld?.name || "STORY ESTATE") + " / WRITING ROOM"} title="Screenplay" description="The selected world’s scene-by-scene script, linked to its storyboard panels and production camera plans." actions={<button className="button-primary" onClick={exportScript} disabled={!screenplay}>⇩ Export screenplay</button>} />
     {screenplay ? <>
       <section className="screenplay-manifest">
         <div><span className="eyebrow">ACTIVE SCRIPT · {screenplay.revision}</span><h2>{episode.title}</h2><p>{screenplay.editorialNote}</p></div>
@@ -1383,13 +1384,13 @@ function screenplayStatus(scene) {
   return scene.status || "Working draft · approval pending";
 }
 
-function PanelBoard({ data, urls, onCreate, onSave, onDelete, onExport }) {
+function PanelBoard({ data, urls, onCreate, onSave, onDelete, onExport, activeWorld }) {
   const [episodeId, setEpisodeId] = useState(data.episodes[0]?.id || "");
   useEffect(() => { if (!data.episodes.some((item) => item.id === episodeId)) setEpisodeId(data.episodes[0]?.id || ""); }, [data.episodes, episodeId]);
   const panels = data.panels.filter((panel) => !episodeId || panel.episodeId === episodeId).sort((a, b) => a.number - b.number);
   const episode = data.episodes.find((item) => item.id === episodeId);
   return <>
-    <PageHeader eyebrow="STORY / SHOT DESIGN" title="Panel board" description="Build the sequence beat by beat. Keep narrative intent, camera direction, and sound notes attached to each panel." actions={<><button className="button-secondary" onClick={onExport}>⇩ Shot list</button><button className="button-primary" onClick={() => onCreate("panel")}>＋ Add panel</button></>} />
+    <PageHeader eyebrow={"WORLD / " + (activeWorld?.displayTitle || activeWorld?.name || "STORY ESTATE") + " / SHOT DESIGN"} title="Panel board" description="Build this world’s sequence beat by beat. Keep narrative intent, camera direction, and sound notes attached to each panel." actions={<><button className="button-secondary" onClick={onExport}>⇩ Shot list</button><button className="button-primary" onClick={() => onCreate("panel")}>＋ Add panel</button></>} />
     <div className="board-toolbar"><div><span className="toolbar-label">SEQUENCE</span><select className="select-control" value={episodeId} onChange={(e) => setEpisodeId(e.target.value)}>{data.episodes.map((item) => <option key={item.id} value={item.id}>{String(item.number).padStart(2, "0")} · {item.title}</option>)}</select></div><div className="board-total"><b>{panels.length}</b><span>PANELS IN SEQUENCE</span></div></div>
     {episode && <div className="sequence-context"><div><span className="eyebrow">EPISODE {String(episode.number).padStart(2, "0")}</span><h2>{episode.title}</h2><p>{episode.synopsis}</p></div><div className="sequence-status">{episode.status}</div></div>}
     {panels.length ? <div className="panel-list">{panels.map((panel) => <PanelRow key={panel.id} panel={panel} reviews={data.reviews.filter((review) => review.panelId === panel.id)} assets={data.assets.filter((asset) => asset.panelId === panel.id)} urls={urls} onEdit={() => onCreate("panel", panel)} onSave={onSave} onDelete={() => onDelete("panels", panel.id)} />)}</div> : <EmptyState title="No panels in this episode" body="Add a panel to define the first story beat and production direction." action="Add panel" onClick={() => onCreate("panel")} />}
@@ -1424,7 +1425,7 @@ function PanelRow({ panel, reviews, assets = [], urls = {}, onEdit, onSave, onDe
 }
 
 
-function GenerationDesk({ data, onSave }) {
+function GenerationDesk({ data, onSave, activeWorld }) {
   const [task, setTask] = useState("video");
   const [episodeId, setEpisodeId] = useState(data.episodes[0]?.id || "");
   const [panelId, setPanelId] = useState("");
@@ -1482,7 +1483,7 @@ function GenerationDesk({ data, onSave }) {
   }
 
   return <>
-    <PageHeader eyebrow="MEDIA GENERATION / SINGLE PROVIDER" title="Generation desk" description="Compile image, video, music, voice, sound, 3D and finishing briefs from the same world, cast, shot and asset records." actions={<span className="provider-lockup">✧ HIGGSFIELD · PRIMARY MEDIA ENGINE</span>} />
+    <PageHeader eyebrow={"WORLD / " + (activeWorld?.displayTitle || activeWorld?.name || "STORY ESTATE") + " / MEDIA GENERATION"} title="Generation desk" description="Compile image, video, music, voice, sound, 3D and finishing briefs from this world’s cast, shots and assets." actions={<span className="provider-lockup">✧ HIGGSFIELD · PRIMARY MEDIA ENGINE</span>} />
     <div className="engine-banner">
       <div><span className="eyebrow">ONE MEDIA WORKSPACE</span><h2>One creative control plane. One generation platform.</h2><p>CinemaSwarm owns story, canon, continuity and approvals. Higgsfield executes the media jobs. Finished outputs return to the Asset Library for review.</p></div>
       <div className="engine-capabilities"><span>IMAGE</span><span>VIDEO</span><span>MUSIC</span><span>VOICE</span><span>SFX</span><span>3D</span><span>EDIT</span></div>
@@ -1519,7 +1520,7 @@ function GenerationDesk({ data, onSave }) {
   </>;
 }
 
-function AssetLibrary({ data, urls, characters, search, setSearch, filter, setFilter, onImport, onDelete, onSave }) {
+function AssetLibrary({ data, urls, characters, search, setSearch, filter, setFilter, onImport, onDelete, onSave, activeWorld }) {
   const inputRef = React.useRef(null);
   const assets = data.assets.filter((asset) => {
     const text = [asset.name, asset.kind, asset.source, ...(asset.tags || [])].join(" ").toLowerCase();
@@ -1531,7 +1532,7 @@ function AssetLibrary({ data, urls, characters, search, setSearch, filter, setFi
   const needsRevision = images.filter((asset) => resolveImageApprovalStatus(asset) === "Needs revision").length;
   const rejected = images.filter((asset) => resolveImageApprovalStatus(asset) === "Rejected").length;
   return <>
-    <PageHeader eyebrow="MEDIA / REGISTRY" title="Asset library" description="Register source media once, then assign and approve individual images before they become production references." actions={<><button className="button-secondary" onClick={() => downloadText(JSON.stringify(data.assets.map(({ blob, ...meta }) => ({ ...meta, binaryIncluded: false })), null, 2), "cinemaswarm-assets.json", "application/json")}>⇩ Export registry</button><button className="button-primary" onClick={() => inputRef.current?.click()}>＋ Import media</button></>} />
+    <PageHeader eyebrow={"WORLD / " + (activeWorld?.displayTitle || activeWorld?.name || "STORY ESTATE") + " / MEDIA"} title="Asset library" description="Register source media for this story estate, then assign and approve individual images before they become production references." actions={<><button className="button-secondary" onClick={() => downloadText(JSON.stringify(data.assets.map(({ blob, ...meta }) => ({ ...meta, binaryIncluded: false })), null, 2), "cinemaswarm-assets.json", "application/json")}>⇩ Export registry</button><button className="button-primary" onClick={() => inputRef.current?.click()}>＋ Import media</button></>} />
     <input ref={inputRef} type="file" multiple accept="image/*,audio/*,video/*,.pdf,.txt,.zip,application/zip" hidden onChange={(e) => { onImport(e.target.files); e.target.value = ""; }} />
     <div className="asset-toolbar"><input className="search-input" placeholder="Search by name, type, or source…" value={search} onChange={(e) => setSearch(e.target.value)} /><select className="select-control" value={filter} onChange={(e) => setFilter(e.target.value)}><option>All</option><option>Image</option><option>Audio</option><option>Video</option><option>File</option></select><span className="asset-count">{assets.length} / {data.assets.length} ASSETS</span></div>
     <div className="image-approval-summary" aria-label="Image approval totals">
@@ -1662,7 +1663,7 @@ function AssetCard({ asset, preview, episodes, panels, characters, allAssets, on
   </article>;
 }
 
-function SoundStudio({ data, urls, onCreate, onSave, onDelete, onImport }) {
+function SoundStudio({ data, urls, onCreate, onSave, onDelete, onImport, activeWorld }) {
   const audioAssets = data.assets.filter((asset) => asset.kind === "Audio");
   const [episodeId, setEpisodeId] = useState(data.episodes[0]?.id || "");
   useEffect(() => {
@@ -1977,7 +1978,7 @@ function AgentRegistry({ data, onSave }) {
   </>;
 }
 
-function ReviewGovernance({ data, onSave }) {
+function ReviewGovernance({ data, onSave, activeWorld }) {
   const panelIds = [...new Set(data.reviews.map((review) => review.panelId))];
   const reviewsByPanel = panelIds.map((id) => ({ panel: data.panels.find((item) => item.id === id), reviews: data.reviews.filter((item) => item.panelId === id) })).filter((group) => group.panel);
   const passed = data.reviews.filter((item) => item.status === "Pass").length;
