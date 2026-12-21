@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { getWorkspacePreference, initializeDatabase, readWorkspace, removeRecord, saveRecord, setWorkspacePreference } from "./db.js";
 import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
 import { unpackStudioAssetPack } from "./asset-pack.js";
+import { buildNexusSeedImport } from "./nexus-seed-import.js";
 import { MEDIA_TASKS, buildMediaBrief, formatHiggsfieldHandoff } from "./media-engine.js";
 import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, PRODUCTION_MAP_DEPENDENCIES, PRODUCTION_MAP_NODES, PRODUCTION_MAP_STAGES, ROUTES, pageFromPath, pathForPage } from "./navigation.js";
 import { createCloudProject, getCloudConfig, getCloudSession, listCloudProjects, pushWorkspaceSnapshot, sendMagicLink, signOutCloud, subscribeToCloudAuth } from "./cloud.js";
@@ -27,6 +28,7 @@ function App() {
   const [filter, setFilter] = useState("All");
   const [assetUrls, setAssetUrls] = useState({});
   const backupInputRef = useRef(null);
+  const nexusSeedHandledRef = useRef(false);
   const cloudConfig = getCloudConfig();
   const [cloudSession, setCloudSession] = useState(null);
   const [cloudProjects, setCloudProjects] = useState([]);
@@ -50,6 +52,21 @@ function App() {
       setReady(true);
     });
   }, []);
+
+  useEffect(() => {
+    if (!ready || nexusSeedHandledRef.current) return;
+    const url = new URL(window.location.href);
+    const serialized = url.searchParams.get("nexusSeed");
+    if (!serialized) return;
+    nexusSeedHandledRef.current = true;
+    url.searchParams.delete("nexusSeed");
+    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+    try {
+      void handleNexusSeedImport(JSON.parse(serialized));
+    } catch (err) {
+      setError(err.message || "The Nexus world seed could not be read.");
+    }
+  }, [ready]);
 
   useEffect(() => {
     if (!cloudConfig.configured) return;
@@ -323,6 +340,36 @@ function App() {
     }
   }
 
+  async function handleNexusSeedImport(seed) {
+    try {
+      const workspace = await readWorkspace();
+      const plan = buildNexusSeedImport(seed, workspace.worlds, stamp());
+      if (plan.alreadyImported) {
+        navigate("Worlds");
+        setToast("This Nexus world already exists. Existing Studio work was preserved.");
+        return;
+      }
+      for (const [store, records] of Object.entries(plan.records)) {
+        for (const record of records) await saveRecord(store, record);
+      }
+      await refresh();
+      navigate("Worlds");
+      const totals = Object.values(plan.records).reduce((sum, records) => sum + records.length, 0);
+      setToast("Nexus world imported · " + totals + " records added · existing worlds preserved");
+    } catch (err) {
+      setError(err.message || "The Nexus world seed could not be imported.");
+    }
+  }
+
+  async function handleNexusSeedFile(file) {
+    if (!file) return;
+    try {
+      await handleNexusSeedImport(JSON.parse(await file.text()));
+    } catch (err) {
+      setError(err.message || "The selected Nexus seed file is not valid JSON.");
+    }
+  }
+
   async function importFiles(fileList) {
     const files = Array.from(fileList || []);
     if (!files.length) return;
@@ -525,7 +572,7 @@ function App() {
             <>
               {error && <div className="error-banner"><span>{error}</span><button onClick={() => setError("")}>Dismiss</button></div>}
               {page === "Overview" && <Overview data={data} urls={assetUrls} counts={counts} onNavigate={navigate} onCreate={openCreate} />}
-              {page === "Worlds" && <Worlds data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
+              {page === "Worlds" && <Worlds data={data} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={handleNexusSeedFile} />}
               {page === "Characters" && <Characters data={data} urls={assetUrls} onCreate={openCreate} onDelete={remove} />}
               {page === "Episodes" && <Episodes data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
               {page === "Script" && <Screenplay data={data} onSave={commit} />}
@@ -816,9 +863,10 @@ function Metric({ label, value, note }) {
   return <div className="metric-card"><span>{label}</span><b>{String(value).padStart(2, "0")}</b><small>{note}</small></div>;
 }
 
-function Worlds({ data, onCreate, onSave, onDelete }) {
+function Worlds({ data, onCreate, onSave, onDelete, onImport }) {
+  const nexusSeedInputRef = useRef(null);
   return <>
-    <PageHeader eyebrow="FOUNDATION / CONTINUITY" title="Worlds" description="Each universe is an isolated world card. Expand the sections to inspect its bible, canon, cast, episodes, and complete imported source material." actions={<button className="button-primary" onClick={() => onCreate("world")}>＋ Create world</button>} />
+    <PageHeader eyebrow="FOUNDATION / CONTINUITY" title="Worlds" description="Each universe is an isolated world card. Expand the sections to inspect its bible, canon, cast, episodes, and complete imported source material." actions={<><button className="button-secondary" onClick={() => nexusSeedInputRef.current?.click()}>Import Nexus seed ↥</button><button className="button-primary" onClick={() => onCreate("world")}>＋ Create world</button><input ref={nexusSeedInputRef} type="file" accept=".json,application/json" hidden onChange={(event) => { onImport(event.target.files?.[0]); event.target.value = ""; }} /></>} />
     {data.worlds.length ? <div className="world-grid">{data.worlds.map((world, index) => {
       const characters = data.characters.filter((item) => item.worldId === world.id);
       const episodes = data.episodes.filter((item) => item.worldId === world.id).sort((a, b) => (a.number || 0) - (b.number || 0));
