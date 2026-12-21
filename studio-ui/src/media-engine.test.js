@@ -29,7 +29,7 @@ test("compiles a continuity-aware Higgsfield brief without changing source recor
   assert.equal(brief.references.find((asset) => asset.assetId === "a2").approval, "Pending review");
   assert.equal(brief.execution.providerUploadRequired, true);
   assert.equal(workspace.assets.length, 3);
-  assert.match(formatHiggsfieldHandoff(brief), /upload to Higgsfield before use/);
+  assert.match(formatHiggsfieldHandoff(brief), /upload to Higgsfield before use/);\n  assert.match(formatHiggsfieldHandoff(brief), /full cinematic tracking prompt/);
 });
 
 test("rejects missing prompts and panels from another episode", () => {
