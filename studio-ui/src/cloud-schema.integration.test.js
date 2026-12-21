@@ -4,7 +4,8 @@ import { readFile } from "node:fs/promises";
 import { Client } from "pg";
 
 const migrationUrl = new URL("../../supabase/migrations/202612010001_studio_core.sql", import.meta.url);
-const migrationSql = await readFile(migrationUrl, "utf8");
+const agentMigrationUrl = new URL("../../supabase/migrations/202612200001_agent_profiles.sql", import.meta.url);
+const migrationSql = await readFile(migrationUrl, "utf8") + "\n" + await readFile(agentMigrationUrl, "utf8");
 const databaseUrl = process.env.DATABASE_URL;
 
 const prelude = `
@@ -87,6 +88,36 @@ test("Supabase migration executes on PostgreSQL and enforces project roles", { s
       "insert into public.project_members(project_id, user_id, role) values ($1, $2, 'editor'), ($1, $3, 'reviewer'), ($1, $4, 'viewer')",
       [projectId, ids.editor, ids.reviewer, ids.viewer]
     );
+
+    const agentProfile = await client.query(
+      "insert into public.agent_profiles(project_id, client_key, name, kind, primary_role, primary_domain, lifecycle_state, autonomy_level, permission_tier, visibility, public_listing, profile, created_by) values ($1, 'agent-siren', 'Siren', 'companion-agent', 'companion', 'companion', 'active', 'A3_PROACTIVE_DRAFT', 'P2_DRAFT', 'internal', false, '{}'::jsonb, $2) returning id",
+      [projectId, ids.owner]
+    );
+    assert.ok(agentProfile.rows[0].id, "owner can create an agent profile");
+    await assume(ids.editor);
+    const editorAgentUpdate = await client.query(
+      "update public.agent_profiles set lifecycle_state = 'dormant' where project_id = $1 and client_key = 'agent-siren' returning lifecycle_state",
+      [projectId]
+    );
+    assert.deepEqual(editorAgentUpdate.rows.map((row) => row.lifecycle_state), ["dormant"], "editors can update governed profiles");
+    await assume(ids.reviewer);
+    const reviewerAgentRead = await client.query(
+      "select client_key from public.agent_profiles where project_id = $1",
+      [projectId]
+    );
+    assert.deepEqual(reviewerAgentRead.rows.map((row) => row.client_key), ["agent-siren"], "reviewers can read profiles");
+    const reviewerAgentUpdate = await client.query(
+      "update public.agent_profiles set lifecycle_state = 'active' where project_id = $1 and client_key = 'agent-siren' returning id",
+      [projectId]
+    );
+    assert.equal(reviewerAgentUpdate.rowCount, 0, "reviewers cannot change agent lifecycle");
+    await assume(ids.outsider);
+    const outsiderAgentRead = await client.query(
+      "select client_key from public.agent_profiles where project_id = $1",
+      [projectId]
+    );
+    assert.equal(outsiderAgentRead.rowCount, 0, "outsiders cannot read project agent profiles");
+    await assume(ids.owner);
 
     const worldResult = await client.query(
       "insert into public.worlds(project_id, client_key, name, genre) values ($1, 'world-jelani', 'Jelani', 'Afro-Caribbean mythic sci-fi fantasy') returning id",
