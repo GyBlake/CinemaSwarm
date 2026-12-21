@@ -293,3 +293,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Historical guardrails reiterated: the story is a labeled modern synthesis; Pyramid Texts, Coffin Texts, Book of the Dead, Amduat, Book of Gates and creation traditions remain distinct; Zep Tepi is not a Duat location; Aaru is not simply a Duat chamber; no invented ancient quotation is used.
 - No Studio import, CI, media generation, audio recording, rendering or publishing was performed in this work unit.
 - Next: audit the annotation corpus and QA coverage, inspect the existing native Studio import architecture, implement a versioned idempotent annotation import with tests, then reconcile episode mechanics and visual-direction gaps.
+
+
+## Studio source-annotation import audit (2026-12-20)
+
+- Added `studio-ui/src/seeds/duat-script-source-annotations-001-150.js`, compiling all eight canonical source-annotation documents into 150 stable episode-linked records. Each record carries a learning claim, evidence classification, source references, dramatic-invention boundary, open-review action and UNMEASURED status.
+- Added idempotent IndexedDB migration `duat-script-source-annotations-001-150-v1` in `studio-ui/src/db.js`. It upgrades the earlier 001–020-only import, attaches all eight source documents to the Duat world's source dossier, and marks all 150 episode records PRESENT · UNREVIEWED without claiming specialist approval.
+- Updated `studio-ui/src/world-source-import.test.js` to assert 150 unique annotations, eight source documents, source links, review status and repeat-initialization idempotence. Also repaired stale test expectations for five registered one-shot assets and the already verified EP002→EP003 continuity handoff.
+- CI evidence: [GitHub Actions run 50721314802](https://github.com/GyBlake/CinemaSwarm/actions/runs/50721314802) passed Studio tests, frontend build, Python compilation and Python tests.
+- Important distinction: this is a source-dossier import pass. The annotations remain UNMEASURED pending Egyptologist/specialist review; no scripts were approved and no media was generated.
+- Next dependency: explicit game-mechanic records for every episode, then repair nine scene-heading formats and continue episode-level continuity/visual QA.
