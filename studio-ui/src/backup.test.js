@@ -32,7 +32,8 @@ test("fresh workspace imports Jelani World Seed 001 without replacing legacy pro
   assert.equal(jelani.visualIdentityLock.status, "APPROVED PRIMARY CASTING IDENTITY");
   assert.equal(jelani.visualIdentityLock.originalSha256, "1e6851457f1944c7c024e896d89a2622e144492dbbfcf14c3837433eda37f9d4");
   assert.ok(jelani.referenceAssetIds.includes("asset-jelani-casting-v1"));
-  assert.equal(workspace.episodes.length, 12, "Jelani production episodes and both five-clip source arcs are registered");
+  assert.equal(workspace.episodes.length, 162, "Jelani production episodes, both five-clip source arcs, and the 150-episode Duat estate are registered");
+  assert.equal(workspace.episodes.filter((episode) => episode.worldId === "world-through-the-dust-duat").length, 150);
   const pilot = workspace.episodes.find((episode) => episode.id === "jelani-s01-e01" && episode.title === "The Unclassified");
   assert.ok(pilot);
   assert.equal(pilot.screenplay.scenes.length, 8);
