@@ -43,18 +43,21 @@
 4. A modern facsimile must be labeled as a facsimile, with the original tomb and period identified separately.
 5. Do not copy inscriptions into generated imagery unless the exact source, transcription, orientation and rights/usage status have been checked.
 6. Keep the Pharaoh fictional and period-unassigned until the Creator selects a material-culture frame.
-7. The references above cover only a subset of the 43-item plan. ENV-001–005, ENV-008–019, most character identities and most recurring props still require asset-specific source packets.
+7. The reference-linked plan covers 16 of the 43 reusable asset plans. These links are contextual examples, not complete approval packets. Twenty-seven assets remain without direct reference links.
 
 ## Open reference queue
 
-- ENV-001 Royal Chamber: dated palace / royal interior source required.
-- ENV-002 Embalming House: period-specific tools and procedure source required.
+- ENV-001 Royal Chamber: REF-PALACE-001 provides Ramesside throne-platform material; a complete room plan and period lock remain open.
+- ENV-002 Embalming House: REF-EMB-001–003 provide canopic and linen evidence; room layout and procedural reconstruction remain open.
 - ENV-003 First Threshold and ENV-004 Dust Road: retain as labeled dramatic inventions unless a direct source is selected.
-- ENV-005 River Beneath River: source-specific composition required; do not treat as a literal universal map.
-- ENV-008–011: each hazard / Sokar / fire / antechamber design requires a selected textual and visual witness.
-- ENV-013 Aaru: source-specific blessed-landscape references required.
-- ENV-014 House of Eternity: period-specific tomb architecture and decoration required.
-- ENV-015–019: separate Heliopolitan, Hermopolitan and Memphite references are required before design lock.
+- ENV-005 River Beneath River: REF-DUAT-001 and REF-BOAT-002 provide contextual papyrus/boat examples; the dramatic river layout remains an invention.
+- ENV-006–007: Amduat and Book of Gates examples are linked, but their separate textual traditions and source-specific compositions must remain distinct.
+- ENV-008 Lake of Blades, ENV-010 Lake of Fire and ENV-011 Judgment Antechamber: require selected textual and visual witnesses; do not invent an ancient source for the dramatic hazards.
+- ENV-009 Sokar Mound: REF-SOKAR-001–002 support deity/falcon iconography only; the mound geometry remains a series design.
+- ENV-012 Judgment Hall: Book of the Dead examples are linked; exact scene layout remains source-specific.
+- ENV-013 Aaru: REF-AARU-001 provides a modern facsimile of a specific New Kingdom Spell 110 scene; it is not a universal landscape template.
+- ENV-014 House of Eternity: REF-TOMB-001 documents an Old Kingdom mastaba; other tomb types and periods remain open.
+- ENV-015–019: UCL's comparative guide is linked, but primary-text and object references for Heliopolitan, Hermopolitan and Memphite traditions remain required before design lock.
 - CHR-001–008 and PRP-001–008: complete per-asset reference packets remain open even where one example above exists.
 
 **Gate:** reference research has begun. No dynasty, costume, actor likeness, environment master, generated image or final asset is approved by this register.
