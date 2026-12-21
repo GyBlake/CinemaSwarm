@@ -349,7 +349,7 @@ function App() {
       "Wardrobe: " + (character.baselineWardrobe || "Use the established character design."),
       "Equipment: " + (character.baselineEquipment || "No unlisted equipment."),
       "Preserve the character's defining features. No text, logos or collage."
-    ].join("\\n");
+    ].join("\n");
     const response = await fetch("/api/worlds/avatar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt }) });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || !result.dataUrl) throw new Error(result.error || "Avatar regeneration failed.");
@@ -2061,7 +2061,7 @@ function getInitialForm(kind, record, data) {
   if (record) {
     const initial = { ...record };
     if (kind === "world") return {
-      ...initial, themesText: Array.isArray(record.themes) ? record.themes.join("\\n") : "",
+      ...initial, themesText: Array.isArray(record.themes) ? record.themes.join("\n") : "",
       locationsJson: JSON.stringify(record.locations || [], null, 2),
       factionsJson: JSON.stringify(record.factions || [], null, 2),
       seasonsJson: JSON.stringify(record.seasons || [], null, 2)
