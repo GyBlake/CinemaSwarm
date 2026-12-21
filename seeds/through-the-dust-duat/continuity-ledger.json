@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "1.9.4",
+  "version": "1.9.5",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -83,8 +83,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "Native Studio episode estate and full textual storyboard shot estate implemented: 150 episode architecture records, 2 cast profiles and 760 shot records across EP001–150. CI for full shot import pending.",
-  "next_required_dependency": "Run Studio import and backup regression tests; then add per-episode character/world state records and explicit source provenance before media generation.",
+  "last_verified_work_unit": "Studio estate now includes 150 episode architecture records, 760 textual storyboard shot records, two cast profiles, and 150 draft/unmeasured episode continuity deltas sourced from all three season state ledgers. CI pending.",
+  "next_required_dependency": "Verify the complete Studio import with CI, then import episode-level music and SFX cue plans; begin asset reference dossiers while retaining audio-generation credit boundary.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -224,7 +224,7 @@
     }
   },
   "storyboard_import_audit": {
-    "result": "REPAIR_IN_PROGRESS",
+    "result": "IMPLEMENTED_PENDING_CI",
     "coverage": "EP001–150",
     "episodes": 150,
     "textualPanels": 760,
@@ -251,5 +251,20 @@
       }
     ],
     "repair": "Updated backup.test.js to expect 771 total panels (11 existing Jelani panels + 760 Duat textual storyboard panels) and explicitly assert the 760 Duat panel count."
+  },
+  "continuity_import_audit": {
+    "result": "IMPLEMENTED_PENDING_CI",
+    "records": 150,
+    "sourceLedgers": 3,
+    "character": "duat-character-pharaoh",
+    "stateScope": "draft character/world deltas",
+    "status": "UNMEASURED for final canon continuity",
+    "checks": [
+      "one record per episode",
+      "all records linked to imported episode and Pharaoh character",
+      "learning beat, state delta and next hook retained",
+      "three source ledgers embedded",
+      "idempotent migration"
+    ]
   }
 }
