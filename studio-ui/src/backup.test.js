@@ -53,7 +53,8 @@ test("fresh workspace imports Jelani World Seed 001 without replacing legacy pro
   assert.ok(workspace.panels.find((panel) => panel.id === "jelani-s01-e01-p001").cameraPlan.lens);
   assert.ok(workspace.panels.find((panel) => panel.id === "jelani-s01-e01-p008").cameraPlan.coverage.length > 0);
   assert.ok(workspace.episodes.some((episode) => episode.id === "jelani-s01-e05"));
-  assert.equal(workspace.panels.length, 11);
+  assert.equal(workspace.panels.length, 771, "legacy Jelani panels plus 760 imported Duat textual shot plans are retained");
+  assert.equal(workspace.panels.filter((panel) => panel.id.startsWith("duat-s")).length, 760);
   assert.equal(workspace.panels.filter((panel) => panel.episodeId === "jelani-s01-e01").length, 8);
   assert.equal(workspace.panels.filter((panel) => panel.episodeId === "jelani-s01-e05").length, 3);
   assert.equal(workspace.characterStates.length, 1);
