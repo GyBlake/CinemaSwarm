@@ -167,7 +167,7 @@ test("Through the Dust registers a reusable asset plan without inventing generat
   const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
   assert.equal(world.assetPlan.assetCount, 43);
   assert.equal(world.assetPlan.oneShotAssetCount, 1);
-  assert.equal(world.assetPlan.oneShotAssets[0].id, "ONESHOT-EP001-CUP");
+  assert.equal(world.assetPlan.oneShotAssets[0].id, "ONE-SHOT-CUP-001");
   assert.equal(world.assetPlan.schemaVersion, "1.3.0");
   assert.equal(world.assetPlan.referenceCoverage.assetsWithReferenceLinks, 16);
   assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/visual-reference-register-v1.md"));
@@ -245,7 +245,7 @@ test("Through the Dust imports the EP001 production packet with explicit unappro
   assert.equal(episode.productionPacket.continuity.crossEpisodeStatus, "UNMEASURED_PENDING_EP002");
   assert.equal(episode.productionPacket.acceptance.scriptApproval, "NOT_APPROVED");
   assert.equal(episode.productionPacket.acceptance.generatedMedia, 0);
-  assert.ok(episode.assetDependencies.some((item) => item.id === "ONESHOT-EP001-CUP"));
+  assert.ok(episode.assetDependencies.some((item) => item.id === "ONE-SHOT-CUP-001"));
   assert.ok(world.sourceDossier.documents.some((doc) => doc.category === "episode-production-packet"));
   assert.equal(world.assetPlan.oneShotAssetCount, 1);
   const repeated = await initializeDatabase();
