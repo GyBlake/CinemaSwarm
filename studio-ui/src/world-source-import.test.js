@@ -162,7 +162,7 @@ test("Through the Dust imports continuous-score and SFX cue plans for all 150 ep
 });
 
 
-test("Through the Dust registers a reusable asset plan without inventing generated assets", async () => {
+test("Through the Dust registers planned assets and one unapproved concept preview", async () => {
   const first = await initializeDatabase();
   const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
   assert.equal(world.assetPlan.assetCount, 43);
@@ -182,7 +182,12 @@ test("Through the Dust registers a reusable asset plan without inventing generat
   assert.ok(world.assetPlan.assets.find((item) => item.id === "ENV-018").referenceIds.includes("REF-PTAH-001"));
   assert.ok(world.assetPlan.assets.find((item) => item.id === "ENV-001").referenceIds.includes("REF-PALACE-001"));
   assert.ok(world.assetPlan.assets.find((item) => item.id === "ENV-013").referenceIds.includes("REF-AARU-001"));
-  assert.ok(world.assetPlan.assets.every((item) => item.status === "planned" && item.mediaStatus === "not-generated" && item.approvalStatus === "not-approved"));
+  const generatedPreviews = world.assetPlan.assets.filter((item) => item.mediaStatus === "generated-preview");
+  assert.equal(generatedPreviews.length, 1);
+  assert.equal(generatedPreviews[0].id, "ENV-003");
+  assert.equal(generatedPreviews[0].approvalStatus, "not-approved");
+  assert.equal(world.assetPlan.assets.filter((item) => item.mediaStatus === "not-generated").length, 42);
+  assert.ok(world.assetPlan.assets.filter((item) => item.id !== "ENV-003").every((item) => item.status === "planned" && item.mediaStatus === "not-generated" && item.approvalStatus === "not-approved"));
   const file = first.assets.find((item) => item.id === "duat-asset-plan-v1");
   assert.ok(file && file.kind === "File" && file.mime === "application/json");
   assert.equal(JSON.parse(await file.blob.text()).assetCount, 43);
@@ -539,16 +544,16 @@ test("Through the Dust reconciles the native asset registry to its versioned see
   const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
   const planFile = first.assets.find((item) => item.id === "duat-asset-plan-v1");
   const storedPlan = JSON.parse(await planFile.blob.text());
-  assert.equal(world.assetPlan.planVersion, "1.6.0");
+  assert.equal(world.assetPlan.planVersion, "1.7.0");
   assert.equal(world.assetPlan.assetCount, world.assetPlan.assets.length);
   assert.equal(world.assetPlan.oneShotAssetCount, world.assetPlan.oneShotAssets.length);
-  assert.equal(storedPlan.planVersion, "1.6.0");
+  assert.equal(storedPlan.planVersion, "1.7.0");
   assert.equal(storedPlan.oneShotAssetCount, storedPlan.oneShotAssets.length);
   assert.ok(world.assetPlan.oneShotAssets.some((item) => item.id === "ONE-SHOT-WORKERS-QUEUE-EP007-001"));
   assert.ok(world.assetPlan.oneShotAssets.some((item) => item.id === "ONE-SHOT-WATER-JAR-EP008-001"));
   const repeated = await initializeDatabase();
   const repeatedWorld = repeated.worlds.find((item) => item.id === "world-through-the-dust-duat");
-  assert.equal(repeatedWorld.assetPlan.planVersion, "1.6.0");
+  assert.equal(repeatedWorld.assetPlan.planVersion, "1.7.0");
   assert.equal(repeatedWorld.assetPlan.oneShotAssetCount, repeatedWorld.assetPlan.oneShotAssets.length);
 });
 
