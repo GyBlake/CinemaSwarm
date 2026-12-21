@@ -178,3 +178,12 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Added `script-qa-register-150.md` to make the per-episode missing gates explicit.
 - Added `duat-script-import-v1` to populate each Studio episode with its canonical first-pass script draft and link its storyboard panel IDs. The migration preserves existing user-edited script drafts and keeps every source draft unapproved. GitHub Actions run `50719111484` is queued for the script import regression tests.
 - Phase 3 is therefore not complete: the 150 drafts exist, but source provenance, explicit game mechanics, scene-format gaps and continuity QA must be resolved before approval. The phase ledger now reflects this distinction.
+
+
+## 2026-12-20 · EP001 production packet v0.1.0
+
+- Added `episode-production-packet-001.md` with the first episode's playable companion-observation mechanic (BA-01), shot-level visual direction, planned asset dependencies and incoming/outgoing continuity contract.
+- Reused the separately compiled EP001 source annotation; did not duplicate historical claims or imply specialist approval.
+- Marked EP001 in the 150-episode QA register as source-present/unreviewed, mechanic-draft, visual-direction-draft and local-continuity-check-pass. Global EP001→EP002 reconciliation remains UNMEASURED.
+- The packet explicitly distinguishes planned assets from generated media. No images, models, animation, audio masters or rendered shots were created or claimed.
+- Next: import the packet into the native Studio episode record and test the additive/idempotent migration; then reconcile the EP001→EP002 state handoff.

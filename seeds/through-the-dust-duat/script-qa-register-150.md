@@ -5,7 +5,7 @@
 
 | EP | Canonical title | Runtime target | Script words | Source provenance | Game mechanic | Visual direction | Continuity QA | Script status |
 |---:|---|---|---:|---|---|---|---|---|
-| 001 | The Last Breath | 75–90 seconds | 264 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 001 | The Last Breath | 75–90 seconds | 264 | PRESENT · UNREVIEWED | DRAFT · BA-01 | DRAFT · PACKET 001 | LOCAL CHECK PASS · GLOBAL UNMEASURED | FIRST-PASS · UNAPPROVED |
 | 002 | Who Is Still Here? | 70–90 seconds | 238 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
 | 003 | The House of the Body | 80–100 seconds | 214 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
 | 004 | The Mouth Opens | 75–95 seconds | 222 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |

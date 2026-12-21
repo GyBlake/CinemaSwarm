@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -14,7 +14,7 @@
     "0_nucleus": "pass",
     "1_world_genesis": "pass",
     "2_season_architecture": "pass",
-    "3_episode_scripts": "150_first_pass_drafts_present; source_notes_0; game_mechanics_0; script_visual_direction_0; continuity_QA_unmeasured",
+    "3_episode_scripts": "150_first_pass_drafts_present; source_annotations_20_present_unreviewed; EP001_game_mechanic_draft; EP001_visual_direction_draft; EP001_local_continuity_check_pass; global_continuity_unmeasured",
     "4_storyboards": "textual_draft_gate_150_episodes_760_shots; illustrated_panels_unmeasured; script_approval_pending",
     "5_audio_music": "150_score_and_150_sfx_plans_imported; no_recorded_audio; generation_credit_blocked",
     "6_assets": "43_asset_plans; 16_reference_linked; 27_open; no_generated_media",
@@ -366,5 +366,18 @@
     "qaRegister": "seeds/through-the-dust-duat/script-qa-register-150.md",
     "ciRun": 50719111484,
     "ciStatus": "queued"
-  }
+  },
+  "episode_packet_progress": {
+    "episode": "duat-s1-e001",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-001.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "BA-01 recognition-and-return draft; not playtested",
+    "visualDirection": "draft; not art-approved",
+    "localContinuity": "pass",
+    "crossEpisodeContinuity": "unmeasured pending EP002",
+    "scriptApproval": "not-approved",
+    "generatedMedia": 0
+  },
+  "updated_at": "2026-12-20"
 }
