@@ -211,3 +211,19 @@ test("Through the Dust imports 150 first-pass scripts and links every storyboard
   const repeated = await initializeDatabase();
   assert.equal(repeated.episodes.filter((item) => item.worldId === "world-through-the-dust-duat" && item.canonicalScriptDraft).length, 150);
 });
+
+
+test("Through the Dust imports source annotations for EP001–020 and leaves remaining episodes explicitly open", async () => {
+  const first = await initializeDatabase();
+  const episodes = first.episodes.filter((item) => item.worldId === "world-through-the-dust-duat");
+  const annotated = episodes.filter((item) => item.scriptSourceAnnotationStatus === "present-unreviewed");
+  const missing = episodes.filter((item) => item.scriptSourceAnnotationStatus === "MISSING");
+  assert.equal(annotated.length, 20);
+  assert.equal(missing.length, 130);
+  assert.ok(annotated.every((item) => item.scriptSourceAnnotation && item.scriptSourceAnnotation.learningClaim && item.scriptSourceAnnotation.evidence && item.scriptSourceAnnotation.dramaticInvention && item.scriptSourceAnnotation.openReview));
+  assert.ok(annotated.every((item) => item.scriptAudit.sourceAnnotationStatus === "present-unreviewed"));
+  const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
+  assert.ok(world.sourceDossier.documents.some((doc) => doc.category === "episode-source-provenance-annotations"));
+  const repeated = await initializeDatabase();
+  assert.equal(repeated.episodes.filter((item) => item.worldId === "world-through-the-dust-duat" && item.scriptSourceAnnotationStatus === "present-unreviewed").length, 20);
+});
