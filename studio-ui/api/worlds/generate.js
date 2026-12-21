@@ -1,6 +1,25 @@
 import { randomUUID } from "node:crypto";
 import { COMPLETE_WORLD_OUTPUT_SCHEMA, validateCompleteWorldSeed } from "../../src/world-generation.js";
 
+function guardRequest(req, res, limit, windowMs) {
+  const origin = req.headers.origin;
+  const host = req.headers.host;
+  if (origin && host) {
+    try { if (new URL(origin).host !== host) { res.statusCode = 403; res.end(JSON.stringify({ error: "Cross-origin generation requests are not allowed." })); return false; } }
+    catch { res.statusCode = 403; res.end(JSON.stringify({ error: "Invalid request origin." })); return false; }
+  }
+  const forwarded = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
+  const key = forwarded || String(req.socket?.remoteAddress || "unknown");
+  const now = Date.now();
+  const store = globalThis.__cinemaSwarmGenerationLimits || (globalThis.__cinemaSwarmGenerationLimits = new Map());
+  const current = store.get(key);
+  const entry = !current || now - current.startedAt >= windowMs ? { startedAt: now, count: 0 } : current;
+  entry.count += 1;
+  store.set(key, entry);
+  if (entry.count > limit) { res.statusCode = 429; res.setHeader("Content-Type", "application/json; charset=utf-8"); res.setHeader("Retry-After", String(Math.ceil((windowMs - (now - entry.startedAt)) / 1000))); res.end(JSON.stringify({ error: "Generation limit reached. Try again after the cooldown." })); return false; }
+  return true;
+}
+
 const json = (res, status, payload) => {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -21,6 +40,7 @@ function extractText(response) {
 }
 
 export default async function handler(req, res) {
+  if (!guardRequest(req, res, 4, 30 * 60 * 1000)) return;
   if (req.method !== "POST") return json(res, 405, { error: "Use POST to generate a world." });
   if (!process.env.OPENAI_API_KEY) return json(res, 503, { error: "World generation is not configured. Add OPENAI_API_KEY to the server environment; never place it in browser code." });
 
