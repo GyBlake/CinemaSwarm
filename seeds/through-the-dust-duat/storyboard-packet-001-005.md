@@ -41,14 +41,14 @@
 
 | Shot | Time | Frame / camera | Action and performance | Sound / transition |
 |---|---:|---|---|---|
-| 1 | 0–12s | High wide of embalming workspace | Ordered linen, bowls and tools; workers move with practiced focus | Linen, water, low room tone |
+| 1 | 0–12s | High wide of embalming workspace from liminal edge | Living-world body preparation visible; Pharaoh and Henu observe without physically crossing from the threshold hall; Henu retains the rolled papyrus | Linen, water, low room tone; gate sound remains absent |
 | 2 | 12–26s | Macro inserts: water, resin, folded linen | Ritual/material actions shown without graphic sensationalism | Liquid pour, resin bowl, cloth friction |
 | 3 | 26–40s | Medium on Pharaoh watching from liminal edge | He asks why they care for a body he has left | Dialogue dry; camera holds on his reaction |
 | 4 | 40–54s | Close-up of amulet placed against wrappings | Pharaoh recognizes a symbol; no unsupported inscription visible | Small metal/pigment touch; motif from EP001 returns |
-| 5 | 54–72s | Split-depth composition: body foreground, Pharaoh beyond | Henu explains body, name and offerings as connected acts | Henu motif; measured pacing |
+| 5 | 54–72s | Split-depth composition: body foreground, Pharaoh and Henu beyond | Henu explains body, name and offerings as connected acts; papyrus stays with Henu | Henu motif; measured pacing |
 | 6 | 72–95s | Slow pullback as ba circles and returns | The body becomes a distant shore; end on amulet glow | One heartbeat-like pulse; cut on glow |
 
-**Continuity locks:** body remains central; amulet motif introduced; ba returns; no exact dynasty or embalming procedure is asserted.
+**Continuity locks:** EP002’s inner gate remains closed; this is a liminal cross-cut to the living body, not physical passage; Henu retains papyrus; ba returns; amulet motif introduced; no exact dynasty or universal procedure is asserted.
 **Learning insert:** “Preservation of the body formed part of a larger funerary system.”
 **Open visual research:** embalming methods and tools vary by period; choose a documented reference before detailed art.
 
