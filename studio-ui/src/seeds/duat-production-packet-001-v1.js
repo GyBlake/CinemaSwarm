@@ -131,7 +131,7 @@ export const DUAT_PRODUCTION_PACKET_001_V1 = {
     "carryForwardLocks": [
       "body remains in royal chamber unless transition accounts for it",
       "carry Henu and papyrus forward",
-      "reconcile EP002 threshold hall with first doorway",
+      "EP002 opens inside Threshold Hall reached through the EP001 entrance; its black-stone door is a separate inner gate",
       "do not infer personal name, dynasty or reign",
       "ba is not a combat companion or independent solver"
     ],
@@ -142,14 +142,14 @@ export const DUAT_PRODUCTION_PACKET_001_V1 = {
       "identityAndPeriodUnassigned": "PASS"
     },
     "localStatus": "PASS",
-    "crossEpisodeStatus": "UNMEASURED_PENDING_EP002"
+    "crossEpisodeStatus": "PASS_EP001_TO_EP002"
   },
   "acceptance": {
     "sourceAnnotation": "PRESENT_UNREVIEWED",
     "gameMechanic": "DRAFT_NOT_PLAYTESTED",
     "visualDirection": "DRAFT_NOT_ART_APPROVED",
     "localContinuity": "PASS",
-    "crossEpisodeContinuity": "UNMEASURED",
+    "crossEpisodeContinuity": "PASS",
     "scriptApproval": "NOT_APPROVED",
     "generatedMedia": 0,
     "renderedMedia": 0
