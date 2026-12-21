@@ -75,3 +75,28 @@
 - [ ] Storyboards, media assets, audio, renders, publication and archive remain unverified.
 
 **Phase status:** episode architecture inventory PASS for count/season contract; screenplay production IN PROGRESS (1/150 drafted, not yet QA-approved).
+
+
+### Work unit: EP001 audit and EP002 screenplay
+
+**Pre-edit audit**
+- Re-fetched EP001, architecture, ledger and EP001–020 source annotations from the target branch.
+- EP001 contains a duration, evidence witness, acceptance checklist and continuity/audio notes.
+- EP149 and EP150 now have distinct titles.
+- EP002 annotation explicitly says its gate test lacks a named primary-text witness and must remain dramatic invention.
+
+**Changed**
+- `seeds/through-the-dust-duat/scripts/season-1/EP002-who-is-still-here.md`: created an 85-second screenplay draft.
+- EP002 explicitly treats the gatekeeper mechanism as fictional, retains the unresolved score motif, keeps Henu voice-only, and preserves the blank cartouche/name lock.
+
+**Acceptance audit**
+- [x] EP002 source annotation inspected before drafting.
+- [x] EP002 targets 85 seconds.
+- [x] Gate/password mechanism explicitly labeled dramatic invention.
+- [x] No fabricated ancient quotation.
+- [x] Afrocentric visual canon and canon isolation carried forward.
+- [x] EP001 state inherited: Henu voice-only; incomplete papyrus line; ba ahead; name withheld; threshold unopened.
+- [ ] Screenplay specialist review and storyboards.
+- [ ] Media, render, publication and archive gates remain open.
+
+**Phase status:** screenplay drafts 2/150; no screenplay has yet been rendered or published.
