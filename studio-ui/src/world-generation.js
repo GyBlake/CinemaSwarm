@@ -1,0 +1,215 @@
+const SCHEMA = "cinemaswarm.complete-world.v1";
+
+const nonEmpty = (value, label, min = 1) => {
+  if (typeof value !== "string" || value.trim().length < min) throw new TypeError(label + " must contain at least " + min + " characters");
+  return value.trim();
+};
+const list = (value, label, min = 1) => {
+  if (!Array.isArray(value) || value.length < min) throw new TypeError(label + " must contain at least " + min + " items");
+  return value;
+};
+const uniqueIds = (items, label) => {
+  const seen = new Set();
+  for (const [index, item] of items.entries()) {
+    const id = nonEmpty(item?.id, label + "[" + index + "].id");
+    if (seen.has(id)) throw new TypeError(label + " contains duplicate id: " + id);
+    seen.add(id);
+  }
+};
+
+function object(properties) {
+  return { type: "object", additionalProperties: false, properties, required: Object.keys(properties) };
+}
+function strings(minItems = 1) {
+  return { type: "array", minItems, items: { type: "string" } };
+}
+function arrayOf(item, minItems = 1) {
+  return { type: "array", minItems, items: item };
+}
+const str = { type: "string" };
+const characterSchema = object({
+  id: str, name: str, kind: { type: "string", enum: ["protagonist", "antagonist", "supporting", "npc", "companion"] },
+  roles: strings(1), agePresentation: str, identity: str, biography: str, motivation: str, conflict: str,
+  appearance: str, wardrobe: str, equipment: str, voice: str, abilities: strings(1), relationships: strings(1),
+  characterArc: str, avatarPrompt: str
+});
+const locationSchema = object({
+  id: str, name: str, region: str, description: str, atmosphere: str, visualPrompt: str, notableFeatures: strings(2)
+});
+const factionSchema = object({
+  id: str, name: str, purpose: str, structure: str, resources: strings(1), relationships: strings(1), visualIdentity: str
+});
+const sceneSchema = object({
+  id: str, title: str, locationId: str, purpose: str, summary: str, action: str, participants: strings(1),
+  dialogue: str, performance: str, camera: str, composition: str, lighting: str, visualPrompt: str,
+  videoPrompt: str, negativePrompt: str, soundDesign: str, musicDirection: str, continuityIn: str,
+  continuityOut: str, durationSeconds: { type: "integer", minimum: 5, maximum: 180 }
+});
+const episodeSchema = object({
+  id: str, number: { type: "integer", minimum: 1 }, title: str, logline: str, synopsis: str,
+  emotionalArc: str, openingState: str, closingState: str, runtimeSeconds: { type: "integer", minimum: 30, maximum: 1800 },
+  scenes: arrayOf(sceneSchema, 3)
+});
+const seasonSchema = object({
+  id: str, number: { type: "integer", minimum: 1 }, title: str, premise: str, arc: str,
+  finalePayoff: str, episodes: arrayOf(episodeSchema, 1)
+});
+
+export const COMPLETE_WORLD_OUTPUT_SCHEMA = object({
+  world: object({
+    name: str, genre: str, logline: str, premise: str, themes: strings(3), tone: str, visualStyle: str,
+    historicalAndCulturalFrame: str, worldHistory: str, geography: str, cosmology: str, technologyOrMagic: str,
+    socialSystems: str, canonRules: strings(5), narrativeEngine: str, keyArtPrompt: str
+  }),
+  characters: arrayOf(characterSchema, 4),
+  locations: arrayOf(locationSchema, 3),
+  factions: arrayOf(factionSchema, 2),
+  seasons: arrayOf(seasonSchema, 1)
+});
+
+export function validateCompleteWorldSeed(seed, options = {}) {
+  if (!seed || typeof seed !== "object" || Array.isArray(seed)) throw new TypeError("World package must be an object");
+  if (seed.schema !== SCHEMA) throw new TypeError("Unsupported complete-world schema");
+  nonEmpty(seed.worldId, "worldId");
+  if (!Number.isSafeInteger(seed.revision) || seed.revision < 1) throw new TypeError("revision must be a positive integer");
+  const w = seed.world;
+  if (!w || typeof w !== "object") throw new TypeError("world is required");
+  for (const key of ["name", "genre", "logline", "premise", "tone", "visualStyle", "historicalAndCulturalFrame", "worldHistory", "geography", "cosmology", "technologyOrMagic", "socialSystems", "narrativeEngine", "keyArtPrompt"]) nonEmpty(w[key], "world." + key, 12);
+  list(w.themes, "world.themes", 3);
+  list(w.canonRules, "world.canonRules", 5);
+  const characters = list(seed.characters, "characters", 4);
+  uniqueIds(characters, "characters");
+  const characterNames = new Set();
+  for (const [i, c] of characters.entries()) {
+    for (const key of ["name", "identity", "biography", "motivation", "conflict", "appearance", "wardrobe", "equipment", "voice", "characterArc", "avatarPrompt"]) nonEmpty(c[key], "characters[" + i + "]." + key, 12);
+    list(c.roles, "characters[" + i + "].roles", 1);
+    list(c.abilities, "characters[" + i + "].abilities", 1);
+    list(c.relationships, "characters[" + i + "].relationships", 1);
+    const normalized = c.name.trim().toLocaleLowerCase();
+    if (characterNames.has(normalized)) throw new TypeError("Character names must be unique: " + c.name);
+    characterNames.add(normalized);
+  }
+  const locations = list(seed.locations, "locations", 3);
+  uniqueIds(locations, "locations");
+  for (const [i, item] of locations.entries()) for (const key of ["name", "region", "description", "atmosphere", "visualPrompt"]) nonEmpty(item[key], "locations[" + i + "]." + key, 12);
+  const locationIds = new Set(locations.map((x) => x.id));
+  for (const [i, item] of locations.entries()) list(item.notableFeatures, "locations[" + i + "].notableFeatures", 2);
+  const factions = list(seed.factions, "factions", 2);
+  uniqueIds(factions, "factions");
+  for (const [i, f] of factions.entries()) for (const key of ["name", "purpose", "structure", "visualIdentity"]) nonEmpty(f[key], "factions[" + i + "]." + key, 12);
+  const seasons = list(seed.seasons, "seasons", 1);
+  uniqueIds(seasons, "seasons");
+  const episodeIds = new Set();
+  let episodeCount = 0;
+  let sceneCount = 0;
+  for (const [si, season] of seasons.entries()) {
+    for (const key of ["title", "premise", "arc", "finalePayoff"]) nonEmpty(season[key], "seasons[" + si + "]." + key, 12);
+    const episodes = list(season.episodes, "seasons[" + si + "].episodes", 1);
+    uniqueIds(episodes, "seasons[" + si + "].episodes");
+    for (const [ei, episode] of episodes.entries()) {
+      episodeCount++;
+      if (episodeIds.has(episode.id)) throw new TypeError("Episode IDs must be globally unique: " + episode.id);
+      episodeIds.add(episode.id);
+      for (const key of ["title", "logline", "synopsis", "emotionalArc", "openingState", "closingState"]) nonEmpty(episode[key], "episode." + key, 20);
+      const scenes = list(episode.scenes, "episode.scenes", 3);
+      uniqueIds(scenes, "episode " + episode.id + " scenes");
+      for (const [xi, scene] of scenes.entries()) {
+        sceneCount++;
+        for (const key of ["title", "purpose", "summary", "action", "dialogue", "performance", "camera", "composition", "lighting", "visualPrompt", "videoPrompt", "negativePrompt", "soundDesign", "musicDirection", "continuityIn", "continuityOut"]) nonEmpty(scene[key], "scene." + key, key === "dialogue" ? 1 : 20);
+        list(scene.participants, "scene.participants", 1);
+        if (!locationIds.has(scene.locationId)) throw new TypeError("Scene " + scene.id + " references unknown location " + scene.locationId);
+        if (!Number.isSafeInteger(scene.durationSeconds) || scene.durationSeconds < 5) throw new TypeError("Scene " + scene.id + " needs a valid duration");
+      }
+    }
+  }
+  const expected = Number(options.expectedEpisodes || 0);
+  if (expected && episodeCount !== expected) throw new TypeError("Generated " + episodeCount + " episodes; expected exactly " + expected);
+  return { complete: true, characterCount: characters.length, locationCount: locations.length, factionCount: factions.length, seasonCount: seasons.length, episodeCount, sceneCount };
+}
+
+const token = (value) => encodeURIComponent(value).replaceAll("%", "_").replaceAll(".", "_");
+const id = (prefix, ...parts) => prefix + "-" + parts.map(token).join("-");
+const asText = (value) => Array.isArray(value) ? value.join("\n") : String(value || "");
+
+export function buildCompleteWorldImport(seed, avatarAssets = [], now = new Date().toISOString()) {
+  const audit = validateCompleteWorldSeed(seed);
+  const worldId = id("world", seed.worldId);
+  const avatars = new Map(avatarAssets.map((asset) => [asset.characterId, asset]));
+  for (const character of seed.characters) {
+    const avatar = avatars.get(character.id);
+    if (!avatar || !(avatar.blob instanceof Blob)) throw new TypeError("Missing generated avatar image for " + character.name);
+  }
+  const assets = [];
+  const characters = seed.characters.map((character) => {
+    const avatar = avatars.get(character.id);
+    const assetId = id("avatar", seed.worldId, character.id);
+    assets.push({
+      id: assetId, name: character.name + " · canonical avatar", kind: "Image", mime: avatar.mime || "image/png",
+      size: avatar.blob.size, blob: avatar.blob, episodeId: "", panelId: "", tags: ["world-genesis", "character-avatar", character.kind],
+      assetRole: "Character avatar", characterId: id("character", seed.worldId, character.id),
+      imageApprovalStatus: "Pending review", imageApprovalNotes: "AI-generated during world genesis; creator review required.",
+      imageApprovalHistory: [], source: "CinemaSwarm world genesis", sourcePrompt: character.avatarPrompt,
+      status: "Generated · pending creator review", createdAt: now
+    });
+    return {
+      id: id("character", seed.worldId, character.id), worldId, sourceCharacterId: character.id,
+      name: character.name, role: character.roles.join(", "), kind: character.kind,
+      identity: character.identity + "\n\nBiography: " + character.biography + "\nMotivation: " + character.motivation + "\nConflict: " + character.conflict,
+      canonicalAppearance: character.appearance, voice: character.voice, abilities: asText(character.abilities),
+      relationships: asText(character.relationships), baselineWardrobe: character.wardrobe, baselineEquipment: character.equipment,
+      characterArc: character.characterArc, avatarAssetId: assetId, avatarStatus: "Generated · pending creator review",
+      referenceAssetIds: [assetId], notes: "Generated as part of complete world genesis. Review before canon lock.",
+      status: "Draft", createdAt: now, updatedAt: now
+    };
+  });
+  const episodes = [];
+  const panels = [];
+  const reviews = [];
+  const locationById = Object.fromEntries(seed.locations.map((location) => [location.id, location]));
+  let panelNumber = 0;
+  for (const season of seed.seasons) {
+    for (const episode of season.episodes) {
+      const episodeId = id("episode", seed.worldId, season.id, episode.id);
+      episodes.push({
+        id: episodeId, worldId, seasonId: season.id, seasonNumber: season.number,
+        number: episode.number, title: episode.title, synopsis: episode.synopsis,
+        logline: episode.logline, emotionalArc: episode.emotionalArc, openingState: episode.openingState,
+        closingState: episode.closingState, targetRuntime: Math.round(episode.runtimeSeconds / 60) + " min",
+        runtimeSeconds: episode.runtimeSeconds, status: "Generated · editable", createdAt: now, updatedAt: now
+      });
+      for (const scene of episode.scenes) {
+        panelNumber++;
+        const panelId = id("scene", seed.worldId, episode.id, scene.id);
+        const location = locationById[scene.locationId];
+        panels.push({
+          id: panelId, episodeId, number: episode.scenes.indexOf(scene) + 1, title: scene.title,
+          beat: scene.purpose + "\n\n" + scene.summary + "\n\nACTION: " + scene.action,
+          shot: "CAMERA: " + scene.camera + "\nCOMPOSITION: " + scene.composition + "\nLIGHTING: " + scene.lighting + "\nVISUAL PROMPT: " + scene.visualPrompt + "\nVIDEO GENERATION PROMPT: " + scene.videoPrompt + "\nNEGATIVE PROMPT: " + scene.negativePrompt,
+          audio: "SOUND DESIGN: " + scene.soundDesign + "\nMUSIC DIRECTION: " + scene.musicDirection,
+          dialogue: scene.dialogue, performance: scene.performance,
+          continuityNotes: "IN: " + scene.continuityIn + "\nOUT: " + scene.continuityOut,
+          locationId: scene.locationId, locationName: location.name,
+          characterNames: scene.participants, durationSeconds: scene.durationSeconds,
+          status: "Generated · editable", sourceSceneId: scene.id, createdAt: now, updatedAt: now
+        });
+        for (const discipline of ["Narrative", "Canon integrity", "Visual continuity", "Production readiness"]) reviews.push({
+          id: id("review", seed.worldId, scene.id, discipline), panelId, discipline,
+          reviewer: discipline + " review", status: "Not reviewed", notes: "Generated package. Creator review required.", updatedAt: now
+        });
+      }
+    }
+  }
+  const world = {
+    id: worldId, worldId: seed.worldId, name: seed.world.name, displayTitle: seed.world.name,
+    genre: seed.world.genre, logline: seed.world.logline, premise: seed.world.premise,
+    canon: seed.world.worldHistory + "\n\nGEOGRAPHY: " + seed.world.geography + "\n\nCOSMOLOGY: " + seed.world.cosmology + "\n\nTECHNOLOGY / MAGIC: " + seed.world.technologyOrMagic + "\n\nSOCIAL SYSTEMS: " + seed.world.socialSystems,
+    canonRules: seed.world.canonRules.join("\n"), tone: seed.world.tone, visualStyle: seed.world.visualStyle,
+    themes: seed.world.themes, historicalAndCulturalFrame: seed.world.historicalAndCulturalFrame,
+    narrativeEngine: seed.world.narrativeEngine, keyArtPrompt: seed.world.keyArtPrompt,
+    locations: seed.locations, factions: seed.factions, seasons: seed.seasons,
+    generationStatus: "Complete package generated · editable", completeness: audit,
+    status: "Draft", seedSource: "CinemaSwarm prompt-to-world genesis", seedData: seed,
+    createdAt: now, updatedAt: now
+  };
+  return { alreadyImported: false, audit, records: { worlds: [world], characters, episodes, panels, assets, reviews } };
+}
