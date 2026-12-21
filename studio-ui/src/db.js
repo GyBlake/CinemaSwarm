@@ -13,6 +13,7 @@ import { DUAT_STORYBOARD_PANELS_141_150 } from "./seeds/duat-storyboard-panels-1
 import { DUAT_CONTINUITY_STATE_SEED_V1, DUAT_CONTINUITY_SOURCE_DOCS_V1 } from "./seeds/duat-continuity-seed-v1.js";
 import { DUAT_AUDIO_CUE_SEED_V1, DUAT_AUDIO_SOURCE_DOCS_V1 } from "./seeds/duat-audio-cue-seed-v1.js";
 import { DUAT_ASSET_PLAN_V1, DUAT_VISUAL_REFERENCE_REGISTER_V1 } from "./seeds/duat-asset-plan-v1.js";
+import { DUAT_VISUAL_DIRECTION_BIBLE_V1 } from "./seeds/duat-visual-direction-bible-v1.js";
 import { DUAT_THRESHOLD_HALL_CONCEPT_V1 } from "./seeds/duat-threshold-hall-concept-v1.js";
 import { DUAT_SCRIPT_SEED_V1, DUAT_SCRIPT_SOURCE_V1, DUAT_SCRIPT_AUDIT_V1 } from "./seeds/duat-script-seed-v1.js";
 import { DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_020, DUAT_SCRIPT_SOURCE_ANNOTATION_DOCUMENT } from "./seeds/duat-script-source-annotations-001-020.js";
@@ -904,6 +905,69 @@ export async function initializeDatabase() {
     for (const character of cast) if (!characterIds.has(character.id)) tx.objectStore("characters").put(character);
     tx.objectStore("meta").put({ id: "duat-production-import-v1", version: 1, worldId: "world-through-the-dust-duat", episodeCount: DUAT_EPISODE_SEED_V1.length, seasonCounts: [50, 50, 50], characterIds: cast.map((item) => item.id), importedAt: now });
     await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat production import failed.")); tx.onabort = () => reject(tx.error || new Error("Duat production import was interrupted.")); });
+  }
+
+  // Surface the Creator-approved Ta-Merry Kemet direction in the native world and character estate.
+  const duatVisualDirectionApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-visual-direction-bible-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read Duat visual-direction metadata."));
+  });
+  if (!duatVisualDirectionApplied) {
+    const [worlds, characters] = await Promise.all([listRecords("worlds"), listRecords("characters")]);
+    const world = worlds.find((item) => item.id === "world-through-the-dust-duat");
+    const pharaoh = characters.find((item) => item.id === "duat-character-pharaoh");
+    if (!world || !pharaoh) throw new Error("Duat visual direction import requires the world and Pharaoh character records.");
+    const now = new Date().toISOString();
+    const docs = new Map((world.sourceDossier?.documents || []).map((item) => [item.path, item]));
+    docs.set("seeds/through-the-dust-duat/visual-direction-bible.md", {
+      path: "seeds/through-the-dust-duat/visual-direction-bible.md",
+      category: "visual-direction-bible",
+      sourceRepository: "GyBlake/CinemaSwarm",
+      sourceRef: "world/through-the-dust-duat-150ep-20261218",
+      content: DUAT_VISUAL_DIRECTION_BIBLE_V1
+    });
+    const existingAppearance = String(pharaoh.canonicalAppearance || "").trim();
+    const defaultAppearance = !existingAppearance || /^not established/i.test(existingAppearance) || /requires period\/material-culture decision/i.test(existingAppearance);
+    const appearanceBrief = "CREATOR-APPROVED CREATIVE DIRECTION (not a final likeness): Original fictional African Nile Valley ruler, centered in Ta-Merry Kemet and the wider Nile Valley. Explore a rich dark-brown to deep-brown complexion, African facial features, naturally textured hair, and the sculptural presence of documented Kemet and Kushite royal portraiture. Research Tutankhamun, Taharqa, and Queen Tiye as separate object-level reference dossiers; do not merge their faces or regalia, and do not use Queen Tiye as a male facial template. Avoid whitewashed / Eurocentric defaults and Arabized modern-fantasy substitutions. Final facial proportions, complexion range, hair, costume, dynasty, reign, and personal name remain OPEN pending source review and Creator selection. No generated likeness or production media is approved.";
+    const tx = db.transaction(["worlds", "characters", "meta"], "readwrite");
+    tx.objectStore("worlds").put({
+      ...world,
+      sourceDossier: {
+        ...world.sourceDossier,
+        documents: Array.from(docs.values()),
+        completeness: (world.sourceDossier?.completeness || "Duat source dossier imported") + "; Ta-Merry Kemet visual direction embedded in Studio"
+      },
+      visualDirection: {
+        id: "duat-visual-direction-bible-v1",
+        title: "Ta-Merry Kemet · Afrocentric Nile Valley visual direction",
+        status: "creator-approved-brief / final-art-unapproved",
+        sourcePath: "seeds/through-the-dust-duat/visual-direction-bible.md"
+      },
+      updatedAt: now
+    });
+    tx.objectStore("characters").put({
+      ...pharaoh,
+      canonicalAppearance: defaultAppearance ? appearanceBrief : pharaoh.canonicalAppearance,
+      visualDirectionBrief: appearanceBrief,
+      visualDirectionStatus: "creator-approved-brief / final-likeness-unapproved",
+      notes: [pharaoh.notes, "Creator-approved visual direction: Ta-Merry Kemet / Afrocentric Nile Valley. Historical references remain separate; final likeness is not approved."].filter(Boolean).join("\\n"),
+      updatedAt: now
+    });
+    tx.objectStore("meta").put({
+      id: "duat-visual-direction-bible-v1",
+      version: 1,
+      worldId: world.id,
+      characterId: pharaoh.id,
+      documentPath: "seeds/through-the-dust-duat/visual-direction-bible.md",
+      status: "brief-imported-final-art-unapproved",
+      importedAt: now
+    });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("Duat visual-direction import failed."));
+      tx.onabort = () => reject(tx.error || new Error("Duat visual-direction import interrupted."));
+    });
   }
 
   // Incremental import of the first approved textual storyboard packet range.
