@@ -186,7 +186,7 @@ test("Through the Dust registers a reusable asset plan without inventing generat
   const file = first.assets.find((item) => item.id === "duat-asset-plan-v1");
   assert.ok(file && file.kind === "File" && file.mime === "application/json");
   assert.equal(JSON.parse(await file.blob.text()).assetCount, 43);
-  assert.equal(JSON.parse(await $1.blob.text()).oneShotAssetCount, world.assetPlan.oneShotAssets.length);
+  assert.equal(JSON.parse(await file.blob.text()).oneShotAssetCount, world.assetPlan.oneShotAssets.length);
   assert.equal(JSON.parse(await file.blob.text()).referenceCoverage.assetsWithReferenceLinks, 16);
   const repeated = await initializeDatabase();
   assert.equal(repeated.assets.filter((item) => item.id === "duat-asset-plan-v1").length, 1);
@@ -312,7 +312,7 @@ test("Through the Dust imports EP002 and verifies the EP001-to-EP002 continuity 
   assert.ok(world.assetPlan.oneShotAssets.some((item) => item.id === "ONE-SHOT-COFFIN-PANEL-EYES-EP004-001"));
   assert.equal(world.assetPlan.oneShotAssetCount, world.assetPlan.oneShotAssets.length);
   const planFile = first.assets.find((item) => item.id === "duat-asset-plan-v1");
-  assert.equal(JSON.parse(await $1.blob.text()).oneShotAssetCount, world.assetPlan.oneShotAssets.length);
+  assert.equal(JSON.parse(await planFile.blob.text()).oneShotAssetCount, world.assetPlan.oneShotAssets.length);
   assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-production-packet-001.md"));
   assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-production-packet-002.md"));
   const repeated = await initializeDatabase();
@@ -356,12 +356,40 @@ test("Through the Dust imports EP003, its society template and the EP002-to-EP00
   assert.ok(world.assetPlan.oneShotAssets.some((item) => item.id === "ONE-SHOT-COFFIN-PANEL-EYES-EP004-001"));
   assert.equal(world.assetPlan.oneShotAssetCount, world.assetPlan.oneShotAssets.length);
   const planFile = first.assets.find((item) => item.id === "duat-asset-plan-v1");
-  assert.equal(JSON.parse(await $1.blob.text()).oneShotAssetCount, world.assetPlan.oneShotAssets.length);
+  assert.equal(JSON.parse(await planFile.blob.text()).oneShotAssetCount, world.assetPlan.oneShotAssets.length);
   assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-production-packet-003.md"));
   const repeated = await initializeDatabase();
   assert.equal(repeated.worlds.find((item) => item.id === "world-through-the-dust-duat").societyTemplates.length, 1);
   assert.equal(repeated.worlds.find((item) => item.id === "world-through-the-dust-duat").assetPlan.oneShotAssetCount, repeated.worlds.find((item) => item.id === "world-through-the-dust-duat").assetPlan.oneShotAssets.length);
   assert.equal(repeated.episodes.find((item) => item.id === "duat-s1-e003").productionPacket.id, "duat-production-packet-e003-v1");
+});
+
+
+test("Through the Dust imports EP006 ren-recognition packet and preserves the unresolved crossing terms", async () => {
+  const first = await initializeDatabase();
+  const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
+  const ep005 = first.episodes.find((item) => item.id === "duat-s1-e005");
+  const ep006 = first.episodes.find((item) => item.id === "duat-s1-e006");
+  assert.equal(ep006.productionPacket.id, "duat-production-packet-e006-v1");
+  assert.equal(ep006.scriptSourceAnnotation.id, "duat-source-note-e006");
+  assert.equal(ep006.gameMechanic.id, "REN-02");
+  assert.equal(ep006.gameMechanic.status, "draft-not-playtested");
+  assert.equal(ep006.gameMechanic.isHistoricalClaim, false);
+  assert.equal(ep006.gameMechanic.stateFlags.first_gate_open, false);
+  assert.equal(ep006.gameMechanic.stateFlags.pharaoh_personal_name, "unassigned");
+  assert.equal(ep006.visualDirection.status, "draft-not-art-approved");
+  assert.equal(ep006.visualDirection.storyboardPanelIds.length, 6);
+  assert.ok(ep006.assetDependencies.some((item) => item.id === "ONE-SHOT-FIRST-GATE-GUARDIAN-EP006-001"));
+  assert.equal(ep006.continuityAudit.incomingHandoffStatus, "PASS_EP005_TO_EP006_VISUAL_BRIDGE");
+  assert.equal(ep006.continuityAudit.crossEpisodeStatus, "UNMEASURED_PENDING_EP007");
+  assert.equal(ep005.continuityAudit.crossEpisodeStatus, "UNMEASURED_EP005_TO_EP006_TERMS");
+  assert.equal(ep006.productionPacket.acceptance.generatedMedia, 0);
+  assert.equal(world.assetPlan.oneShotAssetCount, world.assetPlan.oneShotAssets.length);
+  assert.ok(world.assetPlan.oneShotAssets.some((item) => item.id === "ONE-SHOT-FIRST-GATE-GUARDIAN-EP006-001"));
+  assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-production-packet-006.md"));
+  const repeated = await initializeDatabase();
+  assert.equal(repeated.episodes.find((item) => item.id === "duat-s1-e006").gameMechanic.id, "REN-02");
+  assert.equal(repeated.worlds.find((item) => item.id === "world-through-the-dust-duat").assetPlan.oneShotAssetCount, 10);
 });
 
 
@@ -433,7 +461,7 @@ test("Through the Dust imports EP004 sensory restoration and verifies the EP003-
   assert.ok(world.assetPlan.oneShotAssets.some((item) => item.id === "ONE-SHOT-COFFIN-PANEL-EYES-EP004-001"));
   assert.equal(world.assetPlan.oneShotAssetCount, world.assetPlan.oneShotAssets.length);
   const planFile = first.assets.find((item) => item.id === "duat-asset-plan-v1");
-  assert.equal(JSON.parse(await $1.blob.text()).oneShotAssetCount, world.assetPlan.oneShotAssets.length);
+  assert.equal(JSON.parse(await planFile.blob.text()).oneShotAssetCount, world.assetPlan.oneShotAssets.length);
   assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-production-packet-004.md"));
   const repeated = await initializeDatabase();
   assert.equal(repeated.worlds.find((item) => item.id === "world-through-the-dust-duat").assetPlan.oneShotAssetCount, repeated.worlds.find((item) => item.id === "world-through-the-dust-duat").assetPlan.oneShotAssets.length);
