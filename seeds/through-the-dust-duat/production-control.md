@@ -3,10 +3,10 @@
 **World ID:** world-through-the-dust-duat  
 **Production target:** 150 episodes × 1–2 minutes; 3 seasons × 50 episodes  
 **Working branch:** world/through-the-dust-duat-150ep-20261218  
-**Current phase:** Phase 3 — script QA and missing production metadata  
+**Current phase:** Phases 3–6 — episode packet expansion, asset population and continuity QA  
 **Status:** ACTIVE / DEVELOPMENT INCOMPLETE
 
-**Latest repository audit:** The target branch resolves to `b3433e30799ae189e154d15816272560600d1fd0`. All 150 first-pass scripts remain unapproved. Source annotation dossiers and native Studio source-annotation records are complete at 150/150; every note remains UNREVIEWED pending specialist review. EP001–003 have native production packets with draft mechanics (BA-01, REN-01, BODY-01), draft visual direction and local continuity checks PASS. Handoffs EP001→EP002 and EP002→EP003 PASS; EP003→EP004 remains unmeasured. The world estate now contains one evidence-bound society role template (`SOC-EMBALMING-WORKCREW-001`), 43 reusable asset plans and five planned one-shot assets. None are generated. GitHub Actions run `50721314802` passed Studio tests, frontend build, Python compilation and tests. No illustrated boards, generated characters/environments, recorded audio masters or rendered episodes are verified. Audio generation remains blocked in the production log by the previously recorded credit shortfall.
+**Latest repository audit:** The target branch's latest CI-verified code state is `a8100c7ee9fe1ebb036e76340b3c5a64335715ac`; GitHub Actions run `50724401101` passed Studio tests, frontend build, Python compilation and Python tests. All 150 source-annotation dossiers are present and imported, but remain UNREVIEWED. All 150 game-mechanic drafts are imported, but none are playtested or approved. EP001–008 have native production packets with packet-specific mechanics and draft visual direction. The Studio estate contains 760 textual storyboard shot plans, 300 planned score/SFX cues, 43 reusable asset plans (16 reference-linked, 27 open), 16 one-shot dependencies and one generated First Threshold environment concept preview in the Asset Library as Pending review. One evidence-bound society role template (`SOC-EMBALMING-WORKCREW-001`) is registered. Local continuity checks pass for EP001–008; full handoffs pass for EP001→EP005 and EP007→EP008. EP005→EP006 crossing terms and EP006→EP007 gate-to-road causality remain UNMEASURED; EP008→EP009 remains UNMEASURED. No illustrated boards, approved final assets, recorded audio masters, rendered episode masters or published episodes are verified. Audio generation remains blocked by the previously recorded credit shortfall.
 
 ## Governing definition of gestation
 
@@ -63,11 +63,24 @@ Never represent UNMEASURED or BLOCKED as PASS. Distinguish repository artifacts 
 ## Current verified baseline
 
 - Existing seed: `seeds/through-the-dust-duat/`
-- Existing artifacts: series brief, 150-episode slate, world index, 150 first-pass script drafts in the legacy-named `opening-five-scripts.md`, source map, 30 storyboard packets, 3 season state ledgers and audio cue plans.
+- Existing artifacts: series brief, 150-episode slate, world index, 150 first-pass scripts in the legacy-named `opening-five-scripts.md`, 150 source annotations, 150 imported game-mechanic drafts, eight imported episode production packets, 30 storyboard packets containing 760 textual shot plans, three season state ledgers, 300 audio cue plans, 43 reusable asset plans, 16 one-shot dependencies and one pending-review environment concept preview.
 - The episode slate is architecture, not 150 complete scripts.
 - The opening five are first-pass scripts, not approved or rendered masters.
-- No claim is made here that storyboards, final assets, audio masters, rendered episodes, or delivery packages exist.
+- Textual shot plans are not illustrated storyboards. No claim is made here that approved final assets, audio masters, rendered episodes, or delivery packages exist.
 - Keep this world separate from Phantom Kernel, Jelani, Nexus Genesis, and all other world canons.
+
+## Latest verified execution state (2026-12-20)
+
+- CI run 50724401101 passed Studio tests, frontend build, Python compilation and Python tests.
+- Native Studio import: 150/150 source annotations (unreviewed), 150/150 game-mechanic drafts (unplaytested), and EP001–008 production packets with packet-specific mechanics and visual-direction drafts.
+- Storyboards: 760 textual shot plans across 150 episodes; eight episode-level visual-direction packets. No illustrated boards are verified.
+- Assets: planVersion 1.7.0, 43 reusable plans, 16 reference-linked, 27 open, 16 one-shot dependencies. One 256×144 First Threshold environment concept preview is imported into the Asset Library as Pending review. It is not a historical reconstruction, approved canon or a final master.
+- Society: one evidence-bound embalming-workcrew role template. Additional character/companion life-cycle, jurisdiction/permission and society templates remain open.
+- Continuity: EP001→EP002, EP002→EP003, EP003→EP004, EP004→EP005 and EP007→EP008 PASS. EP005→EP006 visual bridge PASS but crossing terms UNMEASURED; EP006→EP007 visual bridge PASS but gate-to-road cause UNMEASURED; EP008→EP009 UNMEASURED.
+- Audio: 150 score and 150 SFX/ambience plans exist; no recorded masters. The authorized prototype remains blocked because the available balance is below the rounded service charge.
+- Rendering and delivery: no playable episode masters or published episodes are verified.
+
+
 
 ## Studio integration audit (2026-12-20)
 
