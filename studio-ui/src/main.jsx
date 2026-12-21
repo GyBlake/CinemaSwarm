@@ -1163,16 +1163,22 @@ function Characters({ data, urls, onCreate, onDelete }) {
       const referenceAssets = data.assets.filter((asset) => (character.referenceAssetIds || []).includes(asset.id));
       const primaryReference = referenceAssets.find((asset) => asset.id === character.visualIdentityLock?.referenceAssetId || asset.approvalStatus === "APPROVED PRIMARY CASTING IDENTITY");
       return <article className="character-card" key={character.id}>
-        <div className="character-card-head"><div className="character-avatar">♙</div><div className="character-title"><span className="eyebrow">CHARACTER / CANON PROFILE</span><h2>{character.name}</h2><p>{character.role || "Role not yet specified"}</p></div><span className="status-label">{character.status || "Draft"}</span></div>
+        <div className="character-card-head"><div className="character-avatar">{character.avatarAssetId && urls[character.avatarAssetId] ? <img src={urls[character.avatarAssetId]} alt={character.name + " avatar"} /> : "♙"}</div><div className="character-title"><span className="eyebrow">CHARACTER / CANON PROFILE</span><h2>{character.name}</h2><p>{character.role || "Role not yet specified"}</p></div><span className="status-label">{character.status || "Draft"}</span></div>
         <div className="character-identity"><span>INVARIANT IDENTITY</span><p>{character.identity || "Identity not yet recorded."}</p></div>
-        {character.visualIdentityLock ? <div className="approved-casting-card">
-          {primaryReference && urls[primaryReference.id] && <img src={urls[primaryReference.id]} alt="Approved Jelani casting identity reference" />}
-          <div><span>APPROVED PRIMARY CASTING IDENTITY</span><b>{primaryReference?.name || "Jelani casting reference"}</b>
-            <p>Use as the face and actor-identity anchor. Preserve recognizable facial proportions, skin tone, eyes, loc pattern and glasses. Wardrobe is not invariant.</p>
-            <small>Original SHA-256 · {character.visualIdentityLock.originalSha256}</small>
-            <small>Wardrobe scope · royal-vision image only; not opening fisherman clothing.</small>
+        {character.avatarAssetId && urls[character.avatarAssetId] ? <div className="approved-casting-card generated-avatar-card">
+          <img src={urls[character.avatarAssetId]} alt={character.name + " generated character avatar"} />
+          <div><span>GENERATED CHARACTER AVATAR · PENDING CREATOR REVIEW</span><b>{character.name}</b>
+            <p>{character.canonicalAppearance || "Generated from the character's current appearance brief."}</p>
+            <small>Avatar image is present. Approve or regenerate it before canon lock.</small>
           </div>
-        </div> : <div className="visual-reference-pending"><b>VISUAL IDENTITY REFERENCE NOT APPROVED</b><span>No creator-approved casting image is linked to this profile yet. Do not invent a canonical face or reuse another character's reference.</span></div>}
+        </div> : character.visualIdentityLock ? <div className="approved-casting-card">
+          {primaryReference && urls[primaryReference.id] && <img src={urls[primaryReference.id]} alt="Approved primary casting identity reference" />}
+          <div><span>APPROVED PRIMARY CASTING IDENTITY</span><b>{primaryReference?.name || "Primary casting reference"}</b>
+            <p>Use as the face and actor-identity anchor. Preserve recognizable features. Wardrobe remains a separate mutable state.</p>
+            <small>Original SHA-256 · {character.visualIdentityLock.originalSha256}</small>
+          </div>
+        </div> : <div className="visual-reference-pending"><b>VISUAL IDENTITY REFERENCE NOT APPROVED</b><span>No generated or creator-approved avatar is linked to this profile. Generate an avatar from the character editor before production.</span></div>}
+
         <div className="character-profile-grid">
           <ProfileFact label="CANONICAL APPEARANCE" value={character.canonicalAppearance} />
           <ProfileFact label="VOICE / PERFORMANCE" value={character.voice} />
