@@ -1,6 +1,7 @@
 import { JELANI_WORLD_SEED_001 } from "./seeds/jelani-world-seed-001.js";
 import { JELANI_CASTING_REFERENCE, JELANI_E01_SCREENPLAY } from "./seeds/jelani-production-v2.js";
 import { WORLD_SOURCE_IMPORTS, WORLD_SOURCE_METADATA } from "./seeds/world-source-import-v1.js";
+import { DUAT_EPISODE_SEED_V1, DUAT_SOURCE_DEPENDENCY_MAP_V1, DUAT_WORLD_INDEX_V1 } from "./seeds/duat-studio-seed-v1.js";
 
 const DB_NAME = "cinemaswarm-studio";
 const DB_VERSION = 4;
@@ -850,6 +851,35 @@ export async function initializeDatabase() {
       tx.onerror = () => reject(tx.error || new Error("Full world source import failed."));
       tx.onabort = () => reject(tx.error || new Error("Full world source import was interrupted."));
     });
+  }
+
+  // Additive Duat production-estate import. Existing creator records always win.
+  const duatProductionImportApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-production-import-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read Duat production import metadata."));
+  });
+  if (!duatProductionImportApplied) {
+    const [worlds, episodes, characters] = await Promise.all([listRecords("worlds"), listRecords("episodes"), listRecords("characters")]);
+    const world = worlds.find((item) => item.id === "world-through-the-dust-duat");
+    if (!world) throw new Error("Duat world registry entry is required before production import.");
+    const now = new Date().toISOString();
+    const episodeIds = new Set(episodes.map((item) => item.id));
+    const characterIds = new Set(characters.map((item) => item.id));
+    const sourceDocument = { path: "seeds/through-the-dust-duat/episode-dependency-map.md", category: "episode-architecture-and-continuity-map", sourceRepository: "GyBlake/CinemaSwarm", sourceRef: "world/through-the-dust-duat-150ep-20261218", content: DUAT_SOURCE_DEPENDENCY_MAP_V1 };
+    const priorDocuments = world.sourceDossier?.documents || [];
+    const documents = new Map(priorDocuments.map((item) => [item.path, item]));
+    if (!documents.has(sourceDocument.path)) documents.set(sourceDocument.path, sourceDocument);
+    const cast = [
+      { id: "duat-character-pharaoh", name: "The Pharaoh", role: "Protagonist · fictional composite ruler", identity: "Deceased fictional composite Pharaoh. Personal name, dynasty, reign, age and family history remain unassigned pending Creator approval.", canonicalAppearance: "Not established. Requires period/material-culture decision and approved visual reference.", voice: "Not yet canonized.", abilities: "Knowledge-driven passage; ritual literacy; memory and identity progression.", relationships: "See the world character bible; state changes require episode continuity evidence.", baselineWardrobe: "Not established.", baselineEquipment: "Not established.", notes: "Never identify with a real historical king without explicit canon approval." },
+      { id: "duat-character-henu", name: "Henu", role: "Guide · fictional deceased lector-priest", identity: "Fictional deceased lector-priest and bounded knowledge-bearer. His missing name remains an open canon lock.", canonicalAppearance: "Not established. Requires period/material-culture decision and approved visual reference.", voice: "Precise, calm, occasionally dry; not yet canonized as a recorded voice.", abilities: "Interprets selected funerary knowledge while distinguishing memory, inference and uncertainty.", relationships: "Guide and collaborator to the Pharaoh; preserve the incomplete-name arc.", baselineWardrobe: "Not established.", baselineEquipment: "Not established.", notes: "Not a historical priest, deity or universal authority." }
+    ].map((item) => ({ ...item, worldId: "world-through-the-dust-duat", status: "Draft · source-derived profile", referenceAssetIds: [], createdAt: now, updatedAt: now }));
+    const tx = db.transaction(["worlds", "episodes", "characters", "meta"], "readwrite");
+    tx.objectStore("worlds").put({ ...world, worldIndex: DUAT_WORLD_INDEX_V1, sourceDossier: { version: 1, importedAt: world.sourceDossier?.importedAt || now, sourceRepository: "GyBlake/CinemaSwarm", documents: Array.from(documents.values()), completeness: "Episode dependency map embedded. Other seed documents remain in the repository and are not represented as imported Studio media." }, sourceImportVersion: Math.max(world.sourceImportVersion || 0, 1), productionImportVersion: 1, seedImportStatus: "DUAT PRODUCTION ESTATE IMPORTED · 150 episode architecture records; source dossier linked; media generation and final scripts remain separate gates.", updatedAt: now });
+    for (const episode of DUAT_EPISODE_SEED_V1) if (!episodeIds.has(episode.id)) tx.objectStore("episodes").put({ ...episode, createdAt: now, updatedAt: now });
+    for (const character of cast) if (!characterIds.has(character.id)) tx.objectStore("characters").put(character);
+    tx.objectStore("meta").put({ id: "duat-production-import-v1", version: 1, worldId: "world-through-the-dust-duat", episodeCount: DUAT_EPISODE_SEED_V1.length, seasonCounts: [50, 50, 50], characterIds: cast.map((item) => item.id), importedAt: now });
+    await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat production import failed.")); tx.onabort = () => reject(tx.error || new Error("Duat production import was interrupted.")); });
   }
 
   await rebuildWorldContextIndexes();
