@@ -10,7 +10,7 @@
 | 2 | REN-01 | Memory Witness | identity / memory puzzle | DRAFT · NOT PLAYTESTED |
 | 3 | BODY-01 | Preservation Thread | observation / relationship-link tutorial | DRAFT · NOT PLAYTESTED |
 | 4 | SENSE-01 | Faculties Return | sensory-state progression / listening tutorial | DRAFT · NOT PLAYTESTED |
-| 5 | DUAT-GM-005 | Provision Stewardship | resource allocation / care | DRAFT · NOT PLAYTESTED |
+| 5 | COMPANIONS-01 | Distinct Aspects | concept differentiation / relationship mapping | DRAFT · NOT PLAYTESTED |
 | 6 | DUAT-GM-006 | Current Reading | navigation / environmental observation | DRAFT · NOT PLAYTESTED |
 | 7 | DUAT-GM-007 | Current Reading | navigation / environmental observation | DRAFT · NOT PLAYTESTED |
 | 8 | DUAT-GM-008 | Provision Stewardship | resource allocation / care | DRAFT · NOT PLAYTESTED |
@@ -203,14 +203,14 @@
 - **Acceptance:** understandable without prior specialist knowledge; no invented historical quotation, inscription or ritual step; failure or missed timing is recoverable without penalty; incoming/outgoing episode continuity is preserved; learning outcome is demonstrated, not scored as morality.
 
 ### EP005 · THE TWO COMPANIONS
-- **Mechanic:** DUAT-GM-005 · Provision Stewardship (resource allocation / care).
+- **Mechanic:** COMPANIONS-01 · Distinct Aspects (concept differentiation / relationship mapping).
 - **Learning alignment:** Distinguishing ba and ka without reducing either to a generic 'soul'.
-- **Player action:** Provision Stewardship interaction: Inspect the available provisions and the people or tasks depending on them. Allocate a portion to each stated need. Review whether the distribution leaves anyone excluded..
-- **Interaction:** Inspect the available provisions and the people or tasks depending on them. Allocate a portion to each stated need. Review whether the distribution leaves anyone excluded.
-- **Feedback:** The scene reflects the consequences of distribution without converting ethics into a score.
-- **Recovery:** Allocations can be reconsidered before resolution; no consumable is permanently lost.
-- **Continuity:** ka introduced through visual metaphor; offerings become a recurring resource.
-- **Boundary:** Modern game abstraction only. Not an ancient Egyptian ritual, historical practice, or attested game.
+- **Player action:** Observe ba travel across water and return; note mobility and continuity with Pharaoh. Observe the warm ka visualization gather near Pharaoh; do not treat it as a humanoid companion or pet. Compare the two presences and keep their concepts distinct: ba movement/return and ka vitality/sustenance. Inspect the offering table and identify provision as a relationship maintained by the living, not currency or a combat pickup. Boatman raises the pole and asks what Pharaoh brings to the crossing; the question remains unanswered at the cut..
+- **Interaction:** Observe ba travel across water and return; note mobility and continuity with Pharaoh. Observe the warm ka visualization gather near Pharaoh; do not treat it as a humanoid companion or pet. Compare the two presences and keep their concepts distinct: ba movement/return and ka vitality/sustenance. Inspect the offering table and identify provision as a relationship maintained by the living, not currency or a combat pickup. Boatman raises the pole and asks what Pharaoh brings to the crossing; the question remains unanswered at the cut.
+- **Feedback:** Identity is layered and sustained through relationships; a crown is not complete provision for passage.
+- **Recovery:** Ba and ka are not interchangeable labels for one generic soul. Ba is not a pet, weapon, inventory carrier or independent puzzle solver. Ka is a non-humanoid visual metaphor, not a separate character with a locked face. Bread dissolving is dramatic visualization; player does not consume or permanently lose a resource. Offerings are a tracked narrative concept, not spendable currency or score. Boatman's question is a hook, not a confirmed payment requirement or historical ferry toll. No Ma'at points, combat experience or gate unlock.
+- **Continuity:** {"ba_recognized":true,"ka_introduced":true,"ba_ka_distinction_understood":true,"offerings_resource_introduced":true,"boatman_present":true,"boat_crossing_status":"not_shown","pharaoh_name_status":"incomplete","speech_to_living_available":false,"speech_to_liminal_companions_available":true}
+- **Boundary:** Modern game abstraction only. Ba and ka are not interchangeable labels for one generic soul. Ba is not a pet, weapon, inventory carrier or independent puzzle solver. Ka is a non-humanoid visual metaphor, not a separate character with a locked face. Bread dissolving is dramatic visualization; player does not consume or permanently lose a resource. Offerings are a tracked narrative concept, not spendable currency or score. Boatman's question is a hook, not a confirmed payment requirement or historical ferry toll. No Ma'at points, combat experience or gate unlock.
 - **Acceptance:** understandable without prior specialist knowledge; no invented historical quotation, inscription or ritual step; failure or missed timing is recoverable without penalty; incoming/outgoing episode continuity is preserved; learning outcome is demonstrated, not scored as morality.
 
 ### EP006 · A NAME IS A DOOR
@@ -1811,7 +1811,7 @@
 
 ## Audit
 - Coverage: 150/150 episodes; unique mechanic IDs and episode links.
-- Canonical production packet mechanics preserved for EP001–004: BA-01 (Recognition and Return), REN-01 (Memory Witness), BODY-01 (Preservation Thread), SENSE-01 (Faculties Return).
+- Canonical production packet mechanics preserved for EP001–005: BA-01 (Recognition and Return), REN-01 (Memory Witness), BODY-01 (Preservation Thread), SENSE-01 (Faculties Return), COMPANIONS-01 (Distinct Aspects).
 - Status: all DRAFT · NOT PLAYTESTED; specification does not pass the gameplay gate.
 - Historical claims: none; each record explicitly labels itself a modern game abstraction.
 - Next: playtest EP001→EP010 before scaling the protocol; no mechanic is accepted solely because a record exists.
