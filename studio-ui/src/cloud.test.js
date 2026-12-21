@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getCloudConfig, pushWorkspaceSnapshot, validateWorkspaceSnapshot } from "./cloud.js";
+import { AGENT_GOVERNANCE_V1 } from "./seeds/agent-governance-v1.js";
 
 test("cloud configuration accepts the current Supabase publishable key", () => {
   const config = getCloudConfig({
@@ -99,6 +100,35 @@ test("preflight accepts a coherent local production graph", () => {
   assert.equal(result.counts.characters, 1);
   assert.equal(result.counts.characterStates, 1);
   assert.equal(result.counts.reviews, 3);
+});
+
+
+test("preflight validates agent lifecycle, autonomy, permissions and jurisdiction", () => {
+  const workspace = validWorkspace();
+  workspace.agents = [AGENT_GOVERNANCE_V1.agents[0]];
+  const result = validateWorkspaceSnapshot(workspace);
+  assert.equal(result.counts.agents, 1);
+  workspace.agents[0] = {
+    ...workspace.agents[0],
+    jurisdiction: { ...workspace.agents[0].jurisdiction, allowedDomains: [] }
+  };
+  assert.throws(() => validateWorkspaceSnapshot(workspace), /invalid governance profile/);
+});
+
+test("cloud snapshot syncs governed agent profiles to the project-scoped registry", async () => {
+  const workspace = validWorkspace();
+  const siren = AGENT_GOVERNANCE_V1.agents[0];
+  workspace.agents = [siren];
+  const client = createMockSupabase();
+  const result = await pushWorkspaceSnapshot(workspace, project, user, { client, bucket: "test-private-media" });
+  assert.equal(result.counts.agents, 1);
+  const agentUpsert = client.calls.find((call) => call.table === "agent_profiles" && call.mode === "upsert");
+  assert.equal(agentUpsert.rows[0].client_key, siren.id);
+  assert.equal(agentUpsert.rows[0].primary_role, "companion");
+  assert.equal(agentUpsert.rows[0].permission_tier, "P2_DRAFT");
+  assert.equal(agentUpsert.rows[0].autonomy_level, "A3_PROACTIVE_DRAFT");
+  assert.equal(agentUpsert.rows[0].public_listing, false);
+  assert.deepEqual(agentUpsert.rows[0].profile, siren);
 });
 
 test("preflight rejects a panel linked to a missing episode", () => {
