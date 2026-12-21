@@ -107,4 +107,19 @@ export function authorizeAgentAction(agent, request = {}) {
   });
 }
 
+
+const LIFECYCLE_TRANSITIONS = {
+  seeded: ["gestating"],
+  gestating: ["active", "dormant", "suspended"],
+  active: ["dormant", "suspended", "retired"],
+  dormant: ["active", "suspended", "retired"],
+  suspended: ["active", "dormant", "retired"],
+  retired: ["archived"],
+  archived: []
+};
+
+export function canTransitionAgentLifecycle(from, to) {
+  return Boolean(LIFECYCLE_TRANSITIONS[from]?.includes(to));
+}
+
 export const AGENT_GOVERNANCE_POLICY = AGENT_GOVERNANCE_V1;
