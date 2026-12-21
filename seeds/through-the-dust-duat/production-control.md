@@ -133,3 +133,8 @@ Studio now imports 150 score cue plans and 150 SFX/ambience cue plans with provi
 ## 2026-12-20 reusable asset plan
 
 The Studio world estate now contains a structured 43-item reusable asset plan and an Asset Library JSON plan document. Scope: 8 character masters, 19 environments, 8 recurring props and 8 motifs. These are planned/unapproved items, not generated media. The 760 storyboard shots have not yet been mapped to asset IDs. Source-specific reference packets and Creator approval locks remain dependencies before final visual generation.
+
+
+## 2026-12-20 verification update
+
+GitHub Actions run `50718385535` passed the Studio test job. The native Studio import now covers 150 episode architecture records, 760 textual shot plans, 150 draft continuity states, 300 planned score/SFX cues and a 43-item asset plan. Visual reference research is linked to 12 of those 43 assets; 31 still lack direct reference packets. All media-generation, recording, rendering and publication gates remain open. Latest reference-plan refresh CI is pending.
