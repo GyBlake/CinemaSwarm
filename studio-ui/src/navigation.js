@@ -23,7 +23,7 @@ export function pathForPage(label) {
 export const SITEMAP_SECTIONS = [
   { key: "PLAN", title: "Plan the world", description: "Establish the source of truth before production begins.", pages: ["Overview", "Worlds", "Characters", "Episodes", "Production Run", "Script", "Panel Board"] },
   { key: "CREATE", title: "Make the media", description: "Generate, organize and shape the visual and audio language.", pages: ["Generation Desk", "Asset Library", "Sound Studio"] },
-  { key: "MANAGE", title: "Protect and deliver", description: "Review canon, manage project state and understand the workspace.", pages: ["Review & Governance", "Production Run", "Cloud & Sync", "Sitemap"] }
+  { key: "MANAGE", title: "Protect and deliver", description: "Review canon, manage project state and understand the workspace.", pages: ["Review & Governance", "Cloud & Sync", "Sitemap"] }
 ];
 
 
@@ -75,7 +75,7 @@ export const PRODUCTION_MAP_STAGES = [
     description: "Narrative, canon and visual decisions protect the work. Cloud snapshots are explicit; this map remains the directory for the whole studio.",
     handoff: "Approved decisions inform an explicit, recoverable workspace snapshot.",
     crossfeed: "DELIVERY  Review decisions → Explicit Cloud snapshot",
-    pages: ["Review & Governance", "Cloud & Sync", "Sitemap"]
+    pages: ["Review & Governance", "Production Run", "Cloud & Sync", "Sitemap"]
   }
 ];
 
