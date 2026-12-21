@@ -10,6 +10,33 @@ const MAX_AUTONOMY_BY_PERMISSION = {
   P4_EXTERNAL_ACTION: "A5_DELEGATED_MULTI_STEP",
   P5_SYSTEM_ADMIN: "A5_DELEGATED_MULTI_STEP"
 };
+const ACTION_PERMISSION = {
+  read_context: "P0_OBSERVE",
+  read_artifacts: "P0_OBSERVE",
+  read_provenance: "P0_OBSERVE",
+  read_institutionalization_context: "P0_OBSERVE",
+  recommend: "P1_ADVISE",
+  audit: "P1_ADVISE",
+  report_findings: "P1_ADVISE",
+  recommend_repairs: "P1_ADVISE",
+  verify_receipts: "P1_ADVISE",
+  issue_veridex_status: "P1_ADVISE",
+  recommend_standards: "P1_ADVISE",
+  draft: "P2_DRAFT",
+  create_local_task: "P2_DRAFT",
+  maintain_companion_context: "P2_DRAFT",
+  draft_process_artifacts: "P2_DRAFT",
+  execute_scoped: "P3_SCOPED_EXECUTION",
+  external_action: "P4_EXTERNAL_ACTION",
+  spend: "P4_EXTERNAL_ACTION",
+  publish: "P4_EXTERNAL_ACTION",
+  delete: "P4_EXTERNAL_ACTION",
+  cross_world_access: "P4_EXTERNAL_ACTION",
+  canon_lock: "P4_EXTERNAL_ACTION",
+  permission_change: "P5_SYSTEM_ADMIN",
+  agent_activation: "P5_SYSTEM_ADMIN",
+  agent_retirement: "P5_SYSTEM_ADMIN"
+};
 const HIGH_RISK_ACTIONS = new Set([
   "external_action", "spend", "publish", "delete", "cross_world_access",
   "permission_change", "canon_lock", "agent_activation", "agent_retirement"
@@ -73,6 +100,8 @@ export function authorizeAgentAction(agent, request = {}) {
   if ((jurisdiction.blockedDomains || []).includes(domain)) return decision("BLOCKED", "DOMAIN_EXPLICITLY_BLOCKED");
   if (!(jurisdiction.allowedDomains || []).includes(domain)) return decision("BLOCKED", "OUTSIDE_AGENT_JURISDICTION");
   if (!(agent.capabilities || []).includes(action)) return decision("BLOCKED", "CAPABILITY_NOT_GRANTED");
+  const requiredPermission = ACTION_PERMISSION[action] || "P1_ADVISE";
+  if (PERMISSION_RANK[agent.permissionTier] < PERMISSION_RANK[requiredPermission]) return decision("BLOCKED", "PERMISSION_TIER_INSUFFICIENT", { requiredPermission });
   if (requestedPermissionTier && PERMISSION_RANK[requestedPermissionTier] > PERMISSION_RANK[agent.permissionTier]) {
     return decision("BLOCKED", "PERMISSION_ESCALATION_DENIED");
   }
