@@ -57,14 +57,14 @@
 
 | Shot | Time | Frame / camera | Action and performance | Sound / transition |
 |---|---:|---|---|---|
-| 1 | 0–10s | Medium-wide, ritualist and wrapped body in profile | Instrument approaches lips and eyes; composition remains respectful | Quiet ritual room, breath |
-| 2 | 10–25s | Close inserts of instrument, incense and painted eyes | Recitation begins; show action, not a lecture | Incense hiss and source-verified recitation placeholder |
+| 1 | 0–10s | Medium-wide, ritualist and wrapped body in profile | Unidentified implement approaches lips and eyes; wrappings remain closed; composition stays respectful | Quiet ritual room, low breath |
+| 2 | 10–25s | Close inserts of unidentified implement, incense and painted eyes | Original non-quoted ritual line begins; show action, not a lecture | Incense hiss; no ancient quotation |
 | 3 | 25–40s | Reaction close-up on Pharaoh | He questions the rite; Henu explains it speaks beyond flesh | Dialogue clear; music held back |
-| 4 | 40–56s | Extreme close-up on Pharaoh's nostrils/eyes, then sound-led cut | He smells incense and hears the living | Breath returns; daughter's voice enters from off-screen |
-| 5 | 56–76s | Two-shot of Pharaoh and ba, with body distant | Pharaoh realizes he can hear the living but cannot answer | Ba motif and living voice remain spatially separate |
-| 6 | 76–92s | Insert on coffin eyes catching flame; cut to blank sign | Daughter's voice repeats name; one sign missing | Incense hiss becomes the EP005 water texture |
+| 4 | 40–56s | Extreme close-up on Pharaoh's nostrils/eyes, then sound-led cut | He smells incense and hears the living; daughter remains off-screen | Breath returns; daughter's voice enters without apparition |
+| 5 | 56–76s | Two-shot of Pharaoh and ba, body distant; Henu retains papyrus at frame edge | Pharaoh realizes he can hear the living but cannot answer | Ba motif and daughter voice remain spatially separate |
+| 6 | 76–92s | Insert on coffin eyes catching flame; cut to an unlettered blank sign surface | Daughter's voice repeats name; one sign remains missing; do not fabricate sign text | Incense hiss becomes the EP005 water texture |
 
-**Continuity locks:** Opening of the Mouth is ritual restoration, not medical treatment; daughter is voice-only; no apparition.
+**Continuity locks:** body remains wrapped; EP003 amulet persists; Opening of the Mouth is ritual restoration, not medical treatment; instrument remains unidentified; daughter is voice-only with no apparition; Henu retains papyrus; ba and daughter voice remain distinct; no fabricated sign text.
 **Learning insert:** “The Opening of the Mouth is a funerary rite associated with restoring capacities.”
 **Open visual research:** instrument identification and ritual sequence require a dated source before final depiction.
 
