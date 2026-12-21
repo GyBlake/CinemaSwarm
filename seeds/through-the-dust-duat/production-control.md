@@ -118,3 +118,8 @@ The native Studio import now contains 150 Duat episode architecture records and 
 ## 2026-12-20 storyboard estate correction
 
 A fresh parse of all 30 canonical storyboard packets found 760 markdown shot rows, superseding the earlier 750-row count. All 760 rows are now represented as native Studio panel records linked to 150 episode architecture records. The import remains textual planning data only; illustrated panels, approved image assets, animation and renders are still unmeasured. GitHub Actions verification for the full panel import is pending.
+
+
+## 2026-12-20 continuity data import
+
+The Studio estate now receives 150 episode-linked draft continuity records from the three season state ledgers. These preserve the authored state deltas, learning beats, sound handoffs and next hooks while retaining the source audits as UNMEASURED for final canon continuity. They are not a completed end-to-end continuity audit. CI verification is pending.
