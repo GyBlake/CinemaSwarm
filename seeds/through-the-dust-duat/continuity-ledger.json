@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -14,8 +14,8 @@
     "0_nucleus": "pass",
     "1_world_genesis": "pass_draft_foundation",
     "2_season_architecture": "pass_draft_architecture_3_seasons_150_episodes",
-    "3_episode_scripts": "150_first_pass_drafts_unapproved; 150_source_annotations_imported_unreviewed; 150_game_mechanic_drafts_imported_unplaytested; EP001_EP009_packet_specific_mechanics_and_visual_direction_drafts; EP001_EP008 continuity checks recorded; EP009 local bridge documented; downstream handoffs remain unmeasured",
-    "4_storyboards": "150 episodes; 760 textual shot plans; 9 episode visual-direction packets drafted; illustrated panels unmeasured",
+    "3_episode_scripts": "150_first_pass_drafts_unapproved; 150 source annotations imported unreviewed; 150 mechanics imported unplaytested; EP001_EP010 packet-specific mechanics and visual direction drafts; EP001_EP009 local handoffs documented; downstream handoffs remain unmeasured",
+    "4_storyboards": "150 episodes; 760 textual shot plans; 10 episode visual-direction packets drafted; illustrated panels unmeasured",
     "5_audio_music": "150_score_and_150_sfx_plans_imported; 0_recorded_audio_masters; generation_credit_blocked",
     "6_assets": "43 reusable asset plans; 16 reference-linked; 27 open; 16 one-shot dependencies; 1 generated environment concept preview pending review; 0 approved media",
     "7_render_edit": "unmeasured; 0_rendered_episode_masters_verified",
@@ -649,6 +649,27 @@
     "incomingHandoff": "PASS_LOCAL_EP008_TO_EP009",
     "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
     "crossEpisodeContinuity": "UNMEASURED_EP009_TO_EP010_FIGURE_IDENTITY",
+    "studioImport": "not-imported",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved"
+  },
+  "episode_packet_progress_010": {
+    "episode": "duat-s1-e010",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-010.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-010 Memory Witness; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-005",
+      "CHR-001",
+      "CHR-002",
+      "PRP-001",
+      "PRP-002"
+    ],
+    "incomingHandoff": "PASS_LOCAL_EP009_TO_EP010",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_EP010_TO_EP011",
     "studioImport": "not-imported",
     "generatedMedia": 0,
     "scriptApproval": "not-approved"
