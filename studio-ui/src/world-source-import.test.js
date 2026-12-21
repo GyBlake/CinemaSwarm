@@ -171,6 +171,10 @@ test("Through the Dust registers a reusable asset plan without inventing generat
   assert.equal(world.assetPlan.assets.filter((item) => item.family === "recurring-prop-master").length, 8);
   assert.equal(world.assetPlan.assets.filter((item) => item.family === "visual-motif").length, 8);
   assert.equal(world.assetPlan.shotCoverage.shotsMappedToAssetIds, 0);
+  assert.equal(world.assetPlan.referenceCoverage.assetsWithReferenceLinks, 12);
+  assert.equal(world.assetPlan.referenceCoverage.unreferencedAssets, 31);
+  assert.ok(world.assetPlan.assets.find((item) => item.id === "ENV-006").referenceIds.includes("REF-AMDUAT-001"));
+  assert.ok(world.assetPlan.assets.find((item) => item.id === "ENV-018").referenceIds.includes("REF-PTAH-001"));
   assert.ok(world.assetPlan.assets.every((item) => item.status === "planned" && item.mediaStatus === "not-generated" && item.approvalStatus === "not-approved"));
   const file = first.assets.find((item) => item.id === "duat-asset-plan-v1");
   assert.ok(file && file.kind === "File" && file.mime === "application/json");
