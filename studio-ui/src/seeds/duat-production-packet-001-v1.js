@@ -109,7 +109,7 @@ export const DUAT_PRODUCTION_PACKET_001_V1 = {
       "status": "planned-not-generated-not-approved"
     },
     {
-      "id": "ONESHOT-EP001-CUP",
+      "id": "ONE-SHOT-CUP-001",
       "name": "Cold-open cup",
       "status": "planned-not-generated-not-approved"
     }
