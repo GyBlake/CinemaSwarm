@@ -3,8 +3,8 @@ import { JELANI_CASTING_REFERENCE, JELANI_E01_SCREENPLAY } from "./seeds/jelani-
 import { WORLD_SOURCE_IMPORTS, WORLD_SOURCE_METADATA } from "./seeds/world-source-import-v1.js";
 
 const DB_NAME = "cinemaswarm-studio";
-const DB_VERSION = 4;
-const STORES = ["worlds", "characters", "episodes", "panels", "characterStates", "assets", "cues", "reviews"];
+const DB_VERSION = 5;
+const STORES = ["worlds", "characters", "episodes", "panels", "characterStates", "assets", "cues", "reviews", "productionRuns"];
 
 const seed = {
   worlds: [{
