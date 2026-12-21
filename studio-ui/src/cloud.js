@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { validateAgentProfile } from "./agent-governance.js";
 
 let client;
 
@@ -134,7 +135,7 @@ async function upsertRows(supabase, table, projectId, rows) {
 }
 
 export function validateWorkspaceSnapshot(workspace) {
-  const stores = ["worlds", "characters", "episodes", "panels", "characterStates", "assets", "cues", "reviews"];
+  const stores = ["worlds", "characters", "episodes", "panels", "characterStates", "assets", "cues", "reviews", "agents"];
   const data = Object.fromEntries(stores.map((store) => [store, Array.isArray(workspace?.[store]) ? workspace[store] : []]));
   const maps = {};
   for (const store of stores) {
@@ -144,6 +145,10 @@ export function validateWorkspaceSnapshot(workspace) {
       if (maps[store].has(record.id)) throw new Error("Duplicate local ID in " + store + ": " + record.id);
       maps[store].set(record.id, record);
     }
+  }
+  for (const agent of data.agents) {
+    const result = validateAgentProfile(agent);
+    if (!result.valid) throw new Error("Agent “" + (agent.name || agent.id) + "” has an invalid governance profile: " + result.errors.join(", "));
   }
   for (const episode of data.episodes) {
     if (!episode.title?.trim()) throw new Error("Every episode requires a title before cloud sync.");
@@ -215,7 +220,8 @@ export async function pushWorkspaceSnapshot(workspace, project, user, options = 
     episodes: new Map(),
     panels: new Map(),
     characterStates: new Map(),
-    assets: new Map()
+    assets: new Map(),
+    agents: new Map()
   };
   const rows = (key) => Array.isArray(workspace[key]) ? workspace[key] : [];
 
@@ -231,6 +237,29 @@ export async function pushWorkspaceSnapshot(workspace, project, user, options = 
   if (worldRows.some((item) => !item.name)) throw new Error("Every world requires a name before cloud sync.");
   ids.worlds = await upsertRows(supabase, "worlds", projectId, worldRows);
   counts.worlds = worldRows.length;
+
+  const agentRows = rows("agents").map((item) => {
+    const validation = validateAgentProfile(item);
+    if (!validation.valid) throw new Error("Agent “" + (item.name || item.id) + "” has an invalid governance profile: " + validation.errors.join(", "));
+    return {
+      project_id: projectId,
+      client_key: item.id,
+      name: item.name,
+      kind: item.kind || "agent",
+      primary_role: item.primaryRole,
+      primary_domain: item.primaryDomain,
+      lifecycle_state: item.lifecycleState,
+      autonomy_level: item.autonomyLevel,
+      permission_tier: item.permissionTier,
+      visibility: item.visibility || "internal",
+      public_listing: item.publicListing === true,
+      runtime_binding_status: item.runtimeBindingStatus || "not-bound",
+      profile: item,
+      created_by: userId
+    };
+  });
+  ids.agents = await upsertRows(supabase, "agent_profiles", projectId, agentRows);
+  counts.agents = agentRows.length;
 
   const characterRows = rows("characters").map((item) => ({
     project_id: projectId, client_key: item.id,
