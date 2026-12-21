@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const migrationUrl = new URL("../../supabase/migrations/202612010001_studio_core.sql", import.meta.url);
+const agentMigrationUrl = new URL("../../supabase/migrations/202612200001_agent_profiles.sql", import.meta.url);
 const vercelUrl = new URL("../../vercel.json", import.meta.url);
 const rootPackageUrl = new URL("../../package.json", import.meta.url);
 const studioVercelUrl = new URL("../vercel.json", import.meta.url);
@@ -60,6 +61,23 @@ test("syncable registries expose stable unique project-scoped client keys", asyn
     assert.ok(definition.includes("client_key text not null"), table + " requires a stable client key");
     assert.ok(definition.includes("unique (project_id, client_key)"), table + " requires a project-scoped client-key constraint");
   }
+});
+
+test("agent registry schema persists lifecycle, autonomy, permissions and private visibility", async () => {
+  const sql = await readFile(agentMigrationUrl, "utf8");
+  assert.ok(sql.includes("create table if not exists public.agent_profiles"));
+  assert.ok(sql.includes("lifecycle_state text not null"));
+  assert.ok(sql.includes("autonomy_level text not null"));
+  assert.ok(sql.includes("permission_tier text not null"));
+  assert.ok(sql.includes("profile jsonb not null"));
+  assert.ok(sql.includes("unique (project_id, client_key)"));
+  assert.ok(sql.includes("check (visibility <> 'private' or public_listing = false)"));
+  assert.ok(sql.includes("enable row level security"));
+  assert.ok(sql.includes("private.can_access_project(project_id)"));
+  assert.ok(sql.includes("private.can_edit_project(project_id)"));
+  assert.ok(sql.includes("private.can_admin_project(project_id)"));
+  assert.ok(sql.includes("project members can read agent profiles"));
+  assert.ok(sql.includes("project editors can update agent profiles"));
 });
 
 test("composite optional foreign keys only null the optional relationship column", async () => {
