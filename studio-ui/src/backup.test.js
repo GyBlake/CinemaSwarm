@@ -73,7 +73,8 @@ test("fresh workspace imports Jelani World Seed 001 without replacing legacy pro
   assert.equal(repeated.panels.length, 771, "re-opening the Studio must not duplicate legacy or Duat panels");
   assert.equal(repeated.characterStates.length, 151, "re-opening the Studio must not duplicate episode continuity states");
   assert.equal(repeated.cues.filter((cue) => cue.id.startsWith("duat-score-e") || cue.id.startsWith("duat-sfx-e")).length, 300, "re-opening the Studio must not duplicate Duat audio cue plans");
-  assert.equal(repeated.reviews.length, 33, "re-opening the Studio must not duplicate review gates");
+  assert.equal(repeated.reviews.length, 793, "re-opening the Studio must not duplicate legacy and Duat panel review gates");
+  assert.equal(repeated.reviews.filter((review) => review.panelId?.startsWith("duat-s")).length, 760, "each Duat storyboard shot retains its canon review gate");
 });
 
 test("backup archive contains every workspace registry and original media bytes", async () => {
