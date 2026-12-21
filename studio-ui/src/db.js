@@ -16,7 +16,6 @@ import { DUAT_ASSET_PLAN_V1, DUAT_VISUAL_REFERENCE_REGISTER_V1 } from "./seeds/d
 import { DUAT_SCRIPT_SEED_V1, DUAT_SCRIPT_SOURCE_V1, DUAT_SCRIPT_AUDIT_V1 } from "./seeds/duat-script-seed-v1.js";
 import { DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_020, DUAT_SCRIPT_SOURCE_ANNOTATION_DOCUMENT } from "./seeds/duat-script-source-annotations-001-020.js";
 import { DUAT_PRODUCTION_PACKET_001_V1, DUAT_PRODUCTION_PACKET_001_SOURCE } from "./seeds/duat-production-packet-001-v1.js";
-import { DUAT_EPISODE_PRODUCTION_PACKET_001, DUAT_EPISODE_PRODUCTION_PACKET_DOCUMENT_001 } from "./seeds/duat-episode-production-packet-001.js";
 
 const DB_NAME = "cinemaswarm-studio";
 const DB_VERSION = 4;
@@ -1112,60 +1111,6 @@ export async function initializeDatabase() {
     await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat source annotation import failed.")); tx.onabort = () => reject(tx.error || new Error("Duat source annotation import interrupted.")); });
   }
 
-
-  // Import the first episode's playable/visual/continuity packet as draft metadata.
-  const duatEpisodePacket001Applied = await new Promise((resolve, reject) => {
-    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-episode-production-packet-001-v1");
-    request.onsuccess = () => resolve(Boolean(request.result));
-    request.onerror = () => reject(request.error || new Error("Could not read Duat EP001 production packet metadata."));
-  });
-  if (!duatEpisodePacket001Applied) {
-    const [worlds, episodes] = await Promise.all([listRecords("worlds"), listRecords("episodes")]);
-    const world = worlds.find((item) => item.id === "world-through-the-dust-duat");
-    const episode = episodes.find((item) => item.id === "duat-s1-e001" && item.worldId === "world-through-the-dust-duat");
-    if (!world || !episode || episode.scriptSourceAnnotation?.id !== DUAT_EPISODE_PRODUCTION_PACKET_001.sourceAnnotationId) {
-      throw new Error("Duat EP001 production packet requires its episode and source annotation first.");
-    }
-    const now = new Date().toISOString();
-    const documents = new Map((world.sourceDossier?.documents || []).map((item) => [item.path, item]));
-    documents.set("seeds/through-the-dust-duat/episode-production-packet-001.md", {
-      path: "seeds/through-the-dust-duat/episode-production-packet-001.md",
-      category: "episode-production-packet",
-      sourceRepository: "GyBlake/CinemaSwarm",
-      sourceRef: "world/through-the-dust-duat-150ep-20261218",
-      content: DUAT_EPISODE_PRODUCTION_PACKET_DOCUMENT_001
-    });
-    const tx = db.transaction(["worlds", "episodes", "meta"], "readwrite");
-    tx.objectStore("worlds").put({
-      ...world,
-      sourceDossier: { ...world.sourceDossier, documents: Array.from(documents.values()), completeness: "EP001 source annotation and draft game/visual/continuity packet attached; no approval or generated media implied." },
-      updatedAt: now
-    });
-    tx.objectStore("episodes").put({
-      ...episode,
-      productionPacket: episode.productionPacket || DUAT_EPISODE_PRODUCTION_PACKET_001,
-      gameMechanic: episode.gameMechanic || DUAT_EPISODE_PRODUCTION_PACKET_001.gameMechanic,
-      visualDirection: episode.visualDirection || DUAT_EPISODE_PRODUCTION_PACKET_001.visualDirection,
-      continuityAudit: episode.continuityAudit || DUAT_EPISODE_PRODUCTION_PACKET_001.continuity,
-      productionPacketStatus: episode.productionPacketStatus || "draft-not-approved",
-      updatedAt: now
-    });
-    tx.objectStore("meta").put({
-      id: "duat-episode-production-packet-001-v1",
-      version: 1,
-      worldId: "world-through-the-dust-duat",
-      episodeId: "duat-s1-e001",
-      sourceAnnotationId: DUAT_EPISODE_PRODUCTION_PACKET_001.sourceAnnotationId,
-      status: "draft-not-approved",
-      generatedMedia: 0,
-      importedAt: now
-    });
-    await new Promise((resolve, reject) => {
-      tx.oncomplete = resolve;
-      tx.onerror = () => reject(tx.error || new Error("Duat EP001 production packet import failed."));
-      tx.onabort = () => reject(tx.error || new Error("Duat EP001 production packet import interrupted."));
-    });
-  }
 
   // Import EP001's source-linked game, visual, asset and continuity packet.
   const duatEpisodePacket001Applied = await new Promise((resolve, reject) => {
