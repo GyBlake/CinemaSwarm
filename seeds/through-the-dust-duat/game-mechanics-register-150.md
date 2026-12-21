@@ -6,10 +6,10 @@
 
 | Episode | Mechanic ID | Mechanic | Type | Status |
 |---:|---|---|---|---|
-| 1 | DUAT-GM-001 | Current Reading | navigation / environmental observation | DRAFT · NOT PLAYTESTED |
-| 2 | DUAT-GM-002 | Memory Witness | memory / identity association | DRAFT · NOT PLAYTESTED |
-| 3 | DUAT-GM-003 | Ritual Observation | observation / sequence recognition | DRAFT · NOT PLAYTESTED |
-| 4 | DUAT-GM-004 | Ritual Observation | observation / sequence recognition | DRAFT · NOT PLAYTESTED |
+| 1 | BA-01 | Recognition and Return | companion-observation / knowledge-unlock | DRAFT · NOT PLAYTESTED |
+| 2 | REN-01 | Memory Witness | identity / memory puzzle | DRAFT · NOT PLAYTESTED |
+| 3 | BODY-01 | Preservation Thread | observation / relationship-link tutorial | DRAFT · NOT PLAYTESTED |
+| 4 | SENSE-01 | Faculties Return | sensory-state progression / listening tutorial | DRAFT · NOT PLAYTESTED |
 | 5 | DUAT-GM-005 | Provision Stewardship | resource allocation / care | DRAFT · NOT PLAYTESTED |
 | 6 | DUAT-GM-006 | Current Reading | navigation / environmental observation | DRAFT · NOT PLAYTESTED |
 | 7 | DUAT-GM-007 | Current Reading | navigation / environmental observation | DRAFT · NOT PLAYTESTED |
@@ -159,47 +159,47 @@
 
 ## Episode mechanic specifications
 ### EP001 · THE LAST BREATH
-- **Mechanic:** DUAT-GM-001 · Current Reading (navigation / environmental observation).
+- **Mechanic:** BA-01 · Recognition and Return (companion-observation / knowledge-unlock).
 - **Learning alignment:** Death as the beginning of a ritual passage; the ba is introduced as a mobile aspect, not a generic ghost.
-- **Player action:** Current Reading interaction: Observe the current, hazards and available landmarks. Wait for a repeating safe interval or stable route cue. Choose a passage that respects the observed conditions..
-- **Interaction:** Observe the current, hazards and available landmarks. Wait for a repeating safe interval or stable route cue. Choose a passage that respects the observed conditions.
-- **Feedback:** A route is revealed through observation rather than brute force.
-- **Recovery:** The current resets gently and allows another observation cycle.
-- **Continuity:** Pharaoh begins disoriented; ba is visible; Henu enters.
-- **Boundary:** Modern game abstraction only. Not an ancient Egyptian ritual, historical practice, or attested game.
+- **Player action:** ba-visible-after-death follow-one-orbit-around-bier recognize-ba-as-an-aspect-of-the-same-person threshold-becomes-perceptible-but-remains-closed.
+- **Interaction:** ba-visible-after-death follow-one-orbit-around-bier recognize-ba-as-an-aspect-of-the-same-person threshold-becomes-perceptible-but-remains-closed
+- **Feedback:** Recognition supplies knowledge, not access.
+- **Recovery:** ba-is-not-a-pet-or-weapon ba-may-move-away-and-return ba-cannot-carry-inventory-or-bypass-gates pharaoh-remains-decision-maker ignoring-ba-does-not-create-punitive-failure modern-game-abstraction-not-ancient-ritual-claim
+- **Continuity:** {"ba_visible":true,"ba_recognized":true,"threshold_sensed":true,"threshold_open":false}
+- **Boundary:** Modern game abstraction. Not an ancient Egyptian ritual or historical game. ba-is-not-a-pet-or-weapon ba-may-move-away-and-return ba-cannot-carry-inventory-or-bypass-gates pharaoh-remains-decision-maker ignoring-ba-does-not-create-punitive-failure modern-game-abstraction-not-ancient-ritual-claim
 - **Acceptance:** understandable without prior specialist knowledge; no invented historical quotation, inscription or ritual step; failure or missed timing is recoverable without penalty; incoming/outgoing episode continuity is preserved; learning outcome is demonstrated, not scored as morality.
 
 ### EP002 · WHO IS STILL HERE?
-- **Mechanic:** DUAT-GM-002 · Memory Witness (memory / identity association).
+- **Mechanic:** REN-01 · Memory Witness (identity / memory puzzle).
 - **Learning alignment:** Ren (name) and the layered nature of personhood.
-- **Player action:** Memory Witness interaction: Attend to the memory or identity clues shown in the scene. Connect only relationships supported by the evidence. Leave unrecovered names and biographies explicitly incomplete..
-- **Interaction:** Attend to the memory or identity clues shown in the scene. Connect only relationships supported by the evidence. Leave unrecovered names and biographies explicitly incomplete.
-- **Feedback:** Supported associations become visible; unsupported identity details remain veiled.
-- **Recovery:** Review the clues again; guessing never locks an incorrect identity.
-- **Continuity:** the royal cartouche is damaged; a family memory is seeded.
-- **Boundary:** Modern game abstraction only. Not an ancient Egyptian ritual, historical practice, or attested game.
+- **Player action:** The gatekeeper asks for the name by which the living knew Pharaoh. A royal title is rejected as a title, not a personal name. The player attends to three unresolved memory fragments rather than guessing a name. A first syllable becomes perceptible; the full name remains unrecovered. The gatekeeper's stance changes slightly, but the inner gate remains closed..
+- **Interaction:** The gatekeeper asks for the name by which the living knew Pharaoh. A royal title is rejected as a title, not a personal name. The player attends to three unresolved memory fragments rather than guessing a name. A first syllable becomes perceptible; the full name remains unrecovered. The gatekeeper's stance changes slightly, but the inner gate remains closed.
+- **Feedback:** A royal title cannot substitute for personal identity; remembering requires relationship, not label repetition.
+- **Recovery:** The gate test is dramatic invention, not a universal funerary ritual. Ren is not reduced to a password. The player cannot invent, select or autocomplete Pharaoh's personal name. Do not assign the naming act to a specific woman or caregiver without Creator approval. Partial recognition does not open the gate. No Ma'at points or combat experience are awarded.
+- **Continuity:** {"ren_status":"fragment-recovered","family_memory_seeded":true,"cartouche_condition":"damaged","gate_recognition":"partial","gate_open":false}
+- **Boundary:** Modern game abstraction. Not an ancient Egyptian ritual or historical game. The gate test is dramatic invention, not a universal funerary ritual. Ren is not reduced to a password. The player cannot invent, select or autocomplete Pharaoh's personal name. Do not assign the naming act to a specific woman or caregiver without Creator approval. Partial recognition does not open the gate. No Ma'at points or combat experience are awarded.
 - **Acceptance:** understandable without prior specialist knowledge; no invented historical quotation, inscription or ritual step; failure or missed timing is recoverable without penalty; incoming/outgoing episode continuity is preserved; learning outcome is demonstrated, not scored as morality.
 
 ### EP003 · THE HOUSE OF THE BODY
-- **Mechanic:** DUAT-GM-003 · Ritual Observation (observation / sequence recognition).
+- **Mechanic:** BODY-01 · Preservation Thread (observation / relationship-link tutorial).
 - **Learning alignment:** Mummification, preservation, and the continuing ritual importance of the body.
-- **Player action:** Ritual Observation interaction: Observe the material objects and actions shown in the scene. Order only the actions explicitly presented in the script. Mark uncertain steps as unverified rather than adding a missing ritual action..
-- **Interaction:** Observe the material objects and actions shown in the scene. Order only the actions explicitly presented in the script. Mark uncertain steps as unverified rather than adding a missing ritual action.
-- **Feedback:** The player understands the scene's stated relationship without claiming a universal procedure.
-- **Recovery:** Replay the observation sequence; no missing ritual step is invented.
-- **Continuity:** amulet motif introduced; ba returns to the Pharaoh.
-- **Boundary:** Modern game abstraction only. Not an ancient Egyptian ritual, historical practice, or attested game.
+- **Player action:** Observe the living-world body preparation from the liminal edge. Attend to body, name and offerings as connected nodes. Recognize the link through Henu's explanation rather than treating each act as a separate token. Watch the ba circle the body and return to Pharaoh. Register the sealed body and amulet glow without unlocking physical passage or combat power..
+- **Interaction:** Observe the living-world body preparation from the liminal edge. Attend to body, name and offerings as connected nodes. Recognize the link through Henu's explanation rather than treating each act as a separate token. Watch the ba circle the body and return to Pharaoh. Register the sealed body and amulet glow without unlocking physical passage or combat power.
+- **Feedback:** Leaving the body does not make the body meaningless; preservation belongs to a larger system of identity, ritual and remembrance.
+- **Recovery:** The player witnesses the work; they do not control workers or perform an unverified ritual sequence. The body is not a generic empty shell, loot container or horror prop. The ba's return is a relationship cue, not a summon or attack. The amulet is protective in the story, but exact iconography is unresolved. The heartbeat-like pulse is dramatic sound design, not a claim of literal movement.
+- **Continuity:** {"body_preservation_witnessed":true,"ritual_nodes_linked":["body","name","offerings"],"amulet_motif_introduced":true,"ba_returned":true,"body_sealed":true}
+- **Boundary:** Modern game abstraction. Not an ancient Egyptian ritual or historical game. The player witnesses the work; they do not control workers or perform an unverified ritual sequence. The body is not a generic empty shell, loot container or horror prop. The ba's return is a relationship cue, not a summon or attack. The amulet is protective in the story, but exact iconography is unresolved. The heartbeat-like pulse is dramatic sound design, not a claim of literal movement.
 - **Acceptance:** understandable without prior specialist knowledge; no invented historical quotation, inscription or ritual step; failure or missed timing is recoverable without penalty; incoming/outgoing episode continuity is preserved; learning outcome is demonstrated, not scored as morality.
 
 ### EP004 · THE MOUTH OPENS
-- **Mechanic:** DUAT-GM-004 · Ritual Observation (observation / sequence recognition).
+- **Mechanic:** SENSE-01 · Faculties Return (sensory-state progression / listening tutorial).
 - **Learning alignment:** Opening of the Mouth ritual as restoration of capacities through ritual action.
-- **Player action:** Ritual Observation interaction: Observe the material objects and actions shown in the scene. Order only the actions explicitly presented in the script. Mark uncertain steps as unverified rather than adding a missing ritual action..
-- **Interaction:** Observe the material objects and actions shown in the scene. Order only the actions explicitly presented in the script. Mark uncertain steps as unverified rather than adding a missing ritual action.
-- **Feedback:** The player understands the scene's stated relationship without claiming a universal procedure.
-- **Recovery:** Replay the observation sequence; no missing ritual step is invented.
-- **Continuity:** sensory perception returns; daughter is introduced through voice only.
-- **Boundary:** Modern game abstraction only. Not an ancient Egyptian ritual, historical practice, or attested game.
+- **Player action:** Observe the ritualist's actions at lips and eyes, incense and painted coffin eyes. Track the episode's three faculty channels: mouth, eyes and ears. Pharaoh first registers smell, then hears the living. The daughter becomes audible but remains unreachable. Listen to the voice and note the missing sign; speech remains unavailable..
+- **Interaction:** Observe the ritualist's actions at lips and eyes, incense and painted coffin eyes. Track the episode's three faculty channels: mouth, eyes and ears. Pharaoh first registers smell, then hears the living. The daughter becomes audible but remains unreachable. Listen to the voice and note the missing sign; speech remains unavailable.
+- **Feedback:** The dead can hear the living, but hearing is not the same as being able to answer.
+- **Recovery:** This is a narrative-state mechanic, not a medical procedure or literal supernatural skill tree. The exact implement remains unnamed until the research gate passes. The daughter's voice remains off-screen and spatially distinct from the ba. Hearing a name does not recover the full name; the missing sign remains unresolved. No combat, inventory reward or Ma'at score is granted.
+- **Continuity:** {"sense_smell":true,"sense_hearing":true,"sense_sight":"unchanged","speech_available":false,"daughter_voice_heard":true,"name_fragment_complete":false}
+- **Boundary:** Modern game abstraction. Not an ancient Egyptian ritual or historical game. This is a narrative-state mechanic, not a medical procedure or literal supernatural skill tree. The exact implement remains unnamed until the research gate passes. The daughter's voice remains off-screen and spatially distinct from the ba. Hearing a name does not recover the full name; the missing sign remains unresolved. No combat, inventory reward or Ma'at score is granted.
 - **Acceptance:** understandable without prior specialist knowledge; no invented historical quotation, inscription or ritual step; failure or missed timing is recoverable without penalty; incoming/outgoing episode continuity is preserved; learning outcome is demonstrated, not scored as morality.
 
 ### EP005 · THE TWO COMPANIONS
@@ -1811,7 +1811,7 @@
 
 ## Audit
 - Coverage: 150/150 episodes; unique mechanic IDs and episode links.
-- Distribution: Current Reading 17, Memory Witness 11, Ritual Observation 9, Provision Stewardship 20, Concept Weaving 7, Collective Rhythm 20, Source Distinction 4, Evidence Observation 9, Symbol Context 5, Truthful Testimony 19, Field Stewardship 9, Measured Response 4, Cycle Recognition 2, Cosmology Comparison 14.
+- Canonical production packet mechanics preserved for EP001–004: BA-01 (Recognition and Return), REN-01 (Memory Witness), BODY-01 (Preservation Thread), SENSE-01 (Faculties Return).
 - Status: all DRAFT · NOT PLAYTESTED; specification does not pass the gameplay gate.
 - Historical claims: none; each record explicitly labels itself a modern game abstraction.
-- Next: import into Studio, validate all 150 links and idempotence, then playtest EP001→EP010 before scaling the test protocol.
+- Next: playtest EP001→EP010 before scaling the protocol; no mechanic is accepted solely because a record exists.
