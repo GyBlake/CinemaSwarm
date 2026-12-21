@@ -11,6 +11,7 @@ import { DUAT_STORYBOARD_PANELS_101_120 } from "./seeds/duat-storyboard-panels-1
 import { DUAT_STORYBOARD_PANELS_121_140 } from "./seeds/duat-storyboard-panels-121-140.js";
 import { DUAT_STORYBOARD_PANELS_141_150 } from "./seeds/duat-storyboard-panels-141-150.js";
 import { DUAT_CONTINUITY_STATE_SEED_V1, DUAT_CONTINUITY_SOURCE_DOCS_V1 } from "./seeds/duat-continuity-seed-v1.js";
+import { DUAT_AUDIO_CUE_SEED_V1, DUAT_AUDIO_SOURCE_DOCS_V1 } from "./seeds/duat-audio-cue-seed-v1.js";
 
 const DB_NAME = "cinemaswarm-studio";
 const DB_VERSION = 4;
@@ -950,6 +951,27 @@ export async function initializeDatabase() {
     for (const state of DUAT_CONTINUITY_STATE_SEED_V1) if (!stateIds.has(state.id)) tx.objectStore("characterStates").put(state);
     tx.objectStore("meta").put({ id: "duat-continuity-import-v1", version: 1, worldId: "world-through-the-dust-duat", records: DUAT_CONTINUITY_STATE_SEED_V1.length, episodes: 150, importedAt: new Date().toISOString(), status: "draft-deltas-unmeasured" });
     await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat continuity import failed.")); tx.onabort = () => reject(tx.error || new Error("Duat continuity import interrupted.")); });
+  }
+
+  // Import the 150-episode evolving-score and SFX/ambience cue plans (no audio binaries).
+  const duatAudioCueImportApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-audio-cue-import-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read Duat audio cue import metadata."));
+  });
+  if (!duatAudioCueImportApplied) {
+    const [worlds, episodes, cues] = await Promise.all([listRecords("worlds"), listRecords("episodes"), listRecords("cues")]);
+    const world = worlds.find((item) => item.id === "world-through-the-dust-duat");
+    const episodeIds = new Set(episodes.filter((item) => item.worldId === "world-through-the-dust-duat").map((item) => item.id));
+    if (!world || DUAT_AUDIO_CUE_SEED_V1.some((item) => !episodeIds.has(item.episodeId))) throw new Error("Duat audio cues require all 150 episode records.");
+    const cueIds = new Set(cues.map((item) => item.id));
+    const docs = new Map((world.sourceDossier?.documents || []).map((item) => [item.path, item]));
+    for (const [path, content] of Object.entries(DUAT_AUDIO_SOURCE_DOCS_V1)) if (!docs.has(path)) docs.set(path, { path, category: "episode-audio-cue-and-timing-plan", sourceRepository: "GyBlake/CinemaSwarm", sourceRef: "world/through-the-dust-duat-150ep-20261218", content });
+    const tx = db.transaction(["worlds", "cues", "meta"], "readwrite");
+    tx.objectStore("worlds").put({ ...world, sourceDossier: { ...world.sourceDossier, documents: Array.from(docs.values()), completeness: "Dependency map, three state ledgers, music cue sheet, SFX/ambience cue sheet and provisional audio timing map embedded. No audio masters are included." }, updatedAt: new Date().toISOString() });
+    for (const cue of DUAT_AUDIO_CUE_SEED_V1) if (!cueIds.has(cue.id)) tx.objectStore("cues").put(cue);
+    tx.objectStore("meta").put({ id: "duat-audio-cue-import-v1", version: 1, worldId: "world-through-the-dust-duat", musicCues: 150, sfxCues: 150, importedAt: new Date().toISOString(), status: "plans-only-no-recorded-audio" });
+    await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat audio cue import failed.")); tx.onabort = () => reject(tx.error || new Error("Duat audio cue import interrupted.")); });
   }
 
   await rebuildWorldContextIndexes();
