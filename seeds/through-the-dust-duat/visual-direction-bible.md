@@ -46,3 +46,24 @@ Provisional palette: limestone, mudbrick, linen, dark water, river clay, mineral
 - Daughter remains voice-only.
 - Henu's recovered name is visually withheld pending Creator approval.
 - All draft visual choices are subject to source review and later art approval.
+
+
+## Afrocentric direction addendum — Ta-Merry Kemet
+
+The series' cultural center is Ta-Merry Kemet and the wider Nile Valley, including the distinct histories and artistic traditions of Kemet and Kush. The visual language must not default to Europeanized Egyptology, whitewashed casting, or an Arabized modern fantasy shorthand. This is an Afrocentric interpretation grounded in primary material evidence, not a claim that every Nile Valley population, dynasty, or period had one uniform appearance.
+
+### Royal portrait reference protocol
+- Use documented sculpture and portraiture associated with Tutankhamun, Taharqa, and Queen Tiye as separate reference dossiers.
+- Do not blend their faces or regalia into a false composite. Identify each object's date, provenance, material, current condition, restoration history, and museum catalogue record.
+- Taharqa's Kushite royal context must remain visible as its own historical context, not reduced to an interchangeable “Egyptian” costume variant.
+- Queen Tiye's portrait tradition is a distinct female royal reference and must not be used as a male facial template.
+- The fictional Pharaoh's design remains original. A source reference informs a feature or visual convention only when that relationship is explicitly recorded.
+
+### Anti-whitewashing controls
+- Character sheets must preserve a visibly African Nile Valley identity across close-ups, wide shots, day/night lighting, grading, and generated variations.
+- Avoid Eurocentric facial defaults, pale skin drift, generic “Middle Eastern” or modern Arab-coded substitutions, and pan-African flattening that erases regional and chronological distinctions.
+- No phenotype inference from a single object or modern population label. State what the object shows and what remains uncertain.
+- Skin tone, hair, facial structure, and costume continuity become locked only after source review and Creator approval.
+
+### Status
+Afrocentric Ta-Merry Kemet direction: **approved as the governing creative brief**. Specific historical references, selected period, final character likeness, and generated production assets: **not yet approved or verified**.
