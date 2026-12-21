@@ -48,7 +48,7 @@ See [Script Source Annotation EP004](script-source-annotations-001-020.md#ep004-
 - Hearing a name does not recover the full name; the missing sign remains unresolved.
 - No combat, inventory reward or Ma'at score is granted.
 
-**State flags:** `sense_smell=true`, `sense_hearing=true`, `sense_sight=unchanged`, `speech_available=false`, `daughter_voice_heard=true`, `name_fragment_complete=false`.
+**State flags:** `sense_smell=true`, `sense_hearing=true`, `sense_sight=unchanged`, `speech_to_living_available=false`, `speech_to_liminal_companions_available=true`, `daughter_voice_heard=true`, `name_fragment_complete=false`.
 
 **Interaction target:** 20 seconds. The player observes only the material actions shown in the scene and orders no unshown ritual step. Uncertain steps remain explicitly unverified.
 
@@ -104,7 +104,7 @@ No generated image, model, animation, voice, sound master or rendered shot is cl
 
 **Outgoing state**
 - Pharaoh can smell incense and hear the living.
-- Speech remains unavailable; he cannot answer his daughter.
+- He cannot answer his living daughter; speech with Henu and other liminal companions remains available.
 - The daughter is voice-only and repeats the name with one sign missing.
 - The ba remains a distinct companion presence.
 - The body stays wrapped; the amulet remains with it.
@@ -112,7 +112,7 @@ No generated image, model, animation, voice, sound master or rendered shot is cl
 **Carry-forward to EP005**
 - The missing sign and incomplete name persist.
 - The daughter's voice remains off-screen unless the script explicitly changes that.
-- Hearing is available; speech is not yet restored.
+- Hearing the living is available; answering the living daughter is not. Speech with Henu and liminal companions remains available.
 - The incense hiss hands off to EP005's water texture.
 - Do not turn the ritual into a medical procedure or reveal the daughter's appearance.
 
