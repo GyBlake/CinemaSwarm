@@ -168,3 +168,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Added contextual source references for palace throne-platform material, Tutankhamun's embalming-cache linen, Sokar funerary figures, Fields of Iaru, Old Kingdom mastaba architecture and an offering table.
 - The reusable asset plan now links 16 of 43 assets to specific institutional source records; 27 remain unreferenced. The references deliberately span different periods and are not a period lock.
 - Added `duat-asset-plan-import-v3` to refresh the updated plan document and full visual reference register in Studio. CI is pending.
+
+
+## 2026-12-20 · Full screenplay-set audit
+
+- Corrected a misleading legacy filename: `opening-five-scripts.md` actually contains 150 script sections, EP001–150. Its document heading and status now say 150 first-pass drafts.
+- Audited all 150 sections: 32,099 words (about 214 words/episode); runtime target present on all; dialogue, learning focus, on-screen learning line, continuity delta and sound direction present on all; 149 end hooks plus the EP150 final image.
+- Structural gaps: only 141 conventional scene headings; zero explicit per-script historical source notes; zero explicit game-mechanic fields; zero explicit script-level visual-direction fields. The 760 textual storyboard shots are separate records, not a substitute for these missing script fields. Final continuity QA remains UNMEASURED.
+- Added `script-qa-register-150.md` to make the per-episode missing gates explicit.
+- Added `duat-script-import-v1` to populate each Studio episode with its canonical first-pass script draft and link its storyboard panel IDs. The migration preserves existing user-edited script drafts and keeps every source draft unapproved. GitHub Actions run `50719111484` is queued for the script import regression tests.
+- Phase 3 is therefore not complete: the 150 drafts exist, but source provenance, explicit game mechanics, scene-format gaps and continuity QA must be resolved before approval. The phase ledger now reflects this distinction.
