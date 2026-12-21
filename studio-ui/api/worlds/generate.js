@@ -21,10 +21,10 @@ function guardRequest(req, res, limit, windowMs) {
 }
 
 async function authorizeRequest(req) {
-  const supabaseUrl = String(process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "").replace(/\\/$/, "");
+  const supabaseUrl = String(process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "").replace(/\/$/, "");
   const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
   if (!supabaseUrl || !publishableKey) return process.env.CINEMASWARM_GENESIS_ALLOW_PUBLIC === "true" ? true : null;
-  const token = String(req.headers.authorization || "").replace(/^Bearer\\s+/i, "").trim();
+  const token = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "").trim();
   if (!token) return false;
   try {
     const response = await fetch(supabaseUrl + "/auth/v1/user", {
