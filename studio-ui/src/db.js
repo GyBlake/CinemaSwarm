@@ -1148,7 +1148,17 @@ export async function initializeDatabase() {
     });
     for (const [episodeId, episode] of episodeMap) {
       const canonicalNote = notes.get(episodeId);
-      const note = episode.scriptSourceAnnotation || canonicalNote;
+      const existingNote = episode.scriptSourceAnnotation;
+      const note = existingNote ? {
+        ...canonicalNote,
+        ...existingNote,
+        learningClaim: existingNote.learningClaim || canonicalNote.learningClaim,
+        evidence: existingNote.evidence || canonicalNote.evidence,
+        sources: existingNote.sources?.length ? existingNote.sources : canonicalNote.sources,
+        dramaticInvention: existingNote.dramaticInvention || canonicalNote.dramaticInvention,
+        openReview: existingNote.openReview || canonicalNote.openReview,
+        sourcePath: existingNote.sourcePath || canonicalNote.sourcePath
+      } : canonicalNote;
       tx.objectStore("episodes").put({
         ...episode,
         scriptSourceAnnotation: note,
