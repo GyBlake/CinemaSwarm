@@ -105,6 +105,22 @@ export async function saveRecord(storeName, record) {
   });
 }
 
+export async function saveWorkspaceBundle(bundle) {
+  const allowed = STORES.filter((name) => Array.isArray(bundle?.[name]) && bundle[name].length);
+  if (!allowed.length) throw new Error("The generated world package contains no records to save.");
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(allowed, "readwrite");
+    for (const storeName of allowed) {
+      const store = tx.objectStore(storeName);
+      for (const record of bundle[storeName]) store.put(record);
+    }
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error || new Error("The complete world could not be saved."));
+    tx.onabort = () => reject(tx.error || new Error("World save was interrupted; no partial bundle was committed."));
+  });
+}
+
 export async function removeRecord(storeName, id) {
   const db = await openDatabase();
   return new Promise((resolve, reject) => {
