@@ -80,3 +80,16 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Studio integration audit: `studio-ui/src/navigation.js` includes the Duat world in the canonical map, and `studio-ui/src/db.js` has an idempotent Duat registry migration. However, the full source import bundle has no Duat source paths, and the full-import `worldDefinitions` omits Duat. Therefore the Studio registry can display the world shell, but the native Studio estate is not populated with its source dossier or 150 episode/shot records. The source branch alone does not prove the hosted site has deployed this code.
 - No playable masters, approved generated assets, or published episodes were found or claimed by this audit.
 - Next dependency: implement an additive, idempotent Duat Studio source import that preserves existing worlds and local records, then add tests proving 150 episodes, 3 × 50 season allocation, source dossier coverage, 750 shot-plan records, and world-isolated context indexing. Continue no-cost asset and QA preparation while audio generation remains blocked.
+
+
+## 2026-12-20 · Native Duat Studio estate import
+
+- Inspected the target branch at `e658e361cce1b4b6fd71615ce184bf596384df0b` before editing. The existing Studio registry contained the Duat shell but the full source importer omitted Duat.
+- Added `studio-ui/src/seeds/duat-studio-seed-v1.js`, generated from the canonical dependency map and world index. It contains 150 ordered episode architecture records, 50 per season. The source text is embedded with provenance.
+- Added additive/idempotent `duat-production-import-v1` migration to `studio-ui/src/db.js`. It imports the 150 episodes, world index, dependency-map dossier and source-derived Pharaoh/Henu character profiles. It does not overwrite existing IDs.
+- Added a regression test to `studio-ui/src/world-source-import.test.js` for world registration, 150 episodes, 3 × 50 allocation, sequential numbering, architecture-only status, cast count and repeat-initialization idempotence.
+- Updated continuity ledger to v1.9.0. The ledger records this work unit as pending CI rather than prematurely passing it.
+- Commits: seed `09634642b3d99514ca85f90915cd61eb714d13be`; DB migration `0568ea47274903534b5ecbc863f03b9d22d1199f`; test `50f6be056e2e1d8dd2cdfa6b0a58ec9f9d324c89`; continuity ledger `097353760340f9eafd626d253e87a6d1f696e8fa`.
+- CI run `50717406484` was queued for the test commit. No local test runner was available through this repository connection; CI is the executable verification path.
+- Phase status: Studio episode-estate import implemented; verification pending CI. Phase 5 actual audio remains blocked by the documented 10-credit balance versus 14-credit rounded cost. Phase 6–9 remain unmeasured. No storyboard panels, generated assets, audio masters, rendered episodes or published episodes are claimed.
+- Next goal: audit and import storyboard shot records into native Studio panels with exact episode linkage; then create explicit per-episode character/world continuity records. Preserve the paid-generation approval boundary.
