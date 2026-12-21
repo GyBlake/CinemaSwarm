@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -14,14 +14,14 @@
     "0_nucleus": "pass",
     "1_world_genesis": "pass",
     "2_season_architecture": "pass",
-    "3_episode_scripts": "150_first_pass_drafts; 20_source_annotations_present_unreviewed; EP001_game_mechanic_and_visual_direction_draft; EP001_local_continuity_pass; EP001_to_EP002_continuity_unmeasured; 149_packets_open",
+    "3_episode_scripts": "150_first_pass_drafts; 80_source_annotation_dossiers_present_unreviewed; EP001_BA01_and_EP002_REN01_draft; EP001_and_EP002_local_continuity_pass; EP001_to_EP002_handoff_pass; EP002_to_EP003_unmeasured; 148_packets_open",
     "4_storyboards": "textual_draft_gate_150_episodes_760_shots; illustrated_panels_unmeasured; script_approval_pending",
     "5_audio_music": "150_score_and_150_sfx_plans_imported; no_recorded_audio; generation_credit_blocked",
-    "6_assets": "43_asset_plans; 16_reference_linked; 27_open; no_generated_media",
+    "6_assets": "43_reusable_asset_plans; 16_reference_linked; 27_open; 2_one_shot_assets_planned; no_generated_media",
     "7_render_edit": "unmeasured",
-    "8_continuity_qa": "unmeasured",
+    "8_continuity_qa": "EP001_local_pass; EP002_local_pass; EP001_to_EP002_pass; EP002_to_EP003_unmeasured; remaining_chain_unmeasured",
     "9_delivery_archive": "unmeasured",
-    "studio_native_estate_import": "PASS_CI_50720045667; 150_episodes_760_shots_150_state_deltas_300_audio_plans_43_asset_plans_20_source_annotations_EP001_production_packet"
+    "studio_native_estate_import": "PASS_CI_50720718418; 150_episodes_760_shots_150_state_deltas_300_audio_plans_43_reusable_asset_plans; 20_of_80_source_annotations_imported; EP001_and_EP002_production_packets_imported"
   },
   "verified_existing_artifacts": {
     "series_brief": "present_draft",
@@ -380,10 +380,10 @@
     "gameMechanic": "BA-01 recognition-and-return draft; not playtested",
     "visualDirection": "draft; not art-approved",
     "localContinuity": "pass",
-    "crossEpisodeContinuity": "unmeasured pending EP002",
+    "crossEpisodeContinuity": "PASS_EP001_TO_EP002",
     "scriptApproval": "not-approved",
     "generatedMedia": 0,
-    "studioImport": "PASS_CI_50720045667",
+    "studioImport": "PASS_CI_50720099684",
     "nativeFields": [
       "productionPacket",
       "gameMechanic",
@@ -394,5 +394,34 @@
     "assetRegistryCupId": "ONE-SHOT-CUP-001"
   },
   "updated_at": "2026-12-20",
-  "studio_native_estate_import": "PASS_CI_50719111484; source_annotation_import_pending_CI"
+  "studio_native_estate_import": "PASS_CI_50719111484; source_annotation_import_pending_CI",
+  "episode_packet_progress_002": {
+    "episode": "duat-s1-e002",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-002.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "REN-01 Memory Witness; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-003",
+      "PRP-001",
+      "CHR-001",
+      "CHR-002",
+      "PRP-002",
+      "ONE-SHOT-THRESHOLD-GATEKEEPER-002"
+    ],
+    "incomingHandoff": "PASS_EP001_TO_EP002",
+    "localContinuity": "PASS",
+    "crossEpisodeContinuity": "UNMEASURED_PENDING_EP003",
+    "studioImport": "PASS_CI_50720718418",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved"
+  },
+  "source_annotation_coverage": {
+    "present": 80,
+    "total": 150,
+    "specialistReview": "unmeasured",
+    "studioImported": 20,
+    "studioImportPending": 60
+  }
 }
