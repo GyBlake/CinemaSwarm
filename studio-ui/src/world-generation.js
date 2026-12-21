@@ -108,7 +108,7 @@ export function validateCompleteWorldSeed(seed, options = {}) {
   }
   const locations = list(seed.locations, "locations", 3);
   uniqueIds(locations, "locations");
-  for (const [i, item] of locations.entries()) for (const key of ["name", "region", "description", "atmosphere", "visualPrompt"]) nonEmpty(item[key], "locations[" + i + "]." + key, 12);
+  for (const [i, item] of locations.entries()) { nonEmpty(item.name, "locations[" + i + "].name", 2); for (const key of ["region", "description", "atmosphere", "visualPrompt"]) nonEmpty(item[key], "locations[" + i + "]." + key, 12); }
   const locationIds = new Set(locations.map((x) => x.id));
   for (const [i, item] of locations.entries()) textList(item.notableFeatures, "locations[" + i + "].notableFeatures", 2);
 
