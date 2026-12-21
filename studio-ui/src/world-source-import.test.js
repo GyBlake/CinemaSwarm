@@ -107,7 +107,7 @@ test("Through the Dust imports its 150-episode production estate additively and 
   assert.equal(episodes.length, 150);
   assert.deepEqual([1,2,3].map(season => episodes.filter(e => e.season === season).length), [50,50,50]);
   assert.deepEqual(episodes.map(e => e.number), Array.from({length:150}, (_,i)=>i+1));
-  assert.ok(episodes.every(e => e.scriptStatus === "not-authored" && e.targetRuntime === "1–2 minutes"));
+  assert.ok(episodes.every(e => e.scriptStatus === "draft-incomplete-gate" && e.targetRuntime === "1–2 minutes" && e.canonicalScriptDraft));
   assert.equal(first.characters.filter(character => character.worldId === "world-through-the-dust-duat").length, 2);
   const second = await initializeDatabase();
   assert.equal(second.episodes.filter(episode => episode.worldId === "world-through-the-dust-duat").length, 150);
