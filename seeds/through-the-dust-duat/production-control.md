@@ -3,10 +3,10 @@
 **World ID:** world-through-the-dust-duat  
 **Production target:** 150 episodes × 1–2 minutes; 3 seasons × 50 episodes  
 **Working branch:** world/through-the-dust-duat-150ep-20261218  
-**Current phase:** Phase 5 — audio/music  
+**Current phase:** Phase 3 — script QA and missing production metadata  
 **Status:** ACTIVE / DEVELOPMENT INCOMPLETE
 
-**Latest repository audit:** The working branch currently resolves to `a2472986afa1b945c38028fe02f8b82ab7f1f030`. Phase 4 evidence is 30 textual storyboard packets covering EP001–150, 760 shot rows. The earlier statement that only EP001–100 / 500 rows existed was stale and is superseded. This is a textual-board gate only; no illustrated panels or approved visual assets are implied. Phase 5 has complete planning documents but no recorded music, voice, SFX, or mixed audio masters. The 90-second score prototype is blocked: the connected generator reported 10 available credits against a rounded 14-credit charge; no job was created and no credits were spent. The Studio code has a Duat world registry migration, but its full source-dossier importer currently omits the Duat world and its 150 episode records. A registry entry is not equivalent to an imported production estate.
+**Latest repository audit:** The target branch resolves to `6aa0daf02512dbb75b729cd3bbae401b154d1d05` at this audit. The legacy-named `opening-five-scripts.md` contains 150 first-pass scripts, not five; the heading has been corrected. Structural audit: 32,099 words, approximately 214 per episode; runtime targets, dialogue, learning focus, on-screen learning, continuity delta and sound direction are present in all 150; 149 end hooks plus one final image. Gaps: zero explicit per-script source notes, zero explicit game-mechanic fields, zero explicit script-level visual-direction fields, and only 141 conventional scene headings. Final continuity QA is unmeasured. Phase 4 has 30 textual storyboard packets and 760 shot rows linked to 150 episode records, but no illustrated panels or approved visual assets. Phase 5 has 150 score and 150 SFX plans but no recorded music, voice, SFX or mixed masters. The 43-item asset plan has 16 contextual reference links and 27 open references; no media is generated. The 90-second score prototype remains blocked: 10 available credits against a rounded 14-credit charge; no job was created and no credits were spent. Studio import tests passed for the episode/panel/state/audio/asset-plan estate in run `50718385535`; the new 150-script import is pending run `50719111484`.
 
 ## Governing definition of gestation
 
@@ -63,7 +63,7 @@ Never represent UNMEASURED or BLOCKED as PASS. Distinguish repository artifacts 
 ## Current verified baseline
 
 - Existing seed: `seeds/through-the-dust-duat/`
-- Existing artifacts: series brief, 150-episode slate, world index, opening five draft scripts, source map.
+- Existing artifacts: series brief, 150-episode slate, world index, 150 first-pass script drafts in the legacy-named `opening-five-scripts.md`, source map, 30 storyboard packets, 3 season state ledgers and audio cue plans.
 - The episode slate is architecture, not 150 complete scripts.
 - The opening five are first-pass scripts, not approved or rendered masters.
 - No claim is made here that storyboards, final assets, audio masters, rendered episodes, or delivery packages exist.
@@ -138,3 +138,8 @@ The Studio world estate now contains a structured 43-item reusable asset plan an
 ## 2026-12-20 verification update
 
 GitHub Actions run `50718385535` passed the Studio test job. The native Studio import now covers 150 episode architecture records, 760 textual shot plans, 150 draft continuity states, 300 planned score/SFX cues and a 43-item asset plan. Visual reference research is linked to 12 of those 43 assets; 31 still lack direct reference packets. All media-generation, recording, rendering and publication gates remain open. Latest reference-plan refresh CI is pending.
+
+
+## 2026-12-20 script-set audit
+
+The 150 first-pass scripts exist and are imported into Studio as unapproved drafts. The screenplay gate remains incomplete until per-script source provenance, explicit game mechanics, scene-format review, visual-direction reconciliation and incoming/outgoing continuity QA are completed. Do not mark Phase 3 PASS based on draft count alone.
