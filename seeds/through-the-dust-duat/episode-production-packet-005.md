@@ -93,7 +93,7 @@ No ancient quotation is used.
 | PRP-004 · Loaf | Offering table | Planned; material/period design unapproved |
 | PRP-007 · Offering table | Provision still-life | Planned; table form requires dated references |
 
-No new one-shot asset is required in this packet. No generated image, model, animation, voice, sound master or rendered shot is claimed.
+The unnamed far-bank boatman is a one-shot character dependency for storyboard shot 6 and is distinct from the recurring EP008 ferryman. No generated image, model, animation, voice, sound master or rendered shot is claimed.
 
 ## 6. Continuity audit
 
