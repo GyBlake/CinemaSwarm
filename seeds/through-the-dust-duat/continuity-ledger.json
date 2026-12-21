@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "1.9.1",
+  "version": "1.9.2",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -83,8 +83,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "Added idempotent native Studio import for 150 Duat episode architecture records, 3×50 season allocation, world index, dependency-map dossier and two source-derived cast profiles; actual scripts and media remain separate.",
-  "next_required_dependency": "Expand the Studio estate with episode storyboard shot records and character/world state ledgers; then continue no-cost asset reference preparation while retaining the blocked paid audio prototype gate.",
+  "last_verified_work_unit": "Native Studio import of 150 Duat episode architecture records plus 110 textual storyboard shot records for EP001–020; episode import CI passed; storyboard CI pending.",
+  "next_required_dependency": "Complete import of storyboard packets EP021–150 as native Studio panels; then add episode-level character/world state records and source-provenance links.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -192,7 +192,7 @@
     "next_action": "Additive idempotent Duat source import and tests; preserve all existing world estates."
   },
   "studio_import_audit": {
-    "result": "REPAIR_IN_PROGRESS",
+    "result": "PASS",
     "branch_head_before_change": "e658e361cce1b4b6fd71615ce184bf596384df0b",
     "migration": "duat-production-import-v1",
     "expected": {
@@ -216,6 +216,25 @@
       "conclusion": "failure",
       "failure": "Pre-existing workspace seed test expected 12 episodes; additive Duat import correctly produced 162 total (12 existing + 150 Duat). New Duat import regression test passed."
     },
-    "repair": "Updated the baseline workspace seed assertion to include the 150 imported Duat episodes and explicitly verify the Duat count."
+    "repair": "Updated the baseline workspace seed assertion to include the 150 imported Duat episodes and explicitly verify the Duat count.",
+    "verification": {
+      "ci_run": 50717491820,
+      "conclusion": "success",
+      "note": "The workspace seed regression passed after updating the expected episode total to 162; the new 150-episode Duat import regression passed."
+    }
+  },
+  "storyboard_import_audit": {
+    "result": "IN_PROGRESS_PENDING_CI",
+    "coverage": "EP001–020",
+    "episodes": 20,
+    "textualPanels": 110,
+    "sourcePackets": 4,
+    "checks": [
+      "all panel IDs unique",
+      "every panel links to an imported Duat episode",
+      "shot, action and audio fields populated",
+      "idempotent migration"
+    ],
+    "limitation": "Textual shot plans only; no illustrated storyboard panels or generated visual assets."
   }
 }
