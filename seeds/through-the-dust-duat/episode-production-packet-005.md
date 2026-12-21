@@ -53,6 +53,7 @@ No ancient quotation is used.
 - Bread dissolving is a dramatic visualization; the player does not consume or permanently lose a resource.
 - Offerings become a tracked narrative concept, not a spendable currency or a score.
 - The boatman's question is a hook, not a confirmed payment requirement or a historical ferry toll.
+- The EP005 boatman is a one-off figure; EP008's “first ferryman” is a distinct later encounter.
 - No Ma'at points, combat experience or gate unlock is granted.
 
 **State flags:** `ba_recognized=true`, `ka_introduced=true`, `ba_ka_distinction_understood=true`, `offerings_resource_introduced=true`, `boatman_present=true`, `boat_crossing_status=not_shown`, `pharaoh_name_status=incomplete`, `speech_to_living_available=false`, `speech_to_liminal_companions_available=true`.
@@ -69,7 +70,7 @@ No ancient quotation is used.
 - **Ka:** CHR-004. Use a warm, non-humanoid radiance near the shoulder line; no face, limbs, voice or pet-like behavior.
 - **Henu:** CHR-002, beside Pharaoh with PRP-002 papyrus retained.
 - **Offerings:** PRP-007 offering table and PRP-004 loaf; bread, beer, fruit and water are shown as a compact still-life. Do not imply a universal table layout.
-- **Boatman:** CHR-008 ferryman, introduced in the far/background plane with a pole. No name, deity identity or historical office is assigned.
+- **Boatman:** ONE-SHOT-BOATMAN-EP005-001, an unnamed one-off figure in the far/background plane with a pole. Distinct from EP008's first ferryman (CHR-008). No name, deity identity or historical office is assigned.
 - **Gold seal:** PRP-003, shown as an object Pharaoh has brought, not as currency accepted by the boatman.
 - **Camera grammar:** wide waterway/ba flight; medium ka appearance; alternating ba/ka close-ups; offering-table insert; Pharaoh/Henu dialogue two-shot with boatman distant; low-angle pole raise and empty hands.
 - **Palette:** black water, muted reed, dark wood, restrained gold, warm amber only for the ka metaphor.
@@ -86,7 +87,7 @@ No ancient quotation is used.
 | CHR-002 · Henu | Guide | Planned; appearance unassigned |
 | CHR-003 · The ba | Traveling and returning aspect | Planned; REF-BA-001 is dated contextual evidence only |
 | CHR-004 · The ka | Sustaining presence | Planned; visual form remains abstract and unapproved |
-| CHR-008 · Ferryman | Boatman at far bank | Planned; identity and historical office unassigned |
+| ONE-SHOT-BOATMAN-EP005-001 | Unnamed boatman at far bank | Planned one-shot; distinct from EP008 ferryman |
 | PRP-002 · Henu's papyrus | Carried continuity prop | Planned; retained |
 | PRP-003 · Gold seal | Pharaoh's attempted offering | Planned; not accepted as payment |
 | PRP-004 · Loaf | Offering table | Planned; material/period design unapproved |
@@ -117,6 +118,7 @@ No new one-shot asset is required in this packet. No generated image, model, ani
 - The boatman's name question must be reconciled with the First Gate guardian's question; do not treat them as the same person or one repeated toll without explicit staging.
 - If the crossing occurs between episodes, show or explicitly account for the transition.
 - Carry ba/ka distinction, offering resource and incomplete name forward.
+- Keep the EP005 boatman distinct from EP008's first ferryman.
 - Do not imply that gold, food or offerings purchase passage as a universal historical rule.
 
 **Local checks**
