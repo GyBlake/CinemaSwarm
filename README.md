@@ -115,7 +115,7 @@ CinemaSwarm Studio includes a prompt-to-world workflow at **Worlds → Generate 
 The import gate rejects incomplete world packages. It requires at least four named characters, three locations, two factions, and the exact requested episode count. Every character must have a generated avatar image before the world is written to IndexedDB. The complete record bundle is saved in one IndexedDB transaction; if generation or an avatar fails, no partial world is imported.
 
 Generated worlds remain editable:
-- World bible fields, canon rules, locations, factions and season/episode architecture can be revised in the world editor.
+- World bible fields, canon rules, locations and factions can be revised in the world editor; episode arcs and scene briefs have dedicated editors.
 - Character biographies, motivations, appearance, wardrobe, equipment, voice, abilities, relationships and avatar prompts can be revised in character profiles.
 - Avatar images can be regenerated from the character editor; prior avatar assets remain in the library.
 - Episode arcs and scene-level dialogue, performance, camera, lighting, visual prompts, video prompts, negative prompts and audio direction can be edited before media production.
