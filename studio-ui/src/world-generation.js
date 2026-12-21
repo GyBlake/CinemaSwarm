@@ -94,7 +94,6 @@ export function validateCompleteWorldSeed(seed, options = {}) {
   for (const [i, item] of locations.entries()) for (const key of ["name", "region", "description", "atmosphere", "visualPrompt"]) nonEmpty(item[key], "locations[" + i + "]." + key, 12);
   const locationIds = new Set(locations.map((x) => x.id));
   for (const [i, item] of locations.entries()) list(item.notableFeatures, "locations[" + i + "].notableFeatures", 2);
-  const characterNames = new Set(characters.map((character) => character.name));
 
   const factions = list(seed.factions, "factions", 2);
   uniqueIds(factions, "factions");
