@@ -93,3 +93,23 @@ test("new microdrama estates automatically receive isolated context indexes", as
   assert.equal(estate.contextIndex.coverage.episodes, 1);
   assert.equal(estate.contextIndex.coverage.characters, 1);
 });
+
+
+test("Through the Dust imports its 150-episode production estate additively and idempotently", async () => {
+  const first = await initializeDatabase();
+  const duat = first.worlds.find((world) => world.id === "world-through-the-dust-duat");
+  assert.ok(duat);
+  assert.equal(duat.episodeTarget, 150);
+  assert.equal(duat.seasonCount, 3);
+  assert.equal(duat.worldIndex.world_id, "world-through-the-dust-duat");
+  assert.ok(duat.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-dependency-map.md"));
+  const episodes = first.episodes.filter((episode) => episode.worldId === "world-through-the-dust-duat").sort((a,b) => a.number-b.number);
+  assert.equal(episodes.length, 150);
+  assert.deepEqual([1,2,3].map(season => episodes.filter(e => e.season === season).length), [50,50,50]);
+  assert.deepEqual(episodes.map(e => e.number), Array.from({length:150}, (_,i)=>i+1));
+  assert.ok(episodes.every(e => e.scriptStatus === "not-authored" && e.targetRuntime === "1–2 minutes"));
+  assert.equal(first.characters.filter(character => character.worldId === "world-through-the-dust-duat").length, 2);
+  const second = await initializeDatabase();
+  assert.equal(second.episodes.filter(episode => episode.worldId === "world-through-the-dust-duat").length, 150);
+  assert.equal(second.characters.filter(character => character.worldId === "world-through-the-dust-duat").length, 2);
+});
