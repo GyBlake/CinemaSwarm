@@ -143,3 +143,8 @@ GitHub Actions run `50718385535` passed the Studio test job. The native Studio i
 ## 2026-12-20 script-set audit
 
 The 150 first-pass scripts exist and are imported into Studio as unapproved drafts. The screenplay gate remains incomplete until per-script source provenance, explicit game mechanics, scene-format review, visual-direction reconciliation and incoming/outgoing continuity QA are completed. Do not mark Phase 3 PASS based on draft count alone.
+
+
+## 2026-12-20 source annotation progress
+
+The 150 first-pass scripts are imported into Studio and CI-verified. Per-episode source annotations now exist for EP001–020, with 130 remaining. These notes explicitly separate material evidence, primary text, scholarly interpretation and dramatic invention. All 20 remain UNMEASURED pending specialist review. Explicit game-mechanic fields remain absent across all 150 scripts; Phase 3 is still incomplete.
