@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "1.9.5",
+  "version": "1.9.6",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -83,8 +83,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "Studio estate now includes 150 episode architecture records, 760 textual storyboard shot records, two cast profiles, and 150 draft/unmeasured episode continuity deltas sourced from all three season state ledgers. CI pending.",
-  "next_required_dependency": "Verify the complete Studio import with CI, then import episode-level music and SFX cue plans; begin asset reference dossiers while retaining audio-generation credit boundary.",
+  "last_verified_work_unit": "Studio import now covers 150 episode architecture records, 760 textual shot plans, 150 draft/unmeasured continuity deltas and 300 planned audio cues; all actual media remains ungenerated.",
+  "next_required_dependency": "Verify full Studio imports via CI; then compile asset manifests and period-aware reference dossiers for character, environment and recurring props.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -133,7 +133,7 @@
   },
   "phase_4_progress": {
     "episodes_storyboarded": 150,
-    "shot_rows": 750,
+    "shot_rows": 760,
     "packets": 30,
     "textual_board_audit": "PASS",
     "illustrated_panels": "UNMEASURED",
@@ -176,20 +176,20 @@
     "checks": {
       "episodes": 150,
       "packets": 30,
-      "shot_rows": 750,
+      "shot_rows": 760,
       "season_scope": "3 × 50 preserved"
     },
-    "caveat": "Illustrated panels, approved references and final visual continuity remain unmeasured."
+    "caveat": "Textual shot-plan import is complete for all 150 episodes; illustrated panels, approved references and final visual continuity remain unmeasured."
   },
   "studio_integration_audit": {
     "date": "2026-12-19",
     "duat_world_registry": "present_idempotent_migration_v1",
     "canonical_world_map": "present",
-    "source_dossier_import": "FAIL_MISSING_DUAT_FROM_WORLD_SOURCE_IMPORT_BUNDLE_AND_WORLD_DEFINITIONS",
-    "native_episode_records": "NOT_IMPORTED",
-    "native_storyboard_panel_records": "NOT_IMPORTED",
+    "source_dossier_import": "PARTIAL_DUAT_DOSSIER_IMPORTED",
+    "native_episode_records": "IMPORTED_150_ARCHITECTURE_RECORDS",
+    "native_storyboard_panel_records": "IMPORTED_760_TEXTUAL_SHOT_RECORDS",
     "hosted_deployment": "UNVERIFIED",
-    "next_action": "Additive idempotent Duat source import and tests; preserve all existing world estates."
+    "next_action": "Complete CI verification of native episodes, panels, continuity deltas and audio cue plans; then compile asset production records."
   },
   "studio_import_audit": {
     "result": "PASS",
@@ -264,6 +264,23 @@
       "all records linked to imported episode and Pharaoh character",
       "learning beat, state delta and next hook retained",
       "three source ledgers embedded",
+      "idempotent migration"
+    ]
+  },
+  "audio_cue_import_audit": {
+    "result": "IMPLEMENTED_PENDING_CI",
+    "episodes": 150,
+    "musicCuePlans": 150,
+    "sfxAmbienceCuePlans": 150,
+    "sourceDocuments": 3,
+    "musicPresenceTarget": 0.9,
+    "recordingStatus": "none",
+    "mixStatus": "none",
+    "checks": [
+      "150 episodes represented in both score and SFX cue plans",
+      "continuous evolving-score handoff rule retained",
+      "timing windows retained in cue notes",
+      "no media asset or recording is falsely marked present",
       "idempotent migration"
     ]
   }
