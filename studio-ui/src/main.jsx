@@ -946,6 +946,14 @@ function Worlds({ data, urls, activeWorldId, onCreate, onOpenEstate, onSave, onD
             <summary><span>Canon guardrails</span><small>{world.canonRules.split(/\r?\n/).filter(Boolean).length} preservation rules</small></summary>
             <div className="world-info-content"><ol>{world.canonRules.split(/\r?\n/).filter(Boolean).map((rule, ruleIndex) => <li key={ruleIndex}>{rule}</li>)}</ol></div>
           </details>}
+          {world.visualDirection && <details className="world-info-dropdown visual-direction-dropdown" open>
+            <summary><span>Visual direction · {world.visualDirection.title}</span><small>{world.visualDirection.status}</small></summary>
+            <div className="world-info-content">
+              <p><b>Creator-approved cultural direction</b><br />Ta-Merry Kemet · Afrocentric Nile Valley. The Pharaoh is an original fictional African Nile Valley ruler. Historical portrait references remain separate dossiers, not a blended identity.</p>
+              <p><b>Final art gate</b><br />The creative brief is approved. Final likeness, period, complexion lock, hair, costume, and generated character assets remain unapproved pending object-level research and Creator selection.</p>
+              <p><b>Source bible</b><br /><code>{world.visualDirection.sourcePath}</code></p>
+            </div>
+          </details>}
           {world.seedData && <details className="world-info-dropdown">
             <summary><span>Canonical production dossier</span><small>World seed and production manifest</small></summary>
             <div className="world-info-content"><WorldSeedDossier seed={world.seedData} /></div>
