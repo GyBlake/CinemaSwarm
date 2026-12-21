@@ -223,3 +223,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Repository-only checks: verified the target branch and parent commit before editing; verified the 20 episode titles against the current screenplay; re-fetched the QA ledger before changing only EP021–040 source-status cells; created the annotation file on the requested branch. No CI run, Studio migration, media generation, recording, rendering or publication was performed in this work unit.
 - Historical-source distinction remains a hard gate: the Amduat papyri are manuscript witnesses, not proof that every invented episode location or action occurs in that composition. EP032 uses Chapter 126 only as a contextual example, not as attribution for the invented lake/guardians.
 - Next eligible dependency: audit and annotate EP041–060 with specific source witnesses, then import the accumulated source dossier into native Studio with idempotence and regression tests.
+
+
+## 2026-12-20 · Script source annotations EP041–060
+
+- Added `script-source-annotations-041-060.md` for the next twenty scripts. Research notes distinguish Book of the Dead 125A–C and Spell 17 references from Amduat hour witnesses and Book of Gates material; generic collection pages are not treated as proof of individual scenes.
+- Kept the antechamber, blank Thoth board, feather-memory effect, shadow speaking, gate-name animation, reverse river, sleeping-voice island, floating mask, lamp-bearers and crocodile ford as dramatic invention unless a direct witness is selected. No invented ancient text is quoted.
+- The batch audit records continuity flags: EP050's seven-hour count needs reconciliation; Season II's “division” terminology needs a corpus decision; the sword lost in EP026 is only foreshadowed at EP060; farmer restitution and Henu's name remain unresolved.
+- QA register source status updated for EP041–060 to PRESENT · UNREVIEWED (60/150 total). This does not imply specialist approval, script approval, visual approval, completed mechanics or continuity sign-off.
+- No CI run, Studio import, generation, recording, render or publication was performed in this work unit. All evidence links are research anchors only; specialist review remains mandatory.
+- Next eligible dependency: annotate EP061–080, then add an idempotent native Studio import for the accumulated annotation batches and verify with tests.
