@@ -15,6 +15,7 @@ import { DUAT_AUDIO_CUE_SEED_V1, DUAT_AUDIO_SOURCE_DOCS_V1 } from "./seeds/duat-
 import { DUAT_ASSET_PLAN_V1, DUAT_VISUAL_REFERENCE_REGISTER_V1 } from "./seeds/duat-asset-plan-v1.js";
 import { DUAT_VISUAL_DIRECTION_BIBLE_V1 } from "./seeds/duat-visual-direction-bible-v1.js";
 import { DUAT_THRESHOLD_HALL_CONCEPT_V1 } from "./seeds/duat-threshold-hall-concept-v1.js";
+import { AGENT_GOVERNANCE_V1 } from "./seeds/agent-governance-v1.js";
 import { DUAT_SCRIPT_SEED_V1, DUAT_SCRIPT_SOURCE_V1, DUAT_SCRIPT_AUDIT_V1 } from "./seeds/duat-script-seed-v1.js";
 import { DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_020, DUAT_SCRIPT_SOURCE_ANNOTATION_DOCUMENT } from "./seeds/duat-script-source-annotations-001-020.js";
 import { DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150, DUAT_SCRIPT_SOURCE_ANNOTATION_DOCUMENTS } from "./seeds/duat-script-source-annotations-001-150.js";
@@ -29,8 +30,8 @@ import { DUAT_PRODUCTION_PACKET_007_V1, DUAT_PRODUCTION_PACKET_007_SOURCE } from
 import { DUAT_PRODUCTION_PACKET_008_V1, DUAT_PRODUCTION_PACKET_008_SOURCE } from "./seeds/duat-production-packet-008-v1.js";
 
 const DB_NAME = "cinemaswarm-studio";
-const DB_VERSION = 4;
-const STORES = ["worlds", "characters", "episodes", "panels", "characterStates", "assets", "cues", "reviews"];
+const DB_VERSION = 5;
+const STORES = ["worlds", "characters", "episodes", "panels", "characterStates", "assets", "cues", "reviews", "agents"];
 
 const seed = {
   worlds: [{
@@ -90,7 +91,8 @@ const seed = {
     { id: "review-p003-narrative", panelId: "jelani-s01-e05-p003", discipline: "Narrative", reviewer: "Narrative review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
     { id: "review-p003-visual", panelId: "jelani-s01-e05-p003", discipline: "Visual continuity", reviewer: "Visual continuity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
     { id: "review-p003-canon", panelId: "jelani-s01-e05-p003", discipline: "Canon integrity", reviewer: "Canon integrity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" }
-  ]
+  ],
+  agents: []
 };
 
 let dbPromise;
@@ -2143,6 +2145,45 @@ export async function initializeDatabase() {
       tx.oncomplete = resolve;
       tx.onerror = () => reject(tx.error || new Error("Threshold concept asset import failed."));
       tx.onabort = () => reject(tx.error || new Error("Threshold concept asset import interrupted."));
+    });
+  }
+
+
+  // Import governed agent profiles once. Existing profiles are preserved on later boots.
+  const agentGovernanceImported = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("agent-governance-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read agent-governance metadata."));
+  });
+  if (!agentGovernanceImported) {
+    const existingAgents = await listRecords("agents");
+    const existingIds = new Set(existingAgents.map((item) => item.id));
+    const now = new Date().toISOString();
+    const tx = db.transaction(["agents", "meta"], "readwrite");
+    for (const agent of AGENT_GOVERNANCE_V1.agents) {
+      if (!existingIds.has(agent.id)) {
+        tx.objectStore("agents").put({
+          ...agent,
+          governanceVersion: AGENT_GOVERNANCE_V1.version,
+          createdAt: now,
+          updatedAt: now
+        });
+      }
+    }
+    tx.objectStore("meta").put({
+      id: "agent-governance-v1",
+      version: AGENT_GOVERNANCE_V1.version,
+      lifecycleStates: AGENT_GOVERNANCE_V1.lifecycleStates,
+      autonomyLevels: AGENT_GOVERNANCE_V1.autonomyLevels,
+      permissionTiers: AGENT_GOVERNANCE_V1.permissionTiers,
+      approvalGates: AGENT_GOVERNANCE_V1.approvalGates,
+      invariants: AGENT_GOVERNANCE_V1.invariants,
+      importedAt: now
+    });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("Agent-governance import failed."));
+      tx.onabort = () => reject(tx.error || new Error("Agent-governance import interrupted."));
     });
   }
 
