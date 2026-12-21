@@ -283,3 +283,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - QA register source status updated for EP121–140 to PRESENT · UNREVIEWED (140/150 total). Final ten scripts remain to annotate.
 - No Studio import, CI, media generation, recording, rendering or publication was performed. These are source research documents only, not approval or production assets.
 - Next: annotate EP141–150, then import all 150 source annotations into the native Studio estate with stable episode links and idempotence/regression tests.
+
+
+## 2026-12-20 · Complete script source annotation corpus EP001–150
+
+- Added `script-source-annotations-141-150.md`; all ten final scripts now have explicit evidence/invention boundaries and source links.
+- The QA register now records source annotations for EP001–150 (150/150 PRESENT · UNREVIEWED): EP001 was separately annotated; batches 002–020 remain in the earlier dossier; batches 021–040, 041–060, 061–080, 081–100, 101–120, 121–140 and 141–150 are now present as separate repository documents.
+- This completes the repository research-document coverage gate only. No Egyptologist approval, period lock, script approval, complete game mechanics, per-script visual direction, end-to-end continuity pass or Studio-native annotation import is claimed.
+- Historical guardrails reiterated: the story is a labeled modern synthesis; Pyramid Texts, Coffin Texts, Book of the Dead, Amduat, Book of Gates and creation traditions remain distinct; Zep Tepi is not a Duat location; Aaru is not simply a Duat chamber; no invented ancient quotation is used.
+- No Studio import, CI, media generation, audio recording, rendering or publishing was performed in this work unit.
+- Next: audit the annotation corpus and QA coverage, inspect the existing native Studio import architecture, implement a versioned idempotent annotation import with tests, then reconcile episode mechanics and visual-direction gaps.
