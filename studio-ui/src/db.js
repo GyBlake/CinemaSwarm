@@ -1071,7 +1071,7 @@ export async function initializeDatabase() {
         canonicalScriptDraft: script.scriptText,
         scriptDraft: episode.scriptDraft || script.scriptText,
         scriptSourcePath: episode.scriptSourcePath || script.sourcePath,
-        scriptStatus: episode.scriptStatus || "draft-incomplete-gate",
+        scriptStatus: episode.scriptStatus === "not-authored" ? "draft-incomplete-gate" : (episode.scriptStatus || "draft-incomplete-gate"),
         scriptWordCount: script.wordCount,
         scriptRuntimeTarget: script.runtimeTarget,
         scriptVersion: episode.scriptVersion || "1.0.0",
