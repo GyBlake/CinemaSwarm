@@ -109,3 +109,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Added regression coverage for 110 unique panel IDs, valid episode links, required shot/action/audio fields, explicit draft status and repeat initialization.
 - CI run `50717491820` passed after the earlier stale workspace-count assertion was repaired. The subsequent storyboard migration/test is running in CI run `50717539197`; no pass is claimed yet.
 - The first storyboard tranche is textual shot-plan data, not illustrated panels or approved images. EP021–150 remain to be imported.
+
+
+## 2026-12-20 · Complete textual storyboard import
+
+- Parsed all 30 canonical storyboard packets and created native Studio panel seed batches covering EP001–150.
+- The actual markdown tables contain 760 shot rows, not 750. The prior 750-row figure is superseded by this direct packet parse. Coverage: 150 episode links, 760 unique panel IDs, source packet path, time range, camera/frame direction, action and sound.
+- Added the incremental `duat-storyboard-import-021-150-v1` migration. Together with the earlier EP001–020 migration, Studio now imports all 760 textual shot plans while preserving existing panel IDs and requiring valid episode links.
+- Expanded regression tests to assert 760 unique panels, all 150 episodes represented, shot/action/audio fields populated, draft-not-final-art status and idempotence.
+- This completes the native Studio textual storyboard data tranche, not illustrated boards or approved media. No images, audio masters, rendered masters or published episodes are claimed.
+- CI for the full 760-shot import is pending run triggered by `fa156f52ed84aa2054b99d1b2c8ec2995781e470`.
