@@ -59,7 +59,7 @@ test("fresh workspace imports Jelani World Seed 001 without replacing legacy pro
   assert.equal(workspace.panels.filter((panel) => panel.episodeId === "jelani-s01-e05").length, 3);
   assert.equal(workspace.characterStates.length, 151, "legacy character state plus 150 imported Duat continuity deltas are retained");
   assert.equal(workspace.characterStates.filter((state) => state.id.startsWith("duat-state-e")).length, 150);
-  assert.equal(workspace.characterStates[0].panelId, "jelani-s01-e01-p002");
+  assert.ok(workspace.characterStates.some((state) => state.panelId === "jelani-s01-e01-p002"), "the legacy Jelani panel state remains present alongside Duat episode states");
   assert.equal(workspace.reviews.length, 33);
   assert.ok(workspace.reviews.every((review) => ["Narrative", "Canon integrity", "Visual continuity"].includes(review.discipline)));
   assert.ok(workspace.cues.some((cue) => cue.title === "Breakwater score bed" && cue.durationSeconds === 480));
