@@ -194,7 +194,7 @@ export const DUAT_PRODUCTION_PACKET_003_V1 = {
     ],
     "carryForwardLocks": [
       "Keep the amulet motif available without fixing its iconography.",
-      "EP004's Opening of the Mouth is a separate ritual sequence requiring its own source review.",
+      "EP004 is a separate ritual sequence; instrument identification and exact recitation remain open pending source review.",
       "The daughter remains voice-only; do not invent face or identity.",
       "Do not reveal Pharaoh's personal name without script and Creator approval."
     ],
@@ -207,7 +207,7 @@ export const DUAT_PRODUCTION_PACKET_003_V1 = {
     },
     "localStatus": "PASS",
     "incomingHandoffStatus": "PASS_EP002_TO_EP003",
-    "crossEpisodeStatus": "UNMEASURED_PENDING_EP004"
+    "crossEpisodeStatus": "PASS_EP003_TO_EP004"
   },
   "acceptance": {
     "sourceAnnotation": "PRESENT_UNREVIEWED",
@@ -216,7 +216,7 @@ export const DUAT_PRODUCTION_PACKET_003_V1 = {
     "societyTemplate": "DRAFT_EVIDENCE_BOUND",
     "incomingHandoff": "PASS",
     "localContinuity": "PASS",
-    "crossEpisodeContinuity": "UNMEASURED",
+    "crossEpisodeContinuity": "PASS",
     "scriptApproval": "NOT_APPROVED",
     "generatedMedia": 0,
     "renderedMedia": 0
