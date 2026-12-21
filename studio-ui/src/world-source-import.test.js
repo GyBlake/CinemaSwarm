@@ -577,3 +577,25 @@ test("Through the Dust imports the First Threshold concept preview into the Asse
   const repeated = await initializeDatabase();
   assert.equal(repeated.assets.filter((item) => item.id === "ENV-003-THRESHOLD-HALL-CONCEPT-V1").length, 1);
 });
+
+test("Through the Dust surfaces Creator-approved Ta-Merry Kemet direction in the native Studio estate", async () => {
+  const first = await initializeDatabase();
+  const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
+  const pharaoh = first.characters.find((item) => item.id === "duat-character-pharaoh");
+  const visualBrief = world.sourceDossier.documents.find((doc) => doc.path === "seeds/through-the-dust-duat/visual-direction-bible.md");
+  assert.ok(visualBrief);
+  assert.equal(visualBrief.category, "visual-direction-bible");
+  assert.match(visualBrief.content, /Ta-Merry Kemet/);
+  assert.match(visualBrief.content, /Taharqa/);
+  assert.match(visualBrief.content, /Queen Tiye/);
+  assert.match(visualBrief.content, /NOT APPROVED/);
+  assert.equal(world.visualDirection.status, "creator-approved-brief / final-art-unapproved");
+  assert.match(pharaoh.canonicalAppearance, /African Nile Valley ruler/);
+  assert.match(pharaoh.canonicalAppearance, /Avoid whitewashed/);
+  assert.equal(pharaoh.visualDirectionStatus, "creator-approved-brief / final-likeness-unapproved");
+  const repeated = await initializeDatabase();
+  const repeatedWorld = repeated.worlds.find((item) => item.id === "world-through-the-dust-duat");
+  const repeatedPharaoh = repeated.characters.find((item) => item.id === "duat-character-pharaoh");
+  assert.equal(repeatedWorld.sourceDossier.documents.filter((doc) => doc.path === "seeds/through-the-dust-duat/visual-direction-bible.md").length, 1);
+  assert.equal(repeatedPharaoh.visualDirectionStatus, "creator-approved-brief / final-likeness-unapproved");
+});
