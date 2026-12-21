@@ -81,7 +81,8 @@ export function validateCompleteWorldSeed(seed, options = {}) {
   uniqueIds(characters, "characters");
   const characterNames = new Set();
   for (const [i, c] of characters.entries()) {
-    for (const key of ["name", "identity", "biography", "motivation", "conflict", "appearance", "wardrobe", "equipment", "voice", "characterArc", "avatarPrompt"]) nonEmpty(c[key], "characters[" + i + "]." + key, 12);
+    nonEmpty(c.name, "characters[" + i + "].name", 2);
+    for (const key of ["identity", "biography", "motivation", "conflict", "appearance", "wardrobe", "equipment", "voice", "characterArc", "avatarPrompt"]) nonEmpty(c[key], "characters[" + i + "]." + key, 12);
     list(c.roles, "characters[" + i + "].roles", 1);
     list(c.abilities, "characters[" + i + "].abilities", 1);
     list(c.relationships, "characters[" + i + "].relationships", 1);
