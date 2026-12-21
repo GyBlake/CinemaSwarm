@@ -16,6 +16,7 @@ import { DUAT_ASSET_PLAN_V1, DUAT_VISUAL_REFERENCE_REGISTER_V1 } from "./seeds/d
 import { DUAT_SCRIPT_SEED_V1, DUAT_SCRIPT_SOURCE_V1, DUAT_SCRIPT_AUDIT_V1 } from "./seeds/duat-script-seed-v1.js";
 import { DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_020, DUAT_SCRIPT_SOURCE_ANNOTATION_DOCUMENT } from "./seeds/duat-script-source-annotations-001-020.js";
 import { DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150, DUAT_SCRIPT_SOURCE_ANNOTATION_DOCUMENTS } from "./seeds/duat-script-source-annotations-001-150.js";
+import { DUAT_GAME_MECHANICS_001_150, DUAT_GAME_MECHANICS_DOCUMENT } from "./seeds/duat-game-mechanics-001-150.js";
 import { DUAT_PRODUCTION_PACKET_001_V1, DUAT_PRODUCTION_PACKET_001_SOURCE } from "./seeds/duat-production-packet-001-v1.js";
 import { DUAT_PRODUCTION_PACKET_002_V1, DUAT_PRODUCTION_PACKET_002_SOURCE } from "./seeds/duat-production-packet-002-v1.js";
 import { DUAT_PRODUCTION_PACKET_003_V1, DUAT_PRODUCTION_PACKET_003_SOURCE } from "./seeds/duat-production-packet-003-v1.js";
@@ -1374,6 +1375,57 @@ export async function initializeDatabase() {
       tx.oncomplete = resolve;
       tx.onerror = () => reject(tx.error || new Error("EP003 production packet import failed."));
       tx.onabort = () => reject(tx.error || new Error("EP003 production packet import interrupted."));
+    });
+  }
+
+  // Import all 150 episode-level game mechanic drafts after production packets so the first three canonical mechanics remain intact.
+  const duatGameMechanicsApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-game-mechanics-001-150-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read Duat game mechanic metadata."));
+  });
+  if (!duatGameMechanicsApplied) {
+    const [worlds, episodes] = await Promise.all([listRecords("worlds"), listRecords("episodes")]);
+    const world = worlds.find((item) => item.id === "world-through-the-dust-duat");
+    const episodeMap = new Map(episodes.filter((item) => item.worldId === "world-through-the-dust-duat").map((item) => [item.id, item]));
+    const mechanics = new Map(DUAT_GAME_MECHANICS_001_150.map((item) => [item.episodeId, item]));
+    if (!world || episodeMap.size !== 150 || mechanics.size !== 150) throw new Error("Duat game mechanic import requires 150 episodes and 150 unique mechanics.");
+    for (const episode of episodeMap.values()) if (!mechanics.has(episode.id)) throw new Error("Missing game mechanic for " + episode.id + ".");
+    const docs = new Map((world.sourceDossier?.documents || []).map((item) => [item.path, item]));
+    const mechanicPath = "seeds/through-the-dust-duat/game-mechanics-register-150.md";
+    docs.set(mechanicPath, { path: mechanicPath, category: "episode-game-mechanics", sourceRepository: "GyBlake/CinemaSwarm", sourceRef: "world/through-the-dust-duat-150ep-20261218", content: DUAT_GAME_MECHANICS_DOCUMENT });
+    const now = new Date().toISOString();
+    const tx = db.transaction(["worlds", "episodes", "meta"], "readwrite");
+    tx.objectStore("worlds").put({
+      ...world,
+      sourceDossier: { ...world.sourceDossier, documents: Array.from(docs.values()) },
+      gameMechanicAudit: { designed: 150, missing: 0, playtested: 0, approved: 0, status: "DRAFT_NOT_PLAYTESTED" },
+      updatedAt: now
+    });
+    for (const [episodeId, episode] of episodeMap) {
+      const canonicalMechanic = mechanics.get(episodeId);
+      tx.objectStore("episodes").put({
+        ...episode,
+        gameMechanic: episode.gameMechanic || canonicalMechanic,
+        scriptAudit: { ...episode.scriptAudit, gameMechanicPacketStatus: "draft-not-playtested", gameMechanicPresent: true },
+        updatedAt: now
+      });
+    }
+    tx.objectStore("meta").put({
+      id: "duat-game-mechanics-001-150-v1",
+      version: 1,
+      worldId: "world-through-the-dust-duat",
+      designedEpisodes: 150,
+      missingEpisodes: 0,
+      playtestedEpisodes: 0,
+      approvedEpisodes: 0,
+      importedAt: now,
+      status: "draft-not-playtested"
+    });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("Duat game mechanic import failed."));
+      tx.onabort = () => reject(tx.error || new Error("Duat game mechanic import interrupted."));
     });
   }
 
