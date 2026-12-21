@@ -119,11 +119,6 @@ export const DUAT_PRODUCTION_PACKET_005_V1 = {
       "status": "planned-not-generated-not-approved"
     },
     {
-      "id": "CHR-008",
-      "name": "Ferryman",
-      "status": "planned-not-generated-not-approved"
-    },
-    {
       "id": "PRP-002",
       "name": "Henu's papyrus",
       "status": "planned-not-generated-not-approved"
