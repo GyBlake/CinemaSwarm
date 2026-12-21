@@ -67,3 +67,14 @@
 - **Identity:** funerary figure associated with work for the deceased; forms and inscriptions vary.
 - **Visual rule:** no fabricated hieroglyphic inscription, comic servility or army framing.
 - **Continuity:** any speaking shabti is clearly dramatic invention.
+
+
+## 13. Afrocentric Ta-Merry Kemet character canon — approved direction, design still pending
+
+- **Cultural frame:** Ta-Merry Kemet / the Nile Valley, approached through an Afrocentric historical-art direction. The Pharaoh is visibly an African man of the Nile Valley, not a Europeanized, whitewashed or Arabized fantasy pharaoh.
+- **Facial identity:** establish a coherent, distinctly African facial design with historically plausible Nile Valley variation. Do not use a generic Eurocentric face, artificially narrow features to satisfy a European beauty template, or treat modern racial categories as a precise ancient identity test.
+- **Reference discipline:** study surviving royal sculpture and documented portrait conventions associated with Tutankhamun, Taharqa of Kush, and Queen Tiye as separate, individually identified references. They belong to different historical contexts and are not interchangeable faces, one blended phenotype, or proof of a single timeless Kemet appearance. The Pharaoh remains an original fictional character.
+- **Visual evidence:** record the exact museum/object or archaeological source, date/context, material, provenance, and interpretive uncertainty for every chosen reference. Distinguish ancient original, cast, restoration, reconstruction, and modern reproduction.
+- **Hair and regalia:** choose only after the fictional ruler's period and cultural setting are deliberately selected. Avoid defaulting to a generic nemes, beard, crown, or costume collage. No invented inscription or titulary.
+- **Skin and lighting:** render a natural range of deep brown Nile Valley skin tones with physically plausible undertones and lighting. Never bleach skin through overexposure, desaturate it toward pale beige, or use lighting as a device to erase African identity.
+- **Approval state:** direction approved; exact face, period, costume, regalia and final character sheet remain unapproved pending source selection and visual review.
