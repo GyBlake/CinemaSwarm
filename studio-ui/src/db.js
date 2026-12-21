@@ -951,7 +951,7 @@ export async function initializeDatabase() {
       canonicalAppearance: defaultAppearance ? appearanceBrief : pharaoh.canonicalAppearance,
       visualDirectionBrief: appearanceBrief,
       visualDirectionStatus: "creator-approved-brief / final-likeness-unapproved",
-      notes: [pharaoh.notes, "Creator-approved visual direction: Ta-Merry Kemet / Afrocentric Nile Valley. Historical references remain separate; final likeness is not approved."].filter(Boolean).join("\\n"),
+      notes: [pharaoh.notes, "Creator-approved visual direction: Ta-Merry Kemet / Afrocentric Nile Valley. Historical references remain separate; final likeness is not approved."].filter(Boolean).join(" | "),
       updatedAt: now
     });
     tx.objectStore("meta").put({
