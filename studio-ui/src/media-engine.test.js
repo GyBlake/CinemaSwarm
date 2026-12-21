@@ -15,8 +15,8 @@ const workspace = {
 test("compiles a continuity-aware Higgsfield brief without changing source records", () => {
   const brief = buildMediaBrief({
     task: "video", prompt: "A continuous cinematic tracking shot as Jelani casts off.",
-    episodeId: "e1", panelId: "p1", characterIds: ["c1"],
-    referenceAssetIds: ["a1", "a2"], aspectRatio: "16:9", durationSeconds: 8
+    episodeId: "e1", panelId: "p1",
+    referenceAssetIds: ["a2"], aspectRatio: "16:9", durationSeconds: 8
   }, workspace);
   assert.equal(brief.provider, "Higgsfield");
   assert.equal(brief.panel.title, "First Light");\n  assert.equal(brief.characters[0].name, "Jelani");\n  assert.ok(brief.references.some((asset) => asset.assetId === "a1"));
