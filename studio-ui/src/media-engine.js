@@ -25,12 +25,18 @@ export function buildMediaBrief(input, workspace) {
   }
 
   const sceneCharacterIds = panel?.characterNames?.length
-    ? workspace.characters.filter((character) => panel.characterNames.includes(character.name)).map((character) => character.id)
+    ? workspace.characters.filter((character) =>
+      panel.characterNames.includes(character.name) &&
+      (!episode?.worldId || !character.worldId || character.worldId === episode.worldId)
+    ).map((character) => character.id)
     : [];
   const selectedCharacterIds = unique([...(input.characterIds || []), ...sceneCharacterIds]);
   const characterRecords = selectedCharacterIds
     .map((id) => workspace.characters.find((character) => character.id === id))
     .filter(Boolean);
+  if (episode?.worldId && characterRecords.some((character) => character.worldId && character.worldId !== episode.worldId)) {
+    throw new Error("The selected character belongs to a different world than this episode.");
+  }
   const automaticReferenceIds = characterRecords.flatMap((character) => [
     character.avatarAssetId,
     ...(character.referenceAssetIds || [])
