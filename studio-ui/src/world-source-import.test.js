@@ -113,3 +113,17 @@ test("Through the Dust imports its 150-episode production estate additively and 
   assert.equal(second.episodes.filter(episode => episode.worldId === "world-through-the-dust-duat").length, 150);
   assert.equal(second.characters.filter(character => character.worldId === "world-through-the-dust-duat").length, 2);
 });
+
+
+test("Through the Dust imports textual storyboard shots for EP001–020 with valid episode links", async () => {
+  const first = await initializeDatabase();
+  const episodes = new Set(first.episodes.filter((item) => item.worldId === "world-through-the-dust-duat").map((item) => item.id));
+  const panels = first.panels.filter((item) => item.id.startsWith("duat-s"));
+  assert.equal(panels.length, 110);
+  assert.equal(new Set(panels.map((item) => item.id)).size, 110);
+  assert.ok(panels.every((item) => episodes.has(item.episodeId)));
+  assert.ok(panels.every((item) => item.sourceStatus === "draft-not-final-art"));
+  assert.ok(panels.every((item) => item.shot && item.beat && item.audio));
+  const repeated = await initializeDatabase();
+  assert.equal(repeated.panels.filter((item) => item.id.startsWith("duat-s")).length, 110);
+});
