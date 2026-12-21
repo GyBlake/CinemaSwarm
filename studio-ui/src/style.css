@@ -721,3 +721,8 @@ button:disabled{opacity:.55;cursor:wait}
 .advanced-world-data > summary { cursor: pointer; font-weight: 650; margin-bottom: 12px; }
 .advanced-world-data[open] { display: grid; gap: 12px; }
 @media (max-width: 700px) { .world-scene-row { grid-template-columns: 1fr auto; } .world-scene-row > span { grid-column: 1 / -1; } }
+
+
+.character-avatar-editor { display: flex; align-items: center; gap: 14px; padding: 12px; border: 1px solid var(--line, #30343b); border-radius: 12px; }
+.character-avatar-editor img { width: 104px; height: 128px; object-fit: cover; border-radius: 9px; }
+.character-avatar-editor span { color: var(--muted, #a1a1aa); font-size: 12px; }
