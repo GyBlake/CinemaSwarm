@@ -24,9 +24,10 @@ export function buildMediaBrief(input, workspace) {
     throw new Error("The selected panel must belong to the selected episode.");
   }
 
-  const sceneCharacterIds = panel?.characterNames?.length
+  const sceneCharacterNames = new Set((panel?.characterNames || []).map((name) => String(name).trim().toLocaleLowerCase()));
+  const sceneCharacterIds = sceneCharacterNames.size
     ? workspace.characters.filter((character) =>
-      panel.characterNames.includes(character.name) &&
+      sceneCharacterNames.has(String(character.name).trim().toLocaleLowerCase()) &&
       (!episode?.worldId || !character.worldId || character.worldId === episode.worldId)
     ).map((character) => character.id)
     : [];
