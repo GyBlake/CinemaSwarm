@@ -1984,8 +1984,7 @@ function EditorModal({ modal, data, urls, onClose, onCommit, onRegenerateAvatar 
         payload.themes = String(form.themesText || "").split(/\r?\n/).map((item) => item.trim()).filter(Boolean);
         payload.locations = JSON.parse(form.locationsJson || "[]");
         payload.factions = JSON.parse(form.factionsJson || "[]");
-        payload.seasons = JSON.parse(form.seasonsJson || "[]");
-        if (![payload.locations, payload.factions, payload.seasons].every(Array.isArray)) throw new Error("Locations, factions and seasons must each be JSON arrays.");
+        if (![payload.locations, payload.factions].every(Array.isArray)) throw new Error("Locations and factions must each be JSON arrays.");
       } catch (err) {
         setError("Check the structured world data: " + err.message); setBusy(false); return;
       }
@@ -1997,7 +1996,7 @@ function EditorModal({ modal, data, urls, onClose, onCommit, onRegenerateAvatar 
           geography: payload.geography, cosmology: payload.cosmology, technologyOrMagic: payload.technologyOrMagic,
           socialSystems: payload.socialSystems, themes: payload.themes, canonRules: String(payload.canonRules || "").split(/\r?\n/).filter(Boolean),
           narrativeEngine: payload.narrativeEngine, keyArtPrompt: payload.keyArtPrompt
-        }, locations: payload.locations, factions: payload.factions, seasons: payload.seasons };
+        }, locations: payload.locations, factions: payload.factions };
       }
     }
     if (kind === "cue") {
@@ -2048,10 +2047,9 @@ function EditorModal({ modal, data, urls, onClose, onCommit, onRegenerateAvatar 
         <Field label="Key art generation prompt" value={form.keyArtPrompt} onChange={(v) => set("keyArtPrompt", v)} textarea rows={4} />
         <Field label="Canon and invariants" value={form.canon} onChange={(v) => set("canon", v)} textarea rows={4} />
         <Field label="Canon guardrails (one per line)" value={form.canonRules || ""} onChange={(v) => set("canonRules", v)} textarea rows={5} />
-        <details className="advanced-world-data"><summary>Advanced structured world data · locations, factions and seasons</summary>
+        <details className="advanced-world-data"><summary>Advanced structured world data · locations and factions</summary>
           <Field label="Locations JSON" value={form.locationsJson} onChange={(v) => set("locationsJson", v)} textarea rows={8} />
           <Field label="Factions JSON" value={form.factionsJson} onChange={(v) => set("factionsJson", v)} textarea rows={6} />
-          <Field label="Season and episode architecture JSON" value={form.seasonsJson} onChange={(v) => set("seasonsJson", v)} textarea rows={10} />
         </details>
         <Field label="Status" value={form.status} onChange={(v) => set("status", v)} select options={["Draft", "Active", "On hold", "Archived"]} />
       </>}
@@ -2074,11 +2072,10 @@ function getInitialForm(kind, record, data) {
       ...initial, themesText: Array.isArray(record.themes) ? record.themes.join("\n") : "",
       locationsJson: JSON.stringify(record.locations || [], null, 2),
       factionsJson: JSON.stringify(record.factions || [], null, 2),
-      seasonsJson: JSON.stringify(record.seasons || [], null, 2)
     };
     return initial;
   }
-  if (kind === "world") return { name: "", genre: "", logline: "", premise: "", tone: "", visualStyle: "", themesText: "", historicalAndCulturalFrame: "", worldHistory: "", geography: "", cosmology: "", technologyOrMagic: "", socialSystems: "", narrativeEngine: "", keyArtPrompt: "", locationsJson: "[]", factionsJson: "[]", seasonsJson: "[]", canon: "", canonRules: "", status: "Draft" };
+  if (kind === "world") return { name: "", genre: "", logline: "", premise: "", tone: "", visualStyle: "", themesText: "", historicalAndCulturalFrame: "", worldHistory: "", geography: "", cosmology: "", technologyOrMagic: "", socialSystems: "", narrativeEngine: "", keyArtPrompt: "", locationsJson: "[]", factionsJson: "[]", canon: "", canonRules: "", status: "Draft" };
   if (kind === "character") return { name: "", role: "", identity: "", biography: "", motivation: "", conflict: "", characterArc: "", canonicalAppearance: "", voice: "", abilities: "", relationships: "", referenceAssetIds: [], baselineWardrobe: "", baselineEquipment: "", notes: "", status: "Draft" };
   if (kind === "characterState") return { characterId: data.characters[0]?.id || "", episodeId: data.episodes[0]?.id || "", panelId: "", wardrobe: "", bodyCondition: "", equipment: "", carriedItems: "", changeNotes: "", assetIds: [] };
   if (kind === "episode") return { worldId: data.worlds[0]?.id || "", number: String(data.episodes.length + 1), title: "", synopsis: "", targetRuntime: "6–8 min", status: "Seed" };
