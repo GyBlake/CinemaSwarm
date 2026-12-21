@@ -939,12 +939,14 @@ function Worlds({ data, urls, onCreate, onSave, onDelete, onImport, onGenerate }
       const episodes = data.episodes.filter((item) => item.worldId === world.id).sort((a, b) => (a.number || 0) - (b.number || 0));
       const panels = data.panels.filter((panel) => episodes.some((episode) => episode.id === panel.episodeId));
       const sourceCount = world.sourceDossier?.documents?.length || 0;
+      const avatarCount = characters.filter((character) => character.avatarAssetId && urls?.[character.avatarAssetId]).length;
+      const videoBriefCount = panels.filter((panel) => String(panel.videoPrompt || "").trim().length > 80).length;
       return <article className="world-card world-card-accordion" key={world.id}>
         <div className="world-card-top"><span className="world-emblem">W{String(index + 1).padStart(2, "0")}</span><span className="status-label">{world.status || "Draft"}</span></div>
         <div className="eyebrow">WORLD SEED / {world.genre || "Genre not yet specified"}</div>
         <h2>{world.displayTitle || world.name}</h2>
         <p className="world-logline">{world.logline || "No world logline has been added yet."}</p>
-        <div className="world-card-stats"><span>{characters.length} cast records</span><span>{episodes.length} episodes</span><span>{panels.length} panels</span><span>{sourceCount} source documents</span></div>
+        <div className="world-card-stats"><span>{characters.length} cast records</span><span>{avatarCount}/{characters.length} avatars</span><span>{episodes.length} episodes</span><span>{videoBriefCount}/{panels.length} video briefs</span><span>{sourceCount} source documents</span></div>
         <div className="world-card-sections">
           <details className="world-info-dropdown">
             <summary><span>World overview</span><small>Premise, genre, status and identity</small></summary>
@@ -952,7 +954,7 @@ function Worlds({ data, urls, onCreate, onSave, onDelete, onImport, onGenerate }
               <p><b>World identity</b><br />{world.name}</p>
               <p><b>Genre / tonal identity</b><br />{world.genre || "Not specified"}</p>
               <p><b>Premise / logline</b><br />{world.logline || "Not specified"}</p>
-              {world.seedImportStatus && <p><b>Import status</b><br />{world.seedImportStatus}</p>}
+              {world.generationStatus && <p><b>Generation status</b><br />{world.generationStatus}</p>}{world.seedImportStatus && <p><b>Import status</b><br />{world.seedImportStatus}</p>}
               {world.seedSource && <p><b>Seed source</b><br /><code>{world.seedSource}</code></p>}
             </div>
           </details>
