@@ -196,3 +196,11 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Added a versioned Studio migration that attaches those 20 annotations to their episode records. EP021–150 remain explicitly MISSING; the first 20 remain UNMEASURED pending specialist review.
 - The script QA register now records 20/150 source annotations. Explicit game-mechanic fields remain 0/150; script-level visual-direction fields remain 0/150; 9 scripts still need conventional scene-heading review; final continuity QA remains unmeasured.
 - The new source-annotation migration/test is pending CI.
+
+
+## 2026-12-20 · Native Studio import for EP001 production packet
+
+- Added `studio-ui/src/seeds/duat-episode-production-packet-001.js` with BA-01 companion-observation mechanics, draft visual direction, six asset dependencies and the local/cross-episode continuity contract.
+- Added idempotent `duat-episode-production-packet-001-v1` migration. It requires the existing EP001 record and its source annotation, attaches the packet to the native episode record and source dossier, and preserves any existing packet fields.
+- Added regression coverage for source-note linkage, the non-historical game abstraction, unapproved visual direction, local/global continuity statuses, the unplanned cup prop and zero generated media.
+- Verification: CI pending for the new Studio migration/test. No paid generation was attempted and no media is claimed.
