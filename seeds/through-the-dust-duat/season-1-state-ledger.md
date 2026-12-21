@@ -22,7 +22,7 @@
 - **State delta:** the royal cartouche is damaged; a family memory is seeded.  
 - **Sound handoff:** papyrus scrape becomes a pulse; a single syllable is almost heard.  
 - **Next hook:** a second sign appears inside the cartouche.
-- **Audit:** STRUCTURAL PASS / LOCAL CONTINUITY PASS / EP002→EP003 UNMEASURED / CANON REVIEW UNMEASURED
+- **Audit:** STRUCTURAL PASS / LOCAL CONTINUITY PASS / EP002→EP003 HANDOFF PASS / CANON REVIEW UNMEASURED
 
 
 #### EP001→EP002 continuity bridge
@@ -39,7 +39,15 @@
 - **State delta:** amulet motif introduced; ba returns to the Pharaoh.  
 - **Sound handoff:** water, linen tension, resin bowl, one deep drum pulse.  
 - **Next hook:** the amulet glows after the chamber is sealed.
-- **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
+- **Audit:** STRUCTURAL PASS / LOCAL CONTINUITY PASS / EP003→EP004 UNMEASURED / CANON REVIEW UNMEASURED
+
+
+#### EP002→EP003 continuity bridge
+- EP002's inner black-stone gate remains closed; EP003 does not depict a physical passage through it.
+- EP003 is a liminal cross-cut to the living-world embalming house where Pharaoh's body is prepared.
+- Henu retains the papyrus; the ba returns to Pharaoh after being off-screen in EP002.
+- The name/cartouche fragment remains incomplete.
+- **Audit:** HANDOFF PASS. The cross-cut is a narrative edit, not a mapped Duat location.
 
 ### EP 004 · THE MOUTH OPENS
 - **Runtime target:** 75–95 seconds  
