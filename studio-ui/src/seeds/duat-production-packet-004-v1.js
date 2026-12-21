@@ -23,20 +23,22 @@ export const DUAT_PRODUCTION_PACKET_004_V1 = {
       "Track the episode's three faculty channels: mouth, eyes and ears.",
       "Pharaoh first registers smell, then hears the living.",
       "The daughter becomes audible but remains unreachable.",
-      "Listen to the voice and note the missing sign; speech remains unavailable."
+      "Listen to the living daughter and note the missing sign; Pharaoh cannot answer her but can still speak with Henu and liminal companions."
     ],
     "rules": [
       "This is a narrative-state mechanic, not a medical procedure or literal supernatural skill tree.",
       "The exact implement remains unnamed until the research gate passes.",
       "The daughter's voice remains off-screen and spatially distinct from the ba.",
       "Hearing a name does not recover the full name; the missing sign remains unresolved.",
+      "Speech limitation is relational: Pharaoh cannot answer the living daughter, but can speak with Henu and liminal companions.",
       "No combat, inventory reward or Ma'at score is granted."
     ],
     "stateFlags": {
       "sense_smell": true,
       "sense_hearing": true,
       "sense_sight": "unchanged",
-      "speech_available": false,
+      "speech_to_living_available": false,
+      "speech_to_liminal_companions_available": true,
       "daughter_voice_heard": true,
       "name_fragment_complete": false
     },
