@@ -1610,7 +1610,7 @@ export async function initializeDatabase() {
     tx.objectStore("episodes").put({
       ...ep005,
       productionPacket: ep005Packet,
-      gameMechanic: ep005.gameMechanic?.id === "DUAT-GM-005" ? DUAT_PRODUCTION_PACKET_005_V1.gameMechanic : (ep005.gameMechanic || DUAT_PRODUCTION_PACKET_005_V1.gameMechanic),
+      gameMechanic: !ep005.gameMechanic?.stateFlags ? DUAT_PRODUCTION_PACKET_005_V1.gameMechanic : (ep005.gameMechanic || DUAT_PRODUCTION_PACKET_005_V1.gameMechanic),
       visualDirection: ep005.visualDirection || DUAT_PRODUCTION_PACKET_005_V1.visualDirection,
       assetDependencies: ep005.assetDependencies || DUAT_PRODUCTION_PACKET_005_V1.assetDependencies,
       continuityAudit: ep005.continuityAudit || DUAT_PRODUCTION_PACKET_005_V1.continuity,
@@ -1728,7 +1728,7 @@ export async function initializeDatabase() {
     tx.objectStore("episodes").put({
       ...ep006,
       productionPacket: ep006Packet,
-      gameMechanic: ep006.gameMechanic?.id === "DUAT-GM-006" ? DUAT_PRODUCTION_PACKET_006_V1.gameMechanic : (ep006.gameMechanic || DUAT_PRODUCTION_PACKET_006_V1.gameMechanic),
+      gameMechanic: !ep006.gameMechanic?.stateFlags ? DUAT_PRODUCTION_PACKET_006_V1.gameMechanic : (ep006.gameMechanic || DUAT_PRODUCTION_PACKET_006_V1.gameMechanic),
       visualDirection: ep006.visualDirection || DUAT_PRODUCTION_PACKET_006_V1.visualDirection,
       assetDependencies: ep006.assetDependencies || DUAT_PRODUCTION_PACKET_006_V1.assetDependencies,
       continuityAudit: ep006.continuityAudit || DUAT_PRODUCTION_PACKET_006_V1.continuity,
