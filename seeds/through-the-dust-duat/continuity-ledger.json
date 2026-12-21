@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -9,19 +9,19 @@
     "min": 1,
     "max": 2
   },
-  "current_phase": "Phase 3 — source provenance complete; per-episode game mechanics and scene metadata remain open",
+  "current_phase": "Phase 3–6 — episode packet expansion, asset population and continuity QA",
   "phase_status": {
     "0_nucleus": "pass",
-    "1_world_genesis": "pass",
-    "2_season_architecture": "pass",
-    "3_episode_scripts": "150_first_pass_drafts; 150_source_annotation_dossiers_present_unreviewed; 3_game_mechanic_and_visual_packets; EP001_EP002_EP003_local_continuity_pass; EP001_to_EP002_and_EP002_to_EP003_handoffs_pass; EP003_to_EP004_unmeasured; 147_packets_open",
-    "4_storyboards": "textual_draft_gate_150_episodes_760_shots; illustrated_panels_unmeasured; script_approval_pending",
-    "5_audio_music": "150_score_and_150_sfx_plans_imported; no_recorded_audio; generation_credit_blocked",
-    "6_assets": "43_reusable_asset_plans; 16_reference_linked; 27_open; 5_one_shot_assets_planned; no_generated_media",
-    "7_render_edit": "unmeasured",
-    "8_continuity_qa": "EP001_local_pass; EP002_local_pass; EP003_local_pass; EP001_to_EP002_pass; EP002_to_EP003_pass; EP003_to_EP004_unmeasured; remaining_chain_unmeasured",
+    "1_world_genesis": "pass_draft_foundation",
+    "2_season_architecture": "pass_draft_architecture_3_seasons_150_episodes",
+    "3_episode_scripts": "150_first_pass_drafts_unapproved; 150_source_annotations_imported_unreviewed; 150_game_mechanic_drafts_imported_unplaytested; EP001_EP008_packet_specific_mechanics_and_visual_direction_drafts; 8_local_continuity_checks_pass; 9_scene_heading_reviews_open",
+    "4_storyboards": "150_episodes_760_textual_shot_plans; 8_visual_direction_packets_draft; illustrated_panels_unmeasured",
+    "5_audio_music": "150_score_and_150_sfx_plans_imported; 0_recorded_audio_masters; generation_credit_blocked",
+    "6_assets": "43_reusable_asset_plans; 16_reference_linked; 27_open; 16_one_shot_dependencies; 1_generated_environment_concept_preview_pending_review; 0_approved_media",
+    "7_render_edit": "unmeasured; 0_rendered_episode_masters_verified",
+    "8_continuity_qa": "EP001_EP008_local_checks_pass; EP001_to_EP005_handoffs_pass; EP005_to_EP006_visual_bridge_pass_terms_unmeasured; EP006_to_EP007_visual_bridge_pass_cause_unmeasured; EP007_to_EP008_handoff_pass; EP008_to_EP009_unmeasured",
     "9_delivery_archive": "unmeasured",
-    "studio_native_estate_import": "PASS_CI_50721314802; 150_source_annotations_imported; EP001_EP002_EP003_production_packets_imported; 43_reusable_assets; 5_one_shot_assets; 1_society_template"
+    "studio_native_estate_import": "PASS_CI_50724401101; 150_source_annotations; 150_game_mechanic_drafts; 8_episode_production_packets; 760_textual_storyboard_panels; 300_audio_cue_plans; 43_reusable_asset_plans; 16_one_shot_dependencies; 1_pending_review_environment_preview; 1_society_template"
   },
   "verified_existing_artifacts": {
     "series_brief": "present_draft",
@@ -61,13 +61,24 @@
     "audio_recording_mix_spec": "present",
     "music_research_provenance": "present",
     "production_progress_log": "present_and_audited",
-    "dialogue_recording_sides": "present_150_episodes_728_labeled_lines"
+    "dialogue_recording_sides": "present_150_episodes_728_labeled_lines",
+    "studio_source_annotations": "150_episode_notes_imported_unreviewed",
+    "game_mechanics_register_150": "150_draft_mechanics_present_and_studio_imported_unplaytested",
+    "episode_production_packets_001_008": "8_packet_specific_mechanics_visual_directions_and_continuity_contracts_imported",
+    "visual_direction_packets": "8_drafts_not_art_approved",
+    "studio_storyboard_panels": "760_textual_shot_plans_imported_not_illustrated",
+    "studio_audio_cue_plans": "150_score_plus_150_sfx_plans_imported_no_recorded_audio",
+    "reusable_asset_registry": "43_plans_16_reference_linked_27_open",
+    "one_shot_asset_registry": "16_planned_dependencies",
+    "threshold_environment_concept": "one_256x144_webp_preview_imported_pending_review_not_canon",
+    "society_template": "SOC-EMBALMING-WORKCREW-001_draft_evidence_bound",
+    "latest_ci": "50724401101_success_tests_build_python_compile_and_pytest"
   },
   "not_verified_as_complete": [
     "specialist historical sign-off and Creator-controlled canon decisions",
     "approved final scripts and rendered timing",
     "illustrated storyboard panels and approved visual references",
-    "approved character/environment/prop assets",
+    "approved final character/environment/prop assets; only one unapproved environment concept preview exists",
     "recorded episode music, voice, SFX and mixed audio masters",
     "rendered episode masters",
     "completed end-to-end continuity and narrative/historical/visual/technical QA",
@@ -75,16 +86,16 @@
   ],
   "continuity_ledgers": {
     "canon_registry": "present_v0.1.0",
-    "character_state_by_episode": "not_yet_built",
-    "world_state_by_episode": "not_yet_built",
+    "character_state_by_episode": "150 draft episode-linked character/world state deltas imported; final continuity audit remains open",
+    "world_state_by_episode": "draft state deltas present in episode ledgers; dedicated world-state registry still open",
     "audience_learning_progression": "framework_defined_episode_map_pending",
-    "source_provenance": "source_matrix_created_episode_level_mapping_pending",
-    "visual_asset_registry": "not_yet_built",
-    "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
+    "source_provenance": "150 episode-level source annotations imported; all UNREVIEWED pending specialist review",
+    "visual_asset_registry": "43 reusable plans plus 16 one-shot dependencies; one generated environment concept preview pending review; 0 approved media; shot-to-asset mappings remain open",
+    "music_motif_and_cue_registry": "150 score and 150 SFX/ambience cue plans imported; no recorded or mixed masters",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "All 150 episode source annotations are present as eight repository documents and imported into the native Studio episode records; CI run 50721314802 passed Studio tests, frontend build, Python compilation and Python tests. No source annotation has specialist approval. Per-episode game mechanics remain absent except EP001–003 draft packets.",
-  "next_required_dependency": "Build and import explicit, non-historical-claim game-mechanic records for EP001–150 in dependency order; review nine missing scene headings; continue cross-episode continuity and per-episode visual direction.",
+  "last_verified_work_unit": "EP001–EP008 production packets imported; all 150 game-mechanic drafts imported; asset registry reconciled at planVersion 1.7.0; First Threshold concept preview imported into Asset Library as Pending review; GitHub Actions 50724401101 passed tests, frontend build, Python compilation and pytest.",
+  "next_required_dependency": "Continue the ordered EP009+ packet/import sequence; resolve EP005→EP006 crossing terms and EP006→EP007 gate-to-road causality; extend packet-specific visual direction and society templates; generate and review additional media without treating concepts as canon; then build and verify the render pipeline.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -133,9 +144,12 @@
     "source_annotations_remaining": 0,
     "script_visual_direction": 0,
     "source_annotation_documents": 8,
-    "source_annotation_import_status": "PASS_CI_50721314802",
-    "explicit_game_mechanic_packets": 3,
-    "scene_heading_review_remaining": 9
+    "source_annotation_import_status": "PASS_CI_50724401101",
+    "explicit_game_mechanic_packets": 8,
+    "scene_heading_review_remaining": 9,
+    "game_mechanic_register_entries": 150,
+    "game_mechanic_register_status": "PASS_IMPORTED_DRAFTS_UNPLAYTESTED",
+    "visual_direction_packets": 8
   },
   "phase_3_audit": {
     "result": "PASS_STRUCTURAL_DRAFT_ONLY",
@@ -151,20 +165,22 @@
       "sound_direction": "present in all 150",
       "cliffhanger_or_final_image": "149 end hooks + 1 final image",
       "scene_heading": "141 conventional scene headings; 9 need scene-format review",
-      "source_provenance": "150 episode annotations present and imported; all UNMEASURED pending specialist review; 8 source documents",
-      "game_mechanic": "0 explicit per-script game-mechanic fields in screenplay; EP001–003 draft packets exist, not playtested",
-      "visual_direction": "0 explicit script-level visual direction; 760 textual storyboard panels are separately linked"
+      "source_provenance": "150 annotations present/imported; all UNREVIEWED pending specialist review",
+      "game_mechanic": "150 draft register entries imported; EP001–008 have packet-specific mechanics; 0 playtested and 0 approved",
+      "visual_direction": "8 episode-specific visual-direction packets are present/imported as drafts; 142 remain open",
+      "continuity": "EP001–008 local checks PASS; handoff and unresolved-transition statuses are recorded per episode"
     },
-    "caveat": "First-pass drafts remain unapproved. All 150 source annotation records are present/imported but UNMEASURED pending specialist review; explicit per-script mechanics, nine scene-heading reviews, visual direction and continuity remain open."
+    "caveat": "First-pass scripts remain unapproved. Source notes remain unreviewed. The 150 game-mechanic register entries are drafts and unplaytested; eight episodes have detailed production packets and visual direction. Nine scene headings and the full continuity chain remain open."
   },
   "phase_4_progress": {
     "episodes_storyboarded": 150,
     "shot_rows": 760,
     "packets": 30,
     "textual_board_audit": "PASS",
-    "illustrated_panels": "UNMEASURED",
-    "approved_visual_assets": "UNMEASURED",
-    "scope_note": "Textual shot plans are not illustrated boards or rendered media."
+    "illustrated_panels": 0,
+    "approved_visual_assets": 0,
+    "scope_note": "Textual shot plans are not illustrated boards or rendered media.",
+    "visual_direction_packets": 8
   },
   "phase_5_progress": {
     "status": "in_progress",
@@ -203,9 +219,12 @@
       "episodes": 150,
       "packets": 30,
       "shot_rows": 760,
-      "season_scope": "3 × 50 preserved"
+      "season_scope": "3 × 50 preserved",
+      "visual_direction_packets": 8,
+      "illustrated_panels": 0,
+      "approved_visual_assets": 0
     },
-    "caveat": "The 760 textual shot plans are linked to 150 episode records. Final storyboard acceptance remains dependent on script review, illustrated panels, approved visual assets and visual continuity QA."
+    "caveat": "The 760 textual shot plans are linked to 150 episode records. Eight episode-specific visual-direction packets exist as drafts. No illustrated boards or approved visual assets are verified."
   },
   "studio_integration_audit": {
     "date": "2026-12-19",
@@ -219,7 +238,7 @@
   },
   "studio_import_audit": {
     "result": "PASS",
-    "branch_head_before_change": "e658e361cce1b4b6fd71615ce184bf596384df0b",
+    "branch_head_before_change": "a8100c7ee9fe1ebb036e76340b3c5a64335715ac",
     "migration": "duat-production-import-v1",
     "expected": {
       "episodes": 150,
@@ -244,9 +263,9 @@
     },
     "repair": "Updated the baseline workspace seed assertion to include the 150 imported Duat episodes and explicitly verify the Duat count.",
     "verification": {
-      "ci_run": 50721314802,
+      "ci_run": 50724401101,
       "conclusion": "success",
-      "note": "Studio tests, frontend production build, Python compilation and Python tests all passed after full source annotation import and repairs to stale one-shot asset and continuity assertions."
+      "note": "Studio tests, frontend production build, Python compilation and Python tests passed with the 150 source annotations, 150 game-mechanic drafts, eight production packet imports, versioned asset-plan reconciliation and pending-review concept image import."
     }
   },
   "storyboard_import_audit": {
@@ -276,7 +295,11 @@
         "failure": "Same stale panel-count assertion (121 versus 11) while first storyboard tranche was present."
       }
     ],
-    "repair": "Updated backup.test.js to expect 771 total panels (11 existing Jelani panels + 760 Duat textual storyboard panels) and explicitly assert the 760 Duat panel count."
+    "repair": "Updated backup.test.js to expect 771 total panels (11 existing Jelani panels + 760 Duat textual storyboard panels) and explicitly assert the 760 Duat panel count.",
+    "ciRun": 50724401101,
+    "ciConclusion": "success",
+    "visualDirectionPackets": 8,
+    "illustratedPanels": 0
   },
   "continuity_import_audit": {
     "result": "PASS_IMPORT_UNMEASURED_FINAL_CANON",
@@ -297,7 +320,22 @@
       "conclusion": "failure",
       "failure": "Same stale array-order assumption in legacy backup seed test; new Duat continuity import test itself passed."
     },
-    "repair": "Changed legacy state test to assert the known Jelani panel-linked record exists, independent of sort order."
+    "repair": "Changed legacy state test to assert the known Jelani panel-linked record exists, independent of sort order.",
+    "packetLocalChecks": "EP001–EP008 PASS",
+    "fullHandoffs": [
+      "EP001→EP002 PASS",
+      "EP002→EP003 PASS",
+      "EP003→EP004 PASS",
+      "EP004→EP005 PASS",
+      "EP007→EP008 PASS"
+    ],
+    "unresolvedTransitions": [
+      "EP005→EP006 crossing terms UNMEASURED; visual bridge PASS",
+      "EP006→EP007 gate-to-road cause UNMEASURED; visual bridge PASS",
+      "EP008→EP009 UNMEASURED"
+    ],
+    "latestCiRun": 50724401101,
+    "latestCiConclusion": "success"
   },
   "audio_cue_import_audit": {
     "result": "PASS_PLAN_IMPORT_NO_AUDIO_RECORDED",
@@ -323,8 +361,9 @@
     "repair": "Changed the legacy Jelani state assertion to search by its stable panelId instead of relying on array order."
   },
   "asset_plan_import_audit": {
-    "result": "PASS_PLAN_IMPORT_NO_MEDIA",
+    "result": "PASS_PLAN_IMPORT_WITH_PENDING_CONCEPT_PREVIEW",
     "assetPlanFile": "studio-ui/src/seeds/duat-asset-plan-v1.js",
+    "planVersion": "1.7.0",
     "reusableAssets": 43,
     "byFamily": {
       "characters": 8,
@@ -332,25 +371,36 @@
       "props": 8,
       "motifs": 8
     },
+    "oneShotAssets": 16,
     "assetLibraryRecord": "duat-asset-plan-v1",
     "shotRows": 760,
     "shotAssetMappings": 0,
-    "generatedMedia": 0,
+    "generatedMedia": 1,
+    "generatedPreviewAssets": 1,
     "approvedMedia": 0,
+    "pendingReviewAssets": [
+      "ENV-003-THRESHOLD-HALL-CONCEPT-V1"
+    ],
+    "previewPath": "studio-ui/public/artwork/through-the-dust-duat-first-threshold-concept-v1.webp",
+    "previewDimensions": "256x144",
+    "previewSizeBytes": 4542,
+    "previewSha256": "ea0400696235b8f4f8bfd7c7eab9ecc731f62e2b43f2bcf588a24230b66e3dc6",
     "checks": [
-      "family counts match source register",
-      "all plans marked not-generated and not-approved",
-      "plan document attached to Duat world and Asset Library",
-      "no shot-to-asset links invented"
+      "43 reusable plans and 16 one-shot dependencies reconcile by planVersion",
+      "one generated concept preview is imported as a native Asset Library image",
+      "preview remains Pending review and not approved canon",
+      "no shot-to-asset mappings invented",
+      "repeat initialization is idempotent"
     ],
     "referenceCoverage": {
       "linkedAssets": 16,
       "totalAssets": 43,
       "unlinkedAssets": 27,
-      "referenceRegister": "seeds/through-the-dust-duat/visual-reference-register-v1.md",
-      "refreshMigration": "duat-asset-plan-import-v3",
-      "ciStatus": "pending"
-    }
+      "referenceRegister": "seeds/through-the-dust-duat/visual-reference-register-v1.md"
+    },
+    "reconciliationMigration": "duat-asset-plan-reconcile",
+    "ciRun": 50724401101,
+    "ciConclusion": "success"
   },
   "script_import_audit": {
     "result": "PASS_CI_50719111484",
@@ -366,28 +416,31 @@
     "finalImages": 1,
     "sceneHeadings": 141,
     "scriptSourceNoteFields": 0,
-    "externalSourceAnnotations": 20,
-    "externalSourceAnnotationsRemaining": 130,
+    "externalSourceAnnotations": 150,
+    "externalSourceAnnotationsRemaining": 0,
     "explicitGameMechanics": 0,
     "scriptVisualDirection": 0,
     "scriptStatus": "draft-incomplete-gate",
     "sourcePath": "seeds/through-the-dust-duat/opening-five-scripts.md",
     "qaRegister": "seeds/through-the-dust-duat/script-qa-register-150.md",
-    "ciRun": 50719111484,
-    "ciStatus": "success"
+    "ciRun": 50724401101,
+    "ciStatus": "success",
+    "gameMechanicRegisterEntries": 150,
+    "explicitGameMechanicPackets": 8,
+    "visualDirectionPackets": 8
   },
   "episode_packet_progress": {
     "episode": "duat-s1-e001",
     "packet": "seeds/through-the-dust-duat/episode-production-packet-001.md",
     "version": "0.1.0",
     "sourceAnnotation": "present-unreviewed",
-    "gameMechanic": "BA-01 recognition-and-return draft; not playtested",
-    "visualDirection": "draft; not art-approved",
-    "localContinuity": "pass",
+    "gameMechanic": "BA-01 Recognition and Return; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "localContinuity": "PASS",
     "crossEpisodeContinuity": "PASS_EP001_TO_EP002",
     "scriptApproval": "not-approved",
     "generatedMedia": 0,
-    "studioImport": "PASS_CI_50720099684",
+    "studioImport": "PASS_CI_50724401101",
     "nativeFields": [
       "productionPacket",
       "gameMechanic",
@@ -395,10 +448,12 @@
       "continuityAudit",
       "productionPacketStatus"
     ],
-    "assetRegistryCupId": "ONE-SHOT-CUP-001"
+    "assetRegistryCupId": "ONE-SHOT-CUP-001",
+    "generatedPreviewAssets": 1,
+    "approvedMedia": 0
   },
   "updated_at": "2026-12-20",
-  "studio_native_estate_import": "PASS_CI_50719111484; source_annotation_import_pending_CI",
+  "studio_native_estate_import": "PASS_CI_50724401101; 150 source annotations imported unreviewed; 150 game-mechanic drafts imported unplaytested; EP001–008 production packets imported; 760 textual storyboard panels; 300 audio cue plans; 43 reusable asset plans; 16 one-shot dependencies; 1 pending-review concept preview; 1 society template",
   "episode_packet_progress_002": {
     "episode": "duat-s1-e002",
     "packet": "seeds/through-the-dust-duat/episode-production-packet-002.md",
@@ -417,7 +472,7 @@
     "incomingHandoff": "PASS_EP001_TO_EP002",
     "localContinuity": "PASS",
     "crossEpisodeContinuity": "PASS_EP002_TO_EP003",
-    "studioImport": "PASS_CI_50720718418",
+    "studioImport": "PASS_CI_50724401101",
     "generatedMedia": 0,
     "scriptApproval": "not-approved"
   },
@@ -426,7 +481,7 @@
     "total": 150,
     "specialistReview": "unmeasured",
     "studioImported": 150,
-    "importStatus": "PASS_CI_50721314802"
+    "importStatus": "PASS_CI_50721314802; latest full verification PASS_CI_50724401101"
   },
   "studio_source_annotation_import_audit": {
     "result": "PASS",
@@ -467,8 +522,8 @@
     ],
     "incomingHandoff": "PASS_EP002_TO_EP003",
     "localContinuity": "PASS",
-    "crossEpisodeContinuity": "UNMEASURED_PENDING_EP004",
-    "studioImport": "PASS_CI_50721314802",
+    "crossEpisodeContinuity": "PASS_EP003_TO_EP004",
+    "studioImport": "PASS_CI_50724401101",
     "generatedMedia": 0,
     "scriptApproval": "not-approved"
   },
@@ -478,5 +533,102 @@
       "SOC-EMBALMING-WORKCREW-001"
     ],
     "status": "draft-evidence-bound"
+  },
+  "episode_packet_progress_004": {
+    "episode": "duat-s1-e004",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-004.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "SENSE-01 Faculties Return; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-003",
+      "CHR-001",
+      "CHR-002",
+      "PRP-002"
+    ],
+    "incomingHandoff": "PASS_EP003_TO_EP004",
+    "localContinuity": "PASS",
+    "crossEpisodeContinuity": "PASS_EP004_TO_EP005",
+    "studioImport": "PASS_CI_50724401101",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved"
+  },
+  "episode_packet_progress_005": {
+    "episode": "duat-s1-e005",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-005.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "COMPANIONS-01 Distinct Aspects; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [],
+    "incomingHandoff": "PASS_EP004_TO_EP005",
+    "localContinuity": "PASS",
+    "crossEpisodeContinuity": "UNMEASURED_EP005_TO_EP006_TERMS",
+    "studioImport": "PASS_CI_50724401101",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved"
+  },
+  "episode_packet_progress_006": {
+    "episode": "duat-s1-e006",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-006.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "REN-02 Name as Recognition; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [],
+    "incomingHandoff": "PASS_EP005_TO_EP006_VISUAL_BRIDGE",
+    "localContinuity": "PASS",
+    "crossEpisodeContinuity": "UNMEASURED_EP006_TO_EP007_CAUSE",
+    "studioImport": "PASS_CI_50724401101",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved"
+  },
+  "episode_packet_progress_007": {
+    "episode": "duat-s1-e007",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-007.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "MEMORY-02 Witness Trail; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [],
+    "incomingHandoff": "PASS_EP006_TO_EP007_VISUAL_BRIDGE",
+    "localContinuity": "PASS",
+    "crossEpisodeContinuity": "PASS_EP007_TO_EP008",
+    "studioImport": "PASS_CI_50724401101",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved"
+  },
+  "episode_packet_progress_008": {
+    "episode": "duat-s1-e008",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-008.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "PROVISION-01 Shared Provision; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [],
+    "incomingHandoff": "PASS_EP007_TO_EP008",
+    "localContinuity": "PASS",
+    "crossEpisodeContinuity": "UNMEASURED_PENDING_EP009",
+    "studioImport": "PASS_CI_50724401101",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved"
+  },
+  "game_mechanic_progress": {
+    "present": 150,
+    "total": 150,
+    "studioImported": 150,
+    "importStatus": "PASS_CI_50724401101",
+    "detailedProductionPackets": 8,
+    "playtested": 0,
+    "approved": 0,
+    "status": "draft-not-playtested"
+  },
+  "visual_direction_progress": {
+    "packets": 8,
+    "totalEpisodes": 150,
+    "status": "draft-not-art-approved",
+    "illustratedPanels": 0,
+    "approvedVisualAssets": 0
   }
 }
