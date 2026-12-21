@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "1.9.6",
+  "version": "1.9.7",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -265,7 +265,13 @@
       "learning beat, state delta and next hook retained",
       "three source ledgers embedded",
       "idempotent migration"
-    ]
+    ],
+    "first_ci_finding": {
+      "run": 50717909694,
+      "conclusion": "failure",
+      "failure": "Same stale array-order assumption in legacy backup seed test; new Duat continuity import test itself passed."
+    },
+    "repair": "Changed legacy state test to assert the known Jelani panel-linked record exists, independent of sort order."
   },
   "audio_cue_import_audit": {
     "result": "IMPLEMENTED_PENDING_CI",
@@ -282,6 +288,12 @@
       "timing windows retained in cue notes",
       "no media asset or recording is falsely marked present",
       "idempotent migration"
-    ]
+    ],
+    "first_ci_finding": {
+      "run": 50717909694,
+      "conclusion": "failure",
+      "failure": "Legacy workspace seed test assumed the sole character-state record was at index zero. The new 150 Duat state records make record ordering non-deterministic for that assertion."
+    },
+    "repair": "Changed the legacy Jelani state assertion to search by its stable panelId instead of relying on array order."
   }
 }
