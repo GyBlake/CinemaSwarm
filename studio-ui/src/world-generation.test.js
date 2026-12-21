@@ -92,6 +92,12 @@ test("validates a complete world with detailed scenes and named characters", () 
   assert.equal(result.sceneCount, 9);
 });
 
+test("requires a protagonist, antagonist and explicit NPC identity", () => {
+  const seed = fixture();
+  seed.characters[3].kind = "supporting";
+  assert.throws(() => validateCompleteWorldSeed(seed), /npc profile/);
+});
+
 test("rejects missing character names and incomplete avatar prompts", () => {
   const seed = fixture();
   seed.characters[0].name = "";
