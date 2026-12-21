@@ -132,3 +132,8 @@ A 43-item reusable asset plan is now registered in the Studio world estate and A
 ## Visual reference research update
 
 A separate `visual-reference-register-v1.md` now records museum object IDs, dates, materials, provenances, textual-tradition boundaries and asset-specific use limits for ba iconography, Amduat, Book of Gates, Book of the Dead judgment scenes, shabtis and heart scarabs. These are reference examples from different periods, not a selected dynasty or a unified style. The remaining environment and prop references are still open; no asset is approved by the register.
+
+
+## Reference-linked asset plan coverage
+
+The 43-item asset plan now carries contextual reference IDs for 12 assets across ba iconography, embalming vessels, Duat/solar-journey imagery, Book of Gates, judgment scenes, Aaru, separate creation frames, Ptah/Memphis, and shabti figures. Thirty-one assets remain without direct reference links. Reference IDs do not constitute a period lock or approval.
