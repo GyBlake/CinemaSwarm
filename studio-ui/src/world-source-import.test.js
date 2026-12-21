@@ -551,3 +551,29 @@ test("Through the Dust reconciles the native asset registry to its versioned see
   assert.equal(repeatedWorld.assetPlan.planVersion, "1.6.0");
   assert.equal(repeatedWorld.assetPlan.oneShotAssetCount, repeatedWorld.assetPlan.oneShotAssets.length);
 });
+
+
+test("Through the Dust imports the First Threshold concept preview into the Asset Library as pending review", async () => {
+  const first = await initializeDatabase();
+  const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
+  const asset = first.assets.find((item) => item.id === "ENV-003-THRESHOLD-HALL-CONCEPT-V1");
+  assert.ok(asset);
+  assert.equal(asset.kind, "Image");
+  assert.equal(asset.mime, "image/webp");
+  assert.equal(asset.size, 4542);
+  assert.equal(asset.blob.size, 4542);
+  assert.equal(asset.blob.type, "image/webp");
+  assert.equal(asset.imageApprovalStatus, "Pending review");
+  assert.equal(asset.worldId, "world-through-the-dust-duat");
+  assert.equal(asset.episodeId, "duat-s1-e001");
+  assert.equal(asset.sourceSha256, "ea0400696235b8f4f8bfd7c7eab9ecc731f62e2b43f2bcf588a24230b66e3dc6");
+  assert.equal(world.assetPlan.planVersion, "1.7.0");
+  const env = world.assetPlan.assets.find((item) => item.id === "ENV-003");
+  assert.equal(env.mediaAssetId, asset.id);
+  assert.equal(env.mediaStatus, "generated-preview");
+  assert.equal(env.approvalStatus, "not-approved");
+  assert.equal(env.previewPath, "/artwork/through-the-dust-duat-first-threshold-concept-v1.webp");
+  assert.equal(world.assetPlan.oneShotAssetCount, world.assetPlan.oneShotAssets.length);
+  const repeated = await initializeDatabase();
+  assert.equal(repeated.assets.filter((item) => item.id === "ENV-003-THRESHOLD-HALL-CONCEPT-V1").length, 1);
+});
