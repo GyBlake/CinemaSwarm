@@ -187,3 +187,12 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Marked EP001 in the 150-episode QA register as source-present/unreviewed, mechanic-draft, visual-direction-draft and local-continuity-check-pass. Global EP001→EP002 reconciliation remains UNMEASURED.
 - The packet explicitly distinguishes planned assets from generated media. No images, models, animation, audio masters or rendered shots were created or claimed.
 - Next: import the packet into the native Studio episode record and test the additive/idempotent migration; then reconcile the EP001→EP002 state handoff.
+
+
+## 2026-12-20 · Screenplay import verified and source annotation begun
+
+- GitHub Actions run `50719111484` passed the Studio script-import tests. All 150 first-pass scripts are imported as unapproved drafts, linked to 760 textual storyboard panels. The Studio world dossier contains the full script source.
+- Added `script-source-annotations-001-020.md` with evidence labels, specific artifact/text references, modern scholarly sources, dramatic-invention boundaries and open review questions for EP001–020.
+- Added a versioned Studio migration that attaches those 20 annotations to their episode records. EP021–150 remain explicitly MISSING; the first 20 remain UNMEASURED pending specialist review.
+- The script QA register now records 20/150 source annotations. Explicit game-mechanic fields remain 0/150; script-level visual-direction fields remain 0/150; 9 scripts still need conventional scene-heading review; final continuity QA remains unmeasured.
+- The new source-annotation migration/test is pending CI.
