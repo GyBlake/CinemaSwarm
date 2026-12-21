@@ -47,7 +47,7 @@ function fixture() {
     musicDirection: "A restrained pulse enters on the decision and leaves room for dialogue.",
     continuityIn: "The character enters carrying the same object and unresolved intention from the prior beat.",
     continuityOut: "The evidence is now known and the character's next objective changes.",
-    durationSeconds: 12
+    durationSeconds: 40
   }));
   return {
     schema: "cinemaswarm.complete-world.v1", worldId: "test-world", revision: 1,
