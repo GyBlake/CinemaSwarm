@@ -100,3 +100,28 @@
 - [ ] Media, render, publication and archive gates remain open.
 
 **Phase status:** screenplay drafts 2/150; no screenplay has yet been rendered or published.
+
+
+### Work unit: EP002 audit and EP003 screenplay
+
+**Pre-edit audit**
+- Re-fetched EP001, EP002, EP001–020 source annotations and progress ledger from the target branch.
+- EP002 passed its local checks: 85-second target, invented gate mechanism labeled, Henu voice-only continuity retained.
+- EP003 source annotation identifies three distinct New Kingdom material witnesses; the screenplay keeps them separate and does not merge them into one workshop reconstruction.
+
+**Changed**
+- `seeds/through-the-dust-duat/scripts/season-1/EP003-the-house-of-the-body.md`: created a 95-second screenplay draft.
+- Script uses respectful, non-graphic staging; it avoids prescribing a universal embalming procedure and carries forward the evolving score.
+
+**Acceptance audit**
+- [x] EP003 annotation inspected before drafting.
+- [x] EP003 targets 95 seconds.
+- [x] Three material witnesses remain distinct by object and context.
+- [x] Interpretive claim and dramatic invention are separated.
+- [x] No invented quotation or procedural instruction.
+- [x] Afrocentric visual direction and canon isolation carried forward.
+- [x] EP001–EP002 continuity and unresolved score motif inherited.
+- [ ] Screenplay specialist/historical review and storyboard.
+- [ ] Assets, audio, render, publication and archive remain open.
+
+**Phase status:** screenplay drafts 3/150; none are rendered or published.
