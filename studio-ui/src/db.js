@@ -3,6 +3,13 @@ import { JELANI_CASTING_REFERENCE, JELANI_E01_SCREENPLAY } from "./seeds/jelani-
 import { WORLD_SOURCE_IMPORTS, WORLD_SOURCE_METADATA } from "./seeds/world-source-import-v1.js";
 import { DUAT_EPISODE_SEED_V1, DUAT_SOURCE_DEPENDENCY_MAP_V1, DUAT_WORLD_INDEX_V1 } from "./seeds/duat-studio-seed-v1.js";
 import { DUAT_STORYBOARD_PANELS_001_020 } from "./seeds/duat-storyboard-panels-001-020.js";
+import { DUAT_STORYBOARD_PANELS_021_040 } from "./seeds/duat-storyboard-panels-021-040.js";
+import { DUAT_STORYBOARD_PANELS_041_060 } from "./seeds/duat-storyboard-panels-041-060.js";
+import { DUAT_STORYBOARD_PANELS_061_080 } from "./seeds/duat-storyboard-panels-061-080.js";
+import { DUAT_STORYBOARD_PANELS_081_100 } from "./seeds/duat-storyboard-panels-081-100.js";
+import { DUAT_STORYBOARD_PANELS_101_120 } from "./seeds/duat-storyboard-panels-101-120.js";
+import { DUAT_STORYBOARD_PANELS_121_140 } from "./seeds/duat-storyboard-panels-121-140.js";
+import { DUAT_STORYBOARD_PANELS_141_150 } from "./seeds/duat-storyboard-panels-141-150.js";
 
 const DB_NAME = "cinemaswarm-studio";
 const DB_VERSION = 4;
@@ -899,6 +906,26 @@ export async function initializeDatabase() {
     for (const panel of DUAT_STORYBOARD_PANELS_001_020) if (!panelIds.has(panel.id)) tx.objectStore("panels").put(panel);
     tx.objectStore("meta").put({ id: "duat-storyboard-import-001-020-v1", version: 1, episodeRange: "001-020", panelCount: DUAT_STORYBOARD_PANELS_001_020.length, importedAt: new Date().toISOString(), status: "textual-shot-plans-not-final-art" });
     await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat storyboard import failed.")); tx.onabort = () => reject(tx.error || new Error("Duat storyboard import was interrupted.")); });
+  }
+
+  // Complete the remaining textual storyboard range EP021–150.
+  const duatStoryboardRemainderApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-storyboard-import-021-150-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read Duat storyboard remainder metadata."));
+  });
+  if (!duatStoryboardRemainderApplied) {
+    const batches = [DUAT_STORYBOARD_PANELS_021_040, DUAT_STORYBOARD_PANELS_041_060, DUAT_STORYBOARD_PANELS_061_080, DUAT_STORYBOARD_PANELS_081_100, DUAT_STORYBOARD_PANELS_101_120, DUAT_STORYBOARD_PANELS_121_140, DUAT_STORYBOARD_PANELS_141_150];
+    const incoming = batches.flat();
+    const [episodes, existingPanels] = await Promise.all([listRecords("episodes"), listRecords("panels")]);
+    const episodeIds = new Set(episodes.filter((item) => item.worldId === "world-through-the-dust-duat").map((item) => item.id));
+    const existingIds = new Set(existingPanels.map((item) => item.id));
+    if (incoming.some((item) => !episodeIds.has(item.episodeId))) throw new Error("Duat storyboard remainder has a missing episode link.");
+    if (new Set(incoming.map((item) => item.id)).size !== incoming.length) throw new Error("Duat storyboard remainder contains duplicate panel IDs.");
+    const tx = db.transaction(["panels", "meta"], "readwrite");
+    for (const panel of incoming) if (!existingIds.has(panel.id)) tx.objectStore("panels").put(panel);
+    tx.objectStore("meta").put({ id: "duat-storyboard-import-021-150-v1", version: 1, episodeRange: "021-150", panelCount: incoming.length, importedAt: new Date().toISOString(), status: "textual-shot-plans-not-final-art" });
+    await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat storyboard remainder import failed.")); tx.onabort = () => reject(tx.error || new Error("Duat storyboard remainder import interrupted.")); });
   }
 
   await rebuildWorldContextIndexes();
