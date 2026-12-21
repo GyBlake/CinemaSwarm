@@ -24,7 +24,18 @@ export function buildMediaBrief(input, workspace) {
     throw new Error("The selected panel must belong to the selected episode.");
   }
 
-  const selectedAssets = unique(input.referenceAssetIds || [])
+  const sceneCharacterIds = panel?.characterNames?.length
+    ? workspace.characters.filter((character) => panel.characterNames.includes(character.name)).map((character) => character.id)
+    : [];
+  const selectedCharacterIds = unique([...(input.characterIds || []), ...sceneCharacterIds]);
+  const characterRecords = selectedCharacterIds
+    .map((id) => workspace.characters.find((character) => character.id === id))
+    .filter(Boolean);
+  const automaticReferenceIds = characterRecords.flatMap((character) => [
+    character.avatarAssetId,
+    ...(character.referenceAssetIds || [])
+  ]).filter(Boolean);
+  const selectedAssets = unique([...(input.referenceAssetIds || []), ...automaticReferenceIds])
     .map((id) => workspace.assets.find((asset) => asset.id === id))
     .filter(Boolean)
     .map((asset) => ({
@@ -36,21 +47,18 @@ export function buildMediaBrief(input, workspace) {
       providerUploadRequired: true
     }));
 
-  const characters = unique(input.characterIds || [])
-    .map((id) => workspace.characters.find((character) => character.id === id))
-    .filter(Boolean)
-    .map((character) => ({
-      characterId: character.id,
-      name: character.name,
-      identity: character.identity || character.description || "",
-      appearance: character.canonicalAppearance || character.appearance || character.visualDescription || "",
-      wardrobe: character.baselineWardrobe || "",
-      equipment: character.baselineEquipment || "",
-      voice: character.voice || character.voiceDescription || "",
-      approvedReferenceAssetIds: (character.referenceAssetIds || []).filter((id) =>
-        selectedAssets.some((asset) => asset.assetId === id && asset.approval === "Approved")
-      )
-    }));
+  const characters = characterRecords.map((character) => ({
+    characterId: character.id,
+    name: character.name,
+    identity: character.identity || character.description || "",
+    appearance: character.canonicalAppearance || character.appearance || character.visualDescription || "",
+    wardrobe: character.baselineWardrobe || "",
+    equipment: character.baselineEquipment || "",
+    voice: character.voice || character.voiceDescription || "",
+    approvedReferenceAssetIds: (character.referenceAssetIds || []).filter((id) =>
+      selectedAssets.some((asset) => asset.assetId === id && asset.approval === "Approved")
+    )
+  }));
 
   return {
     format: "cinemaswarm-higgsfield-media-brief",
