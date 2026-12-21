@@ -1292,7 +1292,6 @@ function ProductionRun({ data, onSave, onNavigate }) {
   const run = data.productionRuns.find((item) => item.worldId === worldId);
   const stages = world ? evaluateProductionRun(worldId, data, run || {}) : [];
   const complete = stages.filter((stage) => stage.status === "complete").length;
-  const ready = stages.find((stage) => stage.status === "ready");
   async function startRun() {
     if (!world) return;
     await onSave("productionRuns", {
@@ -1305,7 +1304,7 @@ function ProductionRun({ data, onSave, onNavigate }) {
     }, "Production run created for " + (world.displayTitle || world.name));
   }
   async function recordArchive() {
-    if (!run || stages.find((stage) => stage.id === "qa")?.status !== "complete") return;
+    if (!run || !stages.slice(0, -1).every((stage) => stage.status === "complete")) return;
     const location = window.prompt("Enter the verified backup filename, archive path, or cloud snapshot reference. Do not mark this complete until the backup exists.");
     if (!location?.trim()) return;
     await onSave("productionRuns", {
@@ -1329,7 +1328,7 @@ function ProductionRun({ data, onSave, onNavigate }) {
         <div className="production-stage-copy"><div className="production-stage-title"><h3>{stage.label}</h3><span className={"status-label " + (stage.status === "complete" ? "status-approved" : stage.status === "blocked" ? "status-blocked" : "status-pending")}>{stage.status === "complete" ? "Complete" : stage.status === "blocked" ? "Blocked by earlier gate" : "Ready for work"}</span></div><p>{stage.instruction}</p><small>{stage.detail}</small><div className="production-stage-meter"><i style={{ width: (Math.min(stage.count, stage.total) / Math.max(1, stage.total) * 100) + "%" }} /></div></div>
         <div className="production-stage-actions"><span>{Math.min(stage.count, stage.total)}/{stage.total}</span><button className="button-secondary" onClick={() => onNavigate(stage.page)}>{stage.page === "Asset Library" ? "Open assets" : "Open workspace"}</button></div>
       </article>)}</div>
-      <div className="production-run-footer"><div><b>Completion rule</b><p>Gates are not marked complete by clicking a button. CinemaSwarm checks linked records and media. Final archive requires a verified backup location entered after QA passes.</p></div><button className="button-primary" disabled={!run || stages.find((stage) => stage.id === "qa")?.status !== "complete" || stages.at(-1)?.status === "complete"} onClick={recordArchive}>Record verified archive</button></div>
+      <div className="production-run-footer"><div><b>Completion rule</b><p>Gates are not marked complete by clicking a button. CinemaSwarm checks linked records and media. Final archive requires a verified backup location entered after QA passes.</p></div><button className="button-primary" disabled={!run || !stages.slice(0, -1).every((stage) => stage.status === "complete") || stages.at(-1)?.status === "complete"} onClick={recordArchive}>Record verified archive</button></div>
       <div className="production-run-boundary"><b>Provider boundary</b><p>Rendering, voice/music generation and final editing are still external manual handoffs in this branch. This ledger tracks their real imported outputs; it does not pretend to submit provider jobs or render episodes automatically.</p></div>
     </>}
   </>;
