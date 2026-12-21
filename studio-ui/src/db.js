@@ -1123,7 +1123,7 @@ export async function initializeDatabase() {
     const world = worlds.find((item) => item.id === "world-through-the-dust-duat");
     const episode = episodes.find((item) => item.id === "duat-s1-e001");
     const planAsset = assets.find((item) => item.id === "duat-asset-plan-v1");
-    if (!world || !episode || !planAsset) throw new Error("EP001 packet import requires the Duat world, episode and asset plan.");
+    if (!world || !episode || !planAsset || episode.scriptSourceAnnotation?.id !== DUAT_PRODUCTION_PACKET_001_V1.sourceAnnotationId) throw new Error("EP001 packet import requires the Duat world, episode, source annotation and asset plan.");
     const panelIds = new Set(panels.filter((item) => item.episodeId === episode.id).map((item) => item.id));
     if (DUAT_PRODUCTION_PACKET_001_V1.visualDirection.storyboardPanelIds.some((id) => !panelIds.has(id))) throw new Error("EP001 packet references missing storyboard panels.");
     const now = new Date().toISOString();
@@ -1133,7 +1133,7 @@ export async function initializeDatabase() {
     const planBlob = new Blob([JSON.stringify(updatedPlan, null, 2)], { type: "application/json" });
     const tx = db.transaction(["worlds", "episodes", "assets", "meta"], "readwrite");
     tx.objectStore("worlds").put({ ...world, assetPlan: updatedPlan, sourceDossier: { ...world.sourceDossier, documents: Array.from(docs.values()) }, updatedAt: now });
-    tx.objectStore("episodes").put({ ...episode, productionPacket: DUAT_PRODUCTION_PACKET_001_V1, gameMechanic: DUAT_PRODUCTION_PACKET_001_V1.gameMechanic, visualDirection: DUAT_PRODUCTION_PACKET_001_V1.visualDirection, assetDependencies: DUAT_PRODUCTION_PACKET_001_V1.assetDependencies, continuityAudit: DUAT_PRODUCTION_PACKET_001_V1.continuity, scriptAudit: { ...episode.scriptAudit, productionPacketStatus: "draft", gameMechanicPacketStatus: "draft-not-playtested", visualDirectionPacketStatus: "draft-not-art-approved", localContinuityStatus: "PASS", crossEpisodeContinuityStatus: "UNMEASURED" }, updatedAt: now });
+    tx.objectStore("episodes").put({ ...episode, productionPacket: episode.productionPacket ? { ...DUAT_PRODUCTION_PACKET_001_V1, ...episode.productionPacket, id: DUAT_PRODUCTION_PACKET_001_V1.id } : DUAT_PRODUCTION_PACKET_001_V1, gameMechanic: episode.gameMechanic || DUAT_PRODUCTION_PACKET_001_V1.gameMechanic, visualDirection: episode.visualDirection || DUAT_PRODUCTION_PACKET_001_V1.visualDirection, assetDependencies: episode.assetDependencies || DUAT_PRODUCTION_PACKET_001_V1.assetDependencies, continuityAudit: episode.continuityAudit || DUAT_PRODUCTION_PACKET_001_V1.continuity, scriptAudit: { ...episode.scriptAudit, productionPacketStatus: "draft", gameMechanicPacketStatus: "draft-not-playtested", visualDirectionPacketStatus: "draft-not-art-approved", localContinuityStatus: "PASS", crossEpisodeContinuityStatus: "UNMEASURED" }, updatedAt: now });
     tx.objectStore("assets").put({ ...planAsset, blob: planBlob, size: planBlob.size, updatedAt: now });
     tx.objectStore("meta").put({ id: "duat-production-packet-001-v1", version: 1, worldId: "world-through-the-dust-duat", episodeId: episode.id, storyboardPanels: 6, oneShotAssets: 1, generatedMedia: 0, importedAt: now, status: "packet-draft-not-approved" });
     await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("EP001 production packet import failed.")); tx.onabort = () => reject(tx.error || new Error("EP001 production packet import interrupted.")); });
