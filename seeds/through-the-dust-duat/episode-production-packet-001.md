@@ -67,7 +67,7 @@ No ancient quotation is used in this episode.
 | CHR-002 · Henu | Guide identity master | Planned; appearance unassigned |
 | CHR-003 · The ba | Companion identity master | Planned; REF-BA-001 is contextual evidence only |
 | PRP-002 · Henu's papyrus | Henu's carried object | Planned; no approved design |
-| One-shot cup | Cold-open foreground prop | Not yet represented in the 43-item reusable plan; create a scoped one-shot asset record before art |
+| One-shot cup | Cold-open foreground prop | Planned as one-shot asset `ONE-SHOT-CUP-001`; not generated or approved |
 
 No generated image, model, animation, voice, sound master or rendered shot is claimed.
 
