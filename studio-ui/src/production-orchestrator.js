@@ -40,7 +40,7 @@ export function evaluateProductionRun(worldId, workspace, run = {}) {
   return stages.map((stage) => {
     const complete = Boolean(stage.done);
     const status = complete ? "complete" : priorComplete ? "ready" : "blocked";
-    priorComplete = complete;
+    priorComplete = priorComplete && complete;
     return { ...stage, status };
   });
 }
