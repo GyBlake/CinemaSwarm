@@ -232,28 +232,6 @@ test("Through the Dust imports source annotations for EP001–020 and leaves rem
 });
 
 
-test("Through the Dust imports EP001 production metadata without claiming approval or media", async () => {
-  const first = await initializeDatabase();
-  const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
-  const episode = first.episodes.find((item) => item.id === "duat-s1-e001");
-  assert.ok(episode.productionPacket);
-  assert.equal(episode.productionPacket.id, "duat-episode-production-packet-001-v1");
-  assert.equal(episode.scriptSourceAnnotation.id, "duat-source-note-e001");
-  assert.equal(episode.gameMechanic.id, "BA-01");
-  assert.equal(episode.gameMechanic.isHistoricalClaim, false);
-  assert.equal(episode.gameMechanic.status, "draft-not-playtested");
-  assert.equal(episode.visualDirection.status, "draft-not-art-approved");
-  assert.equal(episode.continuityAudit.localStatus, "PASS");
-  assert.equal(episode.continuityAudit.crossEpisodeStatus, "UNMEASURED");
-  assert.equal(episode.productionPacket.acceptance.generatedMedia, 0);
-  assert.ok(episode.productionPacket.assetDependencies.some((item) => item.assetId === "ONE-SHOT-CUP-001" && item.status === "not-yet-in-reusable-plan"));
-  assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-production-packet-001.md" && doc.category === "episode-production-packet"));
-  const repeated = await initializeDatabase();
-  assert.equal(repeated.episodes.find((item) => item.id === "duat-s1-e001").productionPacket.id, "duat-episode-production-packet-001-v1");
-  assert.equal(repeated.assets.filter((item) => item.id === "ONE-SHOT-CUP-001").length, 0);
-});
-
-
 test("Through the Dust imports the EP001 production packet with explicit unapproved game, visual and continuity gates", async () => {
   const first = await initializeDatabase();
   const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
