@@ -1,8 +1,8 @@
-# THROUGH THE DUST — OPENING FIVE EPISODES
+# THROUGH THE DUST — 150 EPISODE SCRIPT DRAFTS
 ## Pilot script draft · 1–2 minutes each
 
 **World:** world-through-the-dust-duat  
-**Status:** First-pass screenplay drafts for Creator review. The Pharaoh remains a fictional composite; no historical reign or personal name is assigned.  
+**Status:** First-pass screenplay drafts for all 150 episodes, 1–2 minutes each, unapproved. Explicit historical source annotations, game-mechanic fields, and continuity validation remain open. The Pharaoh remains a fictional composite; no historical reign or personal name is assigned.  
 **Performance rule:** grounded, restrained, intimate. The supernatural is shown through precise sensory changes, not constant spectacle.  
 **Sound rule:** one evolving musical identity across all five episodes. Breath, cloth, water, wood, and silence are part of the score.
 
