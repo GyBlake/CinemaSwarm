@@ -15,15 +15,15 @@ test("production checklist is scoped to the selected world's episodes and panels
     assets: [], cues: [], reviews: []
   });
   assert.equal(result[0].status, "complete");
-  assert.equal(result[1].count, 1);
-  assert.equal(result[2].count, 1);
+  assert.equal(result.find((stage) => stage.id === "episodes").count, 1);
+  assert.equal(result.find((stage) => stage.id === "scenes").count, 1);
 });
 
 test("downstream stages remain blocked until upstream work is complete", () => {
   const result = evaluateProductionRun("w1", { worlds: [world], characters: [], episodes: [], panels: [], assets: [], cues: [], reviews: [] });
   assert.equal(result[0].status, "ready");
-  assert.equal(result[1].status, "blocked");
-  assert.equal(result[2].status, "blocked");
+  assert.equal(result.find((stage) => stage.id === "cast").status, "blocked");
+  assert.equal(result.find((stage) => stage.id === "episodes").status, "blocked");
 });
 
 test("archive is not complete without a recorded location", () => {
