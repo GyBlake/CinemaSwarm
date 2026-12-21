@@ -144,3 +144,19 @@ test("Through the Dust imports 150 episode-level continuity deltas without claim
   const repeated = await initializeDatabase();
   assert.equal(repeated.characterStates.filter((item) => item.id.startsWith("duat-state-e")).length, 150);
 });
+
+
+test("Through the Dust imports continuous-score and SFX cue plans for all 150 episodes without claiming recorded audio", async () => {
+  const first = await initializeDatabase();
+  const cues = first.cues.filter((item) => item.id.startsWith("duat-score-e") || item.id.startsWith("duat-sfx-e"));
+  assert.equal(cues.length, 300);
+  assert.equal(cues.filter((item) => item.category === "Score").length, 150);
+  assert.equal(cues.filter((item) => item.category === "SFX / Ambience").length, 150);
+  assert.equal(new Set(cues.map((item) => item.episodeId)).size, 150);
+  assert.ok(cues.every((item) => item.status === "Planned · not recorded" && item.assetId === null));
+  assert.ok(cues.filter((item) => item.category === "Score").every((item) => item.musicPresenceTarget === 0.9 && item.loop && item.duckUnderDialogue));
+  const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
+  assert.equal(world.sourceDossier.documents.filter((doc) => doc.category === "episode-audio-cue-and-timing-plan").length, 3);
+  const repeated = await initializeDatabase();
+  assert.equal(repeated.cues.filter((item) => item.id.startsWith("duat-score-e") || item.id.startsWith("duat-sfx-e")).length, 300);
+});
