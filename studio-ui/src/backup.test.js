@@ -8,7 +8,7 @@ import { initializeDatabase, readWorkspace } from "./db.js";
 globalThis.indexedDB = indexedDB;
 
 const emptyWorkspace = {
-  worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: []
+  worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: [], agents: []
 };
 
 test("fresh workspace imports Jelani World Seed 001 without replacing legacy production records", async () => {
