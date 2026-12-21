@@ -252,3 +252,16 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - QA register source status updated for EP081–100 to PRESENT · UNREVIEWED (100/150 total). The remaining fifty scripts still lack annotations. Specialist approval and all downstream production gates remain open.
 - No Studio migration, CI, media generation, recording, rendering or publication was performed. Sources are research anchors, not specialist approval.
 - Next: annotate EP101–120; afterward import all completed source-annotation batches into the native Studio estate with evidence IDs, status fields, idempotence and regression tests.
+
+
+## 2026-12-20 · EP002 native packet and EP001→EP002 handoff verified
+
+- Added the EP002 production packet with REN-01 Memory Witness, six-shot visual direction, source-provenance boundary, continuity contract and a one-shot Threshold Gatekeeper dependency.
+- Clarified the two-threshold staging: EP001's doorway is the entrance into Threshold Hall; EP002's black-stone cartouche door is a separate inner gate. Henu retains the papyrus; the ba is off-screen, not absent.
+- Imported EP002 into the native Studio episode record and updated the asset-plan registry to two one-shot assets: `ONE-SHOT-CUP-001` and `ONE-SHOT-THRESHOLD-GATEKEEPER-002`. No media generated.
+- Reconciled EP001→EP002 continuity to PASS. EP002's local continuity checks PASS; EP002→EP003 remains UNMEASURED because EP003's liminal embalming-house cross-cut still needs a production packet.
+- Restored all 50 Season 1 state-ledger episode titles by comparing them with the canonical screenplay headings; all 50 now match.
+- GitHub Actions run `50720718418` passed: Studio tests, frontend build, Python compilation and Python tests.
+- Source annotation coverage has reached 80/150 (EP001–080), all UNREVIEWED. Only EP001–020 are currently imported as native Studio source-annotation records; EP021–080 remain source-only.
+- No illustrated storyboards, generated characters/environments, recorded audio masters, rendered episodes or published masters are claimed.
+- Next eligible dependencies: compile EP003's production packet and verify the EP002→EP003 liminal transition; import source annotation batches EP021–080 into Studio.
