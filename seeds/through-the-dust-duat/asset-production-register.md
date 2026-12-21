@@ -136,4 +136,9 @@ A separate `visual-reference-register-v1.md` now records museum object IDs, date
 
 ## Reference-linked asset plan coverage
 
-The 43-item asset plan now carries contextual reference IDs for 12 assets across ba iconography, embalming vessels, Duat/solar-journey imagery, Book of Gates, judgment scenes, Aaru, separate creation frames, Ptah/Memphis, and shabti figures. Thirty-one assets remain without direct reference links. Reference IDs do not constitute a period lock or approval.
+The 43-item asset plan now carries contextual reference IDs for 12 assets across ba iconography, embalming vessels, Duat/solar-journey imagery, Book of Gates, judgment scenes, Aaru, separate creation frames, Ptah/Memphis, and shabti figures. Twenty-seven assets remain without direct reference links. Reference IDs do not constitute a period lock or approval.
+
+
+## Expanded visual reference coverage
+
+The reference-linked plan now covers 16 of 43 reusable assets. New contextual sources were added for a Ramesside palace throne-platform tile, Tutankhamun's embalming cache linen, Sokar funerary figures, the Fields of Iaru, an Old Kingdom mastaba tomb, and a Middle Kingdom/Early New Kingdom offering table. These examples remain period-specific and do not select the project's final historical frame.
