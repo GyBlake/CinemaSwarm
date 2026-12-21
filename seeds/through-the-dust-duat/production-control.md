@@ -108,3 +108,8 @@ Continue until all phases pass and the full 150-episode deliverable set is verif
 - Post-rejection balance check: 10 credits; the service's rounded charge for this request is 14 credits.
 - No job submitted and no credits spent.
 - **Gate rule:** do not downgrade the model, alter duration, or spend a different amount without explicit approval. Continue independent no-cost preparation and audits; resume actual score generation when sufficient authorized credits are available.
+
+
+## 2026-12-20 · Studio estate population update
+
+The native Studio import now contains 150 Duat episode architecture records and two source-derived cast profiles. The episode import's GitHub Actions verification passed in run `50717491820`. A separate incremental storyboard migration imports 110 textual shot records for EP001–020; its CI verification is pending run `50717539197`. This is partial Studio population: storyboard packets EP021–150, complete screenplay records, episode-level character/world states, illustrated panels, approved visual assets, audio masters, rendered masters and publication remain incomplete. The paid audio prototype remains blocked by the previously documented insufficient-credit result; do not alter the quoted generation parameters without approval.
