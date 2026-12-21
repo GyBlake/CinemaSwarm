@@ -511,6 +511,15 @@ function App() {
   };
   const activeWorld = data.worlds.find((world) => world.id === activeWorldId) || data.worlds[0] || null;
   const estateData = scopeWorkspaceToWorld(data, activeWorld?.id || "");
+  const estateCounts = {
+    ...counts,
+    characters: estateData.characters.length,
+    episodes: estateData.episodes.length,
+    panels: estateData.panels.length,
+    assets: estateData.assets.length,
+    cues: estateData.cues.length,
+    agents: estateData.agents.length
+  };
 
   function openCreate(kind, record = null) { setModal({ kind, record }); }
 
@@ -541,7 +550,7 @@ function App() {
                 {group.items.map(([label, glyph]) => (
                   <button key={label} type="button" aria-current={page === label ? "page" : undefined} className={"nav-item " + (page === label ? "selected" : "")} onClick={() => navigate(label)}>
                     <span className="nav-glyph" aria-hidden="true">{glyph}</span><span>{label}</span>
-                    {label === "Characters" && counts.characters > 0 && <span className="nav-count">{counts.characters}</span>}
+                    {label === "Characters" && estateCounts.characters > 0 && <span className="nav-count">{estateCounts.characters}</span>}
                     {label === "Review & Governance" && counts.reviewQueue > 0 && <span className="nav-count">{counts.reviewQueue}</span>}
                   </button>
                 ))}
@@ -574,7 +583,7 @@ function App() {
           {!ready ? <div className="loading-state"><div className="loader" /><span>Opening production workspace…</span></div> : (
             <>
               {error && <div className="error-banner"><span>{error}</span><button onClick={() => setError("")}>Dismiss</button></div>}
-              {page === "Overview" && <Overview data={data} urls={assetUrls} counts={counts} activeWorldId={activeWorldId} onNavigate={navigate} onCreate={openCreate} />}
+              {page === "Overview" && <Overview data={estateData} urls={assetUrls} counts={estateCounts} activeWorldId={activeWorldId} onNavigate={navigate} onCreate={openCreate} />}
               {page === "Worlds" && <Worlds data={data} urls={assetUrls} activeWorldId={activeWorldId} onCreate={openCreate} onOpenEstate={openEstate} onSave={commit} onDelete={remove} />}
               {page === "Characters" && <Characters data={estateData} urls={assetUrls} onCreate={openCreate} onDelete={remove} activeWorld={activeWorld} />}
               {page === "Episodes" && <Episodes data={estateData} activeWorld={activeWorld} onCreate={openCreate} onSave={commit} onDelete={remove} />}
