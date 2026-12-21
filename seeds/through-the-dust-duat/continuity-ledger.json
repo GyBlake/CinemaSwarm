@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "1.9.9",
+  "version": "2.0.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -83,8 +83,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "CI passed for native Studio import: 150 episode records, 760 textual shot records, 150 draft continuity deltas, 300 audio cue plans and a 43-item asset plan. Visual reference register includes period-specific examples linked to 12 planned assets.",
-  "next_required_dependency": "Finish reference packets for the remaining 31 assets, resolve Creator-controlled period and identity locks, then generate and review the first actual character/environment/prop masters.",
+  "last_verified_work_unit": "Native Studio estate verified by CI; reusable asset plan expanded to 16 reference-linked items across 43 planned assets, with versioned Studio refresh awaiting CI.",
+  "next_required_dependency": "Verify asset-plan v3 migration, then complete source packets for the remaining 27 assets and prepare shot-to-asset mapping.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -318,10 +318,12 @@
       "no shot-to-asset links invented"
     ],
     "referenceCoverage": {
-      "linkedAssets": 12,
+      "linkedAssets": 16,
       "totalAssets": 43,
-      "unlinkedAssets": 31,
-      "referenceRegister": "seeds/through-the-dust-duat/visual-reference-register-v1.md"
+      "unlinkedAssets": 27,
+      "referenceRegister": "seeds/through-the-dust-duat/visual-reference-register-v1.md",
+      "refreshMigration": "duat-asset-plan-import-v3",
+      "ciStatus": "pending"
     }
   }
 }
