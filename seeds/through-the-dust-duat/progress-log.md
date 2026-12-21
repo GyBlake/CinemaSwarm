@@ -303,3 +303,17 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - CI evidence: [GitHub Actions run 50721314802](https://github.com/GyBlake/CinemaSwarm/actions/runs/50721314802) passed Studio tests, frontend build, Python compilation and Python tests.
 - Important distinction: this is a source-dossier import pass. The annotations remain UNMEASURED pending Egyptologist/specialist review; no scripts were approved and no media was generated.
 - Next dependency: explicit game-mechanic records for every episode, then repair nine scene-heading formats and continue episode-level continuity/visual QA.
+
+
+## 2026-12-20 · EP003 packet, society template and source import verified
+
+- Added EP003's BODY-01 Preservation Thread mechanic, six-shot visual direction, continuity contract and evidence-bound `SOC-EMBALMING-WORKCREW-001` role template.
+- Registered three planned one-shot assets: protective amulet, shallow resin bowl and embalming work crew. The asset plan now contains 43 reusable plans and five one-shot assets; none are generated.
+- Clarified EP002→EP003 as a liminal cross-cut to the living body's preparation, not passage through the still-closed gate. Henu's papyrus persists and the ba returns. Handoff status: PASS.
+- Imported EP003's packet and society template into the native Studio world/episode records; EP002's outgoing continuity status is now PASS.
+- Verified all eight source-annotation batches contain exactly 150 episode notes. The complete Studio source-annotation migration preserves evidence/source links and keeps all specialist review statuses UNMEASURED.
+- GitHub Actions run `50721314802` passed: Studio tests, frontend build, Python compilation and Python tests.
+- Source annotations: 150/150 present and imported, all unreviewed. Production packets: EP001–003 imported. Game mechanics and visual direction: 3/150 drafts. Society templates: 1 draft.
+- Season 1 state-ledger titles were restored against the canonical script headings (50/50 match).
+- No generated characters, environments, props, illustrated storyboards, recorded audio masters, rendered episodes or published masters are verified.
+- Next: build EP004's Opening of the Mouth packet and test the EP003→EP004 handoff; then move from text/metadata scaffolding into approved media generation.
