@@ -12,7 +12,7 @@
 | 4 | SENSE-01 | Faculties Return | sensory-state progression / listening tutorial | DRAFT · NOT PLAYTESTED |
 | 5 | COMPANIONS-01 | Distinct Aspects | concept differentiation / relationship mapping | DRAFT · NOT PLAYTESTED |
 | 6 | REN-02 | Name as Recognition | memory / symbol observation / non-punitive threshold puzzle | DRAFT · NOT PLAYTESTED |
-| 7 | DUAT-GM-007 | Current Reading | navigation / environmental observation | DRAFT · NOT PLAYTESTED |
+| 7 | MEMORY-02 | Witness Trail | evidence observation / memory classification | DRAFT · NOT PLAYTESTED |
 | 8 | DUAT-GM-008 | Provision Stewardship | resource allocation / care | DRAFT · NOT PLAYTESTED |
 | 9 | DUAT-GM-009 | Current Reading | navigation / environmental observation | DRAFT · NOT PLAYTESTED |
 | 10 | DUAT-GM-010 | Memory Witness | memory / identity association | DRAFT · NOT PLAYTESTED |
@@ -225,14 +225,14 @@
 - **Acceptance:** understandable without prior specialist knowledge; no invented historical quotation, inscription or ritual step; failure or missed timing is recoverable without penalty; incoming/outgoing episode continuity is preserved; learning outcome is demonstrated, not scored as morality.
 
 ### EP007 · THE DUST ROAD
-- **Mechanic:** DUAT-GM-007 · Current Reading (navigation / environmental observation).
+- **Mechanic:** MEMORY-02 · Witness Trail (evidence observation / memory classification).
 - **Learning alignment:** Desert and threshold imagery; this road is a dramatic route, not a universal ancient Egyptian map.
-- **Player action:** Current Reading interaction: Observe the current, hazards and available landmarks. Wait for a repeating safe interval or stable route cue. Choose a passage that respects the observed conditions..
-- **Interaction:** Observe the current, hazards and available landmarks. Wait for a repeating safe interval or stable route cue. Choose a passage that respects the observed conditions.
-- **Feedback:** A route is revealed through observation rather than brute force.
-- **Recovery:** The current resets gently and allows another observation cycle.
-- **Continuity:** Pharaoh's first concrete memory of a possible earthly injustice surfaces; it is unresolved and must return during judgment.
-- **Boundary:** Modern game abstraction only. Not an ancient Egyptian ritual, historical practice, or attested game.
+- **Player action:** Observe each footprint image and classify what is seen, reported or still unknown..
+- **Interaction:** Step onto a footprint; one memory image appears. Observe the empty granary, closed village gate and waiting workers as separate evidence fragments. Distinguish what the image shows from what Pharaoh or Henu infers about its cause. Compare the tribute/counting memory with the child carrying a jar through a dry courtyard. Record the provisioning mismatch as possible injustice, not final verdict. Follow the road while images fade; footprint remains as continuity marker.
+- **Feedback:** Evidence fragments remain distinct; a possible provisioning mismatch is recorded without assigning guilt.
+- **Recovery:** Revisit the footprint images and revise classifications; no answer is locked and no resource is lost.
+- **Continuity:** {"provisioning_injustice_memory_surfaced":true,"empty_granary_seen":true,"closed_village_gate_seen":true,"workers_waiting_seen":true,"cause_of_shortage":"unresolved","royal_order_reported":true,"actual_provision_delivery":"unknown","gate_open":false,"pharaoh_name_status":"incomplete"}
+- **Boundary:** Modern game abstraction only; ash road and memory footprints are dramatic invention, not ancient ritual or map.
 - **Acceptance:** understandable without prior specialist knowledge; no invented historical quotation, inscription or ritual step; failure or missed timing is recoverable without penalty; incoming/outgoing episode continuity is preserved; learning outcome is demonstrated, not scored as morality.
 
 ### EP008 · THE FIRST FERRYMAN
@@ -1811,7 +1811,7 @@
 
 ## Audit
 - Coverage: 150/150 episodes; unique mechanic IDs and episode links.
-- Canonical production packet mechanics preserved for EP001–006: BA-01 (Recognition and Return), REN-01 (Memory Witness), BODY-01 (Preservation Thread), SENSE-01 (Faculties Return), COMPANIONS-01 (Distinct Aspects), REN-02 (Name as Recognition).
+- Canonical production packet mechanics preserved for EP001–007: BA-01 (Recognition and Return), REN-01 (Memory Witness), BODY-01 (Preservation Thread), SENSE-01 (Faculties Return), COMPANIONS-01 (Distinct Aspects), REN-02 (Name as Recognition), MEMORY-02 (Witness Trail).
 - Status: all DRAFT · NOT PLAYTESTED; specification does not pass the gameplay gate.
 - Historical claims: none; each record explicitly labels itself a modern game abstraction.
 - Next: playtest EP001→EP010 before scaling the protocol; no mechanic is accepted solely because a record exists.
