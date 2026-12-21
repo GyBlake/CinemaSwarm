@@ -162,7 +162,7 @@ export const DUAT_PRODUCTION_PACKET_005_V1 = {
       "speech-to-living unavailable; speech-to-liminal companions available"
     ],
     "carryForwardLocks": [
-      "EP006 guardian and boatman question must be reconciled; do not assume same person",
+      "EP006 guardian remains distinct from EP005 one-off boatman; EP008 first ferryman is a separate encounter",
       "if crossing occurs between episodes, show or explicitly account for it",
       "carry ba/ka distinction, offering resource and incomplete name",
       "gold/food/offerings are not universal payment for passage"
