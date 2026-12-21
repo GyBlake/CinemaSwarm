@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "2.2.0",
+  "version": "2.1.1",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -14,7 +14,7 @@
     "0_nucleus": "pass",
     "1_world_genesis": "pass",
     "2_season_architecture": "pass",
-    "3_episode_scripts": "150_first_pass_drafts_present; source_annotations_20_present_unreviewed; EP001_game_mechanic_draft; EP001_visual_direction_draft; EP001_local_continuity_check_pass; global_continuity_unmeasured",
+    "3_episode_scripts": "150_first_pass_drafts_present; external_source_annotations_20_of_150; explicit_game_mechanics_0; script_visual_direction_0; continuity_QA_unmeasured",
     "4_storyboards": "textual_draft_gate_150_episodes_760_shots; illustrated_panels_unmeasured; script_approval_pending",
     "5_audio_music": "150_score_and_150_sfx_plans_imported; no_recorded_audio; generation_credit_blocked",
     "6_assets": "43_asset_plans; 16_reference_linked; 27_open; no_generated_media",
@@ -83,8 +83,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "150 first-pass scripts audited and imported into Studio as unapproved drafts; 760 textual storyboard panels linked to episodes; script QA register created. Script-import CI pending.",
-  "next_required_dependency": "Complete explicit source provenance and game-mechanic fields for all 150 scripts; review 9 missing scene headings; audit incoming/outgoing continuity before treating storyboards as approved.",
+  "last_verified_work_unit": "All 150 first-pass scripts imported into Studio and linked to 760 storyboard panels; CI passed. Source annotation dossiers added for EP001–020; 130 remain unannotated. Annotation migration CI pending.",
+  "next_required_dependency": "Complete source annotations for EP021–150, then add explicit game-mechanic records and review nine missing scene headings; continue episode continuity audits.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -128,7 +128,10 @@
     "explicit_source_notes": 0,
     "explicit_game_mechanics": 0,
     "explicit_script_visual_direction": 0,
-    "final_continuity_audit": "UNMEASURED"
+    "final_continuity_audit": "UNMEASURED",
+    "external_source_annotations": 20,
+    "source_annotations_remaining": 130,
+    "script_visual_direction": 0
   },
   "phase_3_audit": {
     "result": "PASS_STRUCTURAL_DRAFT_ONLY",
@@ -144,11 +147,11 @@
       "sound_direction": "present in all 150",
       "cliffhanger_or_final_image": "149 end hooks + 1 final image",
       "scene_heading": "141 conventional scene headings; 9 need scene-format review",
-      "source_provenance": "0 explicit per-script source notes",
+      "source_provenance": "20 external annotations present and unmeasured; 130 episodes still missing annotations; 0 explicit source note fields in script text",
       "game_mechanic": "0 explicit per-script game-mechanic fields",
       "visual_direction": "0 explicit script-level visual direction; 760 textual storyboard panels are separately linked"
     },
-    "caveat": "This is a structural first-draft pass only. Source annotation, explicit game mechanics, scene-format gaps, specialist review and continuity validation remain open."
+    "caveat": "First-pass drafts are present and imported. Source provenance remains incomplete, explicit game mechanics are absent, nine scene headings need review, and continuity is unmeasured."
   },
   "phase_4_progress": {
     "episodes_storyboarded": 150,
@@ -346,7 +349,7 @@
     }
   },
   "script_import_audit": {
-    "result": "IMPLEMENTED_PENDING_CI",
+    "result": "PASS_CI_50719111484",
     "episodes": 150,
     "totalWords": 32099,
     "averageWords": 214,
@@ -358,14 +361,16 @@
     "endHooks": 149,
     "finalImages": 1,
     "sceneHeadings": 141,
-    "sourceNotes": 0,
-    "gameMechanics": 0,
+    "scriptSourceNoteFields": 0,
+    "externalSourceAnnotations": 20,
+    "externalSourceAnnotationsRemaining": 130,
+    "explicitGameMechanics": 0,
     "scriptVisualDirection": 0,
     "scriptStatus": "draft-incomplete-gate",
     "sourcePath": "seeds/through-the-dust-duat/opening-five-scripts.md",
     "qaRegister": "seeds/through-the-dust-duat/script-qa-register-150.md",
     "ciRun": 50719111484,
-    "ciStatus": "queued"
+    "ciStatus": "success"
   },
   "episode_packet_progress": {
     "episode": "duat-s1-e001",
@@ -379,5 +384,6 @@
     "scriptApproval": "not-approved",
     "generatedMedia": 0
   },
-  "updated_at": "2026-12-20"
+  "updated_at": "2026-12-20",
+  "studio_native_estate_import": "PASS_CI_50719111484; source_annotation_import_pending_CI"
 }
