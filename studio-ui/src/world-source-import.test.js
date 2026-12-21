@@ -359,6 +359,10 @@ test("Through the Dust imports EP004 sensory restoration and verifies the EP003-
   assert.equal(ep004.productionPacket.id, "duat-production-packet-e004-v1");
   assert.equal(ep004.scriptSourceAnnotation.id, "duat-source-note-e004");
   assert.equal(ep004.gameMechanic.id, "SENSE-01");
+  assert.equal(ep004.gameMechanic.durationSeconds, 20);
+  assert.ok(ep004.gameMechanic.accessibility.includes("No reflex-only"));
+  assert.equal(ep004.genericGameMechanicDraft.id, "DUAT-GM-004");
+  assert.equal(ep004.productionPacket.gameMechanic.id, "SENSE-01");
   assert.equal(ep004.gameMechanic.isHistoricalClaim, false);
   assert.equal(ep004.gameMechanic.stateFlags.speech_available, false);
   assert.equal(ep004.visualDirection.status, "draft-not-art-approved");
