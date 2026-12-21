@@ -129,3 +129,18 @@ test("Through the Dust imports textual storyboard shots for EP001–020 with val
   const repeated = await initializeDatabase();
   assert.equal(repeated.panels.filter((item) => item.id.startsWith("duat-s")).length, 760);
 });
+
+
+test("Through the Dust imports 150 episode-level continuity deltas without claiming final continuity approval", async () => {
+  const first = await initializeDatabase();
+  const states = first.characterStates.filter((item) => item.id.startsWith("duat-state-e"));
+  assert.equal(states.length, 150);
+  assert.equal(new Set(states.map((item) => item.episodeId)).size, 150);
+  assert.ok(states.every((item) => item.characterId === "duat-character-pharaoh"));
+  assert.ok(states.every((item) => item.changeNotes && item.learningBeat && item.nextHook));
+  assert.ok(states.every((item) => item.status.includes("unmeasured")));
+  const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
+  assert.equal(world.sourceDossier.documents.filter((doc) => doc.category === "episode-character-and-world-state-ledger").length, 3);
+  const repeated = await initializeDatabase();
+  assert.equal(repeated.characterStates.filter((item) => item.id.startsWith("duat-state-e")).length, 150);
+});
