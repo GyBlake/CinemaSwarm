@@ -30,3 +30,12 @@ test("archive is not complete without a recorded location", () => {
   const result = evaluateProductionRun("w1", { worlds: [world], characters: [{ id: "c1", worldId: "w1" }], episodes: [], panels: [], assets: [], cues: [], reviews: [] }, { stageStates: { archive: { completedAt: new Date().toISOString(), location: "" } } });
   assert.notEqual(result.at(-1).status, "complete");
 });
+
+test("a later workspace edit invalidates an older archive receipt", () => {
+  const result = evaluateProductionRun("w1", {
+    worlds: [{ ...world, updatedAt: "2026-12-20T12:00:00.000Z" }],
+    characters: [{ id: "c1", worldId: "w1", createdAt: "2026-12-20T10:00:00.000Z" }],
+    episodes: [], panels: [], assets: [], cues: [], reviews: []
+  }, { stageStates: { archive: { completedAt: "2026-12-20T11:00:00.000Z", location: "backup.zip" } } });
+  assert.notEqual(result.at(-1).status, "complete");
+});
