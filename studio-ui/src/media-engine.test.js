@@ -21,8 +21,10 @@ test("compiles a continuity-aware Higgsfield brief without changing source recor
   }, workspace);
   assert.equal(brief.provider, "Higgsfield");
   assert.equal(brief.panel.title, "First Light");
-  assert.equal(brief.characters.length, 1);\n  assert.equal(brief.characters[0].characterId, "c1");
-  assert.ok(brief.references.some((asset) => asset.assetId === "a1"));\n  assert.ok(!brief.references.some((asset) => asset.assetId === "a3"));
+  assert.equal(brief.characters.length, 1);
+  assert.equal(brief.characters[0].characterId, "c1");
+  assert.ok(brief.references.some((asset) => asset.assetId === "a1"));
+  assert.ok(!brief.references.some((asset) => asset.assetId === "a3"));
   assert.deepEqual(brief.characters[0].approvedReferenceAssetIds, ["a1"]);
   assert.equal(brief.references.find((asset) => asset.assetId === "a2").approval, "Pending review");
   assert.equal(brief.execution.providerUploadRequired, true);
