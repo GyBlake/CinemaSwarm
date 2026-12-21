@@ -161,3 +161,10 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Added a period-aware visual reference register using museum and academic sources. It documents specific examples for ba iconography, Amduat, Book of Gates, Book of the Dead judgment, shabtis, heart scarabs, boats, canopic equipment, Ptah and creation traditions. It explicitly distinguishes object periods and textual traditions.
 - Linked 12 of 43 reusable asset plans to contextual source IDs; 31 remain unreferenced. The updated plan and reference dossier are being refreshed into Studio under a versioned migration; its latest CI run is pending.
 - No generated images, 3D models, animations, voice tracks, music recordings, SFX masters or episode renders exist as a result of this work. The visual plan remains unapproved and the Pharaoh's historical/material-culture frame remains unresolved.
+
+
+## 2026-12-20 · Expanded asset reference coverage
+
+- Added contextual source references for palace throne-platform material, Tutankhamun's embalming-cache linen, Sokar funerary figures, Fields of Iaru, Old Kingdom mastaba architecture and an offering table.
+- The reusable asset plan now links 16 of 43 assets to specific institutional source records; 27 remain unreferenced. The references deliberately span different periods and are not a period lock.
+- Added `duat-asset-plan-import-v3` to refresh the updated plan document and full visual reference register in Studio. CI is pending.
