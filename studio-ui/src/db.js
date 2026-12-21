@@ -1633,6 +1633,57 @@ export async function initializeDatabase() {
     });
   }
 
+
+  // Promote COMPANIONS-01's structured state flags over the register's serialized stateChanges draft.
+  const duatEpisode005MechanicReconciled = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-production-packet-e005-mechanic-v2");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read EP005 mechanic reconciliation metadata."));
+  });
+  if (!duatEpisode005MechanicReconciled) {
+    const episodes = await listRecords("episodes");
+    const ep005 = episodes.find((item) => item.id === "duat-s1-e005");
+    if (!ep005 || ep005.productionPacket?.id !== DUAT_PRODUCTION_PACKET_005_V1.id) throw new Error("EP005 mechanic reconciliation requires the imported production packet.");
+    const currentMechanic = ep005.gameMechanic || {};
+    const packetMechanic = DUAT_PRODUCTION_PACKET_005_V1.gameMechanic;
+    const specificMechanic = {
+      ...currentMechanic,
+      ...packetMechanic,
+      stateFlags: packetMechanic.stateFlags,
+      id: "COMPANIONS-01",
+      name: "Distinct Aspects",
+      status: "draft-not-playtested",
+      isHistoricalClaim: false
+    };
+    const genericDraft = currentMechanic.id && currentMechanic.id !== "COMPANIONS-01"
+      ? currentMechanic
+      : ep005.genericGameMechanicDraft;
+    const now = new Date().toISOString();
+    const tx = db.transaction(["episodes", "meta"], "readwrite");
+    tx.objectStore("episodes").put({
+      ...ep005,
+      genericGameMechanicDraft: genericDraft || ep005.genericGameMechanicDraft,
+      gameMechanic: specificMechanic,
+      productionPacket: { ...ep005.productionPacket, gameMechanic: packetMechanic },
+      scriptAudit: { ...ep005.scriptAudit, gameMechanicPacketStatus: "draft-not-playtested", gameMechanicPacketId: "COMPANIONS-01" },
+      updatedAt: now
+    });
+    tx.objectStore("meta").put({
+      id: "duat-production-packet-e005-mechanic-v2",
+      version: 2,
+      worldId: "world-through-the-dust-duat",
+      episodeId: "duat-s1-e005",
+      canonicalMechanicId: "COMPANIONS-01",
+      status: "draft-not-playtested",
+      reconciledAt: now
+    });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("EP005 mechanic reconciliation failed."));
+      tx.onabort = () => reject(tx.error || new Error("EP005 mechanic reconciliation interrupted."));
+    });
+  }
+
   await rebuildWorldContextIndexes();
   return Object.fromEntries(await Promise.all(STORES.map(async name => [name, await listRecords(name)])));
 }
