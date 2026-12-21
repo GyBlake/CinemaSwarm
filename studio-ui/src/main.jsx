@@ -55,10 +55,18 @@ function App() {
     initializeDatabase().then(async (workspace) => {
       setData(workspace);
       const savedWorldId = await getWorkspacePreference("activeWorldId");
-      const selectedWorld = workspace.worlds.find((world) => world.id === savedWorldId) || workspace.worlds[0] || null;
+      const routeWorldId = new URLSearchParams(window.location.search).get("world");
+      const selectedWorld = workspace.worlds.find((world) => world.id === routeWorldId)
+        || workspace.worlds.find((world) => world.id === savedWorldId)
+        || workspace.worlds[0] || null;
       setActiveWorldId(selectedWorld?.id || "");
-      if (selectedWorld && selectedWorld.id !== savedWorldId) {
+      if (selectedWorld) {
         await setWorkspacePreference("activeWorldId", selectedWorld.id);
+        const currentPage = pageFromPath(window.location.pathname);
+        const canonicalUrl = pathForPage(currentPage) + "?world=" + encodeURIComponent(selectedWorld.id);
+        if (window.location.pathname + window.location.search !== canonicalUrl) {
+          window.history.replaceState({ cinemaSwarmPage: currentPage, worldId: selectedWorld.id }, "", canonicalUrl);
+        }
       }
       setReady(true);
     }).catch((err) => {
@@ -139,12 +147,14 @@ function App() {
   }, [toast]);
 
   useEffect(() => {
-    const canonicalPath = pathForPage(page);
-    if (window.location.pathname !== canonicalPath) {
-      window.history.replaceState({ cinemaSwarmPage: page }, "", canonicalPath);
-    }
     const onPopState = () => {
-      setPage(pageFromPath(window.location.pathname));
+      const nextPage = pageFromPath(window.location.pathname);
+      const nextWorldId = new URLSearchParams(window.location.search).get("world");
+      setPage(nextPage);
+      if (nextWorldId) {
+        setActiveWorldId(nextWorldId);
+        setWorkspacePreference("activeWorldId", nextWorldId).catch(() => {});
+      }
       setCommandOpen(false);
     };
     window.addEventListener("popstate", onPopState);
@@ -170,10 +180,11 @@ function App() {
     setPage(nextPage);
     setCommandOpen(false);
     setCommandQuery("");
-    const nextPath = pathForPage(nextPage);
-    if (window.location.pathname !== nextPath) {
+    const nextWorldId = options.worldId || activeWorldId;
+    const nextPath = pathForPage(nextPage) + (nextWorldId ? "?world=" + encodeURIComponent(nextWorldId) : "");
+    if (window.location.pathname + window.location.search !== nextPath) {
       const method = options.replace ? "replaceState" : "pushState";
-      window.history[method]({ cinemaSwarmPage: nextPage }, "", nextPath);
+      window.history[method]({ cinemaSwarmPage: nextPage, worldId: nextWorldId }, "", nextPath);
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -526,7 +537,7 @@ function App() {
   async function openEstate(worldId) {
     setActiveWorldId(worldId);
     await setWorkspacePreference("activeWorldId", worldId);
-    navigate("Overview");
+    navigate("Overview", { worldId });
   }
 
   return (
