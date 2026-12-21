@@ -42,8 +42,7 @@ On Windows use `.venv\Scripts\activate` instead of the `source` command.
 **Live generation:**
 
 1. Set an `OPENAI_API_KEY` environment variable locally. Do not commit it.
-2. Supply either a series brief or a Nexus world seed using `--world-seed`.
-3. Create a UTF-8 brief, e.g. `series.txt`, with your series title, premise, characters, style, and continuity rules.
+2. Choose one input: supply a Nexus world seed using `--world-seed`, or create a UTF-8 series brief (for example `series.txt`) and supply it using `--brief`.
 4. Run:
 
 ```bash
