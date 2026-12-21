@@ -8,7 +8,8 @@ const workspace = {
   characters: [{ id: "c1", worldId: "w1", name: "Jelani", identity: "Same face", appearance: "Approved fisherman-era appearance", avatarAssetId: "a1", referenceAssetIds: ["a1"] }, { id: "c2", worldId: "w2", name: "Jelani", identity: "Different world identity", appearance: "Different character appearance", avatarAssetId: "a3", referenceAssetIds: ["a3"] }],
   assets: [
     { id: "a1", name: "Jelani canon", kind: "Image", assetRole: "Character reference", imageApprovalStatus: "Approved" },
-    { id: "a2", name: "Moodboard", kind: "Image", imageApprovalStatus: "Pending review" },\n    { id: "a3", name: "Other world Jelani", kind: "Image", imageApprovalStatus: "Approved" }
+    { id: "a2", name: "Moodboard", kind: "Image", imageApprovalStatus: "Pending review" },
+    { id: "a3", name: "Other world Jelani", kind: "Image", imageApprovalStatus: "Approved" }
   ]
 };
 
