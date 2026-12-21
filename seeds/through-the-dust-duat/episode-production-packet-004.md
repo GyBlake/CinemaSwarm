@@ -50,6 +50,14 @@ See [Script Source Annotation EP004](script-source-annotations-001-020.md#ep004-
 
 **State flags:** `sense_smell=true`, `sense_hearing=true`, `sense_sight=unchanged`, `speech_available=false`, `daughter_voice_heard=true`, `name_fragment_complete=false`.
 
+**Interaction target:** 20 seconds. The player observes only the material actions shown in the scene and orders no unshown ritual step. Uncertain steps remain explicitly unverified.
+
+**Feedback and recovery:** The player understands the sensory consequence without claiming a universal procedure. The observation can be replayed; missed timing has no penalty and no missing ritual step is invented.
+
+**Accessibility:** No reflex-only lock; clear visual/audio cues, repeatable interaction and non-punitive recovery.
+
+**Acceptance checks:** understandable without specialist knowledge; no invented quotation, inscription or ritual step; recoverable interaction; continuity preserved; learning outcome demonstrated rather than scored as morality.
+
 **Narrative payoff:** The dead can hear the living, but hearing is not the same as being able to answer.
 
 ## 4. Visual direction
