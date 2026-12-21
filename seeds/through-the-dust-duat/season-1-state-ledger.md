@@ -14,7 +14,7 @@
 - **State delta:** Pharaoh begins disoriented; ba is visible; Henu enters.  
 - **Sound handoff:** cup roll, room tone drains away, one low breath-like reed tone begins.  
 - **Next hook:** the first doorway appears.
-- **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
+- **Audit:** STRUCTURAL PASS / LOCAL CONTINUITY PASS / EP001→EP002 HANDOFF PASS / CANON REVIEW UNMEASURED
 
 ### EP 002 · WHO IS STILL HERE?
 - **Runtime target:** 70–90 seconds  
@@ -22,7 +22,16 @@
 - **State delta:** the royal cartouche is damaged; a family memory is seeded.  
 - **Sound handoff:** papyrus scrape becomes a pulse; a single syllable is almost heard.  
 - **Next hook:** a second sign appears inside the cartouche.
-- **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
+- **Audit:** STRUCTURAL PASS / LOCAL CONTINUITY PASS / EP002→EP003 UNMEASURED / CANON REVIEW UNMEASURED
+
+
+#### EP001→EP002 continuity bridge
+- EP001's doorway is the entrance into the Threshold Hall; EP002 opens on the far side.
+- The black-stone cartouche door is a separate inner gate, not the entrance doorway.
+- Henu retains the rolled papyrus carried into EP001's end state.
+- The ba is off-screen in EP002, not absent or discarded.
+- Pharaoh's personal name remains unrecovered; the inner gate remains closed.
+- **Audit:** HANDOFF PASS. This is a staging decision, not a historical architecture claim.
 
 ### EP 003 · THE HOUSE OF THE BODY
 - **Runtime target:** 80–100 seconds  
