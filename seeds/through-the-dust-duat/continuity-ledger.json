@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "1.9.8",
+  "version": "1.9.9",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -15,13 +15,13 @@
     "1_world_genesis": "pass",
     "2_season_architecture": "pass",
     "3_episode_scripts": "pass",
-    "4_storyboards": "pass_textual_storyboard_drafts_150_episodes_750_shot_rows_visual_panels_unmeasured",
-    "5_audio_music": "in_progress",
-    "6_assets": "unmeasured",
+    "4_storyboards": "pass_textual_storyboard_drafts_150_episodes_760_shot_rows_illustrated_panels_unmeasured",
+    "5_audio_music": "cue_plans_imported_150_score_150_sfx_recording_and_mix_blocked",
+    "6_assets": "43_item_plan_created_12_assets_reference_linked_31_open_no_media_generated",
     "7_render_edit": "unmeasured",
     "8_continuity_qa": "unmeasured",
     "9_delivery_archive": "unmeasured",
-    "studio_native_estate_import": "pass_pending_ci"
+    "studio_native_estate_import": "PASS_CI_50718385535"
   },
   "verified_existing_artifacts": {
     "series_brief": "present_draft",
@@ -83,8 +83,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "Studio native estate includes 150 episode architecture records, 760 textual shot plans, 150 draft continuity deltas, 300 audio cue plans and a 43-item reusable asset plan; no generated media.",
-  "next_required_dependency": "Verify all Studio imports via CI, then prepare source-linked reference dossiers and shot-to-asset mappings; do not generate period-specific visuals until creator locks and source references are resolved.",
+  "last_verified_work_unit": "CI passed for native Studio import: 150 episode records, 760 textual shot records, 150 draft continuity deltas, 300 audio cue plans and a 43-item asset plan. Visual reference register includes period-specific examples linked to 12 planned assets.",
+  "next_required_dependency": "Finish reference packets for the remaining 31 assets, resolve Creator-controlled period and identity locks, then generate and review the first actual character/environment/prop masters.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -218,13 +218,13 @@
     },
     "repair": "Updated the baseline workspace seed assertion to include the 150 imported Duat episodes and explicitly verify the Duat count.",
     "verification": {
-      "ci_run": 50717491820,
+      "ci_run": 50718385535,
       "conclusion": "success",
-      "note": "The workspace seed regression passed after updating the expected episode total to 162; the new 150-episode Duat import regression passed."
+      "note": "Studio test job passed after repairs to baseline episode/panel/state/review counts and idempotence assertions."
     }
   },
   "storyboard_import_audit": {
-    "result": "IMPLEMENTED_PENDING_CI",
+    "result": "PASS_TEXTUAL_DRAFT_GATE",
     "coverage": "EP001–150",
     "episodes": 150,
     "textualPanels": 760,
@@ -253,7 +253,7 @@
     "repair": "Updated backup.test.js to expect 771 total panels (11 existing Jelani panels + 760 Duat textual storyboard panels) and explicitly assert the 760 Duat panel count."
   },
   "continuity_import_audit": {
-    "result": "IMPLEMENTED_PENDING_CI",
+    "result": "PASS_IMPORT_UNMEASURED_FINAL_CANON",
     "records": 150,
     "sourceLedgers": 3,
     "character": "duat-character-pharaoh",
@@ -274,7 +274,7 @@
     "repair": "Changed legacy state test to assert the known Jelani panel-linked record exists, independent of sort order."
   },
   "audio_cue_import_audit": {
-    "result": "IMPLEMENTED_PENDING_CI",
+    "result": "PASS_PLAN_IMPORT_NO_AUDIO_RECORDED",
     "episodes": 150,
     "musicCuePlans": 150,
     "sfxAmbienceCuePlans": 150,
@@ -297,7 +297,7 @@
     "repair": "Changed the legacy Jelani state assertion to search by its stable panelId instead of relying on array order."
   },
   "asset_plan_import_audit": {
-    "result": "IMPLEMENTED_PENDING_CI",
+    "result": "PASS_PLAN_IMPORT_NO_MEDIA",
     "assetPlanFile": "studio-ui/src/seeds/duat-asset-plan-v1.js",
     "reusableAssets": 43,
     "byFamily": {
@@ -316,6 +316,12 @@
       "all plans marked not-generated and not-approved",
       "plan document attached to Duat world and Asset Library",
       "no shot-to-asset links invented"
-    ]
+    ],
+    "referenceCoverage": {
+      "linkedAssets": 12,
+      "totalAssets": 43,
+      "unlinkedAssets": 31,
+      "referenceRegister": "seeds/through-the-dust-duat/visual-reference-register-v1.md"
+    }
   }
 }
