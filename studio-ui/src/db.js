@@ -13,6 +13,7 @@ import { DUAT_STORYBOARD_PANELS_141_150 } from "./seeds/duat-storyboard-panels-1
 import { DUAT_CONTINUITY_STATE_SEED_V1, DUAT_CONTINUITY_SOURCE_DOCS_V1 } from "./seeds/duat-continuity-seed-v1.js";
 import { DUAT_AUDIO_CUE_SEED_V1, DUAT_AUDIO_SOURCE_DOCS_V1 } from "./seeds/duat-audio-cue-seed-v1.js";
 import { DUAT_ASSET_PLAN_V1, DUAT_VISUAL_REFERENCE_REGISTER_V1 } from "./seeds/duat-asset-plan-v1.js";
+import { DUAT_THRESHOLD_HALL_CONCEPT_V1 } from "./seeds/duat-threshold-hall-concept-v1.js";
 import { DUAT_SCRIPT_SEED_V1, DUAT_SCRIPT_SOURCE_V1, DUAT_SCRIPT_AUDIT_V1 } from "./seeds/duat-script-seed-v1.js";
 import { DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_020, DUAT_SCRIPT_SOURCE_ANNOTATION_DOCUMENT } from "./seeds/duat-script-source-annotations-001-020.js";
 import { DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150, DUAT_SCRIPT_SOURCE_ANNOTATION_DOCUMENTS } from "./seeds/duat-script-source-annotations-001-150.js";
@@ -2014,6 +2015,70 @@ export async function initializeDatabase() {
       tx.oncomplete = resolve;
       tx.onerror = () => reject(tx.error || new Error("EP008 production packet import failed."));
       tx.onabort = () => reject(tx.error || new Error("EP008 production packet import interrupted."));
+    });
+  }
+
+
+  // Import the generated First Threshold preview into the native Asset Library as pending review.
+  const duatThresholdConceptImported = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-threshold-hall-concept-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read threshold concept import metadata."));
+  });
+  if (!duatThresholdConceptImported) {
+    const assets = await listRecords("assets");
+    const existing = assets.find((item) => item.id === DUAT_THRESHOLD_HALL_CONCEPT_V1.id);
+    let imageBlob = existing?.blob || null;
+    if (!imageBlob) {
+      const response = await fetch(DUAT_THRESHOLD_HALL_CONCEPT_V1.dataUri);
+      if (!response.ok) throw new Error("Could not load the First Threshold concept preview.");
+      imageBlob = await response.blob();
+    }
+    if (imageBlob.size !== DUAT_THRESHOLD_HALL_CONCEPT_V1.size || imageBlob.type !== DUAT_THRESHOLD_HALL_CONCEPT_V1.mime) {
+      throw new Error("First Threshold concept preview failed its size or MIME integrity check.");
+    }
+    const now = new Date().toISOString();
+    const tx = db.transaction(["assets", "meta"], "readwrite");
+    tx.objectStore("assets").put({
+      ...(existing || {}),
+      id: DUAT_THRESHOLD_HALL_CONCEPT_V1.id,
+      name: DUAT_THRESHOLD_HALL_CONCEPT_V1.name,
+      kind: "Image",
+      mime: DUAT_THRESHOLD_HALL_CONCEPT_V1.mime,
+      size: imageBlob.size,
+      blob: imageBlob,
+      worldId: DUAT_THRESHOLD_HALL_CONCEPT_V1.worldId,
+      episodeId: DUAT_THRESHOLD_HALL_CONCEPT_V1.episodeId,
+      panelId: "",
+      tags: DUAT_THRESHOLD_HALL_CONCEPT_V1.tags,
+      assetRole: DUAT_THRESHOLD_HALL_CONCEPT_V1.assetRole,
+      imageApprovalStatus: existing?.imageApprovalStatus || DUAT_THRESHOLD_HALL_CONCEPT_V1.imageApprovalStatus,
+      imageApprovalNotes: existing?.imageApprovalNotes || DUAT_THRESHOLD_HALL_CONCEPT_V1.imageApprovalNotes,
+      imageApprovalHistory: existing?.imageApprovalHistory || [],
+      approvedAt: existing?.approvedAt || null,
+      imageApprovalUpdatedAt: existing?.imageApprovalUpdatedAt || "",
+      source: DUAT_THRESHOLD_HALL_CONCEPT_V1.source,
+      sourceSha256: DUAT_THRESHOLD_HALL_CONCEPT_V1.sha256,
+      sourcePath: DUAT_THRESHOLD_HALL_CONCEPT_V1.path,
+      historicalStatus: DUAT_THRESHOLD_HALL_CONCEPT_V1.historicalStatus,
+      generatedAt: DUAT_THRESHOLD_HALL_CONCEPT_V1.generatedAt,
+      status: "Registered",
+      createdAt: existing?.createdAt || now,
+      updatedAt: now
+    });
+    tx.objectStore("meta").put({
+      id: "duat-threshold-hall-concept-v1",
+      assetId: DUAT_THRESHOLD_HALL_CONCEPT_V1.id,
+      worldId: DUAT_THRESHOLD_HALL_CONCEPT_V1.worldId,
+      size: imageBlob.size,
+      sha256: DUAT_THRESHOLD_HALL_CONCEPT_V1.sha256,
+      imageApprovalStatus: existing?.imageApprovalStatus || DUAT_THRESHOLD_HALL_CONCEPT_V1.imageApprovalStatus,
+      importedAt: now
+    });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("Threshold concept asset import failed."));
+      tx.onabort = () => reject(tx.error || new Error("Threshold concept asset import interrupted."));
     });
   }
 
