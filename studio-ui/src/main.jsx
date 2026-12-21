@@ -401,7 +401,7 @@ function App() {
     }
     onProgress("Auditing completeness and saving the complete world package…");
     const plan = buildCompleteWorldImport(seed, avatarAssets, stamp());
-    plan.records.productionRuns = [{ id: "production-run-" + plan.world.id, worldId: plan.world.id, status: "Active", createdAt: stamp(), updatedAt: stamp(), stageStates: {} }];
+    plan.records.productionRuns = [{ id: "production-run-" + plan.records.worlds[0].id, worldId: plan.records.worlds[0].id, status: "Active", createdAt: stamp(), updatedAt: stamp(), stageStates: {} }];
     await saveWorkspaceBundle(plan.records);
     await refresh();
     navigate("Worlds");
