@@ -69,6 +69,14 @@ Never represent UNMEASURED or BLOCKED as PASS. Distinguish repository artifacts 
 - No claim is made here that storyboards, final assets, audio masters, rendered episodes, or delivery packages exist.
 - Keep this world separate from Phantom Kernel, Jelani, Nexus Genesis, and all other world canons.
 
+## Studio integration audit (2026-12-20)
+
+- Implemented `duat-production-import-v1` as an additive IndexedDB migration in `studio-ui/src/db.js`, backed by `studio-ui/src/seeds/duat-studio-seed-v1.js`.
+- The migration imports 150 ordered episode architecture records (50 per season), the machine-readable world index, the complete episode dependency-map source text, and two source-derived cast profiles (The Pharaoh and Henu). Existing creator records win; stable IDs and a migration marker make repeat initialization idempotent.
+- Added a regression test for 150 records, exact 3 × 50 allocation, sequential numbering, architecture-only script status, cast scope and idempotence.
+- This is a native Studio estate import, not a script-completion or media-production pass. The imported episode records explicitly remain architecture-only; no storyboard panel records, generated media, recorded audio, rendered masters or published episodes are claimed.
+- CI run `50717406484` was queued for commit `50f6be056e2e1d8dd2cdfa6b0a58ec9f9d324c89` at the time of this log update. The import acceptance test is pending its result.
+
 ## Studio integration audit (2026-12-19)
 
 - Verified: `studio-ui/src/db.js` contains an idempotent `duat-world-registry-v1` migration that registers `world-through-the-dust-duat` without overwriting an existing world.
