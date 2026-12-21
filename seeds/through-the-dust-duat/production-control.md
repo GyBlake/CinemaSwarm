@@ -128,3 +128,8 @@ The Studio estate now receives 150 episode-linked draft continuity records from 
 ## 2026-12-20 audio cue-plan population
 
 Studio now imports 150 score cue plans and 150 SFX/ambience cue plans with provisional timing and cross-episode handoff notes. The score plan preserves the approximately 90% continuous-music target and motif evolution. These are editorial plans only: no music, voice, SFX or mixed audio masters are present. Actual generation remains blocked by the documented credit shortfall; no alternate model or spend was attempted. CI verification is pending.
+
+
+## 2026-12-20 reusable asset plan
+
+The Studio world estate now contains a structured 43-item reusable asset plan and an Asset Library JSON plan document. Scope: 8 character masters, 19 environments, 8 recurring props and 8 motifs. These are planned/unapproved items, not generated media. The 760 storyboard shots have not yet been mapped to asset IDs. Source-specific reference packets and Creator approval locks remain dependencies before final visual generation.
