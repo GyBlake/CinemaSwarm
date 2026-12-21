@@ -49,7 +49,8 @@ function validWorkspace() {
       { id: "review-narrative", panelId: "panel-001", discipline: "Narrative", status: "Not reviewed", notes: "" },
       { id: "review-canon", panelId: "panel-001", discipline: "Canon integrity", status: "Pass", notes: "Canon checked." },
       { id: "review-visual", panelId: "panel-001", discipline: "Visual continuity", status: "Not reviewed", notes: "" }
-    ]
+    ],
+    agents: []
   };
 }
 
