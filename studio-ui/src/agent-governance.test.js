@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { AGENT_GOVERNANCE_V1 } from "./seeds/agent-governance-v1.js";
-import { authorizeAgentAction, validateAgentProfile } from "./agent-governance.js";
+import { authorizeAgentAction, canTransitionAgentLifecycle, validateAgentProfile } from "./agent-governance.js";
 
 const agent = (id) => AGENT_GOVERNANCE_V1.agents.find((item) => item.id === id);
 
@@ -104,4 +104,24 @@ test("inactive agents and unknown domains are denied before execution", () => {
   assert.equal(authorizeAgentAction(agent("agent-siren"), {
     action: "draft", domain: "rendering", role: "companion"
   }).reason, "OUTSIDE_AGENT_JURISDICTION");
+});
+
+
+test("permission-tier floors are enforced even when a capability string is present", () => {
+  const limited = {
+    ...agent("agent-siren"),
+    permissionTier: "P1_ADVISE",
+    autonomyLevel: "A2_PROACTIVE_SUGGEST"
+  };
+  assert.equal(validateAgentProfile(limited).valid, true);
+  assert.equal(authorizeAgentAction(limited, {
+    action: "draft", domain: "companion", role: "companion", trigger: "user_request"
+  }).reason, "PERMISSION_TIER_INSUFFICIENT");
+});
+
+test("lifecycle transitions follow the explicit state graph", () => {
+  assert.equal(canTransitionAgentLifecycle("gestating", "active"), true);
+  assert.equal(canTransitionAgentLifecycle("active", "archived"), false);
+  assert.equal(canTransitionAgentLifecycle("retired", "archived"), true);
+  assert.equal(canTransitionAgentLifecycle("archived", "active"), false);
 });
