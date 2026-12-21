@@ -160,3 +160,21 @@ test("Through the Dust imports continuous-score and SFX cue plans for all 150 ep
   const repeated = await initializeDatabase();
   assert.equal(repeated.cues.filter((item) => item.id.startsWith("duat-score-e") || item.id.startsWith("duat-sfx-e")).length, 300);
 });
+
+
+test("Through the Dust registers a reusable asset plan without inventing generated assets", async () => {
+  const first = await initializeDatabase();
+  const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
+  assert.equal(world.assetPlan.assetCount, 43);
+  assert.equal(world.assetPlan.assets.filter((item) => item.family === "environment-master").length, 19);
+  assert.equal(world.assetPlan.assets.filter((item) => item.family === "character-identity-master").length, 8);
+  assert.equal(world.assetPlan.assets.filter((item) => item.family === "recurring-prop-master").length, 8);
+  assert.equal(world.assetPlan.assets.filter((item) => item.family === "visual-motif").length, 8);
+  assert.equal(world.assetPlan.shotCoverage.shotsMappedToAssetIds, 0);
+  assert.ok(world.assetPlan.assets.every((item) => item.status === "planned" && item.mediaStatus === "not-generated" && item.approvalStatus === "not-approved"));
+  const file = first.assets.find((item) => item.id === "duat-asset-plan-v1");
+  assert.ok(file && file.kind === "File" && file.mime === "application/json");
+  assert.equal(JSON.parse(await file.blob.text()).assetCount, 43);
+  const repeated = await initializeDatabase();
+  assert.equal(repeated.assets.filter((item) => item.id === "duat-asset-plan-v1").length, 1);
+});
