@@ -40,7 +40,20 @@ export const DUAT_PRODUCTION_PACKET_004_V1 = {
       "daughter_voice_heard": true,
       "name_fragment_complete": false
     },
-    "narrativePayoff": "The dead can hear the living, but hearing is not the same as being able to answer."
+    "narrativePayoff": "The dead can hear the living, but hearing is not the same as being able to answer.",
+    "durationSeconds": 20,
+    "playerAction": "Observe the material objects and actions shown in the scene; order only actions explicitly presented; mark uncertain steps as unverified rather than adding a missing ritual action.",
+    "feedback": "The player understands the scene's stated relationship without claiming a universal procedure.",
+    "recovery": "Replay the observation sequence; no missing ritual step is invented.",
+    "accessibility": "No reflex-only or fail-forward lock; clear visual/audio cue, repeatable interaction, non-punitive recovery.",
+    "acceptanceChecks": [
+      "understandable without prior specialist knowledge",
+      "no invented historical quotation, inscription or ritual step",
+      "failure or missed timing is recoverable without penalty",
+      "incoming/outgoing episode continuity is preserved",
+      "learning outcome is demonstrated, not scored as morality"
+    ],
+    "sourceBoundary": "Modern game abstraction only. Not an ancient Egyptian ritual, historical practice, or attested game."
   },
   "visualDirection": {
     "status": "draft-not-art-approved",
