@@ -332,3 +332,15 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Audio generation remains blocked by the previously verified 10-credit balance versus the 14-credit rounded charge. No job was submitted and no credits were spent.
 - **Next dependency:** continue with EP009 in sequence, reconcile the two unresolved transition questions without inventing answers, and expand the native character/companion, society and media registries. Do not mark planned assets or draft packets as approved.
 
+
+
+## 2026-12-21 · EP009 production packet and local continuity bridge
+
+- Re-read the active world branch, EP008 packet, EP009 screenplay, EP009 source annotation, game-mechanics register, storyboard packet, visual bible, character model sheets, asset register and continuity ledger before editing.
+- Added `episode-production-packet-009.md` with the DUAT-GM-009 Current Reading interaction, six-shot direction, source boundaries, audio continuity, asset dependencies and explicit incoming/outgoing state.
+- EP008→EP009 local document bridge is PASS: same vessel and crossing continue; current reversal is carried forward as fiction; gold seal remains with Pharaoh; bread is not replenished; farmer/provisioning memory remains unresolved.
+- EP009 double river is explicitly labeled dramatic synthesis. Amduat papyri of Djedmutesankh and Henettawy are cited as specific witnesses; the packet prohibits merging Amduat, Book of Gates, Book of the Dead, Pyramid Texts, Coffin Texts and Aaru into one map.
+- EP009→EP010 remains UNMEASURED until the floating-platform figure is reconciled against EP010's existing script and character continuity. No duplicate Henu or premature name reveal is authorized.
+- Updated continuity ledger to v2.7.0. Packet is repository planning material only; it is not Studio-imported, playtested, art-approved, generated, recorded, rendered or published.
+- No paid media generation was attempted. The previously recorded music-generation credit gate remains unchanged.
+- Next sequential dependency: inspect EP010 script, storyboard and Henu continuity; resolve the floating-platform figure before drafting EP010's production packet.
