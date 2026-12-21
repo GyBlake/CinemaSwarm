@@ -376,7 +376,7 @@ function App() {
     const workspace = await readWorkspace();
     onProgress("Building the world bible, cast, factions, locations and episode architecture…");
     const response = await fetch("/api/worlds/generate", {
-      method: "POST", headers: { "Content-Type": "application/json" },
+      method: "POST", headers: { "Content-Type": "application/json", ...(cloudSession?.access_token ? { Authorization: "Bearer " + cloudSession.access_token } : {}) },
       body: JSON.stringify({ prompt, episodeCount })
     });
     const result = await response.json().catch(() => ({}));
@@ -389,7 +389,7 @@ function App() {
       const character = seed.characters[index];
       onProgress("Generating avatar " + (index + 1) + " of " + seed.characters.length + " · " + character.name + "…");
       const avatarResponse = await fetch("/api/worlds/avatar", {
-        method: "POST", headers: { "Content-Type": "application/json" },
+        method: "POST", headers: { "Content-Type": "application/json", ...(cloudSession?.access_token ? { Authorization: "Bearer " + cloudSession.access_token } : {}) },
         body: JSON.stringify({ prompt: character.avatarPrompt })
       });
       const avatarResult = await avatarResponse.json().catch(() => ({}));
