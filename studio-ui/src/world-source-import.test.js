@@ -166,6 +166,9 @@ test("Through the Dust registers a reusable asset plan without inventing generat
   const first = await initializeDatabase();
   const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
   assert.equal(world.assetPlan.assetCount, 43);
+  assert.equal(world.assetPlan.schemaVersion, "1.1.0");
+  assert.equal(world.assetPlan.referenceCoverage.assetsWithReferenceLinks, 12);
+  assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/visual-reference-register-v1.md"));
   assert.equal(world.assetPlan.assets.filter((item) => item.family === "environment-master").length, 19);
   assert.equal(world.assetPlan.assets.filter((item) => item.family === "character-identity-master").length, 8);
   assert.equal(world.assetPlan.assets.filter((item) => item.family === "recurring-prop-master").length, 8);
@@ -179,6 +182,7 @@ test("Through the Dust registers a reusable asset plan without inventing generat
   const file = first.assets.find((item) => item.id === "duat-asset-plan-v1");
   assert.ok(file && file.kind === "File" && file.mime === "application/json");
   assert.equal(JSON.parse(await file.blob.text()).assetCount, 43);
+  assert.equal(JSON.parse(await file.blob.text()).referenceCoverage.assetsWithReferenceLinks, 12);
   const repeated = await initializeDatabase();
   assert.equal(repeated.assets.filter((item) => item.id === "duat-asset-plan-v1").length, 1);
 });
