@@ -19,8 +19,13 @@ Requires Python 3.11 or later.
 
 **Offline preview (no installation or API key):**
 
+Nexus can export a versioned world-seed JSON file from the 3D Gate. CinemaSwarm accepts that handoff as canonical world context for its production-planning agents:
+
 ```bash
 python cinema_swarm.py --dry-run
+
+# Preview a Nexus domain seed without provider calls
+python cinema_swarm.py --world-seed forge-world.json --dry-run
 ```
 
 **Install and test:**
@@ -37,8 +42,8 @@ On Windows use `.venv\Scripts\activate` instead of the `source` command.
 **Live generation:**
 
 1. Set an `OPENAI_API_KEY` environment variable locally. Do not commit it.
-2. Create a UTF-8 brief, e.g. `series.txt`, with your series title, premise, characters, style, and continuity rules.
-3. Run:
+2. Choose one input: supply a Nexus world seed using `--world-seed`, or create a UTF-8 series brief (for example `series.txt`) and supply it using `--brief`.
+4. Run:
 
 ```bash
 python cinema_swarm.py --brief series.txt --output outputs/pilot.md
@@ -67,6 +72,7 @@ The specialist agents are delegated through the Agents SDK and are constructed o
 ## Current engineering limitations
 
 - Agent responses are free-form text. A strict machine-validated packet schema is planned.
+- Nexus world-seed intake validates identity, revision, character IDs, and scene IDs, then supplies that data as production context. It does not import a playable 3D scene or connect to a live Nexus server.
 - A full real-provider integration run and media-rendering pipeline are not yet proven.
 - API cost measurement and rendered-frame continuity checking are not implemented.
 - Dependencies use bounded version ranges rather than a fully reproducible lockfile.
