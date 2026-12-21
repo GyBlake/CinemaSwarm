@@ -755,7 +755,7 @@ export const DUAT_ASSET_PLAN_V1 = {
   },
   "oneShotAssets": [
     {
-      "id": "ONESHOT-EP001-CUP",
+      "id": "ONE-SHOT-CUP-001",
       "family": "one-shot-prop",
       "name": "Cold-open cup",
       "episodeId": "duat-s1-e001",
