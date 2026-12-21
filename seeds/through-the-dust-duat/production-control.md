@@ -6,7 +6,7 @@
 **Current phase:** Phase 5 — audio/music  
 **Status:** ACTIVE / DEVELOPMENT INCOMPLETE
 
-**Latest repository audit:** The working branch currently resolves to `a2472986afa1b945c38028fe02f8b82ab7f1f030`. Phase 4 evidence is 30 textual storyboard packets covering EP001–150, 750 shot rows. The earlier statement that only EP001–100 / 500 rows existed was stale and is superseded. This is a textual-board gate only; no illustrated panels or approved visual assets are implied. Phase 5 has complete planning documents but no recorded music, voice, SFX, or mixed audio masters. The 90-second score prototype is blocked: the connected generator reported 10 available credits against a rounded 14-credit charge; no job was created and no credits were spent. The Studio code has a Duat world registry migration, but its full source-dossier importer currently omits the Duat world and its 150 episode records. A registry entry is not equivalent to an imported production estate.
+**Latest repository audit:** The working branch currently resolves to `a2472986afa1b945c38028fe02f8b82ab7f1f030`. Phase 4 evidence is 30 textual storyboard packets covering EP001–150, 760 shot rows. The earlier statement that only EP001–100 / 500 rows existed was stale and is superseded. This is a textual-board gate only; no illustrated panels or approved visual assets are implied. Phase 5 has complete planning documents but no recorded music, voice, SFX, or mixed audio masters. The 90-second score prototype is blocked: the connected generator reported 10 available credits against a rounded 14-credit charge; no job was created and no credits were spent. The Studio code has a Duat world registry migration, but its full source-dossier importer currently omits the Duat world and its 150 episode records. A registry entry is not equivalent to an imported production estate.
 
 ## Governing definition of gestation
 
@@ -113,3 +113,8 @@ Continue until all phases pass and the full 150-episode deliverable set is verif
 ## 2026-12-20 · Studio estate population update
 
 The native Studio import now contains 150 Duat episode architecture records and two source-derived cast profiles. The episode import's GitHub Actions verification passed in run `50717491820`. A separate incremental storyboard migration imports 110 textual shot records for EP001–020; its CI verification is pending run `50717539197`. This is partial Studio population: storyboard packets EP021–150, complete screenplay records, episode-level character/world states, illustrated panels, approved visual assets, audio masters, rendered masters and publication remain incomplete. The paid audio prototype remains blocked by the previously documented insufficient-credit result; do not alter the quoted generation parameters without approval.
+
+
+## 2026-12-20 storyboard estate correction
+
+A fresh parse of all 30 canonical storyboard packets found 760 markdown shot rows, superseding the earlier 750-row count. All 760 rows are now represented as native Studio panel records linked to 150 episode architecture records. The import remains textual planning data only; illustrated panels, approved image assets, animation and renders are still unmeasured. GitHub Actions verification for the full panel import is pending.
