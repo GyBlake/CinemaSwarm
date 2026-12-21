@@ -67,6 +67,17 @@ export const DUAT_EPISODE_PRODUCTION_PACKET_001 = {
       "No invented hieroglyphs or pseudo-inscriptions.",
       "No generic fantasy armor, RPG overlays, or ghost haze.",
       "Storyboard linkage is textual only; no illustrated board or approved art is implied."
+    ],
+    "storyboardPanelIds": [
+      "duat-s1-e001-p001",
+      "duat-s1-e001-p002",
+      "duat-s1-e001-p003",
+      "duat-s1-e001-p004",
+      "duat-s1-e001-p005",
+      "duat-s1-e001-p006"
+    ],
+    "referenceIds": [
+      "REF-BA-001"
     ]
   },
   "assetDependencies": [
@@ -98,7 +109,7 @@ export const DUAT_EPISODE_PRODUCTION_PACKET_001 = {
     {
       "assetId": "ONE-SHOT-CUP-001",
       "role": "Cold-open cup",
-      "status": "not-yet-in-reusable-plan"
+      "status": "planned-not-generated"
     }
   ],
   "continuity": {
@@ -123,7 +134,13 @@ export const DUAT_EPISODE_PRODUCTION_PACKET_001 = {
       "Reconcile EP002's threshold hall with the first doorway revealed here.",
       "Pharaoh's name remains unrecovered; no dynasty or reign may be inferred.",
       "The ba is not a combat companion or independent problem-solver."
-    ]
+    ],
+    "localChecks": {
+      "bodyBaDistinction": "PASS",
+      "henuFictionalStatus": "PASS",
+      "thresholdNotCrossed": "PASS",
+      "identityAndPeriodUnassigned": "PASS"
+    }
   },
   "acceptance": {
     "sourceAnnotation": "present-unreviewed",
@@ -132,7 +149,8 @@ export const DUAT_EPISODE_PRODUCTION_PACKET_001 = {
     "localContinuity": "pass",
     "crossEpisodeContinuity": "unmeasured",
     "scriptApproval": "not-approved",
-    "generatedMedia": 0
+    "generatedMedia": 0,
+    "renderedMedia": 0
   },
   "sourcePath": "seeds/through-the-dust-duat/episode-production-packet-001.md"
 };
