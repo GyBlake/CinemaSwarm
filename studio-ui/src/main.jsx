@@ -900,10 +900,12 @@ function Metric({ label, value, note }) {
 }
 
 function Worlds({ data, urls, onCreate, onSave, onDelete, onImport, onGenerate }) {
-  const nexusSeedInputRef = useRef(null);\n  const [genesisOpen, setGenesisOpen] = useState(false);
+  const nexusSeedInputRef = useRef(null);
+  const [genesisOpen, setGenesisOpen] = useState(false);
   return <>
     <PageHeader eyebrow="FOUNDATION / CONTINUITY" title="Worlds" description="Each universe is an isolated world card. Expand the sections to inspect its bible, canon, cast, episodes, and complete imported source material." actions={<><button className="button-secondary" onClick={() => nexusSeedInputRef.current?.click()}>Import Nexus seed ↥</button><button className="button-secondary" onClick={() => onCreate("world")}>＋ Blank world</button><button className="button-primary" onClick={() => setGenesisOpen(true)}>✧ Generate from prompt</button><input ref={nexusSeedInputRef} type="file" accept=".json,application/json" hidden onChange={(event) => { onImport(event.target.files?.[0]); event.target.value = ""; }} /></>} />
-    {genesisOpen && <WorldGenesisModal onClose={() => setGenesisOpen(false)} onGenerate={onGenerate} />}\n    {data.worlds.length ? <div className="world-grid">{data.worlds.map((world, index) => {
+    {genesisOpen && <WorldGenesisModal onClose={() => setGenesisOpen(false)} onGenerate={onGenerate} />}
+    {data.worlds.length ? <div className="world-grid">{data.worlds.map((world, index) => {
       const characters = data.characters.filter((item) => item.worldId === world.id);
       const episodes = data.episodes.filter((item) => item.worldId === world.id).sort((a, b) => (a.number || 0) - (b.number || 0));
       const panels = data.panels.filter((panel) => episodes.some((episode) => episode.id === panel.episodeId));
