@@ -343,13 +343,15 @@ function App() {
 
   async function handleRegenerateAvatar(character) {
     if (!character?.id) throw new Error("Save the character profile before generating its avatar.");
-    const prompt = String(character.avatarPrompt || "").trim() || [
-      "Create a consistent cinematic character portrait for " + character.name + ".",
-      character.canonicalAppearance || character.identity || "",
-      "Wardrobe: " + (character.baselineWardrobe || "Use the established character design."),
-      "Equipment: " + (character.baselineEquipment || "No unlisted equipment."),
-      "Preserve the character's defining features. No text, logos or collage."
-    ].join("\n");
+    const prompt = [
+      character.avatarPrompt || "",
+      "Character: " + character.name + ".",
+      "Identity: " + (character.identity || ""),
+      "Appearance: " + (character.canonicalAppearance || ""),
+      "Wardrobe: " + (character.baselineWardrobe || ""),
+      "Equipment: " + (character.baselineEquipment || ""),
+      "Preserve the character's defining facial features, proportions, silhouette and recognizable identity. No text, logos or collage."
+    ].filter(Boolean).join("\n").slice(0, 5800);
     const response = await fetch("/api/worlds/avatar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt }) });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || !result.dataUrl) throw new Error(result.error || "Avatar regeneration failed.");
