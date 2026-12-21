@@ -1215,6 +1215,7 @@ function CloudWorkspace({
           <div className="cloud-counts">
             <Metric label="WORLDS" value={localCounts.worlds} note="Local records" />
             <Metric label="CHARACTERS" value={localCounts.characters} note="Local records" />
+            <Metric label="AGENTS" value={localCounts.agents} note="Governed profiles" />
             <Metric label="EPISODES" value={localCounts.episodes} note="Local records" />
             <Metric label="PANELS" value={localCounts.panels} note="Local records" />
             <Metric label="MEDIA" value={localCounts.assets} note="Local records" />
@@ -1222,7 +1223,7 @@ function CloudWorkspace({
           </div>
           <button className="button-primary cloud-push-button" onClick={onPush} disabled={busy || !activeProjectId}>{busy ? "Sync in progress…" : "⇧ Push local snapshot to cloud"}</button>
           {!activeProjectId && <small className="cloud-inline-help">Create or select a cloud project to enable sync.</small>}
-          {lastSync && <div className="cloud-last-sync"><span className="green-dot" /><div><b>Last successful push</b><small>{new Date(lastSync.syncedAt).toLocaleString()} · {lastSync.counts.worlds} worlds · {lastSync.counts.panels} panels · {lastSync.counts.assets} media files</small>{lastSync.skippedAssets?.length > 0 && <small>{lastSync.skippedAssets.length} assets skipped because local binary data was unavailable.</small>}{lastSync.skippedLinks?.length > 0 && <small>{lastSync.skippedLinks.length} reference links skipped because their media was not present in the cloud project.</small>}{lastSync.skippedLinks?.length > 0 && <small>{lastSync.skippedLinks.length} asset relationships skipped because a referenced item was not registered in the cloud project.</small>}</div></div>}
+          {lastSync && <div className="cloud-last-sync"><span className="green-dot" /><div><b>Last successful push</b><small>{new Date(lastSync.syncedAt).toLocaleString()} · {lastSync.counts.worlds} worlds · {lastSync.counts.agents || 0} agents · {lastSync.counts.panels} panels · {lastSync.counts.assets} media files</small>{lastSync.skippedAssets?.length > 0 && <small>{lastSync.skippedAssets.length} assets skipped because local binary data was unavailable.</small>}{lastSync.skippedLinks?.length > 0 && <small>{lastSync.skippedLinks.length} reference links skipped because their media was not present in the cloud project.</small>}{lastSync.skippedLinks?.length > 0 && <small>{lastSync.skippedLinks.length} asset relationships skipped because a referenced item was not registered in the cloud project.</small>}</div></div>}
         </section>
       </div>
     </>}
