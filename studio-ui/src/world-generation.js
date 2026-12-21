@@ -3,7 +3,7 @@ const SCHEMA = "cinemaswarm.complete-world.v1";
 const nonEmpty = (value, label, min = 1) => {
   if (typeof value !== "string" || value.trim().length < min) throw new TypeError(label + " must contain at least " + min + " characters");
   const normalized = value.trim();
-  if (/\\b(?:tbd|todo|not specified|not established|to be determined|placeholder|director review required)\\b/i.test(normalized)) {
+  if (/\b(?:tbd|todo|not specified|not established|to be determined|placeholder|director review required)\b/i.test(normalized)) {
     throw new TypeError(label + " contains an unresolved placeholder");
   }
   return normalized;
