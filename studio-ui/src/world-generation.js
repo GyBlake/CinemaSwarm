@@ -140,7 +140,7 @@ export function validateCompleteWorldSeed(seed, options = {}) {
         const sceneMinimums = { title: 2, purpose: 30, summary: 40, action: 60, dialogue: 1, performance: 40, camera: 35, composition: 35, lighting: 35, visualPrompt: 80, videoPrompt: 180, negativePrompt: 40, soundDesign: 35, musicDirection: 35, continuityIn: 30, continuityOut: 30 };
         for (const [key, minimum] of Object.entries(sceneMinimums)) nonEmpty(scene[key], "scene." + key, minimum);
         textList(scene.participants, "scene.participants", 1);
-        for (const participant of scene.participants) if (!characterNames.has(participant)) throw new TypeError("Scene " + scene.id + " references unknown character " + participant);
+        for (const participant of scene.participants) if (!characterNames.has(String(participant).trim().toLocaleLowerCase())) throw new TypeError("Scene " + scene.id + " references unknown character " + participant);
         if (!locationIds.has(scene.locationId)) throw new TypeError("Scene " + scene.id + " references unknown location " + scene.locationId);
         if (!Number.isSafeInteger(scene.durationSeconds) || scene.durationSeconds < 5 || scene.durationSeconds > 180) throw new TypeError("Scene " + scene.id + " needs a valid 5–180 second duration");
       }
