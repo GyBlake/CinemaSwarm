@@ -393,7 +393,7 @@ test("Through the Dust imports EP007 witness-trail packet and preserves unresolv
   assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-production-packet-007.md"));
   const repeated = await initializeDatabase();
   assert.equal(repeated.episodes.find((item) => item.id === "duat-s1-e007").gameMechanic.id, "MEMORY-02");
-  assert.equal(repeated.worlds.find((item) => item.id === "world-through-the-dust-duat").assetPlan.oneShotAssetCount, 13);
+  assert.equal(repeated.worlds.find((item) => item.id === "world-through-the-dust-duat").assetPlan.oneShotAssetCount, repeated.worlds.find((item) => item.id === "world-through-the-dust-duat").assetPlan.oneShotAssets.length);
 });
 
 
@@ -498,4 +498,23 @@ test("Through the Dust imports EP004 sensory restoration and verifies the EP003-
   const repeated = await initializeDatabase();
   assert.equal(repeated.worlds.find((item) => item.id === "world-through-the-dust-duat").assetPlan.oneShotAssetCount, repeated.worlds.find((item) => item.id === "world-through-the-dust-duat").assetPlan.oneShotAssets.length);
   assert.equal(repeated.episodes.find((item) => item.id === "duat-s1-e004").productionPacket.id, "duat-production-packet-e004-v1");
+});
+
+
+test("Through the Dust reconciles the native asset registry to its versioned seed", async () => {
+  const first = await initializeDatabase();
+  const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
+  const planFile = first.assets.find((item) => item.id === "duat-asset-plan-v1");
+  const storedPlan = JSON.parse(await planFile.blob.text());
+  assert.equal(world.assetPlan.planVersion, "1.6.0");
+  assert.equal(world.assetPlan.assetCount, world.assetPlan.assets.length);
+  assert.equal(world.assetPlan.oneShotAssetCount, world.assetPlan.oneShotAssets.length);
+  assert.equal(storedPlan.planVersion, "1.6.0");
+  assert.equal(storedPlan.oneShotAssetCount, storedPlan.oneShotAssets.length);
+  assert.ok(world.assetPlan.oneShotAssets.some((item) => item.id === "ONE-SHOT-WORKERS-QUEUE-EP007-001"));
+  assert.ok(world.assetPlan.oneShotAssets.some((item) => item.id === "ONE-SHOT-WATER-JAR-EP008-001"));
+  const repeated = await initializeDatabase();
+  const repeatedWorld = repeated.worlds.find((item) => item.id === "world-through-the-dust-duat");
+  assert.equal(repeatedWorld.assetPlan.planVersion, "1.6.0");
+  assert.equal(repeatedWorld.assetPlan.oneShotAssetCount, repeatedWorld.assetPlan.oneShotAssets.length);
 });
