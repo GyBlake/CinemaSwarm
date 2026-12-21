@@ -1754,6 +1754,57 @@ export async function initializeDatabase() {
     });
   }
 
+
+  // Promote REN-02's structured cartouche state over any serialized register draft.
+  const duatEpisode006MechanicReconciled = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-production-packet-e006-mechanic-v2");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read EP006 mechanic reconciliation metadata."));
+  });
+  if (!duatEpisode006MechanicReconciled) {
+    const episodes = await listRecords("episodes");
+    const ep006 = episodes.find((item) => item.id === "duat-s1-e006");
+    if (!ep006 || ep006.productionPacket?.id !== DUAT_PRODUCTION_PACKET_006_V1.id) throw new Error("EP006 mechanic reconciliation requires the imported production packet.");
+    const currentMechanic = ep006.gameMechanic || {};
+    const packetMechanic = DUAT_PRODUCTION_PACKET_006_V1.gameMechanic;
+    const specificMechanic = {
+      ...currentMechanic,
+      ...packetMechanic,
+      stateFlags: packetMechanic.stateFlags,
+      id: "REN-02",
+      name: "Name as Recognition",
+      status: "draft-not-playtested",
+      isHistoricalClaim: false
+    };
+    const genericDraft = currentMechanic.id && currentMechanic.id !== "REN-02"
+      ? currentMechanic
+      : ep006.genericGameMechanicDraft;
+    const now = new Date().toISOString();
+    const tx = db.transaction(["episodes", "meta"], "readwrite");
+    tx.objectStore("episodes").put({
+      ...ep006,
+      genericGameMechanicDraft: genericDraft || ep006.genericGameMechanicDraft,
+      gameMechanic: specificMechanic,
+      productionPacket: { ...ep006.productionPacket, gameMechanic: packetMechanic },
+      scriptAudit: { ...ep006.scriptAudit, gameMechanicPacketStatus: "draft-not-playtested", gameMechanicPacketId: "REN-02" },
+      updatedAt: now
+    });
+    tx.objectStore("meta").put({
+      id: "duat-production-packet-e006-mechanic-v2",
+      version: 2,
+      worldId: "world-through-the-dust-duat",
+      episodeId: "duat-s1-e006",
+      canonicalMechanicId: "REN-02",
+      status: "draft-not-playtested",
+      reconciledAt: now
+    });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("EP006 mechanic reconciliation failed."));
+      tx.onabort = () => reject(tx.error || new Error("EP006 mechanic reconciliation interrupted."));
+    });
+  }
+
   await rebuildWorldContextIndexes();
   return Object.fromEntries(await Promise.all(STORES.map(async name => [name, await listRecords(name)])));
 }
