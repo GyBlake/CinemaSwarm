@@ -240,6 +240,26 @@ test("Through the Dust imports source annotations for all 150 episodes and keeps
 });
 
 
+test("Through the Dust imports 150 non-historical game mechanic drafts and preserves the first three production packets", async () => {
+  const first = await initializeDatabase();
+  const episodes = first.episodes.filter((item) => item.worldId === "world-through-the-dust-duat").sort((a,b) => a.number-b.number);
+  assert.equal(episodes.length, 150);
+  assert.ok(episodes.every((item) => item.gameMechanic && item.gameMechanic.status === "draft-not-playtested"));
+  assert.deepEqual(episodes.map((item) => item.gameMechanic.id).slice(0,3), ["BA-01","REN-01","BODY-01"]);
+  assert.equal(new Set(episodes.map((item) => item.gameMechanic.id)).size, 150);
+  assert.ok(episodes.every((item) => item.gameMechanic.isHistoricalClaim !== true));
+  assert.ok(episodes.every((item) => item.scriptAudit.gameMechanicPacketStatus === "draft-not-playtested"));
+  const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
+  assert.deepEqual(world.gameMechanicAudit, { designed: 150, missing: 0, playtested: 0, approved: 0, status: "DRAFT_NOT_PLAYTESTED" });
+  assert.ok(world.sourceDossier.documents.some((doc) => doc.category === "episode-game-mechanics"));
+  const repeated = await initializeDatabase();
+  const repeatedEpisodes = repeated.episodes.filter((item) => item.worldId === "world-through-the-dust-duat");
+  assert.equal(repeatedEpisodes.length, 150);
+  assert.equal(new Set(repeatedEpisodes.map((item) => item.gameMechanic.id)).size, 150);
+  assert.deepEqual(repeatedEpisodes.slice(0,3).map((item) => item.gameMechanic.id), ["BA-01","REN-01","BODY-01"]);
+});
+
+
 test("Through the Dust imports the EP001 production packet with explicit unapproved game, visual and continuity gates", async () => {
   const first = await initializeDatabase();
   const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
