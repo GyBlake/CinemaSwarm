@@ -93,6 +93,7 @@ export function validateCompleteWorldSeed(seed, options = {}) {
   list(w.canonRules, "world.canonRules", 5);
   const characters = list(seed.characters, "characters", 4);
   uniqueIds(characters, "characters");
+  for (const requiredKind of ["protagonist", "antagonist", "npc"]) if (!characters.some((character) => character.kind === requiredKind)) throw new TypeError("World cast must include at least one " + requiredKind + " profile with an avatar.");
   const characterNames = new Set();
   for (const [i, c] of characters.entries()) {
     nonEmpty(c.name, "characters[" + i + "].name", 2);
