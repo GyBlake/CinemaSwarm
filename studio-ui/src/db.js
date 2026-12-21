@@ -13,6 +13,7 @@ import { DUAT_STORYBOARD_PANELS_141_150 } from "./seeds/duat-storyboard-panels-1
 import { DUAT_CONTINUITY_STATE_SEED_V1, DUAT_CONTINUITY_SOURCE_DOCS_V1 } from "./seeds/duat-continuity-seed-v1.js";
 import { DUAT_AUDIO_CUE_SEED_V1, DUAT_AUDIO_SOURCE_DOCS_V1 } from "./seeds/duat-audio-cue-seed-v1.js";
 import { DUAT_ASSET_PLAN_V1, DUAT_VISUAL_REFERENCE_REGISTER_V1 } from "./seeds/duat-asset-plan-v1.js";
+import { DUAT_SCRIPT_SEED_V1, DUAT_SCRIPT_SOURCE_V1, DUAT_SCRIPT_AUDIT_V1 } from "./seeds/duat-script-seed-v1.js";
 
 const DB_NAME = "cinemaswarm-studio";
 const DB_VERSION = 4;
@@ -1038,6 +1039,50 @@ export async function initializeDatabase() {
     tx.objectStore("assets").put({ ...prior, blob, size: blob.size, updatedAt: now });
     tx.objectStore("meta").put({ id: "duat-asset-plan-import-v3", version: 3, worldId: "world-through-the-dust-duat", referenceLinks: DUAT_ASSET_PLAN_V1.referenceCoverage.assetsWithReferenceLinks, importedAt: now, status: "expanded-reference-plan-not-media" });
     await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat asset plan v3 refresh failed.")); tx.onabort = () => reject(tx.error || new Error("Duat asset plan v3 refresh interrupted.")); });
+  }
+
+  // Import all 150 canonical first-pass scripts and link the 760 textual storyboard panels.
+  const duatScriptImportApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-script-import-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read Duat script import metadata."));
+  });
+  if (!duatScriptImportApplied) {
+    const [worlds, episodes, panels] = await Promise.all([listRecords("worlds"), listRecords("episodes"), listRecords("panels")]);
+    const world = worlds.find((item) => item.id === "world-through-the-dust-duat");
+    const episodeMap = new Map(episodes.filter((item) => item.worldId === "world-through-the-dust-duat").map((item) => [item.id, item]));
+    if (!world || episodeMap.size !== 150 || DUAT_SCRIPT_SEED_V1.length !== 150) throw new Error("Duat script import requires exactly 150 native episode records and 150 source scripts.");
+    const panelsByEpisode = new Map();
+    for (const panel of panels.filter((item) => item.id.startsWith("duat-s"))) {
+      const rows = panelsByEpisode.get(panel.episodeId) || [];
+      rows.push(panel.id);
+      panelsByEpisode.set(panel.episodeId, rows);
+    }
+    const now = new Date().toISOString();
+    const documents = new Map((world.sourceDossier?.documents || []).map((item) => [item.path, item]));
+    documents.set("seeds/through-the-dust-duat/opening-five-scripts.md", { path: "seeds/through-the-dust-duat/opening-five-scripts.md", category: "150-episode-first-pass-screenplay-drafts", sourceRepository: "GyBlake/CinemaSwarm", sourceRef: "world/through-the-dust-duat-150ep-20261218", content: DUAT_SCRIPT_SOURCE_V1 });
+    const tx = db.transaction(["worlds", "episodes", "meta"], "readwrite");
+    tx.objectStore("worlds").put({ ...world, scriptAudit: DUAT_SCRIPT_AUDIT_V1, sourceDossier: { ...world.sourceDossier, documents: Array.from(documents.values()), completeness: "150 first-pass scripts imported. Historical source annotations, explicit game mechanics, visual direction and continuity approval remain open." }, updatedAt: now });
+    for (const script of DUAT_SCRIPT_SEED_V1) {
+      const episode = episodeMap.get(script.id);
+      if (!episode) throw new Error("Duat script references missing episode " + script.id);
+      const storyboardPanelIds = panelsByEpisode.get(script.id) || [];
+      tx.objectStore("episodes").put({ ...episode,
+        canonicalScriptDraft: script.scriptText,
+        scriptDraft: episode.scriptDraft || script.scriptText,
+        scriptSourcePath: episode.scriptSourcePath || script.sourcePath,
+        scriptStatus: episode.scriptStatus || "draft-incomplete-gate",
+        scriptWordCount: script.wordCount,
+        scriptRuntimeTarget: script.runtimeTarget,
+        scriptVersion: episode.scriptVersion || "1.0.0",
+        scriptAudit: { hasDialogue: script.dialogueTurnCount > 0, dialogueTurnCount: script.dialogueTurnCount, hasSceneHeading: script.hasSceneHeading, hasLearningFocus: script.hasLearningFocus, hasOnScreenLearning: script.hasOnScreenLearning, hasContinuityDelta: script.hasContinuityDelta, hasSoundDirection: script.hasSoundDirection, hasEndHook: script.hasEndHook, hasFinalImage: script.hasFinalImage, hasExplicitSourceNote: script.hasExplicitSourceNote, hasExplicitGameMechanic: script.hasExplicitGameMechanic, hasExplicitVisualDirection: script.hasExplicitVisualDirection, sourceReviewStatus: "UNMEASURED", continuityReviewStatus: "UNMEASURED" },
+        storyboardPanelIds: Array.from(new Set([...(episode.storyboardPanelIds || []), ...storyboardPanelIds])), storyboardPanelCount: storyboardPanelIds.length,
+        status: episode.status === "Architecture · awaiting screenplay" ? "Script draft · unapproved" : episode.status,
+        updatedAt: now
+      });
+    }
+    tx.objectStore("meta").put({ id: "duat-script-import-v1", version: 1, worldId: "world-through-the-dust-duat", scripts: 150, words: DUAT_SCRIPT_AUDIT_V1.totalWords, storyboardPanelsLinked: 760, sourceNotes: DUAT_SCRIPT_AUDIT_V1.sourceNoteCount, gameMechanics: DUAT_SCRIPT_AUDIT_V1.gameMechanicCount, importedAt: now, status: "first-pass-drafts-not-approved" });
+    await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat script import failed.")); tx.onabort = () => reject(tx.error || new Error("Duat script import interrupted.")); });
   }
 
   await rebuildWorldContextIndexes();
