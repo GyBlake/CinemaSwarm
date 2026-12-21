@@ -119,3 +119,12 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Expanded regression tests to assert 760 unique panels, all 150 episodes represented, shot/action/audio fields populated, draft-not-final-art status and idempotence.
 - This completes the native Studio textual storyboard data tranche, not illustrated boards or approved media. No images, audio masters, rendered masters or published episodes are claimed.
 - CI for the full 760-shot import is pending run triggered by `fa156f52ed84aa2054b99d1b2c8ec2995781e470`.
+
+
+## 2026-12-20 · Episode-level continuity state import
+
+- Added `studio-ui/src/seeds/duat-continuity-seed-v1.js`, derived from all three canonical season state ledgers. It contains 150 episode-linked state delta records plus the full source text of the three ledgers.
+- Added idempotent `duat-continuity-import-v1` migration to `studio-ui/src/db.js`. It imports 150 records linked to the Pharaoh profile and each episode; preserves the explicit source audit text and marks all states as draft/unmeasured rather than final canon approval.
+- Added a regression test for complete episode coverage, required state/learning/hook fields, source dossier retention and idempotence. Updated the existing workspace seed test to account for the 150 additional character-state records.
+- The native Studio data layer now has 150 episode records, 760 textual storyboard panels, two cast profiles and 150 draft continuity deltas. These remain planning/continuity data, not approved final scripts or media.
+- CI verification of the latest full migration is pending; earlier failures identified stale hard-coded workspace counts for episodes and panels. Those baseline assertions have been updated to reflect the additive Duat records.
