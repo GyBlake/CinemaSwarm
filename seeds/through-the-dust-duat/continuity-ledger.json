@@ -9,19 +9,19 @@
     "min": 1,
     "max": 2
   },
-  "current_phase": "Phase 3 — script QA and missing production metadata",
+  "current_phase": "Phase 3 — source provenance complete; per-episode game mechanics and scene metadata remain open",
   "phase_status": {
     "0_nucleus": "pass",
     "1_world_genesis": "pass",
     "2_season_architecture": "pass",
-    "3_episode_scripts": "150_first_pass_drafts; 80_source_annotation_dossiers_present_unreviewed; EP001_BA01_and_EP002_REN01_draft; EP001_and_EP002_local_continuity_pass; EP001_to_EP002_handoff_pass; EP002_to_EP003_unmeasured; 148_packets_open",
+    "3_episode_scripts": "150_first_pass_drafts_unapproved; 150_source_annotations_present_unreviewed_and_imported; 0_explicit_game_mechanic_fields; 9_scene_headings_need_format_review; EP001_BA01_EP002_REN01_drafts; EP001_to_EP002_pass; EP002_to_EP003_pass; 147_packets_open",
     "4_storyboards": "textual_draft_gate_150_episodes_760_shots; illustrated_panels_unmeasured; script_approval_pending",
     "5_audio_music": "150_score_and_150_sfx_plans_imported; no_recorded_audio; generation_credit_blocked",
     "6_assets": "43_reusable_asset_plans; 16_reference_linked; 27_open; 2_one_shot_assets_planned; no_generated_media",
     "7_render_edit": "unmeasured",
     "8_continuity_qa": "EP001_local_pass; EP002_local_pass; EP001_to_EP002_pass; EP002_to_EP003_unmeasured; remaining_chain_unmeasured",
     "9_delivery_archive": "unmeasured",
-    "studio_native_estate_import": "PASS_CI_50720718418; 150_episodes_760_shots_150_state_deltas_300_audio_plans_43_reusable_asset_plans; 20_of_80_source_annotations_imported; EP001_and_EP002_production_packets_imported"
+    "studio_native_estate_import": "PASS_CI_50721314802; 150_episodes_760_textual_shots_150_state_deltas_300_audio_plans_43_reusable_asset_plans_150_source_annotations_8_source_documents; source_notes_unreviewed"
   },
   "verified_existing_artifacts": {
     "series_brief": "present_draft",
@@ -83,8 +83,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "All 150 first-pass scripts imported into Studio and linked to 760 storyboard panels; CI passed. Source annotation dossiers added for EP001–020; 130 remain unannotated. Annotation migration CI pending.",
-  "next_required_dependency": "Complete source annotations for EP021–150, then add explicit game-mechanic records and review nine missing scene headings; continue episode continuity audits.",
+  "last_verified_work_unit": "All 150 episode source annotations are present as eight repository documents and imported into the native Studio episode records; CI run 50721314802 passed Studio tests, frontend build, Python compilation and Python tests. No source annotation has specialist approval. Per-episode game mechanics remain absent except EP001–003 draft packets.",
+  "next_required_dependency": "Build and import explicit, non-historical-claim game-mechanic records for EP001–150 in dependency order; review nine missing scene headings; continue cross-episode continuity and per-episode visual direction.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -129,9 +129,13 @@
     "explicit_game_mechanics": 0,
     "explicit_script_visual_direction": 0,
     "final_continuity_audit": "UNMEASURED",
-    "external_source_annotations": 20,
-    "source_annotations_remaining": 130,
-    "script_visual_direction": 0
+    "external_source_annotations": 150,
+    "source_annotations_remaining": 0,
+    "script_visual_direction": 0,
+    "source_annotation_documents": 8,
+    "source_annotation_import_status": "PASS_CI_50721314802",
+    "explicit_game_mechanic_packets": 3,
+    "scene_heading_review_remaining": 9
   },
   "phase_3_audit": {
     "result": "PASS_STRUCTURAL_DRAFT_ONLY",
@@ -147,11 +151,11 @@
       "sound_direction": "present in all 150",
       "cliffhanger_or_final_image": "149 end hooks + 1 final image",
       "scene_heading": "141 conventional scene headings; 9 need scene-format review",
-      "source_provenance": "20 external annotations present and unmeasured; 130 episodes still missing annotations; 0 explicit source note fields in script text",
-      "game_mechanic": "0 explicit per-script game-mechanic fields",
+      "source_provenance": "150 episode annotations present and imported; all UNMEASURED pending specialist review; 8 source documents",
+      "game_mechanic": "0 explicit per-script game-mechanic fields in screenplay; EP001–003 draft packets exist, not playtested",
       "visual_direction": "0 explicit script-level visual direction; 760 textual storyboard panels are separately linked"
     },
-    "caveat": "First-pass drafts are present and imported. Source provenance remains incomplete, explicit game mechanics are absent, nine scene headings need review, and continuity is unmeasured."
+    "caveat": "First-pass drafts remain unapproved. All 150 source annotation records are present/imported but UNMEASURED pending specialist review; explicit per-script mechanics, nine scene-heading reviews, visual direction and continuity remain open."
   },
   "phase_4_progress": {
     "episodes_storyboarded": 150,
@@ -207,11 +211,11 @@
     "date": "2026-12-19",
     "duat_world_registry": "present_idempotent_migration_v1",
     "canonical_world_map": "present",
-    "source_dossier_import": "PARTIAL_DUAT_DOSSIER_IMPORTED",
+    "source_dossier_import": "PASS_CI_50721314802_FULL_150_EPISODE_ANNOTATIONS",
     "native_episode_records": "IMPORTED_150_ARCHITECTURE_RECORDS",
     "native_storyboard_panel_records": "IMPORTED_760_TEXTUAL_SHOT_RECORDS",
     "hosted_deployment": "UNVERIFIED",
-    "next_action": "Complete CI verification of native episodes, panels, continuity deltas and audio cue plans; then compile asset production records."
+    "next_action": "Build explicit game mechanics and scene-format repairs in dependency order; then per-episode visual direction and continuity audits."
   },
   "studio_import_audit": {
     "result": "PASS",
@@ -225,7 +229,7 @@
         50
       ],
       "characters": 2,
-      "sourceDocuments": 1
+      "sourceDocuments": 8
     },
     "preservation": "Additive; existing world, episode and character IDs are never overwritten.",
     "limitations": [
@@ -240,9 +244,9 @@
     },
     "repair": "Updated the baseline workspace seed assertion to include the 150 imported Duat episodes and explicitly verify the Duat count.",
     "verification": {
-      "ci_run": 50718385535,
+      "ci_run": 50721314802,
       "conclusion": "success",
-      "note": "Studio test job passed after repairs to baseline episode/panel/state/review counts and idempotence assertions."
+      "note": "Studio tests, frontend production build, Python compilation and Python tests all passed after full source annotation import and repairs to stale one-shot asset and continuity assertions."
     }
   },
   "storyboard_import_audit": {
@@ -423,5 +427,23 @@
     "specialistReview": "unmeasured",
     "studioImported": 20,
     "studioImportPending": 60
+  },
+  "studio_source_annotation_import_audit": {
+    "result": "PASS",
+    "migration": "duat-script-source-annotations-001-150-v1",
+    "sourceDocuments": 8,
+    "annotatedEpisodes": 150,
+    "unannotatedEpisodes": 0,
+    "reviewStatus": "UNMEASURED",
+    "ciRun": 50721314802,
+    "ciConclusion": "success",
+    "checks": [
+      "150 unique episode IDs",
+      "all 150 notes have claim/evidence/invention/review fields",
+      "all 150 notes have at least one source reference",
+      "8 source documents attached to world dossier",
+      "repeat initialization idempotent"
+    ],
+    "caveat": "Repository source annotations are research notes, not Egyptologist approval or final script approval."
   }
 }
