@@ -12,6 +12,7 @@ import { DUAT_STORYBOARD_PANELS_121_140 } from "./seeds/duat-storyboard-panels-1
 import { DUAT_STORYBOARD_PANELS_141_150 } from "./seeds/duat-storyboard-panels-141-150.js";
 import { DUAT_CONTINUITY_STATE_SEED_V1, DUAT_CONTINUITY_SOURCE_DOCS_V1 } from "./seeds/duat-continuity-seed-v1.js";
 import { DUAT_AUDIO_CUE_SEED_V1, DUAT_AUDIO_SOURCE_DOCS_V1 } from "./seeds/duat-audio-cue-seed-v1.js";
+import { DUAT_ASSET_PLAN_V1 } from "./seeds/duat-asset-plan-v1.js";
 
 const DB_NAME = "cinemaswarm-studio";
 const DB_VERSION = 4;
@@ -972,6 +973,27 @@ export async function initializeDatabase() {
     for (const cue of DUAT_AUDIO_CUE_SEED_V1) if (!cueIds.has(cue.id)) tx.objectStore("cues").put(cue);
     tx.objectStore("meta").put({ id: "duat-audio-cue-import-v1", version: 1, worldId: "world-through-the-dust-duat", musicCues: 150, sfxCues: 150, importedAt: new Date().toISOString(), status: "plans-only-no-recorded-audio" });
     await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat audio cue import failed.")); tx.onabort = () => reject(tx.error || new Error("Duat audio cue import interrupted.")); });
+  }
+
+  // Register the 43-item reusable asset queue as a plan document, not generated media.
+  const duatAssetPlanApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-asset-plan-import-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read Duat asset plan metadata."));
+  });
+  if (!duatAssetPlanApplied) {
+    const [worlds, assets] = await Promise.all([listRecords("worlds"), listRecords("assets")]);
+    const world = worlds.find((item) => item.id === "world-through-the-dust-duat");
+    if (!world) throw new Error("Duat world is required before asset plan import.");
+    const now = new Date().toISOString();
+    const planBlob = new Blob([JSON.stringify(DUAT_ASSET_PLAN_V1, null, 2)], { type: "application/json" });
+    const prior = assets.find((item) => item.id === "duat-asset-plan-v1");
+    const planAsset = { ...(prior || {}), id: "duat-asset-plan-v1", name: "Through the Dust · 43-item asset production plan · NOT MEDIA.json", kind: "File", mime: "application/json", size: planBlob.size, blob: prior?.blob || planBlob, worldId: "world-through-the-dust-duat", episodeId: "", panelId: "", tags: ["Duat", "asset-plan", "not-generated", "character", "environment", "prop", "motif"], source: "CinemaSwarm canonical asset-production register and design bibles", status: "Plan · no generated media", mediaStatus: "not-generated", createdAt: prior?.createdAt || now, updatedAt: now };
+    const tx = db.transaction(["worlds", "assets", "meta"], "readwrite");
+    tx.objectStore("worlds").put({ ...world, assetPlan: DUAT_ASSET_PLAN_V1, updatedAt: now });
+    tx.objectStore("assets").put(planAsset);
+    tx.objectStore("meta").put({ id: "duat-asset-plan-import-v1", version: 1, worldId: "world-through-the-dust-duat", reusableAssetPlans: 43, generatedMedia: 0, importedAt: now, status: "plan-document-not-media" });
+    await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat asset plan import failed.")); tx.onabort = () => reject(tx.error || new Error("Duat asset plan import interrupted.")); });
   }
 
   await rebuildWorldContextIndexes();
