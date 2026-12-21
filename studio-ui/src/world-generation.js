@@ -98,7 +98,8 @@ export function validateCompleteWorldSeed(seed, options = {}) {
   for (const requiredKind of ["protagonist", "antagonist", "npc"]) if (!characters.some((character) => character.kind === requiredKind)) throw new TypeError("World cast must include at least one " + requiredKind + " profile with an avatar.");
   const characterNames = new Set();
   for (const [i, c] of characters.entries()) {
-    nonEmpty(c.name, "characters[" + i + "].name", 2);\n    nonEmpty(c.agePresentation, "characters[" + i + "].agePresentation", 2);
+    nonEmpty(c.name, "characters[" + i + "].name", 2);
+    nonEmpty(c.agePresentation, "characters[" + i + "].agePresentation", 2);
     for (const key of ["identity", "biography", "motivation", "conflict", "appearance", "wardrobe", "equipment", "voice", "characterArc", "avatarPrompt"]) nonEmpty(c[key], "characters[" + i + "]." + key, 12);
     list(c.roles, "characters[" + i + "].roles", 1);
     list(c.abilities, "characters[" + i + "].abilities", 1);
