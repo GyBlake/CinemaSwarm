@@ -137,3 +137,10 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Added idempotent `duat-audio-cue-import-v1` migration and regression tests. All cue records explicitly remain Planned / not recorded with null asset IDs. No generated or recorded audio is claimed.
 - Corrected the continuity ledger's stale storyboard count from 750 to 760 after parsing all 30 packet files. Native Studio panels cover EP001–150.
 - The complete native Studio import verification is pending CI. The earlier insufficient-credit blocker remains unchanged for actual score generation.
+
+
+## 2026-12-20 · Continuity import regression repair
+
+- CI run `50717909694` executed the new continuity import test successfully, but exposed another stale assumption in the legacy Jelani seed test: it expected the only character-state record to occupy array index zero.
+- The 150 new Duat state records make array ordering unsuitable as identity. Replaced the positional assertion with a stable lookup by the legacy Jelani panel ID. This preserves the original check without depending on storage ordering.
+- CI rerun is pending on the repaired commit. The earlier episode, panel and state-count regressions have been repaired; the complete suite has not yet passed on the current head.
