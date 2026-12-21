@@ -5,26 +5,26 @@
 
 | EP | Canonical title | Runtime target | Script words | Source provenance | Game mechanic | Visual direction | Continuity QA | Script status |
 |---:|---|---|---:|---|---|---|---|---|
-| 001 | The Last Breath | 75–90 seconds | 264 | PRESENT · UNREVIEWED | DRAFT · BA-01 | DRAFT · PACKET 001 | LOCAL CHECK PASS · GLOBAL UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 002 | Who Is Still Here? | 70–90 seconds | 238 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 003 | The House of the Body | 80–100 seconds | 214 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 004 | The Mouth Opens | 75–95 seconds | 222 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 005 | The Two Companions | 85–105 seconds | 424 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 006 | A Name Is a Door | 75–90 seconds | 247 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 007 | The Dust Road | 80–95 seconds | 239 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 008 | The First Ferryman | 75–90 seconds | 221 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 009 | The River Beneath the River | 80–95 seconds | 242 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 010 | Henu the Scribe | 85–100 seconds | 338 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 011 | Not One Underworld | 80–95 seconds | 226 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 012 | The Hidden Chamber | 75–90 seconds | 212 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 013 | Twelve Divisions | 80–95 seconds | 205 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 014 | The First Watch | 75–90 seconds | 196 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 015 | Names of the Crew | 85–100 seconds | 333 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 016 | The Oar That Remembers | 80–95 seconds | 216 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 017 | The Sand That Eats Sound | 75–90 seconds | 203 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 018 | The First Gate | 85–100 seconds | 223 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 019 | Three Questions at the Threshold | 80–95 seconds | 190 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 020 | The Watchers Who Do Not Sleep | 80–95 seconds | 348 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 001 | The Last Breath | 75–90 seconds | 264 | PRESENT · UNREVIEWED | DRAFT · BA-01 | DRAFT · PACKET 001 | LOCAL PASS · HANDOFF PASS | FIRST-PASS · UNAPPROVED |
+| 002 | Who Is Still Here? | 70–90 seconds | 238 | PRESENT · UNREVIEWED | DRAFT · REN-01 | DRAFT · PACKET 002 | LOCAL PASS · EP003 UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 003 | The House of the Body | 80–100 seconds | 214 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 004 | The Mouth Opens | 75–95 seconds | 222 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 005 | The Two Companions | 85–105 seconds | 424 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 006 | A Name Is a Door | 75–90 seconds | 247 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 007 | The Dust Road | 80–95 seconds | 239 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 008 | The First Ferryman | 75–90 seconds | 221 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 009 | The River Beneath the River | 80–95 seconds | 242 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 010 | Henu the Scribe | 85–100 seconds | 338 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 011 | Not One Underworld | 80–95 seconds | 226 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 012 | The Hidden Chamber | 75–90 seconds | 212 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 013 | Twelve Divisions | 80–95 seconds | 205 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 014 | The First Watch | 75–90 seconds | 196 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 015 | Names of the Crew | 85–100 seconds | 333 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 016 | The Oar That Remembers | 80–95 seconds | 216 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 017 | The Sand That Eats Sound | 75–90 seconds | 203 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 018 | The First Gate | 85–100 seconds | 223 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 019 | Three Questions at the Threshold | 80–95 seconds | 190 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 020 | The Watchers Who Do Not Sleep | 80–95 seconds | 348 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
 | 021 | A Lake of Knives | 80–95 seconds | 211 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
 | 022 | The Ferryman's Price | 85–100 seconds | 232 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
 | 023 | A Field Without Dawn | 75–90 seconds | 189 | MISSING | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
@@ -163,10 +163,10 @@
 - Dialogue, learning focus, on-screen learning line, continuity delta and sound direction are present in all 150 sections.
 - 149 scripts have an explicit end hook; EP150 uses a final image.
 - 141 scripts contain a conventional scene heading; 9 need a scene-heading audit.
-- Explicit source/historical note fields: 0 / 150.
-- Explicit game-mechanic fields: 0 / 150.
-- Explicit script-level visual-direction fields: 0 / 150. The 760 textual storyboard shots are separately linked to all 150 episode records.
-- Final continuity QA: 0 / 150. The 150 state deltas are imported but remain UNMEASURED.
+- Source annotation dossiers: 20 / 150 present and UNREVIEWED; EP021–150 remain MISSING. These are provenance packets, not specialist approvals.
+- Game-mechanic production packets: 2 / 150 (EP001 BA-01 and EP002 REN-01); both are drafts and not playtested.
+- Episode visual-direction packets: 2 / 150 (EP001–002), both drafts and not art-approved. The 760 textual storyboard shots are separately linked to all 150 episode records.
+- Continuity QA: EP001 and EP002 local checks PASS; the EP001→EP002 handoff PASS; EP002→EP003 and the remaining episode chain remain UNMEASURED.
 
 ## Completion rule
 Each row can advance only when source provenance, explicit game mechanic, script-level visual direction or approved storyboard linkage, incoming/outgoing state audit, and runtime/timing review are evidenced. Do not fill missing fields by guessing or by relabeling dramatic invention as historical fact.
@@ -174,4 +174,4 @@ Each row can advance only when source provenance, explicit game mechanic, script
 
 ## Source annotation progress
 
-EP001–020 have source annotation dossiers in `script-source-annotations-001-020.md`; these remain UNMEASURED pending specialist review. EP021–150 remain MISSING. Explicit game mechanics remain unannotated for all 150 scripts.
+EP001–020 have source annotation dossiers in `script-source-annotations-001-020.md`; all remain UNMEASURED pending specialist review. EP021–150 remain MISSING. EP001–002 now have draft game-mechanic and visual-direction packets; neither is approved or playtested.
