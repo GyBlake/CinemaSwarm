@@ -5,11 +5,13 @@ import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
 import { unpackStudioAssetPack } from "./asset-pack.js";
 import { MEDIA_TASKS, buildMediaBrief, formatHiggsfieldHandoff } from "./media-engine.js";
 import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, PRODUCTION_MAP_DEPENDENCIES, PRODUCTION_MAP_NODES, PRODUCTION_MAP_STAGES, CINEMASWARM_CANONICAL_WORLDS, ROUTES, pageFromPath, pathForPage } from "./navigation.js";
+import { AGENT_GOVERNANCE_V1 } from "./seeds/agent-governance-v1.js";
+import { canTransitionAgentLifecycle, validateAgentProfile } from "./agent-governance.js";
 import { createCloudProject, getCloudConfig, getCloudSession, listCloudProjects, pushWorkspaceSnapshot, sendMagicLink, signOutCloud, subscribeToCloudAuth } from "./cloud.js";
 import "./style.css";
 import "./skin.css";
 
-const EMPTY = { worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: [] };
+const EMPTY = { worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: [], agents: [] };
 const STORY_COVER_ART = {
   "world-nexus-genesis": "/artwork/world-nexus-genesis.svg",
   "world-transmigration-phantom-kernel": "/artwork/world-transmigration-phantom-kernel.svg",
@@ -503,7 +505,8 @@ function App() {
   const counts = {
     worlds: data.worlds.length, characters: data.characters.length, episodes: data.episodes.length, panels: data.panels.length,
     assets: data.assets.length, cues: data.cues.length,
-    reviewQueue: data.reviews.filter((review) => review.status === "Not reviewed" || review.status === "Needs changes").length
+    reviewQueue: data.reviews.filter((review) => review.status === "Not reviewed" || review.status === "Needs changes").length,
+    agents: (data.agents || []).length
   };
   const activeWorld = data.worlds.find((world) => world.id === activeWorldId) || data.worlds[0] || null;
 
@@ -578,6 +581,7 @@ function App() {
               {page === "Generation Desk" && <GenerationDesk data={data} onSave={commit} />}
               {page === "Asset Library" && <AssetLibrary data={data} urls={assetUrls} characters={data.characters} search={search} setSearch={setSearch} filter={filter} setFilter={setFilter} onImport={importFiles} onDelete={remove} onSave={commit} />}
               {page === "Sound Studio" && <SoundStudio data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={importFiles} />}
+              {page === "Agent Registry" && <AgentRegistry data={data} onSave={commit} />}
               {page === "Review & Governance" && <ReviewGovernance data={data} onSave={commit} />}
               {page === "Sitemap" && <SiteMap data={data} onCreate={openCreate} onOpenEstate={openEstate} onNavigate={navigate} counts={counts} page={page} />}
               {page === "Cloud & Sync" && <CloudWorkspace
@@ -1888,6 +1892,88 @@ function SoundTimeline({ cues, duration, onEdit }) {
       })}</div></div>;
     })}
   </div>;
+}
+
+function AgentRegistry({ data, onSave }) {
+  const agents = [...(data.agents || [])].sort((a, b) => a.name.localeCompare(b.name));
+  const [pendingStates, setPendingStates] = useState({});
+  useEffect(() => setPendingStates({}), [agents.map((agent) => agent.id + ":" + agent.lifecycleState).join("|")]);
+  const active = agents.filter((agent) => agent.lifecycleState === "active").length;
+  const gestating = agents.filter((agent) => agent.lifecycleState === "gestating").length;
+  const runtimeBound = agents.filter((agent) => agent.runtimeBindingStatus === "connected").length;
+  const permissionLabel = (id) => AGENT_GOVERNANCE_V1.permissionTiers.find((item) => item.id === id)?.label || id;
+  const autonomyLabel = (id) => AGENT_GOVERNANCE_V1.autonomyLevels.find((item) => item.id === id)?.label || id;
+
+  function saveLifecycle(agent) {
+    const nextState = pendingStates[agent.id] || agent.lifecycleState;
+    if (nextState === agent.lifecycleState || !canTransitionAgentLifecycle(agent.lifecycleState, nextState)) return;
+    const now = stamp();
+    const updated = {
+      ...agent,
+      lifecycleState: nextState,
+      lifecycleHistory: [...(agent.lifecycleHistory || []), {
+        from: agent.lifecycleState,
+        to: nextState,
+        changedAt: now,
+        changedBy: "workspace-owner"
+      }],
+      updatedAt: now
+    };
+    onSave("agents", updated, "Agent lifecycle updated");
+    setPendingStates((current) => ({ ...current, [agent.id]: agent.lifecycleState }));
+  }
+
+  return <>
+    <PageHeader eyebrow="SYSTEM / AGENT GOVERNANCE" title="Agent registry" description="Every agent has a lifecycle, an autonomy ceiling, an explicit permission tier and a bounded jurisdiction. Roles can change by context; authority does not silently expand." />
+    <div className="review-summary">
+      <Metric label="REGISTERED AGENTS" value={agents.length} note={"Governance policy v" + AGENT_GOVERNANCE_V1.version} />
+      <Metric label="ACTIVE PROFILES" value={active} note="Eligible for policy evaluation" />
+      <Metric label="GESTATING" value={gestating} note="Not eligible to act" />
+      <Metric label="RUNTIME BOUND" value={runtimeBound} note="Connected execution runtimes" />
+    </div>
+    <div className="agent-governance-banner">
+      <div><b>Policy boundary</b><p>Profiles and the authorization evaluator are registered locally. Runtime binding is not connected yet, so this page does not claim that these agents are already executing tasks. External actions, spending, publication, deletion, canon locks and permission changes remain human-gated.</p></div>
+      <span className="agent-policy-version">POLICY {AGENT_GOVERNANCE_V1.version}</span>
+    </div>
+    <div className="agent-registry-grid">
+      {agents.map((agent) => {
+        const validation = validateAgentProfile(agent);
+        const selectedState = pendingStates[agent.id] || agent.lifecycleState;
+        const canSave = selectedState !== agent.lifecycleState && canTransitionAgentLifecycle(agent.lifecycleState, selectedState);
+        const lifecycleOptions = AGENT_GOVERNANCE_V1.lifecycleStates.filter((state) => state === agent.lifecycleState || canTransitionAgentLifecycle(agent.lifecycleState, state));
+        const allowedDomains = agent.jurisdiction?.allowedDomains || [];
+        const blockedDomains = agent.jurisdiction?.blockedDomains || [];
+        return <article className="agent-registry-card" key={agent.id}>
+          <div className="agent-card-head">
+            <div><span className="card-kicker">{String(agent.kind || "agent").replaceAll("-", " ").toUpperCase()}</span><h3>{agent.name}</h3><p>{agent.primaryRole}</p></div>
+            <span className={"status-label agent-lifecycle " + agent.lifecycleState}>{agent.lifecycleState}</span>
+          </div>
+          <div className="agent-chip-row">
+            <span className={"agent-chip " + (agent.visibility === "private" ? "private" : "internal")}>{agent.visibility === "private" ? "Private · excluded from public output" : "Internal profile"}</span>
+            <span className="agent-chip">{agent.runtimeBindingStatus || "runtime-not-bound"}</span>
+          </div>
+          <div className="agent-detail-grid">
+            <div><small>ROLES</small><strong>{(agent.roles || []).map((role) => role.id + (role.primary ? " · primary" : " · contextual")).join(", ")}</strong></div>
+            <div><small>JURISDICTION</small><strong>{allowedDomains.join(", ") || "None assigned"}</strong></div>
+            <div><small>AUTONOMY</small><strong>{autonomyLabel(agent.autonomyLevel)}</strong></div>
+            <div><small>PERMISSION</small><strong>{permissionLabel(agent.permissionTier)}</strong></div>
+          </div>
+          <div className="agent-capability-block"><small>CAPABILITIES</small><div>{(agent.capabilities || []).map((capability) => <span key={capability}>{capability.replaceAll("_", " ")}</span>)}</div></div>
+          <div className="agent-guardrail-block">
+            <div><small>BLOCKED DOMAINS</small><p>{blockedDomains.length ? blockedDomains.join(" · ") : "None declared"}</p></div>
+            <div><small>HUMAN APPROVAL GATES</small><p>{(agent.approvalGates || []).map((gate) => gate.replaceAll("_", " ")).join(" · ") || "None declared"}</p></div>
+          </div>
+          <div className="agent-lifecycle-form">
+            <label>Lifecycle state<select value={selectedState} onChange={(event) => setPendingStates((current) => ({ ...current, [agent.id]: event.target.value }))}>{lifecycleOptions.map((state) => <option value={state} key={state}>{state}</option>)}</select></label>
+            <button className="button-secondary" disabled={!canSave} onClick={() => saveLifecycle(agent)}>Save lifecycle</button>
+          </div>
+          {agent.notes && <p className="agent-notes">{agent.notes}</p>}
+          <div className={"agent-validation " + (validation.valid ? "valid" : "invalid")}>{validation.valid ? "Profile invariants valid" : "Profile invalid: " + validation.errors.join(", ")}</div>
+        </article>;
+      })}
+    </div>
+    <div className="governance-footnote"><b>Authority is not personality</b><p>A contextual role never grants new permissions. The policy evaluator blocks inactive agents, unknown domains, ungranted capabilities and permission escalation. The cloud adapter can sync project-scoped profiles, while local backup remains the source-preserving path.</p></div>
+  </>;
 }
 
 function ReviewGovernance({ data, onSave }) {
