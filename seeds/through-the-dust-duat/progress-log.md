@@ -356,3 +356,15 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Updated continuity ledger to v2.8.0. Packet remains repository planning material: not Studio-imported, playtested, art-approved, generated, recorded, rendered or published.
 - No paid media generation was attempted. The music-generation credit gate remains unchanged.
 - Next sequential dependency: inspect EP011's script, source annotation and storyboard; preserve Henu's unresolved musical interval and the Pharaoh's source-aware learning.
+
+
+## 2026-12-21 · EP011 production packet and source-distinction gate
+
+- Inspected EP011's screenplay, source annotation, storyboard and DUAT-GM-011 mechanic before editing.
+- Added `episode-production-packet-011.md` with Concept Weaving, a five-shot direction, source provenance boundaries, audio continuity, asset dependencies and state handoff.
+- Preserved the Amduat and Book of Gates as distinct compositions. The series route is explicitly a modern dramatic synthesis, not a universal ancient Egyptian map.
+- The comparison panels are editorial/facsimile assets pending exact source selection; no invented ancient text, pseudo-hieroglyphs, generic blended guardians or unsourced scene order are authorized.
+- EP010→EP011 local handoff is PASS. EP011→EP012 remains UNMEASURED pending the next episode's script/storyboard review.
+- Updated continuity ledger to v2.9.0. Packet remains repository planning material only: not Studio-imported, playtested, art-approved, generated, recorded, rendered or published.
+- No paid media generation was attempted. The music-generation credit gate remains unchanged.
+- Next sequential dependency: inspect EP012's script, source annotation and storyboard; preserve the separate-composition comparison and star-ceiling transition.
