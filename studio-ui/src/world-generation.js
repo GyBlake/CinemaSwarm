@@ -112,7 +112,7 @@ export function validateCompleteWorldSeed(seed, options = {}) {
 
   const factions = list(seed.factions, "factions", 2);
   uniqueIds(factions, "factions");
-  for (const [i, f] of factions.entries()) for (const key of ["name", "purpose", "structure", "visualIdentity"]) nonEmpty(f[key], "factions[" + i + "]." + key, 12);
+  for (const [i, f] of factions.entries()) { for (const key of ["name", "purpose", "structure", "visualIdentity"]) nonEmpty(f[key], "factions[" + i + "]." + key, 12); textList(f.resources, "factions[" + i + "].resources", 1); textList(f.relationships, "factions[" + i + "].relationships", 1); }
   const seasons = list(seed.seasons, "seasons", 1);
   uniqueIds(seasons, "seasons");
   const episodeIds = new Set();
