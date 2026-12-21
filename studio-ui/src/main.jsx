@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { getWorkspacePreference, initializeDatabase, readWorkspace, removeRecord, saveRecord, setWorkspacePreference } from "./db.js";
+import { getWorkspacePreference, initializeDatabase, readWorkspace, removeRecord, saveRecord, saveWorkspaceBundle, setWorkspacePreference } from "./db.js";
 import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
 import { unpackStudioAssetPack } from "./asset-pack.js";
 import { buildNexusSeedImport } from "./nexus-seed-import.js";
+import { buildCompleteWorldImport, validateCompleteWorldSeed } from "./world-generation.js";
 import { MEDIA_TASKS, buildMediaBrief, formatHiggsfieldHandoff } from "./media-engine.js";
 import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, PRODUCTION_MAP_DEPENDENCIES, PRODUCTION_MAP_NODES, PRODUCTION_MAP_STAGES, ROUTES, pageFromPath, pathForPage } from "./navigation.js";
 import { createCloudProject, getCloudConfig, getCloudSession, listCloudProjects, pushWorkspaceSnapshot, sendMagicLink, signOutCloud, subscribeToCloudAuth } from "./cloud.js";
@@ -340,6 +341,41 @@ function App() {
     }
   }
 
+  async function handleGenerateWorldFromPrompt(prompt, episodeCount, onProgress) {
+    const workspace = await readWorkspace();
+    onProgress("Building the world bible, cast, factions, locations and episode architecture…");
+    const response = await fetch("/api/worlds/generate", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt, episodeCount })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "World generation could not start.");
+    const seed = result.seed;
+    const audit = validateCompleteWorldSeed(seed, { expectedEpisodes: episodeCount });
+    if (workspace.worlds.some((world) => world.worldId === seed.worldId)) throw new Error("This generated world ID already exists. Generate a fresh world revision.");
+    const avatarAssets = [];
+    for (let index = 0; index < seed.characters.length; index++) {
+      const character = seed.characters[index];
+      onProgress("Generating avatar " + (index + 1) + " of " + seed.characters.length + " · " + character.name + "…");
+      const avatarResponse = await fetch("/api/worlds/avatar", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: character.avatarPrompt })
+      });
+      const avatarResult = await avatarResponse.json().catch(() => ({}));
+      if (!avatarResponse.ok || !avatarResult.dataUrl) throw new Error("Avatar generation failed for " + character.name + ". Nothing was imported. " + (avatarResult.error || ""));
+      const binary = atob(avatarResult.dataUrl.split(",")[1]);
+      const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+      avatarAssets.push({ characterId: character.id, mime: avatarResult.mime || "image/png", blob: new Blob([bytes], { type: avatarResult.mime || "image/png" }) });
+    }
+    onProgress("Auditing completeness and saving the complete world package…");
+    const plan = buildCompleteWorldImport(seed, avatarAssets, stamp());
+    await saveWorkspaceBundle(plan.records);
+    await refresh();
+    navigate("Worlds");
+    const totals = Object.values(plan.records).reduce((sum, records) => sum + records.length, 0);
+    setToast("World generated · " + audit.characterCount + " characters with avatars · " + audit.episodeCount + " episodes · " + audit.sceneCount + " fully directed scenes · " + totals + " records saved");
+  }
+
   async function handleNexusSeedImport(seed) {
     try {
       const workspace = await readWorkspace();
@@ -572,7 +608,7 @@ function App() {
             <>
               {error && <div className="error-banner"><span>{error}</span><button onClick={() => setError("")}>Dismiss</button></div>}
               {page === "Overview" && <Overview data={data} urls={assetUrls} counts={counts} onNavigate={navigate} onCreate={openCreate} />}
-              {page === "Worlds" && <Worlds data={data} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={handleNexusSeedFile} />}
+              {page === "Worlds" && <Worlds data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={handleNexusSeedFile} onGenerate={handleGenerateWorldFromPrompt} />}
               {page === "Characters" && <Characters data={data} urls={assetUrls} onCreate={openCreate} onDelete={remove} />}
               {page === "Episodes" && <Episodes data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
               {page === "Script" && <Screenplay data={data} onSave={commit} />}
@@ -863,11 +899,11 @@ function Metric({ label, value, note }) {
   return <div className="metric-card"><span>{label}</span><b>{String(value).padStart(2, "0")}</b><small>{note}</small></div>;
 }
 
-function Worlds({ data, onCreate, onSave, onDelete, onImport }) {
-  const nexusSeedInputRef = useRef(null);
+function Worlds({ data, urls, onCreate, onSave, onDelete, onImport, onGenerate }) {
+  const nexusSeedInputRef = useRef(null);\n  const [genesisOpen, setGenesisOpen] = useState(false);
   return <>
-    <PageHeader eyebrow="FOUNDATION / CONTINUITY" title="Worlds" description="Each universe is an isolated world card. Expand the sections to inspect its bible, canon, cast, episodes, and complete imported source material." actions={<><button className="button-secondary" onClick={() => nexusSeedInputRef.current?.click()}>Import Nexus seed ↥</button><button className="button-primary" onClick={() => onCreate("world")}>＋ Create world</button><input ref={nexusSeedInputRef} type="file" accept=".json,application/json" hidden onChange={(event) => { onImport(event.target.files?.[0]); event.target.value = ""; }} /></>} />
-    {data.worlds.length ? <div className="world-grid">{data.worlds.map((world, index) => {
+    <PageHeader eyebrow="FOUNDATION / CONTINUITY" title="Worlds" description="Each universe is an isolated world card. Expand the sections to inspect its bible, canon, cast, episodes, and complete imported source material." actions={<><button className="button-secondary" onClick={() => nexusSeedInputRef.current?.click()}>Import Nexus seed ↥</button><button className="button-secondary" onClick={() => onCreate("world")}>＋ Blank world</button><button className="button-primary" onClick={() => setGenesisOpen(true)}>✧ Generate from prompt</button><input ref={nexusSeedInputRef} type="file" accept=".json,application/json" hidden onChange={(event) => { onImport(event.target.files?.[0]); event.target.value = ""; }} /></>} />
+    {genesisOpen && <WorldGenesisModal onClose={() => setGenesisOpen(false)} onGenerate={onGenerate} />}\n    {data.worlds.length ? <div className="world-grid">{data.worlds.map((world, index) => {
       const characters = data.characters.filter((item) => item.worldId === world.id);
       const episodes = data.episodes.filter((item) => item.worldId === world.id).sort((a, b) => (a.number || 0) - (b.number || 0));
       const panels = data.panels.filter((panel) => episodes.some((episode) => episode.id === panel.episodeId));
@@ -908,13 +944,13 @@ function Worlds({ data, onCreate, onSave, onDelete, onImport }) {
           <details className="world-info-dropdown">
             <summary><span>Cast & characters</span><small>{characters.length} linked records</small></summary>
             <div className="world-info-content">
-              {characters.length ? <div className="world-linked-list">{characters.map((character) => <article key={character.id}><b>{character.name}</b><small>{character.role || "Role not specified"} · {character.status || "Draft"}</small><p>{character.identity || "No identity summary recorded."}</p></article>)}</div> : <p>No characters are linked to this world yet.</p>}
+              {characters.length ? <div className="world-linked-list">{characters.map((character) => <article className="world-cast-row" key={character.id}>{character.avatarAssetId && urls[character.avatarAssetId] ? <img src={urls[character.avatarAssetId]} alt={character.name + " avatar"} /> : <div className="world-cast-fallback">◉</div>}<div className="world-cast-copy"><b>{character.name}</b><small>{character.role || "Role not specified"} · {character.status || "Draft"} · {character.avatarStatus || "Avatar not generated"}</small><p>{character.identity || "Identity profile unavailable."}</p><button className="inline-link" onClick={() => onCreate("character", character)}>Edit character ↗</button></div></article>)}</div> : <p>No characters are linked to this world yet.</p>}
             </div>
           </details>
           <details className="world-info-dropdown">
             <summary><span>Episodes & production</span><small>{episodes.length} episodes · {panels.length} panels</small></summary>
             <div className="world-info-content">
-              {episodes.length ? <div className="world-linked-list">{episodes.map((episode) => <article key={episode.id}><b>E{String(episode.number || 0).padStart(2, "0")} · {episode.title}</b><small>{episode.status || "Seed"} · {episode.targetRuntime || "Runtime unset"}</small><p>{episode.synopsis || "No synopsis recorded."}</p></article>)}</div> : <p>No episodes are linked to this world yet.</p>}
+              {episodes.length ? <div className="world-linked-list">{episodes.map((episode) => <article key={episode.id}><b>E{String(episode.number || 0).padStart(2, "0")} · {episode.title}</b><small>{episode.status || "Seed"} · {episode.targetRuntime || "Runtime unset"}</small><p>{episode.synopsis || "No synopsis recorded."}</p><button className="inline-link" onClick={() => onCreate("episode", episode)}>Edit episode ↗</button>{panels.filter((panel) => panel.episodeId === episode.id).map((panel) => <div className="world-scene-row" key={panel.id}><span>SCENE {String(panel.number).padStart(2, "0")}</span><b>{panel.title}</b><small>{panel.videoPrompt ? "Video prompt ready" : "Scene direction missing"}</small><button className="inline-link" onClick={() => onCreate("panel", panel)}>Edit scene ↗</button></div>)}</article>)}</div> : <p>No episodes are linked to this world yet.</p>}
             </div>
           </details>
         </div>
@@ -924,6 +960,33 @@ function Worlds({ data, onCreate, onSave, onDelete, onImport }) {
   </>;
 }
 
+
+function WorldGenesisModal({ onClose, onGenerate }) {
+  const [prompt, setPrompt] = useState("");
+  const [episodeCount, setEpisodeCount] = useState("6");
+  const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState("");
+  const [error, setError] = useState("");
+  async function submit(event) {
+    event.preventDefault(); setBusy(true); setError(""); setProgress("Preparing world genesis…");
+    try { await onGenerate(prompt, Number(episodeCount), setProgress); onClose(); }
+    catch (err) { setError(err.message || "World generation failed. No partial world was imported."); }
+    finally { setBusy(false); }
+  }
+  return <div className="modal-backdrop genesis-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget && !busy) onClose(); }}>
+    <section className="editor-modal genesis-modal" role="dialog" aria-modal="true" aria-labelledby="genesis-title">
+      <div className="modal-header"><div><span className="eyebrow">WORLD GENESIS / COMPLETE PACKAGE</span><h2 id="genesis-title">Create a world from a prompt</h2></div><button className="icon-button" disabled={busy} onClick={onClose} aria-label="Close">×</button></div>
+      <form onSubmit={submit}>
+        <label className="form-field"><span>Describe the world you want</span><textarea rows={7} minLength={20} maxLength={12000} required value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="A mythic Afro-Caribbean science-fantasy archipelago where a young fisher discovers an ancient system beneath the sea. Describe the people, conflicts, cultures, visual language, tone, and story you want…" /></label>
+        <label className="form-field"><span>Initial episode package</span><select value={episodeCount} onChange={(event) => setEpisodeCount(event.target.value)}><option value="3">3 episodes · proof of world</option><option value="6">6 episodes · pilot arc</option><option value="9">9 episodes · extended arc</option><option value="12">12 episodes · complete season</option></select></label>
+        <div className="genesis-includes"><b>Included in this generation</b><div>World bible · named cast and NPCs · character biographies · voice profiles · avatar images · locations · factions · season arc · episode synopses · detailed scenes · camera and lighting direction · video prompts · sound and music direction · continuity handoffs.</div><small>Every character avatar is generated before import. If an avatar or required scene field fails, the world is not partially saved.</small></div>
+        {busy && <div className="genesis-progress"><span className="loader" /><div><b>Gestating your world</b><small>{progress}</small></div></div>}
+        {error && <div className="form-error">{error}</div>}
+        <div className="modal-actions"><button type="button" className="button-secondary" disabled={busy} onClick={onClose}>Cancel</button><button type="submit" className="button-primary" disabled={busy || prompt.trim().length < 20}>{busy ? "Generating…" : "Generate complete world →"}</button></div>
+      </form>
+    </section>
+  </div>;
+}
 
 function WorldSourceDossier({ dossier, worldIndex }) {
   const [open, setOpen] = useState(false);
