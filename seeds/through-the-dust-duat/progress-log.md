@@ -153,3 +153,11 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Every plan remains `planned`, `not-generated`, and `not-approved`. The 760 storyboard shots are explicitly unmapped to asset IDs until their dependencies are reviewed. No image, model, animation, voice or sound asset is claimed.
 - Added regression coverage for family counts, source attachment and the non-media boundary. The workspace backup test was updated for the additional plan document.
 - CI verification is pending. The existing historical period and visual identity approval locks remain open.
+
+
+## 2026-12-20 · Studio estate verification and visual references
+
+- GitHub Actions run `50718385535` passed the Studio test job after repairs to the legacy workspace seed assertions and the season-3 `Next hook / final image` parser. The full native import is verified at this commit: 150 episode architecture records, 760 textual storyboard shot records, 150 draft/unmeasured continuity states, 300 audio cue plans and one 43-item asset-plan document.
+- Added a period-aware visual reference register using museum and academic sources. It documents specific examples for ba iconography, Amduat, Book of Gates, Book of the Dead judgment, shabtis, heart scarabs, boats, canopic equipment, Ptah and creation traditions. It explicitly distinguishes object periods and textual traditions.
+- Linked 12 of 43 reusable asset plans to contextual source IDs; 31 remain unreferenced. The updated plan and reference dossier are being refreshed into Studio under a versioned migration; its latest CI run is pending.
+- No generated images, 3D models, animations, voice tracks, music recordings, SFX masters or episode renders exist as a result of this work. The visual plan remains unapproved and the Pharaoh's historical/material-culture frame remains unresolved.
