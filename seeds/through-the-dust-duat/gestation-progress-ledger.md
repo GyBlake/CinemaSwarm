@@ -47,3 +47,31 @@
 3. Build/fix episode-level continuity and source-annotation ledgers before downstream storyboards.
 4. Preserve the Afrocentric visual canon in every character and asset prompt.
 5. Do not mark production complete without playable masters, QA evidence, and a verified archive.
+
+
+### Work unit: episode architecture audit + EP001 screenplay
+
+**Repository evidence inspected**
+- `seeds/through-the-dust-duat/world-index.json` declares 150 episodes, 3 seasons, 50 episodes per season, and 1–2 minute duration.
+- `seeds/through-the-dust-duat/season-architecture.md` contains exactly 150 unique episode IDs (001–150), with no missing IDs. Its roster is an outline/learning-beat index, not 150 full screenplays.
+- `studio-ui/src/seeds/duat-script-source-annotations-001-150.js` contains 150 unique source-annotation records. These are research/provenance records, not screenplay files.
+- `seeds/through-the-dust-duat/script-source-annotations-001-020.md` supplies the EP001 evidence boundary: British Museum EA61884 is a later-period ba-bird witness; the visible ba and physician scene are dramatic invention.
+- Candidate screenplay paths were checked; no separate EP001 screenplay existed at the tested paths before this work unit. This is not a claim that every possible path was exhaustively enumerated.
+
+**Changed**
+- `seeds/through-the-dust-duat/season-architecture.md`: differentiated EP150's title from EP149 while preserving the 150-ID roster.
+- `seeds/through-the-dust-duat/scripts/season-1/EP001-the-last-breath.md`: created the first 90-second screenplay draft with evidence/interpretation/invention separation, continuity state, audio cue, and acceptance checklist.
+- This ledger updated with the measured inventory and remaining gates.
+
+**Acceptance audit**
+- [x] 150 unique IDs, EP001–EP150, no gaps.
+- [x] 3-season map and 1–2 minute contract present in world index.
+- [x] EP149/EP150 duplicate title corrected at architecture level.
+- [x] EP001 screenplay draft exists and targets 90 seconds.
+- [x] EP001 historical witness and dramatic invention explicitly distinguished.
+- [x] EP001 applies Afrocentric Ta-Merry Kemet direction.
+- [ ] 150 screenplay drafts exist: currently only EP001 created in this work unit; full script gate remains OPEN.
+- [ ] Episode-by-episode duration and continuity audit.
+- [ ] Storyboards, media assets, audio, renders, publication and archive remain unverified.
+
+**Phase status:** episode architecture inventory PASS for count/season contract; screenplay production IN PROGRESS (1/150 drafted, not yet QA-approved).
