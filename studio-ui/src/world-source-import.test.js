@@ -412,7 +412,7 @@ test("Through the Dust imports EP005 ba/ka distinction and verifies the EP004-to
   assert.ok(ep005.assetDependencies.some((item) => item.id === "CHR-004"));
   assert.ok(ep005.assetDependencies.some((item) => item.id === "CHR-008"));
   assert.equal(ep005.continuityAudit.incomingHandoffStatus, "PASS_EP004_TO_EP005");
-  assert.equal(ep005.continuityAudit.crossEpisodeStatus, "UNMEASURED_PENDING_EP006");
+  assert.equal(ep005.continuityAudit.crossEpisodeStatus, "UNMEASURED_EP005_TO_EP006_TERMS");
   assert.equal(ep005.productionPacket.acceptance.generatedMedia, 0);
   assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-production-packet-005.md"));
   const repeated = await initializeDatabase();
