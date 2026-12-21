@@ -1687,6 +1687,43 @@ export async function initializeDatabase() {
     });
   }
 
+
+  // Reconcile EP005's one-shot boatman dependency for databases that already imported packet v1.
+  const duatEpisode005AssetsV2Applied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-production-packet-e005-assets-v2");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read EP005 asset reconciliation metadata."));
+  });
+  if (!duatEpisode005AssetsV2Applied) {
+    const episodes = await listRecords("episodes");
+    const ep005 = episodes.find((item) => item.id === "duat-s1-e005");
+    if (!ep005 || ep005.productionPacket?.id !== DUAT_PRODUCTION_PACKET_005_V1.id) throw new Error("EP005 asset reconciliation requires its imported production packet.");
+    const canonicalDependencies = DUAT_PRODUCTION_PACKET_005_V1.assetDependencies;
+    const now = new Date().toISOString();
+    const tx = db.transaction(["episodes", "meta"], "readwrite");
+    tx.objectStore("episodes").put({
+      ...ep005,
+      assetDependencies: canonicalDependencies,
+      productionPacket: { ...ep005.productionPacket, assetDependencies: canonicalDependencies },
+      updatedAt: now
+    });
+    tx.objectStore("meta").put({
+      id: "duat-production-packet-e005-assets-v2",
+      version: 2,
+      worldId: "world-through-the-dust-duat",
+      episodeId: "duat-s1-e005",
+      oneShotAssetId: "ONE-SHOT-BOATMAN-EP005-001",
+      distinctFrom: "CHR-008",
+      status: "planned-not-generated-not-approved",
+      reconciledAt: now
+    });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("EP005 asset reconciliation failed."));
+      tx.onabort = () => reject(tx.error || new Error("EP005 asset reconciliation interrupted."));
+    });
+  }
+
   // Import EP006's ren-recognition threshold packet and its guardian asset dependency.
   const duatEpisodePacket006Applied = await new Promise((resolve, reject) => {
     const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-production-packet-e006-v1");
