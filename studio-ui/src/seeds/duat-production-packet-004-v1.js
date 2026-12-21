@@ -180,7 +180,7 @@ export const DUAT_PRODUCTION_PACKET_004_V1 = {
     },
     "localStatus": "PASS",
     "incomingHandoffStatus": "PASS_EP003_TO_EP004",
-    "crossEpisodeStatus": "UNMEASURED_PENDING_EP005"
+    "crossEpisodeStatus": "PASS_EP004_TO_EP005"
   },
   "acceptance": {
     "sourceAnnotation": "PRESENT_UNREVIEWED",
@@ -188,7 +188,7 @@ export const DUAT_PRODUCTION_PACKET_004_V1 = {
     "visualDirection": "DRAFT_NOT_ART_APPROVED",
     "incomingHandoff": "PASS",
     "localContinuity": "PASS",
-    "crossEpisodeContinuity": "UNMEASURED",
+    "crossEpisodeContinuity": "PASS",
     "scriptApproval": "NOT_APPROVED",
     "generatedMedia": 0,
     "renderedMedia": 0
