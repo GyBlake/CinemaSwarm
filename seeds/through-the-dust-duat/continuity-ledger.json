@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "1.9.3",
+  "version": "1.9.4",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -224,7 +224,7 @@
     }
   },
   "storyboard_import_audit": {
-    "result": "IMPLEMENTED_PENDING_CI",
+    "result": "REPAIR_IN_PROGRESS",
     "coverage": "EP001–150",
     "episodes": 150,
     "textualPanels": 760,
@@ -237,6 +237,19 @@
       "additive idempotent migration"
     ],
     "audit_note": "The earlier 750-row count was stale. A fresh parse of the 30 canonical storyboard packets found 760 table shot rows; the import manifest uses that exact count.",
-    "limitation": "Textual storyboard shot plans only; no illustrated panels, approved visual references or generated assets."
+    "limitation": "Textual storyboard shot plans only; no illustrated panels, approved visual references or generated assets.",
+    "first_ci_findings": [
+      {
+        "run": 50717672684,
+        "conclusion": "failure",
+        "failure": "Legacy workspace seed test expected 11 panels; importing EP001–020 correctly raised the total to 121."
+      },
+      {
+        "run": 50717652276,
+        "conclusion": "failure",
+        "failure": "Same stale panel-count assertion (121 versus 11) while first storyboard tranche was present."
+      }
+    ],
+    "repair": "Updated backup.test.js to expect 771 total panels (11 existing Jelani panels + 760 Duat textual storyboard panels) and explicitly assert the 760 Duat panel count."
   }
 }
