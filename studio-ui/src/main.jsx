@@ -6,12 +6,13 @@ import { unpackStudioAssetPack } from "./asset-pack.js";
 import { buildNexusSeedImport } from "./nexus-seed-import.js";
 import { buildCompleteWorldImport, validateCompleteWorldSeed } from "./world-generation.js";
 import { MEDIA_TASKS, buildMediaBrief, formatHiggsfieldHandoff } from "./media-engine.js";
+import { evaluateProductionRun } from "./production-orchestrator.js";
 import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, PRODUCTION_MAP_DEPENDENCIES, PRODUCTION_MAP_NODES, PRODUCTION_MAP_STAGES, ROUTES, pageFromPath, pathForPage } from "./navigation.js";
 import { createCloudProject, getCloudConfig, getCloudSession, listCloudProjects, pushWorkspaceSnapshot, sendMagicLink, signOutCloud, subscribeToCloudAuth } from "./cloud.js";
 import "./style.css";
 import "./skin.css";
 
-const EMPTY = { worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: [] };
+const EMPTY = { worlds: [], characters: [], episodes: [], panels: [], characterStates: [], assets: [], cues: [], reviews: [], productionRuns: [] };
 const uid = (prefix) => prefix + "-" + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2));
 const stamp = () => new Date().toISOString();
 const prettyDate = (value) => value ? new Date(value).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "—";
@@ -400,6 +401,7 @@ function App() {
     }
     onProgress("Auditing completeness and saving the complete world package…");
     const plan = buildCompleteWorldImport(seed, avatarAssets, stamp());
+    plan.records.productionRuns = [{ id: "production-run-" + plan.world.id, worldId: plan.world.id, status: "Active", createdAt: stamp(), updatedAt: stamp(), stageStates: {} }];
     await saveWorkspaceBundle(plan.records);
     await refresh();
     navigate("Worlds");
@@ -642,6 +644,7 @@ function App() {
               {page === "Worlds" && <Worlds data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onImport={handleNexusSeedFile} onGenerate={handleGenerateWorldFromPrompt} />}
               {page === "Characters" && <Characters data={data} urls={assetUrls} onCreate={openCreate} onDelete={remove} />}
               {page === "Episodes" && <Episodes data={data} onCreate={openCreate} onSave={commit} onDelete={remove} />}
+              {page === "Production Run" && <ProductionRun data={data} onSave={commit} onNavigate={navigate} />}
               {page === "Script" && <Screenplay data={data} onSave={commit} />}
               {page === "Panel Board" && <PanelBoard data={data} urls={assetUrls} onCreate={openCreate} onSave={commit} onDelete={remove} onExport={exportShotList} />}
               {page === "Generation Desk" && <GenerationDesk data={data} onSave={commit} />}
@@ -1277,6 +1280,58 @@ function CloudWorkspace({
       </div>
     </>}
     <div className="cloud-boundary-note"><b>Sync boundary</b><p>This first connection is deliberately one-way: local records are pushed to a selected cloud project. It does not yet pull remote changes, reconcile concurrent edits, or delete remote records. Keep the ZIP backup before migrating important work.</p></div>
+  </>;
+}
+
+function ProductionRun({ data, onSave, onNavigate }) {
+  const [worldId, setWorldId] = useState(data.worlds[0]?.id || "");
+  useEffect(() => {
+    if (!data.worlds.some((world) => world.id === worldId)) setWorldId(data.worlds[0]?.id || "");
+  }, [data.worlds, worldId]);
+  const world = data.worlds.find((item) => item.id === worldId);
+  const run = data.productionRuns.find((item) => item.worldId === worldId);
+  const stages = world ? evaluateProductionRun(worldId, data, run || {}) : [];
+  const complete = stages.filter((stage) => stage.status === "complete").length;
+  const ready = stages.find((stage) => stage.status === "ready");
+  async function startRun() {
+    if (!world) return;
+    await onSave("productionRuns", {
+      id: "production-run-" + world.id,
+      worldId: world.id,
+      status: "Active",
+      createdAt: stamp(),
+      updatedAt: stamp(),
+      stageStates: {}
+    }, "Production run created for " + (world.displayTitle || world.name));
+  }
+  async function recordArchive() {
+    if (!run || stages.find((stage) => stage.id === "qa")?.status !== "complete") return;
+    const location = window.prompt("Enter the verified backup filename, archive path, or cloud snapshot reference. Do not mark this complete until the backup exists.");
+    if (!location?.trim()) return;
+    await onSave("productionRuns", {
+      ...run,
+      status: "Archived",
+      updatedAt: stamp(),
+      stageStates: { ...(run.stageStates || {}), archive: { location: location.trim(), completedAt: stamp() } }
+    }, "Archive receipt recorded");
+  }
+  return <>
+    <PageHeader eyebrow="PRODUCTION / END-TO-END CONTROL" title="Production run" description="One world, one production ledger. Every gate is calculated from that world's own records and linked media. No phantom episodes from other worlds." actions={world ? <button className="button-secondary" onClick={() => onNavigate("Worlds")}>Open world</button> : null} />
+    {!data.worlds.length ? <EmptyState title="Generate a world first" body="A production run is created automatically when prompt-to-world genesis completes. You can also start one for an existing world." action="Go to Worlds" onClick={() => onNavigate("Worlds")} /> : <>
+      <div className="production-run-toolbar">
+        <label><span className="toolbar-label">WORLD ESTATE</span><select className="select-control" value={worldId} onChange={(event) => setWorldId(event.target.value)}>{data.worlds.map((item) => <option key={item.id} value={item.id}>{item.displayTitle || item.name}</option>)}</select></label>
+        <div className="production-run-progress"><b>{complete}/{stages.length}</b><span>GATES COMPLETE</span><div className="production-progress-track"><i style={{ width: (complete / Math.max(1, stages.length) * 100) + "%" }} /></div></div>
+        {!run && <button className="button-primary" onClick={startRun}>＋ Start production run</button>}
+      </div>
+      {run ? <div className="production-run-summary"><div><span className="eyebrow">ACTIVE WORLD</span><h2>{world.displayTitle || world.name}</h2><p>{world.logline || "No logline recorded."}</p></div><div className="production-run-state"><b>{run.status || "Active"}</b><small>Created {prettyDate(run.createdAt)}</small></div></div> : <div className="production-run-empty"><b>No run ledger exists for this world yet.</b><p>Start a run to track this world's episodes, shots, media, sound, QA and archive independently.</p></div>}
+      <div className="production-stage-list">{stages.map((stage, index) => <article className={"production-stage production-stage-" + stage.status} key={stage.id}>
+        <div className="production-stage-number">{String(index + 1).padStart(2, "0")}</div>
+        <div className="production-stage-copy"><div className="production-stage-title"><h3>{stage.label}</h3><span className={"status-label " + (stage.status === "complete" ? "status-approved" : stage.status === "blocked" ? "status-blocked" : "status-pending")}>{stage.status === "complete" ? "Complete" : stage.status === "blocked" ? "Blocked by earlier gate" : "Ready for work"}</span></div><p>{stage.instruction}</p><small>{stage.detail}</small><div className="production-stage-meter"><i style={{ width: (Math.min(stage.count, stage.total) / Math.max(1, stage.total) * 100) + "%" }} /></div></div>
+        <div className="production-stage-actions"><span>{Math.min(stage.count, stage.total)}/{stage.total}</span><button className="button-secondary" onClick={() => onNavigate(stage.page)}>{stage.page === "Asset Library" ? "Open assets" : "Open workspace"}</button></div>
+      </article>)}</div>
+      <div className="production-run-footer"><div><b>Completion rule</b><p>Gates are not marked complete by clicking a button. CinemaSwarm checks linked records and media. Final archive requires a verified backup location entered after QA passes.</p></div><button className="button-primary" disabled={!run || stages.find((stage) => stage.id === "qa")?.status !== "complete" || stages.at(-1)?.status === "complete"} onClick={recordArchive}>Record verified archive</button></div>
+      <div className="production-run-boundary"><b>Provider boundary</b><p>Rendering, voice/music generation and final editing are still external manual handoffs in this branch. This ledger tracks their real imported outputs; it does not pretend to submit provider jobs or render episodes automatically.</p></div>
+    </>}
   </>;
 }
 
