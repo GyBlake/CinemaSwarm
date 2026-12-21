@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -20,7 +20,8 @@
     "6_assets": "unmeasured",
     "7_render_edit": "unmeasured",
     "8_continuity_qa": "unmeasured",
-    "9_delivery_archive": "unmeasured"
+    "9_delivery_archive": "unmeasured",
+    "studio_native_estate_import": "pass_pending_ci"
   },
   "verified_existing_artifacts": {
     "series_brief": "present_draft",
@@ -82,8 +83,8 @@
     "music_motif_and_cue_registry": "motif_framework_created_episode_cue_map_pending",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "Reconciled Phase 4 coverage at 150 episodes / 30 packets / 750 textual shot rows; audited Studio Duat registry versus missing full source import.",
-  "next_required_dependency": "Implement and test complete additive Duat Studio source import; retain Phase 5 external audio generation blocker and do not substitute unapproved generation settings.",
+  "last_verified_work_unit": "Added idempotent native Studio import for 150 Duat episode architecture records, 3×50 season allocation, world index, dependency-map dossier and two source-derived cast profiles; actual scripts and media remain separate.",
+  "next_required_dependency": "Expand the Studio estate with episode storyboard shot records and character/world state ledgers; then continue no-cost asset reference preparation while retaining the blocked paid audio prototype gate.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -189,5 +190,26 @@
     "native_storyboard_panel_records": "NOT_IMPORTED",
     "hosted_deployment": "UNVERIFIED",
     "next_action": "Additive idempotent Duat source import and tests; preserve all existing world estates."
+  },
+  "studio_import_audit": {
+    "result": "PASS_PENDING_CI",
+    "branch_head_before_change": "e658e361cce1b4b6fd71615ce184bf596384df0b",
+    "migration": "duat-production-import-v1",
+    "expected": {
+      "episodes": 150,
+      "seasons": [
+        50,
+        50,
+        50
+      ],
+      "characters": 2,
+      "sourceDocuments": 1
+    },
+    "preservation": "Additive; existing world, episode and character IDs are never overwritten.",
+    "limitations": [
+      "Episode records are architecture imported from the dependency map, not completed scripts.",
+      "No storyboard panel records are imported in this work unit.",
+      "No generated assets, recorded audio, rendered masters or published episodes are created."
+    ]
   }
 }
