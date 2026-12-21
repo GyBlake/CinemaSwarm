@@ -94,6 +94,8 @@ export function validateCompleteWorldSeed(seed, options = {}) {
   for (const [i, item] of locations.entries()) for (const key of ["name", "region", "description", "atmosphere", "visualPrompt"]) nonEmpty(item[key], "locations[" + i + "]." + key, 12);
   const locationIds = new Set(locations.map((x) => x.id));
   for (const [i, item] of locations.entries()) list(item.notableFeatures, "locations[" + i + "].notableFeatures", 2);
+  const characterNames = new Set(characters.map((character) => character.name));
+
   const factions = list(seed.factions, "factions", 2);
   uniqueIds(factions, "factions");
   for (const [i, f] of factions.entries()) for (const key of ["name", "purpose", "structure", "visualIdentity"]) nonEmpty(f[key], "factions[" + i + "]." + key, 12);
@@ -117,6 +119,7 @@ export function validateCompleteWorldSeed(seed, options = {}) {
         sceneCount++;
         for (const key of ["title", "purpose", "summary", "action", "dialogue", "performance", "camera", "composition", "lighting", "visualPrompt", "videoPrompt", "negativePrompt", "soundDesign", "musicDirection", "continuityIn", "continuityOut"]) nonEmpty(scene[key], "scene." + key, key === "dialogue" ? 1 : 20);
         list(scene.participants, "scene.participants", 1);
+        for (const participant of scene.participants) if (!characterNames.has(participant)) throw new TypeError("Scene " + scene.id + " references unknown character " + participant);
         if (!locationIds.has(scene.locationId)) throw new TypeError("Scene " + scene.id + " references unknown location " + scene.locationId);
         if (!Number.isSafeInteger(scene.durationSeconds) || scene.durationSeconds < 5) throw new TypeError("Scene " + scene.id + " needs a valid duration");
       }
@@ -154,10 +157,10 @@ export function buildCompleteWorldImport(seed, avatarAssets = [], now = new Date
     return {
       id: id("character", seed.worldId, character.id), worldId, sourceCharacterId: character.id,
       name: character.name, role: character.roles.join(", "), kind: character.kind,
-      identity: character.identity + "\n\nBiography: " + character.biography + "\nMotivation: " + character.motivation + "\nConflict: " + character.conflict,
+      identity: character.identity, biography: character.biography, motivation: character.motivation, conflict: character.conflict,
       canonicalAppearance: character.appearance, voice: character.voice, abilities: asText(character.abilities),
       relationships: asText(character.relationships), baselineWardrobe: character.wardrobe, baselineEquipment: character.equipment,
-      characterArc: character.characterArc, avatarAssetId: assetId, avatarStatus: "Generated · pending creator review",
+      characterArc: character.characterArc, avatarPrompt: character.avatarPrompt, avatarAssetId: assetId, avatarStatus: "Generated · pending creator review",
       referenceAssetIds: [assetId], notes: "Generated as part of complete world genesis. Review before canon lock.",
       status: "Draft", createdAt: now, updatedAt: now
     };
@@ -186,8 +189,10 @@ export function buildCompleteWorldImport(seed, avatarAssets = [], now = new Date
           beat: scene.purpose + "\n\n" + scene.summary + "\n\nACTION: " + scene.action,
           shot: "CAMERA: " + scene.camera + "\nCOMPOSITION: " + scene.composition + "\nLIGHTING: " + scene.lighting + "\nVISUAL PROMPT: " + scene.visualPrompt + "\nVIDEO GENERATION PROMPT: " + scene.videoPrompt + "\nNEGATIVE PROMPT: " + scene.negativePrompt,
           audio: "SOUND DESIGN: " + scene.soundDesign + "\nMUSIC DIRECTION: " + scene.musicDirection,
-          dialogue: scene.dialogue, performance: scene.performance,
-          continuityNotes: "IN: " + scene.continuityIn + "\nOUT: " + scene.continuityOut,
+          dialogue: scene.dialogue, performance: scene.performance, videoPrompt: scene.videoPrompt,
+          visualPrompt: scene.visualPrompt, negativePrompt: scene.negativePrompt, camera: scene.camera,
+          composition: scene.composition, lighting: scene.lighting, soundDesign: scene.soundDesign,
+          musicDirection: scene.musicDirection, continuityNotes: "IN: " + scene.continuityIn + "\nOUT: " + scene.continuityOut,
           locationId: scene.locationId, locationName: location.name,
           characterNames: scene.participants, durationSeconds: scene.durationSeconds,
           status: "Generated · editable", sourceSceneId: scene.id, createdAt: now, updatedAt: now
@@ -205,6 +210,8 @@ export function buildCompleteWorldImport(seed, avatarAssets = [], now = new Date
     canon: seed.world.worldHistory + "\n\nGEOGRAPHY: " + seed.world.geography + "\n\nCOSMOLOGY: " + seed.world.cosmology + "\n\nTECHNOLOGY / MAGIC: " + seed.world.technologyOrMagic + "\n\nSOCIAL SYSTEMS: " + seed.world.socialSystems,
     canonRules: seed.world.canonRules.join("\n"), tone: seed.world.tone, visualStyle: seed.world.visualStyle,
     themes: seed.world.themes, historicalAndCulturalFrame: seed.world.historicalAndCulturalFrame,
+    worldHistory: seed.world.worldHistory, geography: seed.world.geography, cosmology: seed.world.cosmology,
+    technologyOrMagic: seed.world.technologyOrMagic, socialSystems: seed.world.socialSystems,
     narrativeEngine: seed.world.narrativeEngine, keyArtPrompt: seed.world.keyArtPrompt,
     locations: seed.locations, factions: seed.factions, seasons: seed.seasons,
     generationStatus: "Complete package generated · editable", completeness: audit,
