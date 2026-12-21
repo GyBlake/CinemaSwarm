@@ -100,3 +100,12 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - The first GitHub Actions run (`50717406484`) executed 43 Studio tests: 41 passed, 1 skipped, 1 failed. The new Duat estate regression test passed. The failure was an existing backup-seed assertion hard-coded to 12 total episodes; the additive import correctly increased the workspace total to 162 (12 existing + 150 Duat).
 - Repaired `studio-ui/src/backup.test.js` to assert the new 162 total and explicitly check 150 Duat episode records. This preserves the original seed assertions and verifies the additional estate rather than weakening the test.
 - Updated continuity ledger to v1.9.1 and recorded the failed CI result and repair. A new CI run is required before the import can pass.
+
+
+## 2026-12-20 · Storyboard estate population, first tranche
+
+- Added `studio-ui/src/seeds/duat-storyboard-panels-001-020.js` from the canonical storyboard packets EP001–020. Parsed 110 shot records across 20 episodes, retaining time range, frame/camera, action, sound, source packet and draft-not-final-art status.
+- Added idempotent `duat-storyboard-import-001-020-v1` migration in `studio-ui/src/db.js`. It refuses to import panels if their episode records are absent and preserves any existing panel IDs.
+- Added regression coverage for 110 unique panel IDs, valid episode links, required shot/action/audio fields, explicit draft status and repeat initialization.
+- CI run `50717491820` passed after the earlier stale workspace-count assertion was repaired. The subsequent storyboard migration/test is running in CI run `50717539197`; no pass is claimed yet.
+- The first storyboard tranche is textual shot-plan data, not illustrated panels or approved images. EP021–150 remain to be imported.
