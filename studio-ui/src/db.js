@@ -1018,6 +1018,28 @@ export async function initializeDatabase() {
     await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat asset plan v2 refresh failed.")); tx.onabort = () => reject(tx.error || new Error("Duat asset plan v2 refresh interrupted.")); });
   }
 
+  // Refresh the asset plan and visual reference dossier after additional source research.
+  const duatAssetPlanV3Applied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-asset-plan-import-v3");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read Duat asset plan v3 metadata."));
+  });
+  if (!duatAssetPlanV3Applied) {
+    const [worlds, assets] = await Promise.all([listRecords("worlds"), listRecords("assets")]);
+    const world = worlds.find((item) => item.id === "world-through-the-dust-duat");
+    const prior = assets.find((item) => item.id === "duat-asset-plan-v1");
+    if (!world || !prior) throw new Error("Duat world and asset plan file are required before reference update.");
+    const now = new Date().toISOString();
+    const blob = new Blob([JSON.stringify(DUAT_ASSET_PLAN_V1, null, 2)], { type: "application/json" });
+    const documents = new Map((world.sourceDossier?.documents || []).map((item) => [item.path, item]));
+    documents.set("seeds/through-the-dust-duat/visual-reference-register-v1.md", { path: "seeds/through-the-dust-duat/visual-reference-register-v1.md", category: "visual-reference-research", sourceRepository: "GyBlake/CinemaSwarm", sourceRef: "world/through-the-dust-duat-150ep-20261218", content: DUAT_VISUAL_REFERENCE_REGISTER_V1 });
+    const tx = db.transaction(["worlds", "assets", "meta"], "readwrite");
+    tx.objectStore("worlds").put({ ...world, assetPlan: DUAT_ASSET_PLAN_V1, sourceDossier: { ...world.sourceDossier, documents: Array.from(documents.values()) }, updatedAt: now });
+    tx.objectStore("assets").put({ ...prior, blob, size: blob.size, updatedAt: now });
+    tx.objectStore("meta").put({ id: "duat-asset-plan-import-v3", version: 3, worldId: "world-through-the-dust-duat", referenceLinks: DUAT_ASSET_PLAN_V1.referenceCoverage.assetsWithReferenceLinks, importedAt: now, status: "expanded-reference-plan-not-media" });
+    await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error || new Error("Duat asset plan v3 refresh failed.")); tx.onabort = () => reject(tx.error || new Error("Duat asset plan v3 refresh interrupted.")); });
+  }
+
   await rebuildWorldContextIndexes();
   return Object.fromEntries(await Promise.all(STORES.map(async name => [name, await listRecords(name)])));
 }
