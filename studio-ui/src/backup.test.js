@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { strFromU8, unzipSync } from "fflate";
 import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
+import { AGENT_GOVERNANCE_V1 } from "./seeds/agent-governance-v1.js";
 import { indexedDB } from "fake-indexeddb";
 import { initializeDatabase, readWorkspace } from "./db.js";
 
@@ -85,7 +86,8 @@ test("backup archive contains every workspace registry and original media bytes"
   const workspace = {
     ...emptyWorkspace,
     worlds: [{ id: "world-1", name: "Test world" }],
-    assets: [{ id: "asset-1", name: "seed.png", mime: "image/png", size: original.size, blob: original }]
+    assets: [{ id: "asset-1", name: "seed.png", mime: "image/png", size: original.size, blob: original }],
+    agents: [AGENT_GOVERNANCE_V1.agents[0]]
   };
   const bytes = await createWorkspaceBackup(workspace);
   const archive = unzipSync(bytes);
@@ -94,6 +96,8 @@ test("backup archive contains every workspace registry and original media bytes"
   assert.equal(manifest.format, "cinemaswarm-studio-backup");
   assert.equal(manifest.version, 2);
   assert.equal(manifest.workspace.worlds[0].name, "Test world");
+  assert.equal(manifest.workspace.agents[0].id, "agent-siren");
+  assert.deepEqual(manifest.workspace.agents[0].jurisdiction.allowedDomains, ["companion", "assistant"]);
   assert.equal(manifest.mediaCount, 1);
   const mediaPath = manifest.workspace.assets[0].blobPath;
   assert.ok(mediaPath.startsWith("media/"));
