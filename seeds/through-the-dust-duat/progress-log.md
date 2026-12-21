@@ -243,3 +243,12 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - QA register updated for EP061–080: source annotation PRESENT · UNREVIEWED (80/150 total). No specialist approval, script approval, game-mechanic playtest or continuity pass is implied.
 - No CI, Studio migration, media generation, recording, rendering or publishing was performed. Research anchors are not a substitute for Egyptologist review.
 - Next: annotate EP081–100, then implement native Studio source-dossier import and idempotence tests; reconcile the Season I/II transition and open continuity flags.
+
+
+## 2026-12-20 · Script source annotations EP081–100
+
+- Added `script-source-annotations-081-100.md` for EP081–100. The dossier ties judgment material to Book of the Dead 125A–C and Chapter 30B heart scarabs, Aaru to Book of the Dead 99/110 witnesses, and shabti material to the Met's Ramesside Sennedjem family set and Spell 6.
+- The fictional farmer is explicitly not an ancient assessor; the talking heart is a personification; judgment is not a numerical game score; shabti counts and designs are not universal; the Amduat, Book of the Dead judgment material and Fields of Hetep remain distinct.
+- QA register source status updated for EP081–100 to PRESENT · UNREVIEWED (100/150 total). The remaining fifty scripts still lack annotations. Specialist approval and all downstream production gates remain open.
+- No Studio migration, CI, media generation, recording, rendering or publication was performed. Sources are research anchors, not specialist approval.
+- Next: annotate EP101–120; afterward import all completed source-annotation batches into the native Studio estate with evidence IDs, status fields, idempotence and regression tests.
