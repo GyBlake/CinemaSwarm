@@ -8,7 +8,7 @@
 | 001 | The Last Breath | 75–90 seconds | 264 | PRESENT · UNREVIEWED | DRAFT · BA-01 | DRAFT · PACKET 001 | LOCAL PASS · HANDOFF PASS | FIRST-PASS · UNAPPROVED |
 | 002 | Who Is Still Here? | 70–90 seconds | 238 | PRESENT · UNREVIEWED | DRAFT · REN-01 | DRAFT · PACKET 002 | LOCAL PASS · EP003 UNMEASURED | FIRST-PASS · UNAPPROVED |
 | 003 | The House of the Body | 80–100 seconds | 214 | PRESENT · UNREVIEWED | DRAFT · BODY-01 | DRAFT · PACKET 003 | LOCAL PASS · EP004 UNMEASURED | FIRST-PASS · UNAPPROVED |
-| 004 | The Mouth Opens | 75–95 seconds | 222 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
+| 004 | The Mouth Opens | 75–95 seconds | 222 | PRESENT · UNREVIEWED | DRAFT · SENSE-01 | DRAFT · PACKET 004 | LOCAL PASS · EP005 UNMEASURED | FIRST-PASS · UNAPPROVED |
 | 005 | The Two Companions | 85–105 seconds | 424 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
 | 006 | A Name Is a Door | 75–90 seconds | 247 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
 | 007 | The Dust Road | 80–95 seconds | 239 | PRESENT · UNREVIEWED | MISSING | STORYBOARD LINKED · SCRIPT DIRECTION MISSING | UNMEASURED | FIRST-PASS · UNAPPROVED |
@@ -165,9 +165,9 @@
 - 141 scripts contain a conventional scene heading; 9 need a scene-heading audit.
 - Source annotation dossiers: 150 / 150 present and UNREVIEWED. These are provenance packets, not specialist approvals.
 - Native Studio source-annotation records: 150 / 150 imported; specialist review remains UNMEASURED.
-- Game-mechanic production packets: 3 / 150 (EP001 BA-01, EP002 REN-01, EP003 BODY-01); all are drafts and not playtested.
-- Episode visual-direction packets: 3 / 150 (EP001–003), all drafts and not art-approved. The 760 textual storyboard shots are separately linked to all 150 episode records.
-- Continuity QA: EP001–EP003 local checks PASS; EP001→EP002 and EP002→EP003 handoffs PASS; EP003→EP004 and the remaining episode chain remain UNMEASURED.
+- Game-mechanic production packets: 4 / 150 (EP001 BA-01, EP002 REN-01, EP003 BODY-01, EP004 SENSE-01); all are drafts and not playtested.
+- Episode visual-direction packets: 4 / 150 (EP001–004), all drafts and not art-approved. The 760 textual storyboard shots are separately linked to all 150 episode records.
+- Continuity QA: EP001–EP004 local checks PASS; EP001→EP002, EP002→EP003 and EP003→EP004 handoffs PASS; EP004→EP005 and the remaining chain remain UNMEASURED.
 
 ## Completion rule
 Each row can advance only when source provenance, explicit game mechanic, script-level visual direction or approved storyboard linkage, incoming/outgoing state audit, and runtime/timing review are evidenced. Do not fill missing fields by guessing or by relabeling dramatic invention as historical fact.
@@ -175,4 +175,4 @@ Each row can advance only when source provenance, explicit game mechanic, script
 
 ## Source annotation progress
 
-EP001–150 have source annotation dossiers across eight batch files, all UNMEASURED pending specialist review. All 150 are imported as native Studio source-annotation records. EP001–003 have draft game-mechanic and visual-direction packets; none is approved or playtested.
+EP001–150 have source annotation dossiers across eight batch files, all UNMEASURED pending specialist review. All 150 are imported as native Studio source-annotation records. EP001–004 have draft game-mechanic and visual-direction packets; none is approved or playtested.
