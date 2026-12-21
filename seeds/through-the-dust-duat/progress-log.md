@@ -265,3 +265,12 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Source annotation coverage has reached 80/150 (EP001–080), all UNREVIEWED. Only EP001–020 are currently imported as native Studio source-annotation records; EP021–080 remain source-only.
 - No illustrated storyboards, generated characters/environments, recorded audio masters, rendered episodes or published masters are claimed.
 - Next eligible dependencies: compile EP003's production packet and verify the EP002→EP003 liminal transition; import source annotation batches EP021–080 into Studio.
+
+
+## 2026-12-20 · Script source annotations EP101–120
+
+- Added `script-source-annotations-101-120.md` for EP101–120. Evidence anchors include Book of the Dead 99/110 and 149, Pyramid Texts (late Old Kingdom corpus with later reuse), and dated Met tomb-chapel material from Old Kingdom and New Kingdom contexts.
+- The batch explicitly avoids collapsing Aaru, solar journey, stellar ascent and Osirian renewal into one map. The Book of the Dead is treated as variable manuscript selections, not one fixed volume. Period-specific examples are not a period lock for the fictional Pharaoh.
+- QA register source status updated for EP101–120 to PRESENT · UNREVIEWED (120/150 total). Final thirty scripts remain without annotations; all specialist, canon, visual and script approvals remain open.
+- No Studio migration, CI, media generation, recording, rendering or publishing was performed. All artifacts are repository research documents, not production media.
+- Next: annotate EP121–140, then complete EP141–150 and implement native Studio annotation import with idempotent tests.
