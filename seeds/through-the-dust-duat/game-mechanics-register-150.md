@@ -11,7 +11,7 @@
 | 3 | BODY-01 | Preservation Thread | observation / relationship-link tutorial | DRAFT · NOT PLAYTESTED |
 | 4 | SENSE-01 | Faculties Return | sensory-state progression / listening tutorial | DRAFT · NOT PLAYTESTED |
 | 5 | COMPANIONS-01 | Distinct Aspects | concept differentiation / relationship mapping | DRAFT · NOT PLAYTESTED |
-| 6 | DUAT-GM-006 | Current Reading | navigation / environmental observation | DRAFT · NOT PLAYTESTED |
+| 6 | REN-02 | Name as Recognition | memory / symbol observation / non-punitive threshold puzzle | DRAFT · NOT PLAYTESTED |
 | 7 | DUAT-GM-007 | Current Reading | navigation / environmental observation | DRAFT · NOT PLAYTESTED |
 | 8 | DUAT-GM-008 | Provision Stewardship | resource allocation / care | DRAFT · NOT PLAYTESTED |
 | 9 | DUAT-GM-009 | Current Reading | navigation / environmental observation | DRAFT · NOT PLAYTESTED |
@@ -214,14 +214,14 @@
 - **Acceptance:** understandable without prior specialist knowledge; no invented historical quotation, inscription or ritual step; failure or missed timing is recoverable without penalty; incoming/outgoing episode continuity is preserved; learning outcome is demonstrated, not scored as morality.
 
 ### EP006 · A NAME IS A DOOR
-- **Mechanic:** DUAT-GM-006 · Current Reading (navigation / environmental observation).
+- **Mechanic:** REN-02 · Name as Recognition (memory / symbol observation / non-punitive threshold puzzle).
 - **Learning alignment:** The ren as a dimension of identity and recognition; invocation is contextual, not a universal password mechanic.
-- **Player action:** Current Reading interaction: Observe the current, hazards and available landmarks. Wait for a repeating safe interval or stable route cue. Choose a passage that respects the observed conditions..
-- **Interaction:** Observe the current, hazards and available landmarks. Wait for a repeating safe interval or stable route cue. Choose a passage that respects the observed conditions.
-- **Feedback:** A route is revealed through observation rather than brute force.
-- **Recovery:** The current resets gently and allows another observation cycle.
-- **Continuity:** Pharaoh recognizes that his personal name is incomplete in memory; gate remains closed; no final name is assigned.
-- **Boundary:** Modern game abstraction only. Not an ancient Egyptian ritual, historical practice, or attested game.
+- **Player action:** Compare the title, blank cartouche and broken syllable; trace only the outline and leave the name incomplete..
+- **Interaction:** Guardian asks who approaches; Pharaoh answers with a royal title. Compare title, blank cartouche and daughter's distant broken syllable. Recognize that title, possessions and victories do not complete the personal name. Trace only the broken cartouche outline; do not invent or fill a sign. One missing sign glows; gate remains closed and personal name remains unrecovered.
+- **Feedback:** The missing sign becomes visible while the gate remains closed.
+- **Recovery:** Review the memory/symbol clues; guessing never locks an incorrect name.
+- **Continuity:** {"ren_status":"fragment-recalled","cartouche_condition":"blank-center","missing_sign_visible":true,"guardian_present":true,"first_gate_open":false,"pharaoh_personal_name":"unassigned","daughter_voice_only":true}
+- **Boundary:** Modern game abstraction only; not an ancient ritual, historical password or attested gate test.
 - **Acceptance:** understandable without prior specialist knowledge; no invented historical quotation, inscription or ritual step; failure or missed timing is recoverable without penalty; incoming/outgoing episode continuity is preserved; learning outcome is demonstrated, not scored as morality.
 
 ### EP007 · THE DUST ROAD
@@ -1811,7 +1811,7 @@
 
 ## Audit
 - Coverage: 150/150 episodes; unique mechanic IDs and episode links.
-- Canonical production packet mechanics preserved for EP001–005: BA-01 (Recognition and Return), REN-01 (Memory Witness), BODY-01 (Preservation Thread), SENSE-01 (Faculties Return), COMPANIONS-01 (Distinct Aspects).
+- Canonical production packet mechanics preserved for EP001–006: BA-01 (Recognition and Return), REN-01 (Memory Witness), BODY-01 (Preservation Thread), SENSE-01 (Faculties Return), COMPANIONS-01 (Distinct Aspects), REN-02 (Name as Recognition).
 - Status: all DRAFT · NOT PLAYTESTED; specification does not pass the gameplay gate.
 - Historical claims: none; each record explicitly labels itself a modern game abstraction.
 - Next: playtest EP001→EP010 before scaling the protocol; no mechanic is accepted solely because a record exists.
