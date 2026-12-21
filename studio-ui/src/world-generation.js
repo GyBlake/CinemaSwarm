@@ -2,12 +2,17 @@ const SCHEMA = "cinemaswarm.complete-world.v1";
 
 const nonEmpty = (value, label, min = 1) => {
   if (typeof value !== "string" || value.trim().length < min) throw new TypeError(label + " must contain at least " + min + " characters");
-  return value.trim();
+  const normalized = value.trim();
+  if (/\\b(?:tbd|todo|not specified|not established|to be determined|placeholder|director review required)\\b/i.test(normalized)) {
+    throw new TypeError(label + " contains an unresolved placeholder");
+  }
+  return normalized;
 };
 const list = (value, label, min = 1) => {
   if (!Array.isArray(value) || value.length < min) throw new TypeError(label + " must contain at least " + min + " items");
   return value;
 };
+const textList = (value, label, min = 1) => list(value, label, min).map((item, index) => nonEmpty(item, label + "[" + index + "]", 2));
 const uniqueIds = (items, label) => {
   const seen = new Set();
   for (const [index, item] of items.entries()) {
@@ -103,7 +108,7 @@ export function validateCompleteWorldSeed(seed, options = {}) {
   uniqueIds(locations, "locations");
   for (const [i, item] of locations.entries()) for (const key of ["name", "region", "description", "atmosphere", "visualPrompt"]) nonEmpty(item[key], "locations[" + i + "]." + key, 12);
   const locationIds = new Set(locations.map((x) => x.id));
-  for (const [i, item] of locations.entries()) list(item.notableFeatures, "locations[" + i + "].notableFeatures", 2);
+  for (const [i, item] of locations.entries()) textList(item.notableFeatures, "locations[" + i + "].notableFeatures", 2);
 
   const factions = list(seed.factions, "factions", 2);
   uniqueIds(factions, "factions");
@@ -128,7 +133,7 @@ export function validateCompleteWorldSeed(seed, options = {}) {
         sceneCount++;
         const sceneMinimums = { title: 2, purpose: 30, summary: 40, action: 60, dialogue: 1, performance: 40, camera: 35, composition: 35, lighting: 35, visualPrompt: 80, videoPrompt: 180, negativePrompt: 40, soundDesign: 35, musicDirection: 35, continuityIn: 30, continuityOut: 30 };
         for (const [key, minimum] of Object.entries(sceneMinimums)) nonEmpty(scene[key], "scene." + key, minimum);
-        list(scene.participants, "scene.participants", 1);
+        textList(scene.participants, "scene.participants", 1);
         for (const participant of scene.participants) if (!characterNames.has(participant)) throw new TypeError("Scene " + scene.id + " references unknown character " + participant);
         if (!locationIds.has(scene.locationId)) throw new TypeError("Scene " + scene.id + " references unknown location " + scene.locationId);
         if (!Number.isSafeInteger(scene.durationSeconds) || scene.durationSeconds < 5) throw new TypeError("Scene " + scene.id + " needs a valid duration");
