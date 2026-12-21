@@ -344,3 +344,15 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Updated continuity ledger to v2.7.0. Packet is repository planning material only; it is not Studio-imported, playtested, art-approved, generated, recorded, rendered or published.
 - No paid media generation was attempted. The previously recorded music-generation credit gate remains unchanged.
 - Next sequential dependency: inspect EP010 script, storyboard and Henu continuity; resolve the floating-platform figure before drafting EP010's production packet.
+
+
+## 2026-12-21 · EP010 production packet and Henu identity reconciliation
+
+- Inspected the EP010 screenplay, source annotation, storyboard, DUAT-GM-010 mechanic, Henu character bible and EP009 packet before editing.
+- Added `episode-production-packet-010.md` with the Memory Witness mechanic, six-shot direction, audio continuity, asset dependencies and explicit state handoff.
+- Resolved the EP009 floating-platform figure as CHR-002 Henu, the same guide present since EP001. The older appearance is a perceptual/performance variation, not a second Henu, clone, replacement or new cast member.
+- Preserved the separate unresolved states of Pharaoh's cartouche and Henu's papyrus line. Neither literal name is supplied. The word “Remember” is constrained to an English editorial translation cue; no pseudo-hieroglyphic inscription is authorized.
+- EP009→EP010 local document bridge is PASS. EP010→EP011 remains UNMEASURED pending review of the next episode's script and storyboard.
+- Updated continuity ledger to v2.8.0. Packet remains repository planning material: not Studio-imported, playtested, art-approved, generated, recorded, rendered or published.
+- No paid media generation was attempted. The music-generation credit gate remains unchanged.
+- Next sequential dependency: inspect EP011's script, source annotation and storyboard; preserve Henu's unresolved musical interval and the Pharaoh's source-aware learning.
