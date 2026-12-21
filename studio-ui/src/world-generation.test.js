@@ -110,6 +110,12 @@ test("rejects thin video prompts and unresolved scene locations", () => {
   assert.throws(() => validateCompleteWorldSeed(next), /unknown location/);
 });
 
+test("rejects unresolved placeholders instead of treating them as completed fields", () => {
+  const seed = fixture();
+  seed.characters[0].voice = "Not specified";
+  assert.throws(() => validateCompleteWorldSeed(seed), /unresolved placeholder/);
+});
+
 test("requires an actual generated avatar blob for every character", () => {
   const seed = fixture();
   assert.throws(() => buildCompleteWorldImport(seed, []), /Missing generated avatar image/);
