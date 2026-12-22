@@ -15,16 +15,16 @@
 **Continuity:** reinforces EP009 source caution; no universal map claim.
 
 ## EP 012 — THE HIDDEN CHAMBER
-**Runtime:** 75–90 sec · **Beat:** the Amduat as an image of nocturnal solar passage.
+**Runtime:** 75–90 sec · **Beat:** distinguish Pharaoh's passage from the Amduat's nocturnal solar journey.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–12s | Crane into star-ceiling chamber | Boat enters; registers of figures revealed | Low solar tone |
-| 2 | 12–28s | Tracking across painted registers | Figures and sun disk become legible | Subtle wall resonance |
-| 3 | 28–45s | Close on Pharaoh's hand stopping before wall | He asks if figures are prisoners | Dialogue clear |
-| 4 | 45–65s | Medium on Henu pointing to solar disk | Amduat context explained; Pharaoh not equated with sun | Solar motif |
-| 5 | 65–88s | Tilt to ceiling | Twelve lights appear | First pulse carries forward |
+| 1 | 0–14s | Wide from boat level, tilt to star ceiling | Boat enters; chamber reads as a composite dramatic environment, not a copied manuscript room | Water motif; low stone resonance |
+| 2 | 14–30s | Deep-focus frame with two separate light paths | Distant solar light moves on a far track; Pharaoh's boat remains foreground and distinct | Low solar motif emerges from water theme |
+| 3 | 30–46s | Medium close on Henu, then his hand | Henu identifies the Amduat as the episode's learning focus; no hour or figure is named | Henu motif retains missing interval |
+| 4 | 46–68s | Restrained two-shot with both paths visible | Pharaoh asks whether the distant light is his boat; Henu distinguishes parallel passage from identity | Two motifs remain related but separate |
+| 5 | 68–90s | Slow push toward ceiling | Twelve small lights appear as a transition cue; no hour is assigned | Solar motif holds; first pulse carries to EP013 |
 
-**Continuity:** chamber is Amduat-inspired, not a universal literal location.
+**Continuity:** Amduat-specific learning frame; no precise hour, named vignette, solar-barque identity transfer, or universal literal location is asserted.
 
 ## EP 013 — TWELVE DIVISIONS
 **Runtime:** 80–95 sec · **Beat:** distinguish hours from gates and compositions.
