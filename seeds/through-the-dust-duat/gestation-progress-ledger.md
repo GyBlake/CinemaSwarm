@@ -179,3 +179,28 @@
 
 **Phase status:** EP013 production packet and corrected storyboard committed as draft planning artifacts. No new generated asset, audio recording, playable master or published episode.
 **Next eligible dependency:** inspect EP014's source annotation and existing storyboard; develop the First Watch packet with the solar journey clearly parallel to, not identical with, Pharaoh's passage.
+
+## Run record — 2026-12-21 · EP014 First Watch packet
+
+### Pre-edit evidence
+- Inspected EP014's source annotation, storyboard, audio cue map and EP013 production packet.
+- The source annotation classifies the episode's “watch” and exact timing as dramatic invention; the Amduat's twelve hours remain composition-specific.
+- Existing storyboard's ferryman blocking the bow could imply a new visible cast member. Revised staging keeps the pole off-frame.
+
+### Changed
+- `seeds/through-the-dust-duat/episode-production-packet-014.md`: added DUAT-GM-014 Observe, Do Not Occupy; source boundary; five-shot direction; asset dependencies; evolving score and continuity gates.
+- `seeds/through-the-dust-duat/storyboard-packet-011-015.md`: revised EP014 to keep solar path distant, pole contact off-frame, and “watch” explicitly dramatic pacing.
+
+### Acceptance audit
+- [x] EP014 source annotation, storyboard, audio cue map and EP013 packet inspected before edits.
+- [x] Solar journey remains parallel to Pharaoh's passage.
+- [x] Pharaoh is not identified as Ra or a solar crew member.
+- [x] “Watch” is not claimed as universal ancient timekeeping.
+- [x] No new visible ferryman, named crew, deity or unsupported vessel details introduced.
+- [x] Henu's unresolved interval and identity continuity preserved.
+- [x] Existing water/solar score develops without reset.
+- [ ] EP014→EP015 handoff audit pending EP015 packet.
+- [ ] Specialist review, playtest, art approval and media generation remain open.
+
+**Phase status:** EP014 packet and storyboard correction committed as draft planning artifacts. No generated asset, recorded audio, playable render or published episode.
+**Next eligible dependency:** inspect EP015 source annotation and storyboard; specify fictional crew roles only as original characters, without borrowing attested divine identities.
