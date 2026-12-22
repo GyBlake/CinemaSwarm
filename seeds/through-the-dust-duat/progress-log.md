@@ -388,3 +388,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - EP012→EP013 local transition checks PASS. EP013→EP014 remains UNMEASURED pending next packet review.
 - No generated media, recorded audio, playable render or published episode is claimed.
 - Next: inspect EP014's source annotation and storyboard, then produce the First Watch packet.
+
+
+## 2026-12-21 · EP014 First Watch production packet
+
+- Inspected EP014 source annotation, storyboard, audio cue map and EP013 packet before editing.
+- Added `episode-production-packet-014.md` with DUAT-GM-014 Observe, Do Not Occupy, source boundaries, five-shot direction, asset plan, score handoff and state audit.
+- Revised storyboard to keep the solar light distant, keep pole contact off-frame rather than introduce a new visible ferryman, and identify “watch” as dramatic pacing rather than universal ancient timekeeping.
+- EP013→EP014 local handoff checks PASS. EP014→EP015 remains UNMEASURED pending EP015 packet.
+- No generated media, recorded audio, playable render or published episode is claimed.
+- Next: inspect EP015's source annotation and storyboard; keep fictional crew identities separate from attested divine beings.
