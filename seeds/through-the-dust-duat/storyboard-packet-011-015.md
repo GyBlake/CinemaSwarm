@@ -39,16 +39,16 @@
 **Continuity:** twelve hours are attached to the Amduat; do not call them gates or impose the count on the Book of Gates.
 
 ## EP 014 — THE FIRST WATCH
-**Runtime:** 75–90 sec · **Beat:** solar journey as parallel cosmological frame.
+**Runtime:** 75–90 sec · **Beat:** study the solar journey without occupying it.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–15s | Long lens on distant solar barque | Light crosses dark water | Solar motif distant |
-| 2 | 15–30s | Close on Pharaoh reaching toward it | He wants to follow | Hand/cloth movement |
-| 3 | 30–48s | Medium on ferryman blocking bow with pole | “A light is not a command” | Wood tap |
-| 4 | 48–68s | Two-shot with Henu | Pharaoh learns he may study, not claim, the barque's place | Solar motif recedes |
-| 5 | 68–90s | Wide trailing shot | Their boat follows at respectful distance; crew silhouettes turn | Crew motif into EP015 |
+| 1 | 0–15s | Long lens on distant solar light/barque beyond the water | Light crosses a separate route; Pharaoh's boat remains foreground | Solar motif distant over water bed |
+| 2 | 15–30s | Close on Pharaoh reaching, then gap between vessels | He leans toward the light but does not cross the distance | Cloth and hull movement |
+| 3 | 30–48s | Medium on pole touching/checking the bow from outside frame | Quiet warning stops the boat's drift; no new visible ferryman model | Single wooden tap |
+| 4 | 48–68s | Two-shot with Henu; both routes visible | Henu explains that the light can be studied without being claimed | Solar motif recedes |
+| 5 | 68–90s | Wide trailing shot | Pharaoh's boat follows at respectful distance; silhouettes remain unidentifiable | Boat rhythm carries into EP015 |
 
-**Continuity:** Pharaoh remains distinct from Ra and the solar crew.
+**Continuity:** “watch” is dramatic pacing, not universal ancient timekeeping; Pharaoh remains distinct from Ra and the solar crew.
 
 ## EP 015 — NAMES OF THE CREW
 **Runtime:** 85–100 sec · **Beat:** role recognition before naming.
