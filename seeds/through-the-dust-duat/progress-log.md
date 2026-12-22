@@ -378,3 +378,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - EP011→EP012 local continuity checks PASS. EP012→EP013 remains UNMEASURED pending the next packet review.
 - No new generated assets, recorded audio, playable render or published episode is claimed. Packet and storyboard are draft planning artifacts only.
 - Next dependency: inspect EP013's source annotation and produce its twelve-division packet while keeping Amduat hours distinct from Book of Gates divisions.
+
+
+## 2026-12-21 · EP013 production packet and source-structure correction
+
+- Inspected EP013's slate, source annotation, existing storyboard and EP012 packet before editing.
+- Added `episode-production-packet-013.md` with DUAT-GM-013 Twelve Markers, One Source, five-shot direction, provenance boundary, asset dependencies, evolving score cues and explicit continuity states.
+- Corrected the storyboard's risky “distinct twelve-part structures” wording. The twelve-hour framework is assigned to the Amduat only; the Book of Gates remains separate and unnumbered in this scene.
+- EP012→EP013 local transition checks PASS. EP013→EP014 remains UNMEASURED pending next packet review.
+- No generated media, recorded audio, playable render or published episode is claimed.
+- Next: inspect EP014's source annotation and storyboard, then produce the First Watch packet.
