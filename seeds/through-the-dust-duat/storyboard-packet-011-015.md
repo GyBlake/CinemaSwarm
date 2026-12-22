@@ -54,13 +54,13 @@
 **Runtime:** 85–100 sec · **Beat:** role recognition before naming.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–12s | Wide on two boats moving parallel | Three attendants stand at solar barque edge | Water and crew rhythm |
-| 2 | 12–28s | Medium on first attendant | Asks what Pharaoh sees; he says “a crew” | One rhythmic figure |
-| 3 | 28–45s | Close inserts of tools/positions carried by attendants | Pharaoh observes tasks rather than guessing names | Three separate sonic accents |
-| 4 | 45–68s | Shot/reverse-shot with Henu | Henu cautions against inventing names | Henu motif |
-| 5 | 68–95s | Wide, narrow light path appears between boats | Pharaoh asks to learn; attendant lowers hand | Three accents resolve to water motif |
+| 1 | 0–12s | Wide on two boats moving parallel | Three unnamed original attendants appear as distant silhouettes | Water motif with restrained crew rhythm |
+| 2 | 12–28s | Medium on first attendant | One keeps the vessel's direction; Pharaoh describes the observed task | First rhythmic figure |
+| 3 | 28–45s | Close inserts of line/oar and lamp actions | Pharaoh distinguishes provisional roles: Direction-Keeper, Line-Hand, Lamp-Tender | Two distinct sonic accents |
+| 4 | 45–68s | Shot/reverse-shot with Henu | Henu asks whether Pharaoh knows their personal names; he admits he does not | Henu motif; missing interval remains |
+| 5 | 68–100s | Wide, narrow light path appears between boats | Pharaoh asks to learn their names when they choose to share them; no name is revealed | Three accents resolve toward water motif |
 
-**Continuity:** no names assigned to unnamed attendants; source verification required before final art or dialogue lock.
+**Continuity:** attendants are fictional and unnamed; role labels are provisional production descriptors, not ancient titles or proper names.
 
 ## Cross-packet continuity
 - The Amduat and Book of Gates remain visually distinct.
