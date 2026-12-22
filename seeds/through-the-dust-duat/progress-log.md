@@ -408,3 +408,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - EP014→EP015 local continuity checks PASS. EP015→EP016 remains UNMEASURED pending EP016 packet review.
 - No generated media, recorded audio, playable render or published episode is claimed.
 - Next: inspect EP016 source annotation and storyboard; distinguish documented boat models from the invented memory-bearing oar.
+
+
+## 2026-12-21 · EP016 The Oar That Remembers production packet
+
+- Inspected EP016's source annotation, slate, storyboard and EP015 packet before editing.
+- Added `episode-production-packet-016.md` with DUAT-GM-016 Consequence in the Grain, material-evidence boundaries, five-shot direction, asset plan, audio continuity and state handoff.
+- Revised storyboard to distinguish the two cited Met boat models and label the memory-bearing oar as fictional. Farmer obligation remains unresolved; no restitution or inventory reset occurs.
+- EP015→EP016 local continuity checks PASS. EP016→EP017 remains UNMEASURED pending EP017 packet.
+- No generated media, recorded audio, playable render or published episode is claimed.
+- Next: inspect EP017's source annotation and storyboard; make its sound-erasing sand a clearly signaled dramatic invention.
