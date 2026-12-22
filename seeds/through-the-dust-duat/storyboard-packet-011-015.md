@@ -27,16 +27,16 @@
 **Continuity:** Amduat-specific learning frame; no precise hour, named vignette, solar-barque identity transfer, or universal literal location is asserted.
 
 ## EP 013 — TWELVE DIVISIONS
-**Runtime:** 80–95 sec · **Beat:** distinguish hours from gates and compositions.
+**Runtime:** 80–95 sec · **Beat:** identify the Amduat's twelve-hour framework without assigning it to other compositions.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–10s | Wide ceiling view | Twelve lights ignite | Twelve varied pulses begin |
-| 2 | 10–25s | Close on first and second lights | Pharaoh asks if they are doors | Pulse spacing clear |
-| 3 | 25–42s | Two-shot | Henu distinguishes hours from gates | Dialogue over restrained tone |
-| 4 | 42–65s | Split composition: Amduat scroll / Book of Gates scroll | Their distinct twelve-part structures shown separately | Two motifs alternate |
-| 5 | 65–90s | Light moves onto water | First light becomes distant boat | Pulse transforms to solar motif |
+| 1 | 0–12s | Wide ceiling view | Twelve lights ignite in one ordered sequence | Twelve varied soft pulses begin |
+| 2 | 12–28s | Close on first and second lights, rack focus to full row | Pharaoh asks if they are doors | Pulse spacing remains clear |
+| 3 | 28–45s | Two-shot with lights behind | Henu identifies them as the Amduat's hours, not gates | Restrained solar tone |
+| 4 | 45–68s | Split composition: Amduat light sequence / separate Book of Gates reference | Henu distinguishes the compositions; no Book of Gates divisions are invented or numbered | Two motifs alternate without merging |
+| 5 | 68–90s | Light reflection travels across water | One light becomes a distant point | Twelfth pulse carries into EP014 |
 
-**Continuity:** do not conflate twelve hours with twelve gates.
+**Continuity:** twelve hours are attached to the Amduat; do not call them gates or impose the count on the Book of Gates.
 
 ## EP 014 — THE FIRST WATCH
 **Runtime:** 75–90 sec · **Beat:** solar journey as parallel cosmological frame.
