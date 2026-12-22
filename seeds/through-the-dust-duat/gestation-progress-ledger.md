@@ -230,3 +230,29 @@
 
 **Phase status:** EP015 packet and storyboard correction committed as draft planning artifacts. No generated asset, recorded audio, playable render or published episode.
 **Next eligible dependency:** inspect EP016's source annotation and storyboard; distinguish documented boat models from the invented memory-bearing oar.
+
+
+## Run record — 2026-12-21 · EP016 The Oar That Remembers packet
+
+### Pre-edit evidence
+- Inspected EP016's source annotation, slate, storyboard and EP015 packet before editing.
+- The source annotation cites two distinct Met boat-model objects: a Middle Kingdom model sailing boat transporting a mummy (32.1.124a) and a model solar boat of Imhotep (14.3.22).
+- The annotation explicitly classifies the memory-bearing oar and its behavior as dramatic invention. The prior storyboard's “carved oar” wording was narrowed to avoid implying a specific historical artifact.
+
+### Changed
+- `seeds/through-the-dust-duat/episode-production-packet-016.md`: added DUAT-GM-016 Consequence in the Grain, evidence boundaries, five-shot direction, asset dependencies, audio continuity and state audit.
+- `seeds/through-the-dust-duat/storyboard-packet-016-020.md`: revised EP016 staging to keep the oar fictional, avoid showing an unapproved farmer identity, and preserve the unresolved restitution.
+
+### Acceptance audit
+- [x] EP016 source annotation, slate, storyboard and EP015 packet inspected before edits.
+- [x] Two museum boat models remain distinct material witnesses.
+- [x] Memory-bearing oar and its mechanic explicitly labeled dramatic invention.
+- [x] Farmer's confiscated plough and failed provision promise carried forward; restitution not completed.
+- [x] No new farmer face/name/biography or new recurring cast introduced.
+- [x] Pharaoh's crown/sword and tracked provisions do not reset.
+- [x] Existing farmer-memory and Henu motifs evolve without score reset.
+- [ ] EP016→EP017 handoff audit pending EP017 packet.
+- [ ] Specialist review, playtest, art approval and media generation remain open.
+
+**Phase status:** EP016 packet and storyboard correction committed as draft planning artifacts. No generated asset, recorded audio, playable render or published episode.
+**Next eligible dependency:** inspect EP017's source annotation and storyboard; preserve the sound-erasing sand as dramatic invention and make the silence mechanic fair and legible.
