@@ -153,3 +153,29 @@
 
 **Phase status:** EP012 production packet and storyboard direction committed as draft planning artifacts. No new generated media, recorded audio or rendered master.
 **Next eligible dependency:** inspect EP013's source annotation and slate; produce the twelve-division packet without conflating Amduat hours with Book of Gates divisions.
+
+## Run record — 2026-12-21 · EP013 twelve-division packet
+
+### Pre-edit evidence
+- Re-verified the active branch after EP012 commits.
+- Inspected EP013's source annotation, episode slate, existing storyboard and EP012 production packet.
+- Source annotation states that the Amduat has twelve hours/divisions and that the Book of Gates is a distinct composition with its own arrangement. It explicitly warns against merging their names, iconography and sequence.
+- Existing storyboard phrase “their distinct twelve-part structures” was too broad and risked implying the same count for the Book of Gates.
+
+### Changed
+- `seeds/through-the-dust-duat/episode-production-packet-013.md`: added DUAT-GM-013 Twelve Markers, One Source; five-shot visual direction; source boundary; audio continuity; asset plan; state handoff and acceptance table.
+- `seeds/through-the-dust-duat/storyboard-packet-011-015.md`: corrected EP013 comparison shot so only the Amduat light sequence is numbered; Book of Gates remains a separate, unnumbered reference.
+
+### Acceptance audit
+- [x] EP013 source annotation, slate, storyboard and EP012 packet inspected before edits.
+- [x] Twelve-hour framework attached specifically to the Amduat.
+- [x] No twelve-gate claim or shared count imposed on Book of Gates.
+- [x] No hour names, guardian names, ancient quotation or unsupported iconography invented.
+- [x] EP012's twelve-light hook and Pharaoh/solar-path distinction carried forward.
+- [x] Henu's missing line/interval and Pharaoh's incomplete cartouche preserved.
+- [x] Audio plan evolves the existing water/solar motifs rather than resetting the score.
+- [ ] EP013→EP014 handoff audit pending EP014 packet.
+- [ ] Specialist review, playtest, art approval and media generation remain open.
+
+**Phase status:** EP013 production packet and corrected storyboard committed as draft planning artifacts. No new generated asset, audio recording, playable master or published episode.
+**Next eligible dependency:** inspect EP014's source annotation and existing storyboard; develop the First Watch packet with the solar journey clearly parallel to, not identical with, Pharaoh's passage.
