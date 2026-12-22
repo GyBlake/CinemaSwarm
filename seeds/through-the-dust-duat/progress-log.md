@@ -398,3 +398,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - EP013→EP014 local handoff checks PASS. EP014→EP015 remains UNMEASURED pending EP015 packet.
 - No generated media, recorded audio, playable render or published episode is claimed.
 - Next: inspect EP015's source annotation and storyboard; keep fictional crew identities separate from attested divine beings.
+
+
+## 2026-12-21 · EP015 Names of the Crew production packet
+
+- Inspected EP015's source annotation, canon registry, storyboard and EP014 packet before editing.
+- Added `episode-production-packet-015.md` with DUAT-GM-015 Role Before Name, source boundaries, five-shot direction, asset plan, score continuity and explicit handoff.
+- Revised storyboard to keep three attendants fictional and unnamed. Direction-Keeper, Line-Hand and Lamp-Tender are provisional functional descriptors only, not ancient titles or canon-locked proper names.
+- EP014→EP015 local continuity checks PASS. EP015→EP016 remains UNMEASURED pending EP016 packet review.
+- No generated media, recorded audio, playable render or published episode is claimed.
+- Next: inspect EP016 source annotation and storyboard; distinguish documented boat models from the invented memory-bearing oar.
