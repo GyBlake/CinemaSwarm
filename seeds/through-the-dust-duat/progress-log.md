@@ -368,3 +368,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Updated continuity ledger to v2.9.0. Packet remains repository planning material only: not Studio-imported, playtested, art-approved, generated, recorded, rendered or published.
 - No paid media generation was attempted. The music-generation credit gate remains unchanged.
 - Next sequential dependency: inspect EP012's script, source annotation and storyboard; preserve the separate-composition comparison and star-ceiling transition.
+
+
+## 2026-12-21 · EP012 production packet and storyboard correction
+
+- Inspected EP012's slate, source annotation, pre-existing storyboard, audio cue map, Season I state ledger and EP011 production packet before editing.
+- Added `episode-production-packet-012.md` with DUAT-GM-012 Parallel Passage, evidence boundaries, five-shot direction, asset dependencies, score continuity and explicit state handoff.
+- Revised EP012 storyboard shots: removed unspecified painted registers/figures; kept Pharaoh's boat and the distant solar path visually distinct; treated twelve lights as a transition cue, not twelve gates.
+- EP011→EP012 local continuity checks PASS. EP012→EP013 remains UNMEASURED pending the next packet review.
+- No new generated assets, recorded audio, playable render or published episode is claimed. Packet and storyboard are draft planning artifacts only.
+- Next dependency: inspect EP013's source annotation and produce its twelve-division packet while keeping Amduat hours distinct from Book of Gates divisions.
