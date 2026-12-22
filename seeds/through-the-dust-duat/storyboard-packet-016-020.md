@@ -6,13 +6,13 @@
 **Runtime:** 80–95 sec · **Beat:** memory reveals consequence.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–12s | Insert on carved oar in boat | Pharaoh lifts it; it refuses to move | Wood knock |
-| 2 | 12–28s | Macro tracking along grain | Farmer's empty granary appears in the wood | Farmer pulse |
-| 3 | 28–48s | Two-shot Pharaoh/Henu | Promise and delivery are contrasted | Henu motif |
-| 4 | 48–70s | Close on Pharaoh releasing oar | Oar floats toward ferryman; Pharaoh admits he did not verify outcome | Score drops to breath |
-| 5 | 70–95s | Wide boat drifting backward then steadying | Oar turns within reach; wind begins without sound | Wood and wind transition |
+| 1 | 0–12s | Insert on plain wooden oar in Pharaoh's boat | Pharaoh lifts it; it resists and settles back | Dry wood knock interrupts Pharaoh motif |
+| 2 | 12–28s | Macro tracking along wood grain, dissolve to memory fragment | Empty granary and absent plough appear briefly; no face is shown | Farmer-memory pulse returns |
+| 3 | 28–48s | Restrained two-shot Pharaoh/Henu | Pharaoh recalls the order and admits he never verified the outcome | Henu motif with missing interval |
+| 4 | 48–70s | Close on Pharaoh releasing the oar; cut to water | Oar floats toward boat's edge; Pharaoh does not call the debt paid | Score drops to breath and water tone |
+| 5 | 70–95s | Wide boat drifting, then steadying | Oar turns within reach; wind moves across water without audible wind | Wood resonance; transition into EP017 |
 
-**Continuity:** farmer obligation becomes explicit; oar is a fictional speaking object.
+**Continuity:** farmer obligation is explicit but restitution remains incomplete; memory-bearing oar is dramatic invention, not an attested artifact or spell.
 
 ## EP 017 — THE SAND THAT EATS SOUND
 **Runtime:** 75–90 sec · **Beat:** silence forces restraint.
