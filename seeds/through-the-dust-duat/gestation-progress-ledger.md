@@ -125,3 +125,31 @@
 - [ ] Assets, audio, render, publication and archive remain open.
 
 **Phase status:** screenplay drafts 3/150; none are rendered or published.
+
+
+## Run record — 2026-12-21 · EP012 production packet and Amduat boundary
+
+### Pre-edit evidence
+- Verified target branch head and repository tree before edits.
+- Inspected EP011 production packet, EP012 slate entry, EP012 source annotation, existing EP012 storyboard, audio cue map, Season I state ledger, and current progress/continuity records.
+- EP012 is titled **The Hidden Chamber**, target 75–90 seconds. Its annotation cites the Met's Amduat papyri of Djedmutesankh and Henettawy as specific material witnesses; it does not authorize copying an unspecified vignette.
+- Existing storyboard implied generic painted registers and figures. The new packet and storyboard remove that unsupported visual specificity.
+
+### Changed
+- `seeds/through-the-dust-duat/episode-production-packet-012.md`: added a complete draft production packet with source boundary, DUAT-GM-012 Parallel Passage, five-shot direction, assets, audio continuity, state deltas and acceptance gates.
+- `seeds/through-the-dust-duat/storyboard-packet-011-015.md`: revised EP012's five shots to keep the Pharaoh's boat separate from the distant solar path and avoid unverified figures/registers.
+
+### Acceptance audit
+- [x] EP012 slate, source annotation and existing storyboard inspected before edits.
+- [x] EP011→EP012 boat, Pharaoh, Henu and unresolved-name continuity carried forward.
+- [x] Amduat and Book of Gates remain distinct.
+- [x] Pharaoh is not identified with Ra or the solar barque.
+- [x] No exact hour, deity, vignette, quotation or hieroglyph is invented.
+- [x] Twelve ceiling lights are a transition cue, not twelve gates.
+- [x] Continuous score evolves from the water motif; Henu's missing interval remains unresolved.
+- [x] Packet explicitly distinguishes planning documents from generated assets, recorded audio and rendered media.
+- [ ] EP012→EP013 handoff audit after EP013 packet review.
+- [ ] Specialist historical/canon review, playtest, art approval and media generation.
+
+**Phase status:** EP012 production packet and storyboard direction committed as draft planning artifacts. No new generated media, recorded audio or rendered master.
+**Next eligible dependency:** inspect EP013's source annotation and slate; produce the twelve-division packet without conflating Amduat hours with Book of Gates divisions.
