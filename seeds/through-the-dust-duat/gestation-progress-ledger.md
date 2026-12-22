@@ -204,3 +204,29 @@
 
 **Phase status:** EP014 packet and storyboard correction committed as draft planning artifacts. No generated asset, recorded audio, playable render or published episode.
 **Next eligible dependency:** inspect EP015 source annotation and storyboard; specify fictional crew roles only as original characters, without borrowing attested divine identities.
+
+
+## Run record — 2026-12-21 · EP015 Names of the Crew packet
+
+### Pre-edit evidence
+- Inspected EP015's source annotation, canon registry, existing storyboard and EP014 packet.
+- The source annotation classifies the crew and exact roles/names as dramatic invention; no ancient crew roster is asserted.
+- The canon registry locks Pharaoh and Henu identities but does not yet establish recurring solar-crew proper names or approved character designs.
+
+### Changed
+- `seeds/through-the-dust-duat/episode-production-packet-015.md`: added DUAT-GM-015 Role Before Name, five-shot direction, source boundary, provisional role labels, audio continuity and explicit state audit.
+- `seeds/through-the-dust-duat/storyboard-packet-011-015.md`: revised EP015 to use three unnamed original attendant silhouettes and provisional functional labels only.
+
+### Acceptance audit
+- [x] EP015 source annotation, canon registry, storyboard and EP014 packet inspected before edits.
+- [x] Fictional crew is explicitly separated from attested deities, gatekeepers and deceased persons.
+- [x] Provisional labels are not presented as ancient titles or proper names.
+- [x] No proper names, powers, biographies or final designs are silently canonized.
+- [x] Pharaoh remains separate from the solar crew; Henu and Pharaoh unresolved-name states persist.
+- [x] Three rhythmic figures develop and return to the existing water motif.
+- [ ] EP015→EP016 handoff audit pending EP016 packet.
+- [ ] Creator approval for recurring crew proper names/designs remains an explicit future gate if those are to be locked.
+- [ ] Specialist review, playtest, art approval and media generation remain open.
+
+**Phase status:** EP015 packet and storyboard correction committed as draft planning artifacts. No generated asset, recorded audio, playable render or published episode.
+**Next eligible dependency:** inspect EP016's source annotation and storyboard; distinguish documented boat models from the invented memory-bearing oar.
