@@ -418,3 +418,15 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - EP015→EP016 local continuity checks PASS. EP016→EP017 remains UNMEASURED pending EP017 packet.
 - No generated media, recorded audio, playable render or published episode is claimed.
 - Next: inspect EP017's source annotation and storyboard; make its sound-erasing sand a clearly signaled dramatic invention.
+
+
+## 2026-12-22 · EP017 The Sand That Eats Sound production packet
+
+- Re-inspected EP016 production packet, EP015 packet, 016–020 storyboard packet, and this progress log before editing.
+- Added `episode-production-packet-017.md` with DUAT-GM-017, a fair alignment-and-stillness silence mechanic, visible and muted-accessibility feedback, five-shot direction, planned asset dependencies, continuous-score handoff, and explicit state transfer.
+- Sound-erasing sand and the local silence field are explicitly labeled dramatic invention; no claim is made that this is an ancient Egyptian doctrine, ritual, or universal Duat region.
+- EP016→EP017 local document continuity checks PASS: silent wind handoff, oar persistence, farmer obligation unresolved, Pharaoh's ren and Henu's missing interval unresolved.
+- EP017 source annotation was not located at the attempted path `source-annotations/017.md`; historical source review is UNMEASURED. Canonical audio cue map/stem identity is also UNMEASURED.
+- The proposed mechanic playtest threshold (4/5 first-time testers within 20 seconds) is a criterion only; no playtest was run.
+- No generated media, recorded audio, playable render, or published episode is claimed.
+- Next: locate the canonical EP017 source annotation and audio cue map, reconcile the packet, then script and playtest EP017 before advancing its production gate.
