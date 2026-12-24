@@ -318,7 +318,7 @@
 ### EP 036 · THE FOURTH HOUR
 - **Runtime target:** 80–95 seconds  
 - **Learning:** The fourth hour is a specific phase of the Amduat's nocturnal sequence; its scenes must be grounded in that composition.
-- **State delta:** Pharaoh recognizes changing conditions require new observation; the group enters the fourth-hour region; no specific unnamed figures are assigned identities.  
+- **State delta:** Pharaoh recognizes changing conditions require new observation; the Fourth Hour is referenced through the Wereshnefer witness, while the narrowing channel remains a series environment and no specific register scene or figures are assigned.  
 - **Sound handoff:** the fourth pulse from EP 013 deepens; water becomes a narrow channel texture.  
 - **Next hook:** a low stone mound appears ahead, surrounded by darkness.
 - **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
