@@ -499,3 +499,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Book of Gates remains a distinct composition; its own arrangement is not relabeled with the Amduat's hour labels in this encounter.
 - No specific hour, guardian, deity or vignette is assigned. Pharaoh's boat and route remain separate from the solar journey.
 - Henu's papyrus, missing interval, Pharaoh's withheld name, gold and farmer-memory states persist.
+
+
+### EP014 screenplay continuity — 2026-12-23
+- The episode's “watch” is a dramatic pacing label, not a universal ancient timekeeping unit.
+- The distant solar light remains a parallel cosmological strand; Pharaoh's boat remains distinct, and Pharaoh is not Ra or a solar crew member.
+- No named solar crew member, specific hour, or hour-specific vignette is introduced.
+- Henu's papyrus, missing interval, Pharaoh's withheld name, gold and farmer-memory remain unresolved.
