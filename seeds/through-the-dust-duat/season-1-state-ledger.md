@@ -200,7 +200,7 @@
 - **Learning:** Funerary compositions include dangerous regions and protective knowledge; this exact lake is a dramatic composite pending a specific source match.
 - **State delta:** Pharaoh chooses observation over force; the group has not crossed yet; source-specific hazard rules remain unresolved.  
 - **Sound handoff:** metal resonance under water, a held low string, no percussion during the choice.  
-- **Next hook:** the ferryman recognizes one of the signs and turns away.
+- **Next hook:** the ferryman turns the boat slightly away from the waterline and refuses blind passage; no shoreline sign is present.
 - **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
 
 ### EP 022 · THE FERRYMAN'S PRICE
