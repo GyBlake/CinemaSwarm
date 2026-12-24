@@ -1569,3 +1569,15 @@
 
 **Phase status:** Season I first-draft screenplay inventory reaches 50/50. This is a structural draft milestone only, not script approval or completed media. Season II/III scripts remain outstanding.
 **Next eligible dependency:** inspect EP051's exact Book of Gates witness and storyboard before drafting; do not invent gate/guardian names or copy a composite sign. Keep Season II corpus selection explicit.
+
+
+## Run record — 2026-12-23 · EP051 Season II opening
+
+- Inspected EP051 annotation, storyboard packet 051–055, Season II state ledger and EP050 screenplay before drafting.
+- Public source check: Museo Egizio Papyrus Cat. 1781 presents scenes from Amduat, Book of the Dead, Book of the Night and Book of Gates. Treated as a multi-composition manuscript, not a single unified itinerary.
+- Created `scripts/season-2/EP051-the-gate-of-many-names.md` (90-second first draft) and `episode-production-packet-051.md`.
+- Mechanic asks the player to leave an abstract mark unassigned until composition, scene and role are known. No named gate, guardian, deity, inscription or hieroglyph is copied or invented.
+- Re-fetched screenplay and packet; required episode/runtime/source/continuity checks passed.
+- Continuity update: EP050 threshold remains fictional and uncrossed; seven-pulse motif recedes as memory; farmer obligation, gold seal, incomplete ren and Henu's missing line persist.
+- Phase status: screenplay drafts 51/150; 50 in Season I and 1 in Season II. Production packets 51/150. No generated assets, recorded audio, playable render or published episode claimed.
+- Next: inspect EP052 source annotation/storyboard/state and draft only after confirming the wrong-name mechanic remains explicitly fictional.
