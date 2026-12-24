@@ -77,7 +77,8 @@
     "episode_production_packets_001_017": "17 production packets present; EP018 added in current work unit",
     "episode_production_packets_001_020": "20 production packets present; EP018–EP020 packet set re-fetched and verified",
     "episode_production_packets_001_022": "22 production packets present; EP018–EP022 packet set re-fetched and verified",
-    "episode_production_packets_001_026": "26 production packets present; EP018–EP026 packet set re-fetched and verified"
+    "episode_production_packets_001_026": "26 production packets present; EP018–EP026 packet set re-fetched and verified",
+    "episode_production_packets_001_030": "30 production packets present; EP018–EP030 packet set re-fetched and verified"
   },
   "not_verified_as_complete": [
     "specialist historical sign-off and Creator-controlled canon decisions",
@@ -99,8 +100,8 @@
     "music_motif_and_cue_registry": "150 score and 150 SFX/ambience cue plans imported; no recorded or mixed masters",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "EP018–EP026 production packets created and re-fetched; EP019 gate-state, EP021 ferryman hook, EP022/023 gold/plough/lake state, EP025 storyboard weapon note and EP026 source-annotation weapon note reconciled against scripts/storyboards; recursive tree inventory updated through EP026.",
-  "next_required_dependency": "Inspect EP027 screenplay, source annotation, storyboard and inherited state before creating its packet; preserve rope mechanism as dramatic invention and the three established fictional attendants. Continue standalone screenplay drafting from EP041 only after inspecting its annotation and storyboard.",
+  "last_verified_work_unit": "EP018–EP030 production packets created and re-fetched; repaired EP019 gate state, EP021 ferryman hook, EP022/023 gold/plough/lake state, EP025/026 weapon-state references, and EP028 figure/water hook; tree inventory and packet ledger reconciled through EP030.",
+  "next_required_dependency": "Inspect EP031 screenplay, source annotation, storyboard and inherited state before creating its packet. Third-hour figures/actions remain unassigned until a specific Amduat witness/register is selected. Continue standalone screenplay drafting from EP041 only after inspecting its annotation and storyboard.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -155,7 +156,7 @@
     "game_mechanic_register_entries": 150,
     "game_mechanic_register_status": "PASS_IMPORTED_DRAFTS_UNPLAYTESTED",
     "visual_direction_packets": 8,
-    "detailed_production_packets": 26
+    "detailed_production_packets": 30
   },
   "phase_3_audit": {
     "result": "PASS_STRUCTURAL_DRAFT_ONLY",
@@ -625,13 +626,13 @@
     "total": 150,
     "studioImported": 150,
     "importStatus": "PASS_CI_50724401101",
-    "detailedProductionPackets": 26,
+    "detailedProductionPackets": 30,
     "playtested": 0,
     "approved": 0,
     "status": "draft-not-playtested"
   },
   "visual_direction_progress": {
-    "packets": 26,
+    "packets": 30,
     "totalEpisodes": 150,
     "status": "draft-not-art-approved",
     "illustratedPanels": 0,
@@ -919,5 +920,102 @@
     "generatedMedia": 0,
     "scriptApproval": "not-approved",
     "stateLedgerRepair": "source_annotation_no_sword_state_corrected_and_verified"
+  },
+  "episode_packet_progress_027": {
+    "episode": "duat-s1-e027",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-027.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-027 Signal, Then Pull; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "VEH-001",
+      "VEH-002",
+      "PROP-EP027-ROPE",
+      "CHR-001",
+      "CHR-002",
+      "CHR-004",
+      "CHR-UNNAMED-ATTENDANTS-001-003",
+      "FX-EP027-BOAT-YAW",
+      "UI-EP027-PULL-SIGNAL"
+    ],
+    "incomingHandoff": "PASS_LOCAL_EP026_TO_EP027",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_EP027_TO_EP028",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved"
+  },
+  "episode_packet_progress_028": {
+    "episode": "duat-s1-e028",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-028.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-028 Identify Witness Before Image; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-013",
+      "UI-EP028-SOURCE-CARDS",
+      "FX-EP028-WATER-LINE",
+      "FX-EP028-DISSOLVING-SILHOUETTE",
+      "CHR-001",
+      "CHR-002",
+      "VEH-001",
+      "VEH-002"
+    ],
+    "incomingHandoff": "PASS_LOCAL_EP027_TO_EP028",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_EP028_TO_EP029",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "sourceContext": "Usermaatre_fragment_04.2.539_first_third_hours; Djedmutesankh_later_hours_kept_distinct"
+  },
+  "episode_packet_progress_029": {
+    "episode": "duat-s1-e029",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-029.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-029 Preserve Without Claiming; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-014",
+      "FX-EP029-FADE-MARKS",
+      "FX-EP029-WIND-GUST",
+      "PROP-EP029-EMPTY-CARTOUCHE-OUTLINE",
+      "CHR-001",
+      "CHR-002",
+      "MEM-EP007-GRANARY-TRACE"
+    ],
+    "incomingHandoff": "PASS_LOCAL_EP028_TO_EP029",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_EP029_TO_EP030",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved"
+  },
+  "episode_packet_progress_030": {
+    "episode": "duat-s1-e030",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-030.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-030 Recognize Enclosure, Leave Name Blank; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-015",
+      "PROP-EP030-EMPTY-CARTOUCHE",
+      "FX-EP030-FRACTURE",
+      "CHR-001",
+      "CHR-002",
+      "CHR-UNNAMED-ATTENDANTS-001-003",
+      "FX-EP030-MOVING-LIGHT-REFLECTION"
+    ],
+    "incomingHandoff": "PASS_LOCAL_EP029_TO_EP030",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_EP030_TO_EP031",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "sourceContext": "cartouche_function_checked; creator_period_selection_and_specialist_form_review_pending"
   }
 }
