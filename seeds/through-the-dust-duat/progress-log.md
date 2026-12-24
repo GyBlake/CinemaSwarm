@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (20/150) | Direct recursive tree audit: twenty standalone screenplay files EP001–020; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (21/150) | Direct recursive tree audit: twenty-one standalone screenplay files EP001–021; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -574,3 +574,12 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms twenty standalone screenplay files EP001–EP020. Phase 3 remains IN PROGRESS, 20/150.
 - No generated assets, recorded audio, playable render or published episode is claimed.
 - Next sequential dependency: EP021, following source annotation and storyboard inspection.
+
+
+## 2026-12-23 · EP021 A Lake of Knives
+
+- Created EP021 screenplay draft, 90-second target. The lake/blade field is explicitly composite dramatic invention; no ancient source attribution or shoreline inscription is used.
+- Reconciled storyboard 021–025 to keep the boat on the near side of the still-closed composite gate. No crossing or resource change occurs.
+- Updated Season I state ledger and verification ledger.
+- Recursive tree audit confirms twenty-one standalone screenplay files EP001–EP021. Phase 3 remains IN PROGRESS, 21/150.
+- Next dependency: EP022 The Ferryman's Price. Existing storyboard/source annotation mention a confiscated plough and gold surrender not established by earlier scripts; reconcile before canonizing.
