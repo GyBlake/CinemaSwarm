@@ -602,3 +602,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Djedmutesankh papyrus (11th/12th hours) and Usermaatre sarcophagus fragment (first/second/third hours) are distinct witnesses with different dates and contexts.
 - No water-pouring figure, identity or register scene is copied; prior storyboard suggestion remains unverified and is removed from this draft.
 - Pharaoh's boat remains separate from solar strand; Apep disruption and all unresolved identity/obligation states persist.
+
+
+### EP029 screenplay continuity — 2026-12-23
+- Buried-name marks are abstract dramatic invention, not a known funerary rite or copied inscription.
+- Farmer and workers remain unnamed; no identities are fabricated. Pharaoh's personal name and Henu's papyrus line remain incomplete.
+- Cracked cartouche-shaped outline is symbolic only and contains no readable name; no historical king is assigned.
+- Farmer/granary obligation remains unresolved; sand/water and Henu's score interval continue.
