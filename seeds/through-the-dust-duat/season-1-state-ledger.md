@@ -326,7 +326,7 @@
 ### EP 037 · THE SANDBANK OF SOKAR
 - **Runtime target:** 85–100 seconds  
 - **Learning:** Sokar's role and the relevant underworld landscape must be tied to the selected funerary composition; the sandbank is a dramatic staging device.
-- **State delta:** Sokar enters as a distinct divine presence, not a generic enemy; the boat remains halted until the region's source-specific rule is understood.  
+- **State delta:** Sokar is named as a contextual association from funerary/underworld traditions; the mound and shadow are not identified as a specific Sokar scene. The boat remains halted.  
 - **Sound handoff:** low earth resonance and a restrained falcon-wing texture; avoid a battle cue.  
 - **Next hook:** a serpent shape appears in the mound's shadow.
 - **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
