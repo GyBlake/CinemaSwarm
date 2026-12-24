@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (17/150) | Direct recursive tree audit: seventeen standalone screenplay files EP001–017; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (18/150) | Direct recursive tree audit: eighteen standalone screenplay files EP001–018; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -544,3 +544,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - First-time-player test is not run; no playable mechanic build is verified. Exact music stem mapping and recorded audio remain unavailable/unmeasured.
 - No generated assets, playable renders or published episodes are claimed.
 - Next sequential dependency: EP018 The First Gate, with explicit composition boundary and no copied/unsourced gate imagery.
+
+
+## 2026-12-23 · EP018 The First Gate
+
+- Created EP018 screenplay draft, 95-second target. The gate is explicitly a composite dramatic invention, not a reconstruction of the Book of Gates or Amduat.
+- Reconciled storyboard 016–020 to remove unsupported “formal Book of Gates passage” staging. No guardian identity or copied vignette is introduced; the gate remains closed.
+- Updated Season I state ledger and verification ledger.
+- Recursive tree audit confirms eighteen standalone screenplay files EP001–EP018. Phase 3 remains IN PROGRESS, 18/150.
+- No generated assets, recorded audio, playable render or published episode is claimed.
+- Next sequential dependency: EP019 Three Questions at the Threshold; the puzzle remains dramatic invention, not an ancient passage.
