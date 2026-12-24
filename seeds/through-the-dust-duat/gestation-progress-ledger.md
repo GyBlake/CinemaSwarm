@@ -1537,3 +1537,35 @@
 **Phase status:** first-draft screenplay inventory is 45/150, all Season 1 EP001–EP045. Production packet inventory is 45/150. These are drafts/planning documents; no approved/generated media, recorded audio, playable render or published episode is claimed.
 
 **Next eligible work:** inspect EP046 screenplay path, annotation, storyboard and state. If absent, draft from the inspected cinematic shadow sequence; do not label it a documented ritual or universal Egyptian doctrine.
+
+
+## Run record — 2026-12-23 · EP050 screenplay and Season I close
+
+### Pre-edit inspection
+- Reconciled actual branch activity: GitHub Actions showed the requested branch had already advanced through EP049; latest inspected head before this work was `035bc86a3a267a76eeb103d281dc38ed5c47b276`.
+- Recursive tree audit at that head found 49 standalone Season I screenplay files, EP001–EP049; no EP050 screenplay. It also found 48 production packets, EP001–EP048; EP049 and EP050 packets were absent.
+- Inspected EP049 screenplay, EP041–060 source annotations, EP046–050 storyboard packet, season slate, dependency map, Season I state ledger and continuity ledger.
+- Identified an ambiguity in EP050's “seven hours” language: the seven-pulse motif must not be treated as seven hours traversed in the Amduat. The source annotation itself flagged this mismatch.
+
+### Changed
+- Created `scripts/season-1/EP050-the-first-half-of-the-night.md` (90-second first screenplay draft).
+- Created `episode-production-packet-049.md` and `episode-production-packet-050.md`.
+- Updated Season I state ledger with the EP049→EP050 handoff and explicit source/sequence boundary.
+- Updated this ledger, continuity JSON and production progress log.
+
+### Acceptance audit
+- [x] EP050 screenplay did not exist before the work unit; new file created and re-fetched.
+- [x] EP050 target runtime is 90 seconds.
+- [x] Twelve-hour Amduat structure is distinct from the seven-pulse series memory motif.
+- [x] Djedmutesankh and Henettawy remain separate material witnesses.
+- [x] No seven-hour continuous itinerary or universal route is claimed.
+- [x] Fictional threshold is not identified with a named Book of Gates gate/guardian.
+- [x] EP049→EP050 audio handoff and unresolved character/farmer states are preserved.
+- [x] Recursive tree at commit `93b727f364f7be884665d64c6e449101ecb5cbbb` confirmed 50 standalone Season I screenplays EP001–EP050.
+- [x] EP049 and EP050 production packets created and committed; total packet inventory is now 50 (EP001–EP050, pending final recursive recount).
+- [ ] Historical specialist review and Creator approval.
+- [ ] Illustrated boards, approved assets, recorded audio, playable masters, publication and archive remain open.
+- [ ] Full continuity chain and episode-to-episode handoffs remain to be independently audited.
+
+**Phase status:** Season I first-draft screenplay inventory reaches 50/50. This is a structural draft milestone only, not script approval or completed media. Season II/III scripts remain outstanding.
+**Next eligible dependency:** inspect EP051's exact Book of Gates witness and storyboard before drafting; do not invent gate/guardian names or copy a composite sign. Keep Season II corpus selection explicit.
