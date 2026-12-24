@@ -99,7 +99,7 @@ No generated image, model, animation, voice, sound master, rendered shot or publ
 - Earth resonance carries forward.
 - Apep threat and all unresolved identity/obligation states persist.
 
-**Continuity defects found and repaired:** the EP036 source annotation said “unnamed figures carrying a vessel,” but the current screenplay/storyboard show no figures or vessel-bearers. The annotation now identifies only the narrowing route and mound as invented. The Season I state ledger said the group “enters the fourth-hour region,” which overclaimed the physical scene; it now says the Fourth Hour is referenced through the Wereshnefer witness while the channel remains a series environment. Both revised targets must be re-fetched after the edits.
+**Continuity defects found and repaired:** the EP036 source annotation said “unnamed figures carrying a vessel,” but the current screenplay/storyboard show no figures or vessel-bearers. The annotation now identifies only the narrowing route and mound as invented. The Season I state ledger said the group “enters the fourth-hour region,” which overclaimed the physical scene; it now says the Fourth Hour is referenced through the Wereshnefer witness while the channel remains a series environment. Both revised targets were re-fetched and verified after the edits.
 
 ## 8. Acceptance status
 
@@ -111,7 +111,7 @@ No generated image, model, animation, voice, sound master, rendered shot or publ
 | Wereshnefer witness / hours 1–7 checked | PASS · MET SOURCE REVIEW |
 | Djedmutesankh kept as separate later-hour witness | PASS · SOURCE-BOUNDARY REVIEW |
 | Channel/mound labeled series invention | PASS · SCRIPT/STORYBOARD CHECK |
-| Annotation and state-ledger drift repaired | PASS · COMMITTED EDIT; RE-FETCH REQUIRED |
+| Annotation and state-ledger drift repaired | PASS · RE-FETCHED AND VERIFIED |
 | Specialist fourth-hour register mapping | UNMEASURED |
 | Playtest | NOT RUN |
 | Generated assets / recorded audio | NONE VERIFIED |
