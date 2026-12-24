@@ -744,3 +744,32 @@
 
 **Phase status:** standalone screenplay drafts 24/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP025 The Enemy in the Coil. Keep Apep/Apophis opposition source-aware; avoid a conventional monster duel or invented spell.
+
+
+## Run record — 2026-12-23 · EP025 The Enemy in the Coil screenplay and weapon-state repair
+
+### Pre-edit evidence
+- Inspected EP025 source annotation, storyboard packet 021–025, EP024 screenplay, EP016 production packet and Season I state ledger.
+- Annotation frames Apep/Apophis as a threat to solar order but does not assign the coil, boat crisis or crew action to a named spell/illustrated witness.
+- Existing storyboard/ledger assumed a sword was drawn and lost, but the standalone screenplay sequence did not establish a sword. The state was corrected instead of inventing a weapon introduction.
+
+### Changed
+- `scripts/season-1/EP025-the-enemy-in-the-coil.md`: 95-second screenplay draft.
+- `storyboard-packet-021-025.md`: removed sword draw/loss and solar-crew recitation; used Pharaoh, ferryman and separate fictional attendants cooperating without invented spell text.
+- `episode-production-packet-016.md`: removed unsupported crown/sword state assertions from the EP016 continuity summary.
+- `season-1-state-ledger.md`: removed the unsupported sword-loss state.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Apep/Apophis opposition is source-aware and not a conventional boss fight.
+- [x] Coil, boat crisis and cooperative response are labeled dramatic invention.
+- [x] No spell wording or copied Amduat vignette is introduced.
+- [x] Pharaoh's boat remains separate from solar vessel; attendants remain fictional and unnamed.
+- [x] No sword is introduced or lost; unsupported prior state claim removed.
+- [x] Threat remains active; no permanent victory.
+- [x] Recursive tree audit confirms twenty-five standalone screenplay files, EP001–EP025.
+- [ ] EP026–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 25/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP026 No Blade Can Kill Chaos. Reconcile its title/metaphor with the fact that no sword state exists; do not introduce a literal blade unless a prior scene establishes it.
