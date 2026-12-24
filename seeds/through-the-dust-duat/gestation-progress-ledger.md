@@ -319,3 +319,32 @@
 
 **Phase status:** standalone screenplay drafts 7/150. No generated asset, recorded audio, playable rendered master or published episode is claimed.
 **Next sequential dependency:** inspect EP008's source annotation and existing storyboard, then draft The First Ferryman while distinguishing the Met's funerary boat model from solar-barque compositions.
+
+
+## Run record — 2026-12-23 · EP008–EP009 screenplay tranche
+
+### Pre-edit evidence
+- Inspected EP008–EP009 source annotations, storyboard packet 006–010, EP007 screenplay and canonical audio cue map.
+- EP008 annotation cites the Met's Middle Kingdom model sailing boat transporting a mummy (32.1.124a, ca. 1900–1885 BCE). It is a funerary bark model, not the Amduat solar barque. The separate Met model solar boat of Imhotep (14.3.22) remains a distinct object.
+- EP009 annotation cites the Met Amduat papyri of Djedmutesankh and Henettawy. The script identifies the Amduat's twelve-hour solar journey without making the Pharaoh's fictional boat part of that solar barque.
+
+### Changed
+- `scripts/season-1/EP008-the-first-ferryman.md`: 90-second screenplay draft.
+- `scripts/season-1/EP009-the-river-beneath-the-river.md`: 90-second screenplay draft.
+- `season-1-state-ledger.md`: appended explicit EP004–EP009 scene-level continuity reconciliation.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] EP008 and EP009 source annotations and storyboard entries inspected before drafting.
+- [x] EP008 keeps the Met funerary bark model distinct from the separate solar-boat object and the Amduat solar barque.
+- [x] Ferryman, route, bargain and provision bundle are labeled dramatic invention.
+- [x] Gold remains with Pharaoh; the separate EP008 loaf is shared and consumed; EP005 offerings are not moved.
+- [x] Farmer/granary memory remains unresolved.
+- [x] EP009 identifies the Amduat as a specific composition and keeps Pharaoh's route separate from Ra's solar journey.
+- [x] Double river is labeled visual metaphor; no universal Duat map is asserted.
+- [x] Recursive tree re-audit confirms nine standalone screenplay files, EP001–EP009.
+- [ ] EP010–EP150 screenplay drafts and specialist review.
+- [ ] Illustrated boards, generated assets, recorded audio, playable masters, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 9/150. No generated assets, recorded audio, playable rendered masters or published episodes are claimed.
+**Next sequential dependency:** EP010 Henu the Scribe. Preserve Henu's already-established presence; this episode deepens his scribe role and the missing papyrus line rather than introducing him as a new character.
