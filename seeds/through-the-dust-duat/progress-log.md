@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (7/150) | Direct recursive tree audit: seven standalone screenplay files EP001–007; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (9/150) | Direct recursive tree audit: nine standalone screenplay files EP001–009; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -452,3 +452,14 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms seven standalone screenplay files EP001–007. Phase 3 remains IN PROGRESS, 7/150; no downstream planning packet counts as a full screenplay.
 - No rendered audiovisual media, recorded score, approved generated asset, or published episode is claimed.
 - Next sequential dependency: EP008 The First Ferryman. Inspect source annotation and storyboard, distinguish funerary boat models from the Amduat solar barque, and carry forward the unresolved farmer-memory thread.
+
+
+## 2026-12-23 · EP008–EP009 screenplay tranche
+
+- Created EP008 The First Ferryman (90 sec) and EP009 The River Beneath the River (90 sec) as standalone screenplay drafts.
+- EP008 uses the Met's Middle Kingdom model sailing boat transporting a mummy (32.1.124a, ca. 1900–1885 BCE) as a distinct funerary-bark material witness; it is not conflated with the separate Model Solar Boat of Imhotep or the Amduat solar barque.
+- EP009 keeps the Amduat's twelve-hour solar journey distinct from the Pharaoh's invented boat route; the double river is explicitly a visual metaphor.
+- Updated Season I state ledger with EP004–EP009 screenplay-level continuity and inventory corrections.
+- Recursive tree audit confirms nine standalone screenplay files EP001–EP009. Phase 3 remains IN PROGRESS, 9/150.
+- No generated asset, recorded audio, playable rendered master or published episode is claimed.
+- Next sequential script dependency: EP010 Henu the Scribe. Henu is already present from EP001; deepen his scribe identity and missing-line arc without staging a new character introduction.
