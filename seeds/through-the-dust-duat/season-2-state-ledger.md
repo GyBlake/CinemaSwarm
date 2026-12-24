@@ -431,3 +431,11 @@
 4. Decide whether and how the sword is recovered; do not restore it implicitly.
 5. Continue episode-level source verification for Aaru, shabtis, solar/Osirian renewal and creation traditions.
 6. Preserve the distinction between Aaru and Zep Tepi; the latter is primordial First Time, not a physical destination.
+
+
+### EP051 screenplay continuity — 2026-12-23
+- Season II begins at the fictional threshold carried from EP050; Pharaoh has not crossed a historically identified gate.
+- Museo Egizio Papyrus Cat. 1781 is treated as a multi-composition manuscript containing Amduat, Book of the Dead, Book of the Night and Book of Gates scenes; these are not merged into one text or route.
+- No named gate, guardian, deity, inscription or hieroglyph is copied or invented.
+- Player leaves an abstract mark unassigned until its composition, scene and role are known; no gate opens and no resource changes.
+- Seven-pulse motif recedes as a memory device; night theme continues. Farmer obligation, gold seal, incomplete ren and Henu's missing papyrus interval persist.
