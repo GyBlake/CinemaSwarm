@@ -630,3 +630,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Series' red-lit lake is explicitly not Chapter 126; no baboons or copied vignette are transplanted.
 - Two lamp-bearing silhouettes are unnamed fictional placeholders for EP033, not the Chapter 126 baboons.
 - Boat remains at lake edge; no crossing or resource change. Apep threat and unresolved identity/obligation states persist.
+
+
+### EP033 screenplay continuity — 2026-12-23
+- Two lamp-bearing figures are original fictional, unnamed guardians; they are not the four baboons of Book of the Dead Chapter 126.
+- No named deity, copied iconography or ancient dialogue is used.
+- Path appears between flames but remains uncrossed; distant human voice cues EP034 without identifying a new character.
+- Lake, boat, ferryman, Henu, gold, farmer-memory and unresolved identity states persist.
