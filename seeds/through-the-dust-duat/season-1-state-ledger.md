@@ -688,3 +688,11 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Crown remains on the mound after Pharaoh steps away; it is not destroyed or surrendered.
 - Scale-like shadow is an abstract foreshadow, not a weighing scene or judgment verdict.
 - Farmer obligation, gold seal, Pharaoh's name and Henu's missing line persist.
+
+
+### EP049–EP050 screenplay and season handoff — 2026-12-23
+- EP049's distinct Amduat papyrus witnesses remain separate; distant workers are fictional, unnamed and unmapped. The unseen voice, night and solar barque continue.
+- EP050 closes the Season I learning arc without claiming seven literal hours traversed. Seven lights are a series memory motif, not Amduat hour count.
+- Djedmutesankh and Henettawy papyri remain separate witnesses; no composite register is created.
+- The transition wall is fictional and not identified as a Book of Gates gate or guardian.
+- Distant voices/work rhythms carry from EP049 to EP050. Farmer obligation, gold seal, Pharaoh's name and Henu's missing line remain unresolved. No crossing or inventory change.
