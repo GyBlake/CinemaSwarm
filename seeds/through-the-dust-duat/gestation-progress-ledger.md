@@ -1011,3 +1011,30 @@
 
 **Phase status:** standalone screenplay drafts 34/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP035 Bread for the Unseen. Treat food as funerary provision for the ka, not ordinary physical eating by a disembodied character.
+
+
+## Run record — 2026-12-23 · EP035 Bread for the Unseen screenplay
+
+### Pre-edit evidence
+- Inspected EP035 source annotation, storyboard packet 031–035, EP034 screenplay and current Season I state ledger.
+- Opened UCL Digital Egypt Book of the Dead 105 and 125C. Chapter 105 concerns sustaining the deceased's ka with food; Chapter 125C is a separate compilation with declarations about provision and offerings.
+
+### Changed
+- `scripts/season-1/EP035-bread-for-the-unseen.md`: 85-second screenplay draft.
+- `storyboard-packet-031-035.md`: aligned to symbolic offering table, no physical eating or inventory.
+- `script-source-annotations-021-040.md`: recorded farmer-memory reconciliation and symbolic table boundary.
+- `season-1-state-ledger.md`: recorded no-inventory/no-restitution state.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Chapter 105 and 125C remain distinct textual contexts.
+- [x] No physical eating by a disembodied character is shown.
+- [x] Symbolic offering table is not inventory.
+- [x] EP005 offerings and EP008 consumed bread states remain unchanged.
+- [x] Farmer/granary obligation remains unresolved; offering is not restitution.
+- [x] Recursive tree audit confirms thirty-five standalone screenplay files, EP001–EP035.
+- [ ] EP036–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 35/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP036 The Fourth Hour. Keep any fourth-hour landscape/figures tied to a selected Amduat witness/register; no generic waterway or vessel-bearer identity.
