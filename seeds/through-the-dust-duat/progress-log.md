@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (19/150) | Direct recursive tree audit: nineteen standalone screenplay files EP001–019; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (20/150) | Direct recursive tree audit: twenty standalone screenplay files EP001–020; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -564,3 +564,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms nineteen standalone screenplay files EP001–EP019. Phase 3 remains IN PROGRESS, 19/150.
 - No generated assets, recorded audio, playable render or published episode is claimed.
 - Next sequential dependency: EP020 The Watchers Who Do Not Sleep, with source-specific figure boundaries.
+
+
+## 2026-12-23 · EP020 The Watchers Who Do Not Sleep
+
+- Created EP020 screenplay draft, 95-second target. Watchers are unnamed fictional placeholders; no copied Amduat or Book of Gates figures are used.
+- Reconciled storyboard 016–020 to preserve the closed composite gate, no-passage state and no sealed-vessel acquisition.
+- Updated Season I state ledger and verification ledger.
+- Recursive tree audit confirms twenty standalone screenplay files EP001–EP020. Phase 3 remains IN PROGRESS, 20/150.
+- No generated assets, recorded audio, playable render or published episode is claimed.
+- Next sequential dependency: EP021, following source annotation and storyboard inspection.
