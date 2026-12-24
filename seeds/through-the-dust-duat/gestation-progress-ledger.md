@@ -476,3 +476,29 @@
 
 **Phase status:** standalone screenplay drafts 14/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP015 Names of the Crew. Keep the crew fictional and unnamed/provisional until creator approval; do not borrow identities from attested deities or funerary figures.
+
+
+## Run record — 2026-12-23 · EP015 Names of the Crew screenplay
+
+### Pre-edit evidence
+- Inspected the EP015 source annotation, production packet, storyboard packet 011–015, EP014 screenplay and current Season I state ledger.
+- Annotation classifies crew names and roles as dramatic invention and prohibits borrowing identities from attested deities, gatekeepers or deceased persons. The packet leaves proper names and final designs unassigned pending creator approval.
+
+### Changed
+- `scripts/season-1/EP015-names-of-the-crew.md`: 90-second screenplay draft.
+- `season-1-state-ledger.md`: recorded the third-craft encounter, provisional roles and unresolved naming state.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Three attendants are original fictional characters.
+- [x] Their craft is separate from Pharaoh's boat and the distant solar light.
+- [x] Role labels are provisional descriptions, not ancient titles or proper names.
+- [x] No deity, gatekeeper or historical deceased person is borrowed.
+- [x] No resource is acquired or consumed.
+- [x] Creator approval remains required for future names/designs.
+- [x] Recursive tree audit confirms fifteen standalone screenplay files, EP001–EP015.
+- [ ] EP016–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable masters, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 15/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP016 The Oar That Remembers. Keep the oar's memory behavior fictional and distinguish material boat-model evidence from solar-barque imagery.
