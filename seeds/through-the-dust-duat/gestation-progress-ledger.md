@@ -348,3 +348,31 @@
 
 **Phase status:** standalone screenplay drafts 9/150. No generated assets, recorded audio, playable rendered masters or published episodes are claimed.
 **Next sequential dependency:** EP010 Henu the Scribe. Preserve Henu's already-established presence; this episode deepens his scribe role and the missing papyrus line rather than introducing him as a new character.
+
+
+## Run record — 2026-12-23 · EP010 Henu screenplay
+
+### Pre-edit evidence
+- Inspected the canonical EP010 source annotation, storyboard packet 006–010, current EP009 screenplay and Season I state ledger.
+- Canon annotation classifies Henu as a fictional deceased lector-priest, not an attested historical person or deity. His biography, dialogue and exact knowledge are dramatic invention.
+- Existing storyboard treated “Remember” as a word appearing on papyrus. That could imply fabricated ancient writing, so the storyboard was revised to make it spoken dialogue and keep the papyrus line visibly blank.
+
+### Changed
+- `scripts/season-1/EP010-henu-the-scribe.md`: 95-second screenplay draft.
+- `storyboard-packet-006-010.md`: aligned EP010 to the screenplay and removed implied fabricated papyrus text.
+- `season-1-state-ledger.md`: recorded Henu/papyrus canon and the separate unresolved-name/blank-line states.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Henu remains present from EP001; no new-character introduction.
+- [x] Henu's fictional status is explicit.
+- [x] Papyrus is a fictional prop, not evidence for Henu's historical existence.
+- [x] No fabricated ancient quotation or pseudo-hieroglyph is shown.
+- [x] Pharaoh's personal name and Henu's missing line remain distinct.
+- [x] EP008–EP009 boat, provision, gold and memory states persist.
+- [x] Recursive tree re-audit confirms ten standalone screenplay files, EP001–EP010.
+- [ ] EP011–EP150 screenplay drafts and specialist review.
+- [ ] Storyboard illustration, generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 10/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP011 Not One Underworld. Keep Pyramid Texts, Coffin Texts, Book of the Dead, Amduat and Book of Gates distinct; avoid a single timeless itinerary.
