@@ -27,16 +27,16 @@
 **Continuity:** rope mechanic is dramatic invention; it links Pharaoh's boat to the third fictional craft, never to the solar barque; only three established attendants appear.
 
 ## EP 028 — THE SECOND HOUR
-**Runtime:** 75–90 sec · **Beat:** distinct scenes in the Amduat sequence.
+**Runtime:** 80–95 sec · **Beat:** source-specific sequence, not interchangeable rooms.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–12s | Wide on second-hour riverbank | Figures tending channel appear | Second pulse |
-| 2 | 12–28s | Tracking across workers and light | Their actions are distinct | Water pour |
-| 3 | 28–45s | Medium on Pharaoh asking if they are the dead | Henu cautions against broad labels | Dialogue |
-| 4 | 45–68s | Insert on water poured into channel | River brightens | Water tone |
-| 5 | 68–90s | Close on current carrying a name | Hook enters EP029 | Name motif |
+| 1 | 0–14s | Wide star-marked stretch of water | New abstract panel appears; no numbered door/room | Star tone |
+| 2 | 14–34s | Close on editorial label and three abstract bands | “Amduat · Second Hour”; no copied register or figure | Measured phrase |
+| 3 | 34–54s | Two separate source cards | Djedmutesankh papyrus (11th/12th hours) and Usermaatre sarcophagus fragment (1st–3rd hours) remain distinct | Henu motif |
+| 4 | 54–74s | Close on water-like line and dissolving silhouette | No water-pouring figure or identity is shown | Water texture |
+| 5 | 74–90s | Wide on boats and empty panel space | Second-hour label remains; unresolved figure space stays empty | Star phrase into EP029 |
 
-**Continuity:** unnamed figures remain unnamed; Amduat context only.
+**Continuity:** second hour belongs to Amduat; chamber is abstract invention; no unverified figure/register is copied; boat/solar paths remain separate.
 
 ## EP 029 — THE NAMES BENEATH THE SAND
 **Runtime:** 80–95 sec · **Beat:** remembrance extends beyond self.
