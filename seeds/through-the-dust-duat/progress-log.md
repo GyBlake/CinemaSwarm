@@ -811,3 +811,16 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Commits: EP021 packet `c9585cabc2f6120eea8843e385b846c87e8c6c84`; EP021 state repair `e5c777017b49a07d07751a8064894a2fc4a6a09e`; EP021 packet audit update `753ca77913bd8701381183c23e7c5b8cc9701838`; EP022 state repair `44b2fdd39b515d4099ecabe0594e41436dc4948d`; EP022 packet `88973adb5bea4d4a46f3c9d6f638f946d1b41b31`; EP022 packet audit update `0dfb383b5615fa946a66ec298591118ed7daad77`; continuity ledger `4ac082606107fc7da210162cedce40d09ca1dc15`; gestation ledger `35a6baba71d54bbb31f4ce583a6449292e01c483`.
 - No generated media, recorded music, playable render or published episode was produced. Specialist review and playtests remain unmeasured.
 - Next dependency: inspect EP023 script/source/storyboard/state before packet; preserve Aaru as a source-dependent glimpse, not arrival. Inspect EP041 source annotation and storyboard before next screenplay draft.
+
+
+## 2026-12-23 · EP023–EP026 production packets and source/continuity repairs
+
+- Inspected EP023 screenplay, annotation, storyboard, state and audio cue. Created EP023 packet; Book of the Dead Chapter 110 is a source context for Fields of Hetep, but the field remains a glimpse, not arrival.
+- Inspected EP024 screenplay, annotation, storyboard, state and audio cue. Created EP024 packet; solar vessel remains abstract because no exact Amduat hour/witness was selected; Pharaoh's boat stays distinct.
+- Inspected EP025 screenplay, annotation, storyboard, state and audio cue. Created EP025 packet; Apep/Apophis is source-aware, but coil/crisis and cooperative response are dramatic invention; no spell is quoted.
+- Repaired EP025 cross-packet storyboard footer: removed the false “loses sword” claim. EP025 establishes no weapon state.
+- Inspected EP026 screenplay, annotation, storyboard, state and audio cue. Created EP026 packet; title is metaphorical and no sword appears. Repaired the EP026 source annotation's false “dropped sword” claim to match screenplay/storyboard.
+- Re-fetched repair targets. Continuity ledger now records 26 packets, 40 standalone scripts (EP001–EP040), and 30 storyboard packets / 750 planned shot rows.
+- Commits: EP023 packet target branch `03b47def2854584a6a440a2fae6357c6edcf6dc7`; accidental main duplicate removed `5ef9a9441adbe4652516b75cb5a8104c4b5488c1`; EP024 packet `1e71b6275f636616d36e70e9f692e9ad73859221`; EP025 storyboard repair `8eab6ac2dcbcc0b6f1356a64e4ec91e97340fad8`; EP025 packet `5ad6305666cad5eb464a0db8d25402113a66ecd5`; EP025 audit update `7b259c1a4a3fa73416183ed42bef66a7cb651881`; EP026 annotation repair `1400de53ee56dc23ea17d5fde35c91a476986cdb`; EP026 packet `7065c66fe8769d8b3d3d419ebdd95e704f4b1163`; EP026 audit update `0ae884a7da28b21cf24a56a6697cf30ae656f497`; continuity ledger `1c2bdff9d32a3a0572adb0191cbbb4aff18276c6`; gestation ledger `59ea2060ff25a3dbe280b21fb2b0de898ab771fc`.
+- No generated media, recorded music, playable render or published episode was produced. Specialist review and playtests remain unmeasured.
+- Next dependency: inspect EP027 screenplay, source annotation, storyboard and state before its packet; rope/timed-pull remains fictional, three attendants remain separate from solar barque.
