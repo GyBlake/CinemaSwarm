@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (28/150) | Direct recursive tree audit: twenty-eight standalone screenplay files EP001–028; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (29/150) | Direct recursive tree audit: twenty-nine standalone screenplay files EP001–029; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -653,3 +653,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms twenty-eight standalone screenplay files EP001–EP028. Phase 3 remains IN PROGRESS, 28/150.
 - No generated assets, recorded audio, playable render or published episode is claimed.
 - Next sequential dependency: EP029, following its source annotation and storyboard inspection.
+
+
+## 2026-12-23 · EP029 The Names Beneath the Sand
+
+- Created EP029 screenplay draft, 90-second target. Buried-name marks are a series metaphor and remain abstract/unreadable; no ancient name or pseudo-hieroglyph is shown.
+- Reconciled storyboard to remove readable partial names. Farmer/workers remain unnamed, and cartouche outline is symbolic.
+- Updated Season I state ledger and verification ledger.
+- Recursive tree audit confirms twenty-nine standalone screenplay files EP001–EP029. Phase 3 remains IN PROGRESS, 29/150.
+- No generated assets, recorded audio, playable render or published episode is claimed.
+- Next sequential dependency: EP030 The Cartouche Cracked, with the cartouche's historical function separated from the fictional crack effect.
