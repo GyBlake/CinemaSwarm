@@ -15,16 +15,16 @@
 **Continuity:** no judgment verdict; farmer debt unresolved.
 
 ## EP 042 — THE WITNESS OF THOTH
-**Runtime:** 85–100 sec · **Beat:** Thoth as recorder, not advocate.
+**Runtime:** 85–100 sec · **Beat:** Thoth as recorder in the selected Nauny witness, not advocate.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–15s | Medium on ibis-headed figure and writing board | Thoth writes | Reed pen |
-| 2 | 15–30s | Close on Pharaoh recognizing figure | Names Djehuty/Thoth | Low chamber tone |
-| 3 | 30–48s | Two-shot with Henu | Recording role explained in selected judgment frame | Henu motif |
-| 4 | 48–70s | Insert on pen and board | Pharaoh asks if Thoth will speak for him; Henu says he records | Pen synchronized |
-| 5 | 70–100s | Close on blank board, feather falls | Hook to Ma'at | Feather tone |
+| 1 | 0–15s | Modern source card showing Nauny papyrus Spell 125 detail within full balance context | Baboon representing Thoth sits on the beam of the balance and records the result; source card only, not a live avatar | Reed pen |
+| 2 | 15–30s | Close on Pharaoh reading source caption | Names Djehuty/Thoth; distinguishes this witness from a generic ibis-headed depiction | Low chamber tone |
+| 3 | 30–48s | Two-shot Pharaoh/Henu | Recorder role explained in Nauny's selected judgment frame | Henu motif |
+| 4 | 48–70s | Insert on separate blank board in the antechamber | Pharaoh asks if Thoth will speak for him; Henu says the witness records, it does not advocate; blank board is dramatic invention | Pen synchronized |
+| 5 | 70–100s | Close on blank board; feather falls | No live Thoth figure or verdict; hook to Ma'at | Feather tone |
 
-**Continuity:** Thoth's exact role and iconography source-dependent; no advocate role.
+**Continuity:** Nauny papyrus (30.3.31, ca. 1050 BCE) is the selected witness; Thoth is represented there as a baboon on the balance beam recording the result. No ibis-headed live avatar, advocate role or verdict is introduced. Blank board in the antechamber is invented.
 
 ## EP 043 — A FEATHER IN THE DARK
 **Runtime:** 80–95 sec · **Beat:** Ma'at is broader than the feather.
