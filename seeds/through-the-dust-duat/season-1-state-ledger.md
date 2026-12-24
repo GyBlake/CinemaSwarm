@@ -551,3 +551,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Composite gate remains closed; Pharaoh and Henu stay on the near side; no passage occurs.
 - Sealed vessel is not taken. Water glimmer is a visual hook only.
 - Henu's papyrus, Pharaoh's withheld name, gold and farmer-memory remain unresolved.
+
+
+### EP021 screenplay continuity — 2026-12-23
+- Lake and blade field are composite dramatic invention; no source-specific Amduat/Book of Gates attribution or shoreline inscription is used.
+- Lake is visible beyond the closed EP018–020 composite gate; boat remains on the near side and does not cross.
+- Ferryman is the same unnamed fictional character introduced in EP008; no new character or resource change.
+- Water/metal tone evolves from the continuous score; no audio master exists.
