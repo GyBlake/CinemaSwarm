@@ -801,3 +801,29 @@
 
 **Phase status:** standalone screenplay drafts 26/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP027 The Ropes of Many Hands. Keep ropes and synchronized pull as dramatic invention; do not imply a documented Amduat episode.
+
+
+## Run record — 2026-12-23 · EP027 The Ropes of Many Hands screenplay
+
+### Pre-edit evidence
+- Inspected EP027 source annotation, storyboard packet 026–030, EP026 screenplay and Season I state ledger.
+- Annotation classifies rope link and timed pull as dramatic invention. The existing plan ambiguously linked Pharaoh's craft to the solar barque and referenced a silent rower.
+
+### Changed
+- `scripts/season-1/EP027-the-ropes-of-many-hands.md`: 90-second screenplay draft.
+- `storyboard-packet-026-030.md`: clarified the rope connects Pharaoh's boat to the separate fictional attendant craft.
+- `script-source-annotations-021-040.md`: corrected the rope endpoint and removed the unsupported silent-rower reference.
+- `season-1-state-ledger.md`: recorded the three established attendant roles and separate solar strand.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Rope/timing mechanic is dramatic invention.
+- [x] Rope links Pharaoh's boat to fictional attendant craft, not solar barque.
+- [x] Only three established unnamed attendants appear; no extra NPC.
+- [x] Early pull has visible feedback; synchronized pull stabilizes movement.
+- [x] Apep threat remains active; solar light remains separate.
+- [x] Recursive tree audit confirms twenty-seven standalone screenplay files, EP001–EP027.
+- [ ] Playtest, specialist review, assets/audio/render/publication/archive remain open.
+
+**Phase status:** standalone screenplay drafts 27/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP028 The Second Hour. Keep the Amduat's hour-specific scenes source-bound; no water-pouring figure or identity until exact manuscript/register evidence is selected.
