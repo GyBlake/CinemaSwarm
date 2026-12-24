@@ -1441,3 +1441,50 @@
 **Phase status:** EP031–EP036 packets pass local source-boundary/continuity checks only. Packet count 36; standalone screenplay count remains 40/150. No approved/generated media, recorded audio, playable render or published episode is claimed.
 
 **Next eligible work:** inspect EP037 screenplay, source annotation, storyboard and state ledger. Sokar is a distinct divine presence in the story plan, but the mound/figure must not receive a specific form or register without a direct reference.
+
+
+## Run record — 2026-12-23 · EP037–EP041, first new screenplay beyond EP040
+
+### Pre-edit inspection
+- EP037 screenplay, annotation, storyboard, state and audio inspected. Sokar is named only as contextual funerary/underworld association; mound/shadow are not identified as a specific Sokar scene. Found state-ledger overclaim (“Sokar enters as a distinct divine presence”) and an audio cue's unverified “falcon-wing texture.” Both were repaired.
+- EP038 screenplay, annotation, storyboard, state and audio inspected. Serpent remains unnamed and distinct from Apep; no weapon state; crown-like outline owner unknown.
+- EP039 screenplay, annotation, storyboard, state and audio inspected. Met heart scarab 30.8.1080 / Chapter 30B checked; heart is weighed against maat, not crown. Found storyboard cross-packet wording “abandons crown” and repaired it to crown set down but not discarded/destroyed.
+- EP040 screenplay, annotation, storyboard, state and audio inspected. Wereshnefer sarcophagus supports hours 1–7; Djedmutesankh is separate 11th/12th-hour witness. Fifth pulse and scale shadow remain invented; no verdict.
+- EP041 standalone screenplay did not exist in the recursive tree. Inspected EP041 source annotation, storyboard and state before drafting. Created first screenplay draft as an editorial bridge before judgment, with no verdict, no figure and no universal itinerary claim. Re-fetched and checked the 88-line file.
+- EP040 production packet was missing and created after inspecting its screenplay/annotation/storyboard/state.
+
+### Changed
+- Created `episode-production-packet-037.md` through `episode-production-packet-041.md`.
+- Created standalone screenplay `scripts/season-1/EP041-the-hall-before-the-hall.md`.
+- Repaired EP037 state ledger and audio cue; re-fetched and verified.
+- Repaired EP039 storyboard cross-packet crown wording; re-fetched and verified.
+- Updated continuity JSON: 41 standalone screenplay drafts EP001–EP041; 109 remaining; 41 production packets. Source annotations and game-mechanic drafts remain separate from screenplay count.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] EP037 Sokar association separated from specific mound/figure identification; no falcon imagery in cue.
+- [x] EP038 serpent remains unnamed/distinct from Apep; no weapon state.
+- [x] EP039 heart/maat distinct from crown; Met 30.8.1080 and Chapter 30B checked; crown remains present after being set down.
+- [x] EP040 Fifth Hour tied to Wereshnefer; no copied register or judgment verdict.
+- [x] EP041 new standalone screenplay created only after annotation/storyboard/state inspection.
+- [x] EP041 antechamber labeled editorial bridge; Chapter 125 source reference kept distinct; no universal itinerary or verdict.
+- [x] 41 production packets; 41 standalone scripts EP001–EP041; 30 storyboard packets / 750 planned shot rows.
+- [ ] Specialist historical review, playtests, period lock, final character/environment assets, audio, render, publication and archive remain open/unverified.
+
+### Commits
+- EP037 state repair: `fa8ce1879c3edfbdb8ff647e7b76412af8e4e5d1`.
+- EP037 audio cue repair: `c2144bc6e170a0c2083409cb88fca14322d79e8d`.
+- EP037 packet: `c90cf1a0768b66a529324b5e24269edd0c913b59`.
+- EP037 packet audit update: `82deed93557b99843d1324197f4961e5cfc48de6`.
+- EP038 packet: `eb8145c3f9d11e3618426f8313e83156bdb03d91`.
+- EP039 storyboard repair: `3a1b1ea0f65504bc2a1cbdff271a949d22346226`.
+- EP039 packet: `e729b3803fecc2d7182a7882adf334b71c258122`.
+- EP039 packet audit update: `e94d261062299cd1fd65123e811cd92a7d681d42`.
+- EP040 packet: `4d6ec2a4ecedfa5c6556aafafeef972fda8c60a7`.
+- EP041 screenplay: `16ce9b2462fb8298c12692533664d1ca87e45d11`.
+- EP041 packet: `5b441e2e92d3ae1aa763c448fbdb2f5d985c94eb`.
+- Continuity ledger: `b47249090b36cffc2733826f411e058a4a8dc6fe`.
+
+**Phase status:** first standalone screenplay beyond EP040 now exists; verified screenplay inventory is 41/150. Production packet inventory is 41/150. All remain drafts/planning documentation; no approved/generated media, recorded audio, playable render or published episode is claimed.
+
+**Next eligible work:** inspect EP042 screenplay path, source annotation, storyboard and state. If no standalone script exists, draft it from the inspected evidence; keep Thoth as recorder, not advocate, and hold attributes until a specific judgment vignette is selected.
