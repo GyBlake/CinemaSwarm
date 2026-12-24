@@ -880,3 +880,28 @@
 
 **Phase status:** standalone screenplay drafts 29/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP030 The Cartouche Cracked. Explain the cartouche as a royal-name enclosure without assigning a historical king or making the cracked wall a documented magical object.
+
+
+## Run record — 2026-12-23 · EP030 The Cartouche Cracked screenplay
+
+### Pre-edit evidence
+- Inspected EP030 source annotation, storyboard packet 026–030, EP029 screenplay and current Season I state ledger.
+- Annotation states cartouches enclose royal names; cracked wall and magical function are fictional. Period selection and Egyptologist review are required before final design.
+
+### Changed
+- `scripts/season-1/EP030-the-cartouche-cracked.md`: 95-second screenplay draft.
+- `storyboard-packet-026-030.md`: removed signs and name from the cracked enclosure; aligned reflections and light handoff to existing continuity.
+- `season-1-state-ledger.md`: recorded empty symbolic cartouche and unresolved identity.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Cartouche function distinguished from fictional crack effect.
+- [x] No royal name, historical king or pseudo-hieroglyph is invented.
+- [x] Pharaoh's personal name and Henu's missing line remain unresolved.
+- [x] Farmer-memory and gold state persist.
+- [x] Existing fictional light tender is reused; no new character.
+- [x] Recursive tree audit confirms thirty standalone screenplay files, EP001–EP030.
+- [ ] Period selection/Egyptologist review and downstream media gates remain open.
+
+**Phase status:** standalone screenplay drafts 30/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP031 The Third Hour. Do not use an unidentified procession or burden-bearing figure until an exact Amduat register/witness is selected.
