@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (25/150) | Direct recursive tree audit: twenty-five standalone screenplay files EP001–025; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (26/150) | Direct recursive tree audit: twenty-six standalone screenplay files EP001–026; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -623,3 +623,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms twenty-five standalone screenplay files EP001–EP025. Phase 3 remains IN PROGRESS, 25/150.
 - No generated assets, recorded audio, playable render or published episode is claimed.
 - Next sequential dependency: EP026 No Blade Can Kill Chaos. Its title/metaphor must not silently introduce a literal sword.
+
+
+## 2026-12-23 · EP026 No Blade Can Kill Chaos
+
+- Created EP026 screenplay draft, 90-second target. Title is metaphorical; no literal sword is introduced because the earlier screenplay sequence does not establish one.
+- Reconciled storyboard and source annotation: removed sword sinking and solar-crew recitation. Cooperative rowing is a modern dramatic mechanic; Apep threat remains recurrent.
+- Updated Season I state ledger and verification ledger.
+- Recursive tree audit confirms twenty-six standalone screenplay files EP001–EP026. Phase 3 remains IN PROGRESS, 26/150.
+- No generated assets, recorded audio, playable render or published episode is claimed.
+- Next sequential dependency: EP027 The Ropes of Many Hands, with ropes and synchronized pull labeled dramatic invention.
