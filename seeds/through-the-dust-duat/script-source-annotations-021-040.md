@@ -42,7 +42,7 @@
 - **Learning claim:** The series frames protection against Apep as recurring collective maintenance, not permanent physical victory.
 - **Evidence:** INTERPRETIVE FRAME — this is a cautious dramatic synthesis of solar protection traditions, not a direct paraphrase of one identified spell.
 - **Sources:** [Met Amduat papyri: Djedmutesankh](https://www.metmuseum.org/art/collection/search/550898); [Met Amduat papyri: Henettawy](https://www.metmuseum.org/art/collection/search/551100).
-- **Dramatic invention:** The dropped sword, synchronized rowing and the coil retreating in response to the crew's rhythm.
+- **Dramatic invention:** Synchronized rowing and the coil retreating in response to the crew's rhythm. The screenplay and storyboard establish no sword; the title is metaphorical, and no weapon is dropped, drawn or recovered.
 - **Open review:** Attach a specific textual/visual source for the crew's protective role. Keep Apep recurrent and avoid asserting that one action reproduces an ancient rite.
 
 ## EP027 · The Ropes of Many Hands
