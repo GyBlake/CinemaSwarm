@@ -54,10 +54,10 @@
 
 ## EP028 · The Second Hour
 - **Learning claim:** The Amduat's twelve-hour composition contains differentiated regions, beings and actions; it is not simply twelve interchangeable rooms.
-- **Evidence:** PRIMARY/MATERIAL EVIDENCE — the Met's Amduat papyri provide specific manuscript witnesses. This script's water-pouring figure and its identity are not yet mapped to a particular register.
+- **Evidence:** PRIMARY/MATERIAL EVIDENCE — the Met's Amduat papyri provide specific manuscript witnesses. Djedmutesankh preserves the eleventh and twelfth hours; a separate Usermaatre sarcophagus fragment preserves the first, second and third hours. The current screenplay shows no water-pouring figure; no figure identity or register scene is assigned.
 - **Sources:** [The Met, Amduat Papyrus of Djedmutesankh](https://www.metmuseum.org/art/collection/search/550898); [The Met, Amduat Papyrus of Henettawy](https://www.metmuseum.org/art/collection/search/551100); [The Met, Fragment from the sarcophagus of Usermaatre](https://www.metmuseum.org/art/collection/search/558315).
-- **Dramatic invention:** The star threshold, unnamed figure pouring water and the river responding.
-- **Open review:** Map each shot to a specific hour/register before assigning iconographic identity. Do not blend Book of Gates material into the Amduat.
+- **Dramatic invention:** The star threshold, abstract register panel, water-like line and the boats' current route.
+- **Open review:** Map any future figure or specific visual detail to a precise hour/register before assigning iconographic identity. Do not blend Book of Gates material into the Amduat.
 
 ## EP029 · The Names Beneath the Sand
 - **Learning claim:** Names and remembrance matter in Egyptian mortuary contexts; names physically appearing beneath this sand are a series metaphor.
