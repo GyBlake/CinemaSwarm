@@ -51,10 +51,10 @@
 
 ### EP 004 · THE MOUTH OPENS
 - **Runtime target:** 75–95 seconds  
-- **Learning:** Opening of the Mouth ritual as restoration of capacities through ritual action.
-- **State delta:** sensory perception returns; daughter is introduced through voice only.  
-- **Sound handoff:** ritual recitation, incense hiss, the first audible breath in the series.  
-- **Next hook:** the daughter's voice repeats the name, but one sign is missing.
+- **Learning:** Opening of the Mouth as a funerary rite associated with restoring or enabling capacities in the deceased's ritual existence.
+- **State delta:** breath/sensory memory is dramatized; daughter is introduced by one off-screen utterance with the personal name withheld.  
+- **Sound handoff:** incense hiss and first audible breath; no ancient formula is quoted.  
+- **Next hook:** the living voice fades; Pharaoh must observe rather than command.
 - **Audit:** STRUCTURAL PASS / LOCAL CONTINUITY PASS / EP004→EP005 UNMEASURED / CANON REVIEW UNMEASURED
 
 
@@ -70,17 +70,17 @@
 ### EP 005 · THE TWO COMPANIONS
 - **Runtime target:** 85–105 seconds  
 - **Learning:** Distinguishing ba and ka without reducing either to a generic 'soul'.
-- **State delta:** ka introduced through visual metaphor; offerings become a recurring resource.  
-- **Sound handoff:** dark water, low reed melody, wooden hull against stone.  
-- **Next hook:** the boatman asks for the Pharaoh's name.
+- **State delta:** ba and ka are represented through distinct teaching metaphors; offerings remain on the table and are not acquired.  
+- **Sound handoff:** breath and water continue; traveling ba phrase and sustaining ka harmonic enter separately.  
+- **Next hook:** the boatman asks what the Pharaoh carries besides royal gold.
 - **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
 
 ### EP 006 · A NAME IS A DOOR
 - **Runtime target:** 75–90 seconds  
 - **Learning:** The ren as a dimension of identity and recognition; invocation is contextual, not a universal password mechanic.
-- **State delta:** Pharaoh recognizes that his personal name is incomplete in memory; gate remains closed; no final name is assigned.  
-- **Sound handoff:** the low water motif narrows to a single breath; stone resonance on the guardian's words.  
-- **Next hook:** one missing sign glows beneath the Pharaoh's hand.
+- **State delta:** Pharaoh refuses a borrowed answer; three abstract game marks appear; gate remains closed; no guardian or daughter voice is introduced.  
+- **Sound handoff:** water/wood residue and Henu's incomplete motif; three local pulses, last unresolved.  
+- **Next hook:** a thin line of light appears beneath the closed gate and leads toward the invented dust road.
 - **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
 
 ### EP 007 · THE DUST ROAD
