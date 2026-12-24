@@ -543,3 +543,11 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - EP008 bread was already consumed; EP019 recalls the sharing but creates no new loaf or inventory item.
 - Pharaoh's gold remains with him; farmer-memory, incomplete personal name and Henu's missing line persist.
 - The three-mark response is not passage, restitution or absolution.
+
+
+### EP020 screenplay continuity — 2026-12-23
+- Watchers are unnamed fictional placeholders, not copied Amduat or Book of Gates figures.
+- The two compositions retain separate figures and arrangements; no shared roster or borrowed name is asserted.
+- Composite gate remains closed; Pharaoh and Henu stay on the near side; no passage occurs.
+- Sealed vessel is not taken. Water glimmer is a visual hook only.
+- Henu's papyrus, Pharaoh's withheld name, gold and farmer-memory remain unresolved.
