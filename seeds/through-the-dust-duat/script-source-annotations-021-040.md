@@ -47,7 +47,7 @@
 
 ## EP027 · The Ropes of Many Hands
 - **Learning claim:** Coordinated work is a modern game metaphor for collective protection; the rope-pulling mechanism is not established as an Amduat episode.
-- **Evidence:** DRAMATIC INVENTION — ropes linking the Pharaoh's craft to the solar barque, the silent rower and the timed pull are invented.
+- **Evidence:** DRAMATIC INVENTION — a rope linking Pharaoh's craft to the separate fictional attendant craft, the line keeper's signal and the timed pull are invented.
 - **Sources:** [The Met, Amduat Papyrus of Djedmutesankh](https://www.metmuseum.org/art/collection/search/550898); [project visual direction bible](visual-direction-bible.md).
 - **Dramatic invention:** Entire rope mechanism and its puzzle timing.
 - **Open review:** Keep all rope action labeled as series mechanics. Do not retrofit it into a historical ritual without a direct source.
