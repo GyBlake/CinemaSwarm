@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-20  
 **Branch:** world/through-the-dust-duat-150ep-20261218  
-**Status:** ACTIVE / Season I screenplay drafts 50/50; Season II scripts next / no rendered audiovisual episodes claimed.
+**Status:** ACTIVE / 51 screenplay drafts verified (Season I 50/50; Season II 1/50) / no rendered audiovisual episodes claimed.
 
 **Latest CI-verified code state:** a8100c7ee9fe1ebb036e76340b3c5a64335715ac (GitHub Actions 50724401101, success).
 
@@ -879,3 +879,9 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Commits: EP041 state `c7f029cbd0bf740cbe07f6885f6a109323a5ddb4`; EP041 storyboard `35324423ce0c54718a49a16bd521ff85ee91e06d`; EP042 annotation `a141fb480b1f0d73ac938273c7813916ce5058a2`; EP042 storyboard `80b36719aa1c2f4df18b3fb7cd1fab07b14a427b`; EP042 state `b5dc3a9a6bf10628533e3b8849cc06d600b51275`; EP042 script `fc4616c9c3e7d6eef08f811d2dae855ab3319a22`; EP042 packet `5ed594aa6ad479742ca8fb3e98218b659be4de77`; EP042 audit `1dfdd4e53fa5faca156d28f31d76c20e0a92e34c`; EP043 script `4776bc8f28d3f049468f4e647b208e4f7d21160d`; EP043 packet `959cbee6fc8d8b054292065b556bd9e03b871146`; EP044 annotation `f27397b05b958b44444c4dc3361f43525b175ac8`; EP044 script `d2876587c585a1b5cb669afad9e287fe094ac37c`; EP044 packet `e7480d00c327017fe115288a4f5646dbc9e6afbf`; EP045 script `735205ef4e7b9b82166a84f4c0013aa73312a6b2`; EP045 packet `b26b820955ff9ac1b109258da63a4fc7bc9163d3`; continuity ledger `1bb917ec998c36f6228f74d9664d56f9e416e6b9`; gestation ledger `e9acbdb0becddfdc0dd6fc81a92907a7dfa65bd2`.
 - No generated media, recorded audio, playable render or published episode was produced. Specialist review and playtests remain unmeasured.
 - Next dependency: inspect EP046 screenplay path, annotation, storyboard and state; draft if absent. Keep shadow sequence cinematic, not a documented ritual or universal doctrine.
+
+
+## Latest verified work unit — EP051
+- Created and re-fetched EP051 screenplay and production packet.
+- Museo Egizio Cat. 1781 is treated as a multi-composition witness; no named gate/guardian or copied sign is used.
+- 51 standalone screenplay drafts and 51 production packets recorded; none are approved or rendered.
