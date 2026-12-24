@@ -99,7 +99,7 @@ No generated image, model, animation, voice, sound master, rendered shot or publ
 - Empty silhouette space remains empty.
 - Any buried-name marks in EP029 remain an invented metaphor; no readable name or historical person is assigned.
 
-**Continuity defect found and repaired:** the Season I state ledger said “the poured water carries a name beneath its surface,” implying a water-pouring figure/scene not present in the EP028 screenplay or storyboard. The hook now says the measured star phrase leads toward an invented buried-mark image, with no readable name or historical inscription. The revised state ledger must be re-fetched after the edit.
+**Continuity defect found and repaired:** the Season I state ledger said “the poured water carries a name beneath its surface,” implying a water-pouring figure/scene not present in the EP028 screenplay or storyboard. The hook now says the measured star phrase leads toward an invented buried-mark image, with no readable name or historical inscription. The revised state-ledger section was re-fetched and verified after the edit.
 
 ## 8. Acceptance status
 
@@ -111,7 +111,7 @@ No generated image, model, animation, voice, sound master, rendered shot or publ
 | Djedmutesankh and Usermaatre witnesses distinguished | PASS · PUBLIC/MATERIAL SOURCE REVIEW |
 | Second-Hour witness coverage grounded | PASS · SOURCE CHECK |
 | No unverified figure or register copied | PASS · SCRIPT/STORYBOARD CHECK |
-| State-ledger hook aligned with script | PASS · COMMITTED EDIT; RE-FETCH REQUIRED |
+| State-ledger hook aligned with script | PASS · RE-FETCHED AND VERIFIED |
 | Specialist review | UNMEASURED |
 | Playtest | NOT RUN |
 | Generated assets / recorded audio | NONE VERIFIED |
