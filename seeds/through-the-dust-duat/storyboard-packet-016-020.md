@@ -18,13 +18,13 @@
 **Runtime:** 75–90 sec · **Beat:** silence forces restraint.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–12s | Wide dune field, boat at edge | Wind moves; voices disappear | Sudden near-silence |
-| 2 | 12–28s | Close on Pharaoh shouting | No sound; Henu writes in sand | Cloth/hand scrape only |
-| 3 | 28–45s | Insert on oar mark and cartouche | Pharaoh connects sign and memory | One returned note |
-| 4 | 45–68s | Close on Pharaoh speaking daughter's name | Sound returns briefly; no full ren recovered | Single note with distant voice |
-| 5 | 68–90s | Wide on stone doorway | Note travels into doorway | Tone carries to EP018 |
+| 1 | 0–14s | Wide dune corridor, boat at edge | Wind visibly moves; water, wind and score fall to near-silence | Designed near-silence; captions identify change |
+| 2 | 14–32s | Close on Pharaoh, then Henu and oar | Pharaoh calls out unheard; Henu points to the oar's existing grain mark and matching sand impression | Captions; no written sand sign |
+| 3 | 32–52s | Macro insert on grain mark and sand impression | Player aligns marks but keeps moving; sand ripple shows failure | Visual ripple; no audio required |
+| 4 | 52–72s | Locked close-up on hands, then Pharaoh | Pharaoh realigns and becomes still; mark settles; one established score fragment returns | One dry unresolved motif fragment; stem mapping pending |
+| 5 | 72–90s | Wide on distant stone doorway | Fragment decays before doorway; it remains closed; Pharaoh waits | Residual tone hands to EP018 |
 
-**Continuity:** soundless dune is invention; no universal map claim.
+**Continuity:** soundless dune is invention; oar mark is inherited from EP016; no daughter's name, new writing, guardian or universal map claim; muted-accessibility feedback is required.
 
 ## EP 018 — THE FIRST GATE
 **Runtime:** 85–100 sec · **Beat:** formal Book of Gates passage, distinct from earlier threshold.
