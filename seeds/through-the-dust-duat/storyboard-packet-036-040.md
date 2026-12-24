@@ -30,13 +30,13 @@
 **Runtime:** 80–95 sec · **Beat:** do not conflate serpent beings.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–12s | Low tracking on serpent through sand | Head remains obscured | Granular breath |
-| 2 | 12–30s | Close on Pharaoh reaching for absent sword | He hesitates | No Apep motif |
-| 3 | 30–48s | Two-shot with Henu | Henu says not every serpent is Apep | Henu motif |
-| 4 | 48–68s | Wide on serpent circling mound | It stops before Sokar | Sand movement |
-| 5 | 68–95s | Insert on crown appearing in sand | Hook to EP039 | Low crown tone |
+| 1 | 0–14s | Low tracking on serpent-like form through sand | Head remains obscured; no deity attributes | Granular breath |
+| 2 | 14–34s | Close on Pharaoh observing | No sword/weapon; Henu cautions that resemblance is not identity | No Apep motif |
+| 3 | 34–54s | Two-shot with Henu | Not every serpent is Apep; current being remains unnamed | Henu motif |
+| 4 | 54–74s | Wide on serpent circling mound | It stops before unnamed mound; no guardian role assigned | Sand movement |
+| 5 | 74–90s | Insert on crown-like outline appearing in sand | Object owner not identified; hook to EP039 | Low crown-like tone |
 
-**Continuity:** serpent identity unverified; sword remains lost.
+**Continuity:** serpent identity unverified and distinct from Apep; mound unnamed; no sword state; crown-like outline not yet identified.
 
 ## EP 039 — THE WEIGHT OF A CROWN
 **Runtime:** 85–100 sec · **Beat:** release royal authority.
