@@ -595,3 +595,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Only the three established unnamed attendants appear in their provisional roles; no silent rower or additional NPC is introduced.
 - Early pull causes visible boat yaw; synchronized pull stabilizes movement. No damage or resource reset.
 - Apep coil remains active; solar light remains separate; all unresolved identity and farmer-memory states persist.
+
+
+### EP028 screenplay continuity — 2026-12-23
+- Second Hour is tied to the Amduat, not a generic room/level.
+- Djedmutesankh papyrus (11th/12th hours) and Usermaatre sarcophagus fragment (first/second/third hours) are distinct witnesses with different dates and contexts.
+- No water-pouring figure, identity or register scene is copied; prior storyboard suggestion remains unverified and is removed from this draft.
+- Pharaoh's boat remains separate from solar strand; Apep disruption and all unresolved identity/obligation states persist.
