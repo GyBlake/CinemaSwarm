@@ -573,3 +573,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Book of the Dead Chapter 110 is named as a source context for Fields of Hetep sailing/farming imagery; no specific manuscript vignette is copied.
 - Boat remains at near shore; lake is uncrossed. Gold, farmer obligation, Pharaoh's name and Henu's missing line persist.
 - Aaru-related reed motif enters the existing score as a restrained color, not a triumphant resolution.
+
+
+### EP024 screenplay continuity — 2026-12-23
+- Solar vessel is an abstract distant light because no exact Amduat witness/hour was selected for detailed reconstruction.
+- Pharaoh's boat remains distinct from the solar barque; no divine crew or identity is appropriated.
+- Channel is revealed and boat reaches only its mouth; crossing is not completed.
+- Dark coil beneath water sets up EP025 without a combat/victory cue. Farmer obligation, gold, Pharaoh's name and Henu's missing line persist.
