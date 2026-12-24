@@ -256,7 +256,7 @@
 - **Learning:** The Amduat's hours are differentiated regions with specific beings and actions, not identical levels.
 - **State delta:** second-hour imagery begins; the Pharaoh observes rather than imposes a single interpretation; source-specific figure identities remain unnamed pending reference.  
 - **Sound handoff:** the second pulse from EP 013 returns with a water-pouring texture.  
-- **Next hook:** the poured water carries a name beneath its surface.
+- **Next hook:** the measured star phrase leads toward an invented buried-mark image; no readable name or historical inscription is assigned.
 - **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
 
 ### EP 029 · THE NAMES BENEATH THE SAND
