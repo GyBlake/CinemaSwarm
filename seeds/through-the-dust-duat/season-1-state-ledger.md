@@ -681,3 +681,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Crown's weight is metaphorical. The heart is weighed against maat, not against the crown.
 - Met Heart Scarab with a Human Head (30.8.1080; New Kingdom, ca. 1550–1080 BCE) is a separate material witness; Chapter 30B is identified but inscription not reproduced.
 - Pharaoh sets crown down but does not discard it; gold seal, farmer-memory, personal name and Henu's missing line persist.
+
+
+### EP040 screenplay continuity — 2026-12-23
+- Fifth Hour's place in the Amduat sequence is supported by Wereshnefer sarcophagus witness (hours 1–7); no exact register scene is copied.
+- Crown remains on the mound after Pharaoh steps away; it is not destroyed or surrendered.
+- Scale-like shadow is an abstract foreshadow, not a weighing scene or judgment verdict.
+- Farmer obligation, gold seal, Pharaoh's name and Henu's missing line persist.
