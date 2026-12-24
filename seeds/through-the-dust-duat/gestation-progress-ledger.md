@@ -402,3 +402,28 @@
 
 **Phase status:** standalone screenplay drafts 11/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP012 The Hidden Chamber. Reconcile its source-specific Amduat references with the existing production packet and ensure no unsupported scene is copied from either papyrus.
+
+
+## Run record — 2026-12-23 · EP012 The Hidden Chamber screenplay
+
+### Pre-edit evidence
+- Inspected the canonical EP012 source annotation, production packet, storyboard packet 011–015, EP011 screenplay and Season I state ledger.
+- The annotation cites specific Met Amduat papyri and requires exact hour/vignette provenance if any scene is adapted. The existing packet explicitly treats the chamber as composite and keeps Pharaoh's route separate from the solar journey.
+
+### Changed
+- `scripts/season-1/EP012-the-hidden-chamber.md`: 90-second screenplay draft.
+- `season-1-state-ledger.md`: recorded the separate boat/solar paths and the twelve-light transition boundary.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Amduat source boundary and production packet inspected before drafting.
+- [x] No precise hour, deity, guardian or vignette copied.
+- [x] Pharaoh's boat is not equated with Ra's solar barque.
+- [x] Twelve lights are not called twelve gates.
+- [x] Henu and all unresolved state threads persist.
+- [x] Recursive tree audit confirms twelve standalone screenplay files, EP001–EP012.
+- [ ] EP013–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable masters, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 12/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP013 Twelve Divisions. Keep the Amduat's twelve hours distinct from the Book of Gates' own structure and terminology.
