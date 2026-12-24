@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -14,8 +14,8 @@
     "0_nucleus": "pass",
     "1_world_genesis": "pass_draft_foundation",
     "2_season_architecture": "pass_draft_architecture_3_seasons_150_episodes",
-    "3_episode_scripts": "45 standalone screenplay drafts verified by recursive tree (EP001–EP045, Season 1); 105 remaining; source annotations and game-mechanic drafts are separate artifacts",
-    "4_storyboards": "30 storyboard packets cover EP001–EP150; 750 planned shot rows; textual planning only, illustrated panels unmeasured",
+    "3_episode_scripts": "50 standalone first-draft screenplay files verified by recursive tree (EP001–EP050, Season 1); 100 remaining across Seasons 2–3; none script-approved.",
+    "4_storyboards": "Textual storyboard plans 150 episodes / 760 shot rows; EP050 packet-level direction exists; illustrated panels 0.",
     "5_audio_music": "150_score_and_150_sfx_plans_imported; 0_recorded_audio_masters; generation_credit_blocked",
     "6_assets": "43 reusable asset plans; 16 reference-linked; 27 open; 16 one-shot dependencies; 1 generated environment concept preview pending review; 0 approved media",
     "7_render_edit": "unmeasured; 0_rendered_episode_masters_verified",
@@ -40,7 +40,7 @@
     "episode_dependency_map": "present_first_pass_150_sequential_entries_audited",
     "screenplay_batch_001_010": "present_first_draft_10_scripts_ordered_runtime_targets_present",
     "screenplay_batch_001_035": "present_first_draft_35_scripts_ordered_required_sections_verified",
-    "screenplay_batch_001_050": "present_first_draft_50_scripts_structural_audit_pass",
+    "screenplay_batch_001_050": "present_first_draft_50_scripts; recursive tree count verified at commit 93b727f",
     "season_1_state_ledger": "present_50_entries",
     "screenplay_batch_001_060": "present_first_draft_60_scripts_ordered_required_fields_audited",
     "screenplay_batch_001_100": "present_first_draft_100_scripts_ordered_required_fields_audited",
@@ -85,7 +85,8 @@
     "screenplay_batch_001_042": "present_first_draft_42_scripts; recursive tree count verified",
     "episode_production_packets_001_042": "42 production packets present; EP018–EP042 packet set created",
     "screenplay_batch_001_045": "present_first_draft_45_scripts; recursive tree count verified",
-    "episode_production_packets_001_045": "45 production packets present; EP018–EP045 packet set created"
+    "episode_production_packets_001_045": "45 production packets present; EP018–EP045 packet set created",
+    "episode_production_packets_001_050": "50 production packets present EP001–EP050; EP049–EP050 packets added and audited"
   },
   "not_verified_as_complete": [
     "specialist historical sign-off and Creator-controlled canon decisions",
@@ -107,8 +108,8 @@
     "music_motif_and_cue_registry": "150 score and 150 SFX/ambience cue plans imported; no recorded or mixed masters",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "EP018–EP045 production packets created; standalone scripts EP041–EP045 drafted from inspected annotations/storyboards/state; EP042 Thoth depiction aligned to Nauny papyrus; EP037/039/041/042/034/036 continuity repairs recorded.",
-  "next_required_dependency": "Inspect EP046 screenplay path, source annotation, storyboard and state. If no standalone script exists, draft from inspected evidence; keep the shadow sequence a cinematic visualization, not a documented ritual or universal doctrine.",
+  "last_verified_work_unit": "EP050 screenplay and EP049–EP050 production packets created; Season I screenplay inventory verified at 50/50; seven-pulse/Amduat-hour ambiguity corrected.",
+  "next_required_dependency": "Inspect EP051 Book of Gates witness, source annotation and storyboard before drafting; select a precise corpus/witness and do not invent named gates, guardians or signs.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -131,11 +132,11 @@
     "caveat": "Architecture and first-pass dependency mapping passed; per-episode screenplay continuity remains to be proven."
   },
   "phase_3_progress": {
-    "scripts_drafted": 45,
-    "scripts_remaining": 105,
-    "script_status": "45 standalone first-pass screenplay files present, EP001–EP045; 105 not present in recursive tree; source annotations and game-mechanic drafts are separate artifacts",
-    "structural_audit": "PASS_FOR_45_PRESENT_FILES_ONLY",
-    "audited_through_episode": 45,
+    "scripts_drafted": 50,
+    "scripts_remaining": 100,
+    "script_status": "50 standalone first-pass screenplay files present, EP001–EP050 in Season 1; 100 not yet present; annotations and mechanics are separate artifacts.",
+    "structural_audit": "PASS_FOR_50_PRESENT_FILES_ONLY",
+    "audited_through_episode": 50,
     "total_words": 32099,
     "average_words": 214,
     "dialogue": 150,
@@ -163,7 +164,7 @@
     "game_mechanic_register_entries": 150,
     "game_mechanic_register_status": "PASS_IMPORTED_DRAFTS_UNPLAYTESTED",
     "visual_direction_packets": 8,
-    "detailed_production_packets": 45
+    "detailed_production_packets": 50
   },
   "phase_3_audit": {
     "result": "PASS_STRUCTURAL_DRAFT_ONLY",
@@ -466,7 +467,7 @@
     "generatedPreviewAssets": 1,
     "approvedMedia": 0
   },
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-23",
   "studio_native_estate_import": "PASS_CI_50724401101; 150 source annotations imported unreviewed; 150 game-mechanic drafts imported unplaytested; EP001–008 production packets imported; 760 textual storyboard panels; 300 audio cue plans; 43 reusable asset plans; 16 one-shot dependencies; 1 pending-review concept preview; 1 society template",
   "episode_packet_progress_002": {
     "episode": "duat-s1-e002",
@@ -1315,5 +1316,17 @@
     "generatedMedia": 0,
     "scriptApproval": "not-approved",
     "sourceContext": "Met_Funerary_Pectoral_26.7.983_solar_Osirian_context; wrapped_form_invented"
+  },
+  "episode_script_progress_050": {
+    "episode": "duat-s1-e050",
+    "screenplay": "seeds/through-the-dust-duat/scripts/season-1/EP050-the-first-half-of-the-night.md",
+    "sourceAnnotation": "present-unreviewed",
+    "productionPacket": "seeds/through-the-dust-duat/episode-production-packet-050.md",
+    "runtimeTargetSeconds": 90,
+    "sourceContext": "Amduat_twelve_hour_composition; Djedmutesankh_and_Henettawy_separate_witnesses",
+    "localContinuity": "PASS_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_EP050_TO_EP051",
+    "scriptApproval": "not-approved",
+    "generatedMedia": 0
   }
 }
