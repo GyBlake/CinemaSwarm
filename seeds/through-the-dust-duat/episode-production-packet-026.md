@@ -101,7 +101,7 @@ No sword/weapon asset is required. No generated image, model, animation, voice, 
 - Attendants remain in their established roles and craft.
 - Continuous score carries Apep disruption and collective rhythm forward.
 
-**Continuity defect found and repaired:** EP026's source annotation had said “dropped sword,” contradicting its screenplay and storyboard, both of which explicitly show empty hands and no weapon. The annotation now states that no sword is established, dropped, drawn or recovered. The revised annotation was re-fetched and verified after the edit.
+**Continuity defect found and repaired:** EP026's source annotation had said “dropped sword,” contradicting its screenplay and storyboard, both of which explicitly show empty hands and no weapon. The annotation now states that no sword is established, dropped, drawn or recovered. The revised source annotation and storyboard cross-packet footer were both re-fetched and verified after their repairs.
 
 ## 8. Acceptance status
 
@@ -114,7 +114,7 @@ No sword/weapon asset is required. No generated image, model, animation, voice, 
 | Collective rowing labeled modern invention | PASS · PACKET REVIEW |
 | No spell or exact protective rite copied | PASS · SOURCE-BOUNDARY REVIEW |
 | Coil remains recurrent, not destroyed | PASS · SCRIPT/STORYBOARD CHECK |
-| Source annotation weapon-state repair | PASS · RE-FETCHED AND VERIFIED |
+| Source annotation and storyboard cross-packet weapon-state repairs | PASS · RE-FETCHED AND VERIFIED |
 | Specialist historical review | UNMEASURED |
 | Playtest | NOT RUN |
 | Generated assets / recorded audio | NONE VERIFIED |
