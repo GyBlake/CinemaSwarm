@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (31/150) | Direct recursive tree audit: thirty-one standalone screenplay files EP001–031; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (32/150) | Direct recursive tree audit: thirty-two standalone screenplay files EP001–032; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -683,3 +683,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms thirty-one standalone screenplay files EP001–EP031. Phase 3 remains IN PROGRESS, 31/150.
 - No generated assets, recorded audio, playable render or published episode is claimed.
 - Next sequential dependency: EP032 The Lake of Fire, with Chapter 126 context kept distinct from other fire-lake imagery.
+
+
+## 2026-12-23 · EP032 The Lake of Fire
+
+- Created EP032 screenplay draft, 90-second target. UCL's Book of the Dead Chapter 126 is described in its specific context: rectangular lake, fire signs and four baboons at the front of Ra's boat; Papyrus of Nu (British Museum EA10477).
+- Reconciled storyboard and annotation: the series' red-lit lake remains fictional and distinct; no baboons are transplanted. Two lamp-bearing silhouettes remain separate fictional placeholders for EP033.
+- Updated Season I state ledger and verification ledger.
+- Recursive tree audit confirms thirty-two standalone screenplay files EP001–EP032. Phase 3 remains IN PROGRESS, 32/150.
+- No generated assets, recorded audio, playable render or published episode is claimed.
+- Next sequential dependency: EP033 The Ones Who Guard the Flame, with lamp-bearing guardians kept distinct from Chapter 126 baboons.
