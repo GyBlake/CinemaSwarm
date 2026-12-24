@@ -304,7 +304,7 @@
 - **Learning:** The living and dead remain connected through remembrance, recitation and offerings in Egyptian funerary practice.
 - **State delta:** daughter's voice recurs without showing her or assigning new biography; the Pharaoh's desire to reach her deepens but does not redirect the cosmological journey.  
 - **Sound handoff:** the living-world voice is dry and intimate; the score drops out beneath the recitation, then returns as a warm sustained note.  
-- **Next hook:** a loaf appears beside the light, untouched.
+- **Next hook:** the line of light dims to a small glow on the wall; EP035 introduces a separate symbolic offering image without adding an inventory item.
 - **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
 
 ### EP 035 · BREAD FOR THE UNSEEN
