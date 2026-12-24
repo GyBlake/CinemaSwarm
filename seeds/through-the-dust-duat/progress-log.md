@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (26/150) | Direct recursive tree audit: twenty-six standalone screenplay files EP001–026; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (27/150) | Direct recursive tree audit: twenty-seven standalone screenplay files EP001–027; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -633,3 +633,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms twenty-six standalone screenplay files EP001–EP026. Phase 3 remains IN PROGRESS, 26/150.
 - No generated assets, recorded audio, playable render or published episode is claimed.
 - Next sequential dependency: EP027 The Ropes of Many Hands, with ropes and synchronized pull labeled dramatic invention.
+
+
+## 2026-12-23 · EP027 The Ropes of Many Hands
+
+- Created EP027 screenplay draft, 90-second target. Rope and timed-pull mechanic are dramatic invention.
+- Reconciled the plan so rope links Pharaoh's boat to the third fictional attendant craft, not the solar barque. Removed the unsupported silent-rower reference; only three established provisional roles appear.
+- Updated source annotation, storyboard and Season I state ledger.
+- Recursive tree audit confirms twenty-seven standalone screenplay files EP001–EP027. Phase 3 remains IN PROGRESS, 27/150.
+- No generated assets, recorded audio, playable render or published episode is claimed.
+- Next sequential dependency: EP028 The Second Hour, requiring exact source context before any hour-specific figure or scene is visualized.
