@@ -10,11 +10,11 @@
 - **Open review:** Select the manuscript/scene sequence for the judgment arc. Keep the antechamber visibly labeled as an editorial bridge.
 
 ## EP042 · The Witness of Thoth
-- **Learning claim:** Thoth/Djehuty is associated with writing and knowledge; his role in a judgment image must be tied to the selected witness.
-- **Evidence:** PRIMARY/MATERIAL EVIDENCE — Book of the Dead judgment vignettes commonly include a recording figure identified as Thoth in relevant examples. UCL's Chapter 125 material documents the judgment composition; the exact blank board in this episode is invented.
-- **Sources:** [UCL Digital Egypt, Book of the Dead 125A](https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bd125a.html); [The Met, Book of the Dead for the Chantress of Amun, Nauny](https://www.metmuseum.org/art/collection/search/548344).
-- **Dramatic invention:** Thoth's blank board, the silent exchange and the board turning toward Pharaoh.
-- **Open review:** Match Thoth's posture, attributes, placement and action to one identified manuscript vignette. Do not present him as a generic quest-giver or advocate.
+- **Learning claim:** Thoth/Djehuty's recording role must be tied to a specific judgment witness; depictions vary and should not be collapsed into a generic ibis-headed avatar.
+- **Evidence:** MATERIAL/PRIMARY EVIDENCE — The Met's Book of the Dead for the Chantress of Amun, Nauny (30.3.31; ca. 1050 BCE; Third Intermediate Period, Dynasty 21) identifies a baboon representing Thoth seated on the beam of the balance and recording the result in Spell 125. This is the selected witness for the episode's source card.
+- **Sources:** [The Met, Book of the Dead for the Chantress of Amun, Nauny](https://www.metmuseum.org/art/collection/search/548344); [UCL Digital Egypt, Book of the Dead 125A](https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bd125a.html).
+- **Dramatic invention:** the blank board in the story's antechamber, silent exchange and board turning toward Pharaoh. These are not copied from the Nauny vignette.
+- **Open review:** Use the Nauny papyrus detail as a source card only; any live-world reconstruction of Thoth's posture, attributes or placement requires Egyptologist/visual review. Do not present him as a generic quest-giver or advocate.
 
 ## EP043 · A Feather in the Dark
 - **Learning claim:** Ma'at is a broad principle of right order and justice; the feather belongs to specific weighing imagery and is not a numerical morality meter.
