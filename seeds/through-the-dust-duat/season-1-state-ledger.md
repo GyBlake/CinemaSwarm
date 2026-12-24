@@ -558,3 +558,11 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Lake is visible beyond the closed EP018–020 composite gate; boat remains on the near side and does not cross.
 - Ferryman is the same unnamed fictional character introduced in EP008; no new character or resource change.
 - Water/metal tone evolves from the continuous score; no audio master exists.
+
+
+### EP022 screenplay continuity — 2026-12-23
+- Ferryman's demand and “price” as truthful accounting are dramatic invention, not a documented ancient toll.
+- EP007/EP016 farmer memory remains empty granary, measuring vessel and waiting workers; no confiscated plough or additional failed promise is canonized.
+- Ferryman returns the gold seal; Pharaoh retains it. No payment or surrender occurs.
+- Farmer obligation remains unresolved; no restitution or absolution.
+- Lake remains uncrossed; distant reeds are a preview only. Existing boat, ferryman, Henu and unresolved identity states persist.
