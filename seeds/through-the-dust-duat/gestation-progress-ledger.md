@@ -637,3 +637,29 @@
 
 **Phase status:** standalone screenplay drafts 20/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP021. Inspect its source annotation, episode slate and storyboard before drafting; preserve the EP020 water reveal and all unresolved character/obligation states.
+
+
+## Run record — 2026-12-23 · EP021 A Lake of Knives screenplay
+
+### Pre-edit evidence
+- Inspected EP021 source annotation, storyboard packet 021–025, EP020 screenplay and current Season I state ledger.
+- Annotation classifies the lake, blades, shoreline inscription and puzzle as unverified composite invention; no exact ancient source supports the scene.
+
+### Changed
+- `scripts/season-1/EP021-a-lake-of-knives.md`: 90-second screenplay draft.
+- `storyboard-packet-021-025.md`: aligned EP021 to the closed-gate reveal, no shoreline inscription and no crossing.
+- `season-1-state-ledger.md`: recorded composite lake and near-side boat state.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Lake and blade field are labeled dramatic invention.
+- [x] No Amduat/Book of Gates attribution or ancient inscription is made.
+- [x] EP020 composite gate remains closed; lake is visible but not entered.
+- [x] Ferryman remains the same unnamed fictional character.
+- [x] No resource change or passage occurs.
+- [x] Recursive tree audit confirms twenty-one standalone screenplay files, EP001–EP021.
+- [ ] EP022–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 21/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP022 The Ferryman's Price. Reconcile the source annotation's plough/payment invention with earlier scripts before canonizing it; do not silently add a confiscated plough or surrender the gold seal.
