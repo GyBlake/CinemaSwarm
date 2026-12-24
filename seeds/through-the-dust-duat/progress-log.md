@@ -2,11 +2,11 @@
 
 **Last updated:** 2026-12-20  
 **Branch:** world/through-the-dust-duat-150ep-20261218  
-**Status:** ACTIVE / Phases 3–6 packet and asset gestation / no rendered audiovisual episodes claimed.
+**Status:** ACTIVE / Season I screenplay drafts 50/50; Season II scripts next / no rendered audiovisual episodes claimed.
 
 **Latest CI-verified code state:** a8100c7ee9fe1ebb036e76340b3c5a64335715ac (GitHub Actions 50724401101, success).
 
-## Verified completed gates
+## Latest verified work unit — 2026-12-23\n- EP050 first screenplay draft and EP049–EP050 production packets committed.\n- Recursive Git tree at commit `93b727f364f7be884665d64c6e449101ecb5cbbb` confirmed 50 standalone Season I screenplay files EP001–EP050.\n- The seven-pulse motif is explicitly editorial memory, not seven Amduat hours; the twelve-hour source structure and distinct papyrus witnesses are preserved.\n- No generated media, recorded audio, playable master or publication is claimed.\n\n## Verified completed gates
 
 | Gate | Status | Evidence |
 |---|---|---|
