@@ -206,9 +206,9 @@
 ### EP 022 · THE FERRYMAN'S PRICE
 - **Runtime target:** 85–100 seconds  
 - **Learning:** Passage, provision and ethical responsibility; this ferryman's demand is fictional and pays off the farmer memory.
-- **State delta:** the Pharaoh identifies the confiscated plough and royal levy; obligation is named but not resolved; gold seal is surrendered as a token, not a transaction.  
+- **State delta:** Pharaoh admits he accepted a stores report without verifying who received the provision; no plough, royal levy or farmer biography is introduced. The ferryman returns the gold seal, which remains with Pharaoh; obligation remains unresolved.  
 - **Sound handoff:** the farmer-memory pulse returns, joined by a rough wooden scrape.  
-- **Next hook:** the lake parts, revealing a field of reeds far beyond the shore.
+- **Next hook:** distant reeds become visible across the water; the boat remains at the near shore and the lake is not crossed.
 - **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
 
 ### EP 023 · A FIELD WITHOUT DAWN
