@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (13/150) | Direct recursive tree audit: thirteen standalone screenplay files EP001–013; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (14/150) | Direct recursive tree audit: fourteen standalone screenplay files EP001–014; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -503,3 +503,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms thirteen standalone screenplay files EP001–EP013. Phase 3 remains IN PROGRESS, 13/150.
 - No generated media, recorded score, approved asset, playable render or published episode is claimed.
 - Next sequential dependency: EP014 The First Watch, retaining the distinction between narrative pacing and ancient timekeeping.
+
+
+## 2026-12-23 · EP014 The First Watch
+
+- Created EP014 screenplay draft, 85-second target. “Watch” is a narrative pacing device, not universal ancient timekeeping.
+- Kept Pharaoh's boat distinct from the distant solar strand; no divine identity transfer or solar crew membership.
+- Updated Season I state ledger and verification ledger.
+- Recursive tree audit confirms fourteen standalone screenplay files EP001–EP014. Phase 3 remains IN PROGRESS, 14/150.
+- No generated assets, recorded score, playable render or published episode is claimed.
+- Next sequential dependency: EP015 Names of the Crew, with all crew identities remaining fictional and subject to creator approval.
