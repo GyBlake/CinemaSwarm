@@ -7,7 +7,7 @@
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
 | 1 | 0–12s | Insert on plain wooden oar in Pharaoh's boat | Pharaoh lifts it; it resists and settles back | Dry wood knock interrupts Pharaoh motif |
-| 2 | 12–28s | Macro tracking along wood grain, dissolve to memory fragment | Empty granary and absent plough appear briefly; no face is shown | Farmer-memory pulse returns |
+| 2 | 12–28s | Macro tracking along wood grain, dissolve to memory fragment | Empty granary, measuring vessel and waiting workers appear briefly; no face is shown | Farmer-memory pulse returns |
 | 3 | 28–48s | Restrained two-shot Pharaoh/Henu | Pharaoh recalls the order and admits he never verified the outcome | Henu motif with missing interval |
 | 4 | 48–70s | Close on Pharaoh releasing the oar; cut to water | Oar floats toward boat's edge; Pharaoh does not call the debt paid | Score drops to breath and water tone |
 | 5 | 70–95s | Wide boat drifting, then steadying | Oar turns within reach; wind moves across water without audible wind | Wood resonance; transition into EP017 |
