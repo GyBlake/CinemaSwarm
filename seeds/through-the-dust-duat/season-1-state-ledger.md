@@ -492,3 +492,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Pharaoh's boat remains on its own track and is not identified with Ra's solar barque.
 - Twelve ceiling lights are a transition cue only, not twelve gates or a specific hour.
 - Henu's incomplete papyrus, Pharaoh's withheld name, farmer-memory, gold seal and provision state persist.
+
+
+### EP013 screenplay continuity — 2026-12-23
+- Twelve lights are an editorial teaching cue for the Amduat's twelve-hour framework, not twelve gates or a literal ceiling reconstruction.
+- Book of Gates remains a distinct composition; its own arrangement is not relabeled with the Amduat's hour labels in this encounter.
+- No specific hour, guardian, deity or vignette is assigned. Pharaoh's boat and route remain separate from the solar journey.
+- Henu's papyrus, missing interval, Pharaoh's withheld name, gold and farmer-memory states persist.
