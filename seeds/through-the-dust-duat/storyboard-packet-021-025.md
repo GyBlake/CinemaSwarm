@@ -27,16 +27,16 @@
 **Continuity:** farmer obligation remains unresolved; no plough introduced; gold seal stays with Pharaoh; lake remains uncrossed; reeds are a glimpse only.
 
 ## EP 023 — A FIELD WITHOUT DAWN
-**Runtime:** 75–90 sec · **Beat:** Aaru is glimpse, not arrival.
+**Runtime:** 75–90 sec · **Beat:** Aaru is a glimpse, not arrival.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–15s | Long lens beyond lake | Reeds and waterways appear without sunrise | Distant reed breath |
-| 2 | 15–30s | Close on Pharaoh stepping toward field | He names Field of Reeds | Aaru motif briefly enters |
-| 3 | 30–48s | Two-shot with Henu | Henu distinguishes blessed landscape from fixed Duat endpoint | Henu motif |
-| 4 | 48–68s | Wide as image fades and blades return | Glimpse disappears | Metal-water motif |
-| 5 | 68–90s | Reverse on Pharaoh turning back to lake | He accepts crossing remains | Boat shadow |
+| 1 | 0–14s | Long lens beyond the lake | Reeds and waterways appear across the water; boat remains at near shore | Distant reed breath |
+| 2 | 14–34s | Close on distant cultivated plots and waterway | Henu identifies Book of the Dead Chapter 110 / Fields of Hetep; no vignette copied | Aaru motif briefly enters |
+| 3 | 34–54s | Two-shot with Henu and Pharaoh | Henu distinguishes source context from a universal route; no arrival | Henu motif |
+| 4 | 54–75s | Wide as image fades and blades return | Lake remains uncrossed; channel visible but not entered | Metal-water motif |
+| 5 | 75–85s | Reverse on Pharaoh turning back to boat | Ferryman waits; no crossing or state reset | Water motif |
 
-**Continuity:** Aaru not reached; lake remains uncrossed.
+**Continuity:** Field of Reeds is a source-dependent glimpse, not a universal next chamber; boat remains at near shore; lake uncrossed.
 
 ## EP 024 — THE SOLAR BOAT
 **Runtime:** 80–95 sec · **Beat:** solar barque reveals order without becoming Pharaoh's possession.
