@@ -520,3 +520,11 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - EP016 expands those exact memory fragments through the fictional memory-bearing oar.
 - The earlier packet/storyboard references to a confiscated plough and failed provision promise were unsupported by the actual EP007 screenplay and have been removed.
 - The farmer obligation remains unresolved; acknowledgment is not restitution. No farmer identity or new present-time encounter is invented.
+
+
+### EP017 screenplay continuity — 2026-12-23
+- Sound-erasing sand is fictional, confirmed by the canonical EP017 annotation.
+- EP016's oar and existing grain mark persist; no new symbol, writing or pseudo-hieroglyph is introduced.
+- Alignment plus stillness is the mechanic; failure/success use visible feedback and captions, so audio is not required.
+- Distant doorway remains closed; farmer obligation, Pharaoh's incomplete cartouche and Henu's missing line remain unresolved.
+- Exact returning motif/stem remains unmeasured pending music-session inspection; no audio master exists.
