@@ -15,16 +15,16 @@
 **Continuity:** lake and blades are dramatic invention; gate remains closed; no crossing or resource change; ferryman is the same unnamed fictional character.
 
 ## EP 022 — THE FERRYMAN'S PRICE
-**Runtime:** 85–100 sec · **Beat:** restitution cannot be purchased with gold.
+**Runtime:** 85–100 sec · **Beat:** responsibility cannot be purchased with gold.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–12s | Medium on ferryman's open hand | Demands what is owed | Farmer pulse |
-| 2 | 12–25s | Insert on gold seal falling into sand | Ferryman rejects it | Dull metal |
-| 3 | 25–45s | Flash memory: farmer's plough and levy | Pharaoh recognizes confiscation | Wood scrape / memory pulse |
-| 4 | 45–68s | Close on Pharaoh holding light-image of plough | Admits harm; cannot return object | Score thins |
-| 5 | 68–100s | Wide lake parting to reveal distant reeds | Gold remains as record, not payment | Water opens into Aaru motif |
+| 1 | 0–14s | Medium on ferryman's open hand | Asks what Pharaoh owes; gold remains in Pharaoh's palm | Farmer pulse |
+| 2 | 14–34s | Insert on gold seal | Ferryman returns the seal; does not keep or discard it | Dull metal |
+| 3 | 34–55s | Memory fragments: empty granary, measuring vessel, waiting workers | Pharaoh admits he accepted a report without verifying outcome; no plough or farmer face | Wood/grain memory pulse |
+| 4 | 55–75s | Close on Pharaoh retaining gold seal | Ferryman says the account is not settled; no payment accepted | Score thins |
+| 5 | 75–95s | Wide beyond closed gate toward lake | Blade forms turn from a narrow channel; distant reeds appear; boat remains at shore | Water/reed breath into Aaru motif |
 
-**Continuity:** plough debt is named; not repaired; gold seal surrendered.
+**Continuity:** farmer obligation remains unresolved; no plough introduced; gold seal stays with Pharaoh; lake remains uncrossed; reeds are a glimpse only.
 
 ## EP 023 — A FIELD WITHOUT DAWN
 **Runtime:** 75–90 sec · **Beat:** Aaru is glimpse, not arrival.
