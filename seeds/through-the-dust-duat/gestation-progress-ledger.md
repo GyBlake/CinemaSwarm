@@ -1592,3 +1592,16 @@
 - Continuity: EP051 wall/abstract mark persist; no name/gate/resource/location unlock; Ren, Henu's missing line, farmer obligation and gold seal remain preserved.
 - Phase status: 52/150 first screenplay drafts; 52 production packets. None are script-approved or rendered.
 - Next: resolve EP053's “Eighth Division” corpus before drafting; keep Amduat and Book of Gates distinct.
+
+
+## Run record — 2026-12-23 · EP053 source resolution and screenplay
+
+- Resolved the annotation's corpus ambiguity by selecting the Amduat Eighth Hour, not a generic “eighth division.”
+- Public collection record inspected: Royal Collection Trust RCIN 1145259 identifies a damaged Eighth Hour fragment and describes symmetric registers, five caverns/vaults and groups of three or sometimes four deities associated with clothing.
+- Updated EP053 source annotation with exact witness and damage caveat.
+- Created `scripts/season-2/EP053-the-eighth-hour.md` (85-second draft) and `episode-production-packet-053.md`.
+- Re-fetched all three artifacts; EP053, Eighth Hour, RCIN 1145259, damage caveat and Book of Gates distinction checks passed.
+- No missing image content, deity image, hieroglyph or register reconstruction is claimed.
+- Continuity: EP052 blank panel persists; no gate opens; Ren, farmer obligation, gold seal and Henu's missing line persist. Rope-bearing silhouettes remain fictional/unmapped.
+- Phase status: 53/150 first screenplay drafts and 53 production packets. None approved/rendered.
+- Next: inspect EP054 source annotation and model-boat evidence; keep funerary boat models distinct from solar-barque textual imagery.
