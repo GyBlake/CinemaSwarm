@@ -96,7 +96,7 @@ No new daughter avatar or physical apparition is authorized. No generated image,
 - Daughter remains unheard after EP034.
 - Farmer obligation remains active.
 
-**Continuity defect found and repaired:** the Season I state ledger said “a loaf appears beside the light,” contradicting EP034 screenplay/storyboard, which explicitly show no loaf or water item. The hook now says the light dims and EP035 introduces a separate symbolic offering image without inventory change. The revised state ledger must be re-fetched after the edit.
+**Continuity defect found and repaired:** the Season I state ledger said “a loaf appears beside the light,” contradicting EP034 screenplay/storyboard, which explicitly show no loaf or water item. The hook now says the light dims and EP035 introduces a separate symbolic offering image without inventory change. The revised state-ledger section was re-fetched and verified after the edit.
 
 ## 8. Acceptance status
 
@@ -110,7 +110,7 @@ No new daughter avatar or physical apparition is authorized. No generated image,
 | Daughter dialogue labeled modern invention | PASS · SCRIPT/STORYBOARD CHECK |
 | No apparition, biography or name introduced | PASS · SCRIPT/STORYBOARD CHECK |
 | No physical item/inventory change | PASS · SCRIPT/STORYBOARD CHECK |
-| State-ledger hook repaired | PASS · COMMITTED EDIT; RE-FETCH REQUIRED |
+| State-ledger hook repaired | PASS · RE-FETCHED AND VERIFIED |
 | Specialist review | UNMEASURED |
 | Playtest | NOT RUN |
 | Voice/audio/assets/render | NONE VERIFIED |
