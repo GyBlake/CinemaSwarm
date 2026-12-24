@@ -985,3 +985,29 @@
 
 **Phase status:** standalone screenplay drafts 33/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP034 A Voice from the Tomb. Keep the daughter's voice as a narrative device; distinguish Book of the Dead provision texts from the exact exchange in this story.
+
+
+## Run record — 2026-12-23 · EP034 A Voice from the Tomb screenplay
+
+### Pre-edit evidence
+- Inspected EP034 source annotation, storyboard packet 031–035, EP033 screenplay and current Season I state ledger.
+- Opened UCL Digital Egypt Book of the Dead 105 and 125C pages. Chapter 105 is described as sustaining the deceased's ka with food; Chapter 125C is a compilation whose Nu version includes declarations about provision/offerings. Neither is the daughter's exact dialogue.
+
+### Changed
+- `scripts/season-1/EP034-a-voice-from-the-tomb.md`: 95-second screenplay draft.
+- `storyboard-packet-031-035.md`: preserved the daughter's voice-only continuity and removed physical loaf/water item staging.
+- `season-1-state-ledger.md`: recorded textual distinction and no-inventory-change state.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Daughter remains the same off-screen voice from EP004.
+- [x] Book of the Dead 105 and 125C are distinguished and not used as dialogue.
+- [x] No ancient formula is quoted.
+- [x] No apparition, new biography or personal name appears.
+- [x] No physical bread/water item or inventory change occurs.
+- [x] Recursive tree audit confirms thirty-four standalone screenplay files, EP001–EP034.
+- [ ] EP035–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 34/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP035 Bread for the Unseen. Treat food as funerary provision for the ka, not ordinary physical eating by a disembodied character.
