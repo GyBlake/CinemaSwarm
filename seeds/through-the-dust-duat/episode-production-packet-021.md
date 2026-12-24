@@ -103,7 +103,7 @@ No generated image, model, animation, voice, sound master, rendered shot or publ
 - Metallic tone and water motif carry forward.
 - No “recognized sign” has been introduced.
 
-**Continuity defect found:** the pre-existing Season I state ledger said “the ferryman recognizes one of the signs and turns away.” EP021 screenplay and storyboard contain no sign; the ferryman turns the boat away because he will not row into an unobserved hazard. Replace the ledger hook with that exact cause. This packet records the repair requirement.
+**Continuity defect found and repaired:** the pre-existing Season I state ledger said “the ferryman recognizes one of the signs and turns away.” EP021 screenplay and storyboard contain no sign; the ferryman turns the boat away because he will not row into an unobserved hazard. The Season I state ledger was updated to match the screenplay/storyboard and re-fetched after the edit.
 
 ## 8. Acceptance status
 
@@ -115,7 +115,7 @@ No generated image, model, animation, voice, sound master, rendered shot or publ
 | Lake/blade hazard labeled dramatic invention | PASS · PACKET REVIEW |
 | No crossing / gate remains closed | PASS · LOCAL DOCUMENT CHECK |
 | Ferryman identity continuity | PASS · LOCAL DOCUMENT CHECK |
-| Season I state-ledger hook | FAIL · REPAIR REQUIRED |
+| Season I state-ledger hook | PASS · REPAIRED AND RE-FETCHED |
 | Mechanic | DRAFT · NOT PLAYTESTED |
 | Specialist historical / visual review | UNMEASURED |
 | Generated assets / recorded audio | NONE VERIFIED |
