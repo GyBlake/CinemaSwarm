@@ -799,3 +799,15 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Commits: EP019 gate-state repair `6ad46c276d3969aaf86534c244af37d2d0eae43a`; EP019 packet `fea5c79f0c6cb23011bc261d8b00f886263e2e45`; EP020 packet `09ce7b723fd24eff459d488644600af5ee7c941b`; continuity ledger `1fd54431bde1efe0df7155a7e227fed9c708ada0`; gestation ledger `38e7c7165e8b07b3670570b6d21c6d7ce353dfd9`.
 - No generated media, recorded music, playable render or published episode was produced. Specialist review and playtests remain unmeasured. Audio credit balance was not rechecked; no generation job was submitted.
 - Next dependency: inspect EP021 script/source/storyboard/state before its packet. Resume screenplay sequence at EP041 only after inspecting its annotation and storyboard.
+
+
+## 2026-12-23 · EP021–EP022 production packets and continuity repairs
+
+- Inspected EP021 script, source annotation, storyboard, state ledger and audio cue sheet. Created EP021 packet; lake/blades/current are explicitly composite invention, no crossing, no shoreline sign.
+- Repaired EP021 state-ledger hook: removed the unsupported “recognized sign”; ferryman turns the boat away and refuses blind passage, matching screenplay/storyboard.
+- Inspected EP022 script, source annotation, storyboard and state ledger. UCL Digital Egypt Book of the Dead 125C was checked as a distinct textual context for declarations about provision, not as evidence for a ferryman toll.
+- Created EP022 packet. Repaired state ledger: removed unsupported plough/royal levy, corrected gold seal to returned/retained, and changed “lake parts” to distant reeds visible while the boat remains at shore.
+- Re-fetched revised EP021–EP023 ledger sections and packets. 22 production packets now present. Standalone screenplay count remains 40/150; 30 storyboard packets remain textual plans, 750 shot rows.
+- Commits: EP021 packet `c9585cabc2f6120eea8843e385b846c87e8c6c84`; EP021 state repair `e5c777017b49a07d07751a8064894a2fc4a6a09e`; EP021 packet audit update `753ca77913bd8701381183c23e7c5b8cc9701838`; EP022 state repair `44b2fdd39b515d4099ecabe0594e41436dc4948d`; EP022 packet `88973adb5bea4d4a46f3c9d6f638f946d1b41b31`; EP022 packet audit update `0dfb383b5615fa946a66ec298591118ed7daad77`; continuity ledger `4ac082606107fc7da210162cedce40d09ca1dc15`; gestation ledger `35a6baba71d54bbb31f4ce583a6449292e01c483`.
+- No generated media, recorded music, playable render or published episode was produced. Specialist review and playtests remain unmeasured.
+- Next dependency: inspect EP023 script/source/storyboard/state before packet; preserve Aaru as a source-dependent glimpse, not arrival. Inspect EP041 source annotation and storyboard before next screenplay draft.
