@@ -376,3 +376,29 @@
 
 **Phase status:** standalone screenplay drafts 10/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP011 Not One Underworld. Keep Pyramid Texts, Coffin Texts, Book of the Dead, Amduat and Book of Gates distinct; avoid a single timeless itinerary.
+
+
+## Run record — 2026-12-23 · EP011 Not One Underworld screenplay
+
+### Pre-edit evidence
+- Inspected the canonical EP011 source annotation, storyboard packet 011–015, EP010 screenplay and current Season I state ledger.
+- Annotation classifies the learning claim as scholarly interpretation and points to Smarthistory and the project source matrix. It requires named corpora in later scenes and prohibits a single timeless underworld text.
+
+### Changed
+- `scripts/season-1/EP011-not-one-underworld.md`: 90-second screenplay draft.
+- `season-1-state-ledger.md`: recorded the distinct-corpus teaching beat and continuing state.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Pyramid Texts, Coffin Texts, Book of the Dead, Amduat and Book of Gates are distinguished.
+- [x] Amduat and Book of Gates are not merged.
+- [x] Pharaoh's fictional route is not presented as an ancient source itinerary.
+- [x] No ancient quotation, hieroglyph or specific vignette is fabricated.
+- [x] Henu's fictional status and incomplete papyrus persist.
+- [x] Boat, ferryman, gold and farmer-memory continuity persist.
+- [x] Recursive tree audit confirms eleven standalone screenplay files, EP001–EP011.
+- [ ] EP012–EP150 screenplay drafts and specialist review.
+- [ ] Storyboard illustration, generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 11/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP012 The Hidden Chamber. Reconcile its source-specific Amduat references with the existing production packet and ensure no unsupported scene is copied from either papyrus.
