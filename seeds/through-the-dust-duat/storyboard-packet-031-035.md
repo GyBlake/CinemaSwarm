@@ -6,13 +6,13 @@
 **Runtime:** 80–95 sec · **Beat:** read before judging.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–15s | Wide procession beside solar barque | Figures carry varied burdens | Procession pulse |
-| 2 | 15–30s | Medium on one figure helping another | Pharaoh watches | Cloth and vessel |
-| 3 | 30–48s | Close on Pharaoh asking if they are punished | Henu cautions against guessing | Henu motif |
-| 4 | 48–70s | Side tracking as Pharaoh steps aside | He lets procession pass | Footsteps / ensemble |
-| 5 | 70–95s | Heat shimmer across water | New region revealed | Heat/water texture |
+| 1 | 0–14s | Wide abstract procession beside distant solar light | Non-specific silhouettes carry varied shapes; no copied register | Procession pulse |
+| 2 | 14–34s | Medium on editorial “Amduat · Third Hour” label and separate source card | Usermaatre fragment identified as witness to first/second/third hours; no figure reconstruction | Henu motif |
+| 3 | 34–54s | Close on one abstract figure supporting another | Pharaoh asks if they are punished; Henu refuses unsupported moral reading | Henu motif |
+| 4 | 54–74s | Side tracking as Pharaoh steps aside | Procession passes; no figure named or morally labeled | Footsteps / ensemble |
+| 5 | 74–90s | Heat shimmer across water | Abstract panel fades; new region remains unassigned | Heat/water texture |
 
-**Continuity:** third-hour beings not assigned unsupported moral status.
+**Continuity:** third-hour reference is supported by Usermaatre fragment; procession/action remains dramatic invention; no moral status inferred.
 
 ## EP 032 — THE LAKE OF FIRE
 **Runtime:** 80–95 sec · **Beat:** fire imagery is context-dependent.
