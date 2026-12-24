@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (36/150) | Direct recursive tree audit: thirty-six standalone screenplay files EP001–036; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (37/150) | Direct recursive tree audit: thirty-seven standalone screenplay files EP001–037; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -733,3 +733,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms thirty-six standalone screenplay files EP001–EP036. Phase 3 remains IN PROGRESS, 36/150.
 - No generated assets, recorded audio, playable render or published episode is claimed.
 - Next sequential dependency: EP037 The Sandbank of Sokar; do not identify the mound/falcon-headed presence without exact source matching.
+
+
+## 2026-12-23 · EP037 The Sandbank of Sokar
+
+- Created EP037 screenplay draft, 95-second target. Sokar is mentioned only as a contextual funerary/underworld association; mound and shadow are not identified as a specific Sokar scene.
+- Reconciled storyboard and annotation to remove the unverified falcon-headed presence. Pulse remains ambiguous, not a confirmed miracle.
+- Updated Season I state ledger.
+- Recursive tree audit confirms thirty-seven standalone screenplay files EP001–EP037. Phase 3 remains IN PROGRESS, 37/150.
+- No generated assets, recorded audio, playable render or published episode is claimed.
+- Next sequential dependency: EP038 The Serpent with No Face, keeping the unnamed serpent distinct from Apep/Apophis.
