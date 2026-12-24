@@ -51,16 +51,16 @@
 **Continuity:** Pharaoh remains separate from solar vessel and divine crew; channel is revealed but not crossed; no hour-specific iconography is copied.
 
 ## EP 025 — THE ENEMY IN THE COIL
-**Runtime:** 85–100 sec · **Beat:** Apep threatens solar order; collective protection replaces combat.
+**Runtime:** 85–100 sec · **Beat:** Apep threatens solar order; cooperation replaces combat.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–15s | Underwater wide, massive coil beneath boat | Water lifts; stars distort | Apep disruption motif |
-| 2 | 15–30s | Close on Pharaoh drawing sword | Henu catches wrist | Metal scrape, sudden stop |
-| 3 | 30–50s | Wide on solar crew coordinating recitation | Crew positions and rhythm shown | Collective vocal rhythm, no invented text |
-| 4 | 50–75s | Medium on Pharaoh taking the oar with ferryman | He chooses cooperation | Oar rhythm enters |
-| 5 | 75–100s | Wide as coil crosses stars | Boat still threatened; sword slips from hand | Disrupted score into EP026 |
+| 1 | 0–15s | Underwater wide, dark coil beneath channel | Water lifts; stars distort; distant solar light remains separate | Apep disruption motif |
+| 2 | 15–34s | Close on Pharaoh reaching toward water | Henu catches his wrist before he lunges; no weapon is drawn | Hull strain / sudden stop |
+| 3 | 34–54s | Wide on Pharaoh's boat and separate attendant craft | Three fictional attendants hold their practical positions; no solar crew or recitation is shown | Oar/line rhythm |
+| 4 | 54–75s | Medium on Pharaoh and ferryman | Pharaoh takes the plain oar and matches the ferryman's rhythm | Oar rhythm enters |
+| 5 | 75–100s | Wide as coil crosses star reflection | Boat steadies but remains threatened; coil is not killed and no weapon is lost | Disrupted score into EP026 |
 
-**Continuity:** Apep is not killed; no unverified spell is quoted; sword is lost in the water.
+**Continuity:** Apep/Apophis is source-aware; coil and boat crisis are dramatic invention; no spell is quoted; no sword state is established or changed.
 
 ## Cross-packet continuity
 - EP021 hazard source remains unverified.
