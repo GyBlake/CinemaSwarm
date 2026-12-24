@@ -64,5 +64,5 @@
 
 ## Cross-packet continuity
 - EP036–038 keep Sokar and unnamed serpent distinct from Apep.
-- EP039 explicitly abandons crown.
+- EP039 sets the crown down beside Pharaoh; it remains present and is not discarded or destroyed.
 - EP040 enters fifth-hour sequence and foreshadows judgment without collapsing the two.
