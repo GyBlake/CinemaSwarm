@@ -1218,3 +1218,43 @@
 **Phase status:** EP018 documentation packet PASS at local repository/source-boundary review only. Screenplay gate remains 40/150 first drafts. Audio, generated assets, render, publication and archive gates remain OPEN/BLOCKED/UNMEASURED as specified above.
 
 **Next eligible work:** inspect EP019 screenplay, source annotation, storyboard and state ledger; create EP019's production packet only after confirming no gate passage, no bread/inventory reset, and no erasure of the farmer obligation. Continue the screenplay sequence at EP041 only after inspecting its source annotation and storyboard.
+
+
+## Run record — 2026-12-23 · EP019–EP020 packets and continuity repair
+
+### Pre-edit inspection
+- Inspected EP019 screenplay, EP019 source annotation, Season I state ledger, audio cue sheet and storyboard packet 016–020.
+- Found a cross-artifact contradiction: EP019 screenplay and storyboard explicitly kept the composite gate closed, but the Season I state ledger said the gate “opens only wide enough for one person.”
+- Inspected EP020 screenplay, source annotation and storyboard. All three consistently keep Pharaoh and Henu on the near side of the still-closed gate; the silhouettes remain unnamed and the sealed vessel is not taken.
+
+### Changed
+- Updated `season-1-state-ledger.md`: replaced the contradictory opening hook with a thin line of light at the base; gate remains closed and no one passes.
+- Created `episode-production-packet-019.md`: three-question mechanic, source boundary, asset dependencies, audio handoff, continuity and acceptance criteria.
+- Created `episode-production-packet-020.md`: observation-before-touch mechanic, unnamed watcher restriction, asset dependencies, audio handoff, continuity and acceptance criteria.
+- Updated `continuity-ledger.json`: 20 production packets; 40 standalone scripts; EP019/020 packet states and unresolved production gates.
+- This ledger and `progress-log.md` updated.
+
+### Acceptance audit
+- [x] EP019 screenplay, source annotation and storyboard inspected before packet creation.
+- [x] EP019 three-question sequence labeled dramatic invention.
+- [x] EP008 bread remains consumed; no new loaf or inventory reset.
+- [x] Farmer obligation, Pharaoh's incomplete ren and Henu's missing interval persist.
+- [x] Contradictory Season I gate-opening hook repaired.
+- [x] EP020 screenplay, source annotation and storyboard inspected before packet creation.
+- [x] EP020 watcher identities remain unnamed; no copied iconography.
+- [x] Sealed vessel remains unclaimed; gate remains closed; no passage occurs.
+- [x] EP018–EP020 packets re-fetched after creation.
+- [x] Recursive tree audit: 20 production packets; 40 standalone screenplay files EP001–EP040; 30 storyboard packets.
+- [ ] Specialist historical/narrative/visual review.
+- [ ] First-time-player tests for EP018–EP020.
+- [ ] Generated assets, recorded audio, playable render, publication and archive remain unverified.
+
+### Commits
+- EP019 state-ledger repair: `6ad46c276d3969aaf86534c244af37d2d0eae43a`.
+- EP019 packet: `fea5c79f0c6cb23011bc261d8b00f886263e2e45`.
+- EP020 packet: `09ce7b723fd24eff459d488644600af5ee7c941b`.
+- Continuity ledger through EP020: `1fd54431bde1efe0df7155a7e227fed9c708ada0`.
+
+**Phase status:** EP018–EP020 production-planning packets pass local repository/source-boundary checks only. Script production remains 40/150; source annotations are not scripts. Audio generation remains unverified and no credit-spending action was attempted. No playable episode or approved media is claimed.
+
+**Next eligible work:** inspect EP021 screenplay, source annotation, storyboard and state ledger; continue sequentially without inferring an ancient lake/guardian identity. In parallel, inspect EP041 source annotation and storyboard before resuming standalone screenplay drafting.
