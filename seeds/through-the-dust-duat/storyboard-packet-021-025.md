@@ -39,16 +39,16 @@
 **Continuity:** Field of Reeds is a source-dependent glimpse, not a universal next chamber; boat remains at near shore; lake uncrossed.
 
 ## EP 024 — THE SOLAR BOAT
-**Runtime:** 80–95 sec · **Beat:** solar barque reveals order without becoming Pharaoh's possession.
+**Runtime:** 80–95 sec · **Beat:** solar image reveals order without becoming Pharaoh's possession.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–15s | Wide silhouette of great barque emerging | Light catches prow | Solar motif distant |
-| 2 | 15–30s | Tracking across crew positions | Crew shown in ordered places | Low boat percussion |
-| 3 | 30–48s | Close on Pharaoh reading the channel | Light reveals passage through blades | Water and solar tones |
-| 4 | 48–68s | Medium on Henu warning Pharaoh not to claim the barque | Pharaoh accepts separate journey | Henu motif |
-| 5 | 68–95s | Wide as ferryman guides boat into channel | Coil moves beneath water | Bass disruption into EP025 |
+| 1 | 0–14s | Wide abstract vessel-shaped light across lake | No specific prow, cabin, crew or hour detail | Solar motif distant |
+| 2 | 14–34s | Two-plane tracking frame | Solar light and Pharaoh's boat remain separate | Low boat percussion |
+| 3 | 34–54s | Close on Henu and editorial source caption | Exact Amduat witness/hour not selected; vessel detail remains abstract | Henu motif |
+| 4 | 54–74s | Wide on lake surface | Light reveals a narrow channel; ferryman guides boat to its mouth only | Water and solar tones |
+| 5 | 74–90s | Underwater wide beneath channel | Dark coil shifts; no crossing completed | Bass disruption into EP025 |
 
-**Continuity:** Pharaoh remains separate from divine crew; safe channel is revealed.
+**Continuity:** Pharaoh remains separate from solar vessel and divine crew; channel is revealed but not crossed; no hour-specific iconography is copied.
 
 ## EP 025 — THE ENEMY IN THE COIL
 **Runtime:** 85–100 sec · **Beat:** Apep threatens solar order; collective protection replaces combat.
