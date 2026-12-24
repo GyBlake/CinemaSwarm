@@ -31,7 +31,7 @@
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
 | 1 | 0–15s | Wide solar barque slowing | Dark presence crosses water | Seventh pulse |
-| 2 | 15–32s | Close on Pharaoh asking if serpent | Henu cautions against naming | Henu motif |
+| 2 | 15–32s | Close on Pharaoh and modern Wereshnefer source card | Seventh-Hour witness identified; Henu cautions against naming the dark presence | Henu motif |
 | 3 | 32–50s | Tracking across crew positions | Crew prepares together | Collective rhythm |
 | 4 | 50–72s | Medium on Pharaoh observing, not attacking | He recognizes coordination | Oar pulse |
 | 5 | 72–95s | Wide into darkness | Voice calls whether night is empty | Voice in distance |
