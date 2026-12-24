@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (21/150) | Direct recursive tree audit: twenty-one standalone screenplay files EP001–021; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (22/150) | Direct recursive tree audit: twenty-two standalone screenplay files EP001–022; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -583,3 +583,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Updated Season I state ledger and verification ledger.
 - Recursive tree audit confirms twenty-one standalone screenplay files EP001–EP021. Phase 3 remains IN PROGRESS, 21/150.
 - Next dependency: EP022 The Ferryman's Price. Existing storyboard/source annotation mention a confiscated plough and gold surrender not established by earlier scripts; reconcile before canonizing.
+
+
+## 2026-12-23 · EP022 The Ferryman's Price
+
+- Created EP022 screenplay draft, 95-second target. The ferryman's price is a fictional truthful-accounting mechanic, not an ancient toll.
+- Reconciled storyboard and source annotation: removed the unsupported plough and gold-surrender staging. Farmer memory remains the empty granary/measuring vessel/waiting workers; ferryman returns gold to Pharaoh.
+- Updated Season I state ledger and verification ledger.
+- Recursive tree audit confirms twenty-two standalone screenplay files EP001–EP022. Phase 3 remains IN PROGRESS, 22/150.
+- No generated assets, recorded audio, playable render or published episode is claimed.
+- Next sequential dependency: EP023 A Field Without Dawn; Aaru is a source-dependent glimpse, not a universal next chamber or arrival.
