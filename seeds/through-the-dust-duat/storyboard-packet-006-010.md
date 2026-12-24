@@ -60,17 +60,15 @@
 
 ## EP 010 — HENU THE SCRIBE
 **Runtime target:** 85–100 sec · **Emotional line:** guide authority → admitted limitation → reciprocal learning.
-
 | Shot | Time | Frame / camera | Action / performance | Sound / transition |
 |---|---:|---|---|---|
-| 1 | 0–12s | Medium-wide platform; Henu seen again, older in the light | Henu boards with papyrus | Henu motif enters incomplete |
-| 2 | 12–26s | Close-up on papyrus line ending in blank space | Pharaoh asks him to finish it | Papyrus and finger movement |
-| 3 | 26–42s | Shot/reverse-shot | Henu admits missing final line; does not claim omniscience | Music drops beneath dialogue |
-| 4 | 42–58s | Close on Pharaoh's cartouche beside blank line | Pharaoh sees parallel between their gaps | Name motif and Henu interval |
-| 5 | 58–78s | Medium two-shot | Pharaoh suggests memory may be shared; Henu says it is a beginning | Quiet shared harmonic |
-| 6 | 78–95s | Extreme close-up on papyrus as word appears | “Remember” appears; no pseudo-hieroglyphic text | Single reed note into EP011 |
+| 1 | 0–15s | Medium-wide on boat platform | Henu is already aboard beside Pharaoh, carrying the same papyrus; no new character entrance | Water, papyrus rustle, Henu motif |
+| 2 | 15–34s | Close-up on worn papyrus line ending in a blank space | Pharaoh asks Henu to finish it; Henu refuses to invent missing text | Music drops beneath dialogue |
+| 3 | 34–54s | Shot/reverse-shot with papyrus kept partly out of focus | Henu explains that he interprets texts and does not possess every answer | Henu motif remains incomplete |
+| 4 | 54–74s | Close on Pharaoh's incomplete cartouche beside papyrus edge | The two gaps are visually parallel but remain distinct objects | Name motif and Henu interval |
+| 5 | 74–95s | Medium two-shot, then wide toward river ahead | Pharaoh asks what to remember; Henu answers in dialogue; no English word is painted as ancient text | One reed note; unresolved interval into EP011 |
 
-**Continuity:** Henu is already present from EP001; this episode deepens his scribe identity and missing name/line. Do not stage him as a new character.
+**Continuity:** Henu has been present since EP001; the papyrus is a fictional prop, not evidence of Henu's historical existence; no pseudo-hieroglyphs or fabricated ancient text; Pharaoh's personal name and Henu's missing line remain separate and unresolved.
 
 ## Cross-packet continuity audit
 - EP006 gate remains closed; EP018's formal Book of Gates sequence must be visually distinct.
