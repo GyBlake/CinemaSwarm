@@ -48,7 +48,7 @@
 - **Learning claim:** Ren/name is significant to identity and remembrance; the recovered syllable is a fictional story device.
 - **Evidence:** SCHOLARLY INTERPRETATION — the project source matrix and mortuary-text scholarship support discussion of names, but no source supports this specific syllable emerging from the shadow.
 - **Sources:** [Smarthistory, Ancient Egyptian mortuary texts](https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/); [project source map](source-map.md).
-- **Dramatic invention:** The recovered syllable, glowing sign and childhood writing memory.
+- **Dramatic invention:** The incomplete sound, abstract light mark (not a hieroglyph or spelling) and childhood writing memory.
 - **Open review:** Do not infer or invent the Pharaoh's full personal name. Keep the syllable unassigned pending Creator approval.
 
 ## EP048 · The Seventh Hour
