@@ -566,3 +566,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Ferryman returns the gold seal; Pharaoh retains it. No payment or surrender occurs.
 - Farmer obligation remains unresolved; no restitution or absolution.
 - Lake remains uncrossed; distant reeds are a preview only. Existing boat, ferryman, Henu and unresolved identity states persist.
+
+
+### EP023 screenplay continuity — 2026-12-23
+- Distant reeds/waterways are a preview, not an arrival or universal next chamber.
+- Book of the Dead Chapter 110 is named as a source context for Fields of Hetep sailing/farming imagery; no specific manuscript vignette is copied.
+- Boat remains at near shore; lake is uncrossed. Gold, farmer obligation, Pharaoh's name and Henu's missing line persist.
+- Aaru-related reed motif enters the existing score as a restrained color, not a triumphant resolution.
