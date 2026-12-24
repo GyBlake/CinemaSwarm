@@ -585,3 +585,29 @@
 
 **Phase status:** standalone screenplay drafts 18/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP019 Three Questions at the Threshold. Keep the question sequence and its answer rules as dramatic invention; do not attribute them to the Book of Gates without a specific passage.
+
+
+## Run record — 2026-12-23 · EP019 Three Questions at the Threshold screenplay
+
+### Pre-edit evidence
+- Inspected EP019 source annotation, storyboard packet 016–020, EP018 screenplay and current Season I state ledger.
+- Annotation classifies the three-question sequence and its rules as dramatic invention; no exact ancient source passage is assigned.
+
+### Changed
+- `scripts/season-1/EP019-three-questions-at-the-threshold.md`: 90-second screenplay draft.
+- `storyboard-packet-016-020.md`: removed the unsupported guardian and loaf placement; aligned the board to the same composite gate and existing resource state.
+- `season-1-state-ledger.md`: recorded the fictional puzzle, closed-gate state and no-inventory-reset rule.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Three-question puzzle is labeled dramatic invention.
+- [x] No guardian or copied Book of Gates passage is introduced.
+- [x] EP008 bread is recalled but not recreated or re-consumed.
+- [x] Farmer-memory, gold, Pharaoh's name and Henu's missing line persist.
+- [x] Gate response is not passage or absolution.
+- [x] Recursive tree audit confirms nineteen standalone screenplay files, EP001–EP019.
+- [ ] EP020–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 19/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP020 The Watchers Who Do Not Sleep. Keep watcher identities and arrangements source-specific; do not merge Amduat and Book of Gates figures.
