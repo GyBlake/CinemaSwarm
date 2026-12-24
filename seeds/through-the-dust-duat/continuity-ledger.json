@@ -14,7 +14,7 @@
     "0_nucleus": "pass",
     "1_world_genesis": "pass_draft_foundation",
     "2_season_architecture": "pass_draft_architecture_3_seasons_150_episodes",
-    "3_episode_scripts": "40 standalone screenplay drafts verified by recursive tree (EP001–EP040, Season 1); 110 remaining; source annotations and game-mechanic drafts are separate artifacts",
+    "3_episode_scripts": "41 standalone screenplay drafts verified by recursive tree (EP001–EP041, Season 1); 109 remaining; source annotations and game-mechanic drafts are separate artifacts",
     "4_storyboards": "30 storyboard packets cover EP001–EP150; 750 planned shot rows; textual planning only, illustrated panels unmeasured",
     "5_audio_music": "150_score_and_150_sfx_plans_imported; 0_recorded_audio_masters; generation_credit_blocked",
     "6_assets": "43 reusable asset plans; 16 reference-linked; 27 open; 16 one-shot dependencies; 1 generated environment concept preview pending review; 0 approved media",
@@ -45,7 +45,7 @@
     "screenplay_batch_001_060": "present_first_draft_60_scripts_ordered_required_fields_audited",
     "screenplay_batch_001_100": "present_first_draft_100_scripts_ordered_required_fields_audited",
     "season_2_state_ledger": "present_50_entries",
-    "screenplay_batch_001_150": "NOT_VERIFIED; recursive tree currently contains 40 standalone screenplay files EP001–EP040 in Season 1 only",
+    "screenplay_batch_001_150": "NOT_VERIFIED; recursive tree currently contains 41 standalone screenplay files EP001–EP041 in Season 1 only",
     "season_3_state_ledger": "present_50_entries",
     "storyboards_001_050": "present_textual_storyboard_drafts_50_episodes_250_shot_rows",
     "storyboards_001_100": "present_textual_storyboard_drafts_100_episodes_500_shot_rows",
@@ -79,7 +79,9 @@
     "episode_production_packets_001_022": "22 production packets present; EP018–EP022 packet set re-fetched and verified",
     "episode_production_packets_001_026": "26 production packets present; EP018–EP026 packet set re-fetched and verified",
     "episode_production_packets_001_030": "30 production packets present; EP018–EP030 packet set re-fetched and verified",
-    "episode_production_packets_001_036": "36 production packets present; EP018–EP036 packet set re-fetched and verified"
+    "episode_production_packets_001_036": "36 production packets present; EP018–EP036 packet set re-fetched and verified",
+    "screenplay_batch_001_041": "present_first_draft_41_scripts; recursive tree count verified",
+    "episode_production_packets_001_041": "41 production packets present; EP018–EP041 packet set created"
   },
   "not_verified_as_complete": [
     "specialist historical sign-off and Creator-controlled canon decisions",
@@ -101,8 +103,8 @@
     "music_motif_and_cue_registry": "150 score and 150 SFX/ambience cue plans imported; no recorded or mixed masters",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "EP018–EP036 production packets created and audited; repaired EP019/021/022/023/028/034/036 state hooks, EP025/026 weapon-state references, EP028/036 source-annotation drift; packet count 36 and script count 40 verified.",
-  "next_required_dependency": "Inspect EP037 screenplay, source annotation, storyboard and state ledger before creating its packet. Sokar's identity may be discussed as a distinct deity, but do not assign the current mound/figure a specific form or register without a direct reference. Continue standalone screenplay drafting from EP041 only after inspecting its annotation and storyboard.",
+  "last_verified_work_unit": "EP018–EP041 production packets created and audited; EP041 first standalone screenplay added after inspecting annotation/storyboard/state; corrected EP034/036/037 and EP039 cross-artifact continuity; current verified script count 41.",
+  "next_required_dependency": "Inspect EP042 screenplay path and source annotation/storyboard; if absent, draft from inspected source material and storyboard. Keep Thoth as recorder, not advocate, and do not finalize posture/attributes until a specific judgment vignette is selected.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -125,11 +127,11 @@
     "caveat": "Architecture and first-pass dependency mapping passed; per-episode screenplay continuity remains to be proven."
   },
   "phase_3_progress": {
-    "scripts_drafted": 40,
-    "scripts_remaining": 110,
-    "script_status": "40 standalone first-pass screenplay files present, EP001–EP040; 110 not present in recursive tree; source annotations and game-mechanic drafts are separate artifacts",
-    "structural_audit": "PASS_FOR_40_PRESENT_FILES_ONLY",
-    "audited_through_episode": 40,
+    "scripts_drafted": 41,
+    "scripts_remaining": 109,
+    "script_status": "41 standalone first-pass screenplay files present, EP001–EP041; 109 not present in recursive tree; source annotations and game-mechanic drafts are separate artifacts",
+    "structural_audit": "PASS_FOR_41_PRESENT_FILES_ONLY",
+    "audited_through_episode": 41,
     "total_words": 32099,
     "average_words": 214,
     "dialogue": 150,
@@ -157,7 +159,7 @@
     "game_mechanic_register_entries": 150,
     "game_mechanic_register_status": "PASS_IMPORTED_DRAFTS_UNPLAYTESTED",
     "visual_direction_packets": 8,
-    "detailed_production_packets": 36
+    "detailed_production_packets": 41
   },
   "phase_3_audit": {
     "result": "PASS_STRUCTURAL_DRAFT_ONLY",
@@ -627,13 +629,13 @@
     "total": 150,
     "studioImported": 150,
     "importStatus": "PASS_CI_50724401101",
-    "detailedProductionPackets": 36,
+    "detailedProductionPackets": 41,
     "playtested": 0,
     "approved": 0,
     "status": "draft-not-playtested"
   },
   "visual_direction_progress": {
-    "packets": 36,
+    "packets": 41,
     "totalEpisodes": 150,
     "status": "draft-not-art-approved",
     "illustratedPanels": 0,
@@ -1162,5 +1164,29 @@
     "generatedMedia": 0,
     "scriptApproval": "not-approved",
     "sourceContext": "Wereshnefer_14.7.1a_b_hours_1_7; Djedmutesankh_later_hours_distinct"
+  },
+  "episode_packet_progress_041": {
+    "episode": "duat-s1-e041",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-041.md",
+    "version": "0.1.0",
+    "screenplay": "seeds/through-the-dust-duat/scripts/season-1/EP041-the-hall-before-the-hall.md",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-041 Threshold Classification; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-022",
+      "PROP-EP041-DISTANT-SCALE-SILHOUETTE",
+      "FX-EP041-WALL-SHADOW",
+      "UI-EP041-CH125-SOURCE-CARD",
+      "CHR-001",
+      "CHR-002"
+    ],
+    "incomingHandoff": "PASS_LOCAL_EP040_TO_EP041",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_EP041_TO_EP042",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "sourceContext": "Book_of_the_Dead_Chapter_125A_C; antechamber_is_editorial_bridge_not_universal_sequence"
   }
 }
