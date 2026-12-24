@@ -25,10 +25,10 @@
 
 ## EP044 · The Sixth Hour
 - **Learning claim:** The sixth hour belongs to the Amduat's nocturnal solar sequence and must remain distinct from Book of the Dead judgment scenes.
-- **Evidence:** MATERIAL/PRIMARY TEXTUAL EVIDENCE — the Met Amduat papyri are manuscript witnesses for specific hours. This episode's side passage and luminous enclosure have not been mapped to a register.
-- **Sources:** [The Met, Amduat Papyrus of Djedmutesankh](https://www.metmuseum.org/art/collection/search/550898); [The Met, Amduat Papyrus of Henettawy](https://www.metmuseum.org/art/collection/search/551100).
-- **Dramatic invention:** The side passage and the narrative cut from judgment foreshadowing back into the solar sequence.
-- **Open review:** Identify the exact sixth-hour register and make the editorial transition legible without suggesting the judgment hall and Amduat are one location.
+- **Evidence:** MATERIAL/PRIMARY TEXTUAL EVIDENCE — The Met's Sarcophagus of Wereshnefer (14.7.1a,b; 380–300 BCE) includes Amduat scenes from the first through seventh hours, supporting the Sixth Hour's place in that witness. Djedmutesankh and Henettawy papyri are separate witnesses; this episode's side passage and luminous enclosure are not mapped to a specific sixth-hour register.
+- **Sources:** [The Met, Sarcophagus of Wereshnefer](https://www.metmuseum.org/art/collection/search/549534); [The Met, Amduat Papyrus of Djedmutesankh](https://www.metmuseum.org/art/collection/search/550898); [The Met, Amduat Papyrus of Henettawy](https://www.metmuseum.org/art/collection/search/551100).
+- **Dramatic invention:** The side passage, abstract luminous enclosure and narrative cut from judgment foreshadowing back into the solar sequence.
+- **Open review:** Identify the exact sixth-hour register before assigning figures or iconography. Keep the editorial transition legible without suggesting the judgment hall and Amduat are one location.
 
 ## EP045 · The Mummy in the Sun
 - **Learning claim:** Solar and Osirian renewal are linked in some funerary compositions; the relationship varies by text and period.
