@@ -63,7 +63,7 @@
 **Continuity:** personal name remains unassigned; no fabricated sign arrangement; cartouche is symbolic damage, not a historical artifact claim.
 
 ## Cross-packet continuity
-- EP026 maintains recurring Apep crisis and keeps sword lost.
+- EP026 maintains the recurring Apep crisis; its title is metaphorical and no sword/weapon state is established.
 - EP027 establishes synchronized crew movement.
 - EP028–029 keep second-hour imagery source-aware and names as metaphor.
 - EP030 challenges royal legacy without revealing the Pharaoh's name.
