@@ -67,4 +67,4 @@
 - EP022 pays off farmer/plough debt and rejects gold as restitution.
 - EP023 does not allow premature Aaru arrival.
 - EP024 distinguishes solar barque from Pharaoh's boat.
-- EP025 begins Apep crisis and loses sword; later recovery must be explicitly shown.
+- EP025 begins the Apep crisis; no weapon is present or lost, and no sword state is established.
