@@ -1093,3 +1093,30 @@
 
 **Phase status:** standalone screenplay drafts 37/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP038 The Serpent with No Face. Keep the unnamed serpent distinct from Apep/Apophis and do not assign it a deity identity.
+
+
+## Run record — 2026-12-23 · EP038 The Serpent with No Face screenplay
+
+### Pre-edit evidence
+- Inspected EP038 source annotation, storyboard packet 036–040, EP037 screenplay and current Season I state ledger.
+- Annotation classifies the serpent's identity as unverified and explicitly requires it to remain unnamed; Apep motif must remain absent.
+
+### Changed
+- `scripts/season-1/EP038-the-serpent-with-no-face.md`: 90-second screenplay draft.
+- `storyboard-packet-036-040.md`: removed sword reach and Sokar identification; crown-like outline remains unassigned.
+- `season-1-state-ledger.md`: recorded unnamed serpent, unnamed mound and no-weapon state.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Serpent remains unnamed and distinct from Apep/Apophis.
+- [x] No primary witness, deity identity or copied iconography is invented.
+- [x] Apep motif absent.
+- [x] Mound unnamed; serpent not called its guardian.
+- [x] No sword/weapon state introduced.
+- [x] Crown-like outline is not yet identified as Pharaoh's.
+- [x] Recursive tree audit confirms thirty-eight standalone screenplay files, EP001–EP038.
+- [ ] Specific serpent source and specialist review before naming/design.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 38/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP039 The Weight of a Crown. Verify crown/heart/ma'at sources and avoid treating symbolic weight as a literal ancient test.
