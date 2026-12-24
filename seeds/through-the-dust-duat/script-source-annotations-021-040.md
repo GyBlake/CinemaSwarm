@@ -106,7 +106,7 @@
 - **Evidence:** PRIMARY TEXT — Book of the Dead 105 is explicitly a formula for satisfying/sustaining the ka with food and purification. Chapter 125C also associates ethical conduct with provision for the hungry and offerings to the dead.
 - **Sources:** [UCL Digital Egypt, Book of the Dead 105](https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bd105.html); [UCL Digital Egypt, Book of the Dead 125C](https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bd125c.html); [University of Chicago, Feasts for the Dead and Ancestor Veneration in Egyptian Tradition](https://oi.uchicago.edu/sites/default/files/uploads/shared/docs/oimp37.pdf).
 - **Dramatic invention:** The loaf appearing untouched and the Pharaoh's specific memory of the farmer.
-- **Open review:** Reconcile the farmer/granary thread across scripts and keep the offering's ritual meaning distinct from literal feeding.
+- **Open review:** The current screenplay ties the farmer/granary thread to the existing empty-granary/measuring-vessel/waiting-workers memory. Keep the offering's ritual meaning distinct from literal feeding; the symbolic table is not inventory or restitution.
 
 ## EP036 · The Fourth Hour
 - **Learning claim:** The fourth hour belongs to the Amduat's specific nocturnal sequence; its landscape and beings require direct scene-level reference.
