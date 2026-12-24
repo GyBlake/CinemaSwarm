@@ -101,7 +101,7 @@ No deity/guardian avatar is authorized. No generated image, model, animation, vo
 - Crown-like outline may appear in EP038/039 only as specified by those scripts.
 - Boat remains halted until the next scene establishes a source-bounded action.
 
-**Continuity defects found and repaired:** the state ledger had said Sokar “enters as a distinct divine presence,” which overclaimed the script's contextual association. It now says Sokar is named as a contextual association and the mound/shadow are not identified as a specific Sokar scene. The audio cue sheet's “falcon-wing texture” was replaced with a restrained airy sweep to avoid implying an unverified falcon image. Both files must be re-fetched after the edits.
+**Continuity defects found and repaired:** the state ledger had said Sokar “enters as a distinct divine presence,” which overclaimed the script's contextual association. It now says Sokar is named as a contextual association and the mound/shadow are not identified as a specific Sokar scene. The audio cue sheet's “falcon-wing texture” was replaced with a restrained airy sweep to avoid implying an unverified falcon image. Both files were re-fetched and verified after the edits.
 
 ## 8. Acceptance status
 
@@ -114,7 +114,7 @@ No deity/guardian avatar is authorized. No generated image, model, animation, vo
 | No falcon-headed figure/deity/guardian/inscription | PASS · SCRIPT/STORYBOARD CHECK |
 | Pulse not asserted as miracle | PASS · SCRIPT/STORYBOARD CHECK |
 | Second shadow distinct from Apep | PASS · SCRIPT/STORYBOARD CHECK |
-| State/audio cue repairs | PASS · COMMITTED EDIT; RE-FETCH REQUIRED |
+| State/audio cue repairs | PASS · RE-FETCHED AND VERIFIED |
 | Direct Sokar image/text witness and specialist review | UNMEASURED |
 | Playtest | NOT RUN |
 | Generated assets / recorded audio | NONE VERIFIED |
