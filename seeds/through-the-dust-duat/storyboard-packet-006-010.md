@@ -4,18 +4,17 @@
 **Visual frame:** source-informed composite placeholder; period and iconographic details remain unapproved.
 
 ## EP 006 — A NAME IS A DOOR
-**Runtime target:** 75–90 sec · **Emotional line:** entitlement → uncertainty → willingness to learn.
-
+**Runtime target:** 80–95 sec · **Emotional line:** entitlement → uncertainty → willingness to learn.
 | Shot | Time | Frame / camera | Action / performance | Sound / transition |
 |---|---:|---|---|---|
-| 1 | 0–12s | Wide, gate centered in black stone | Boat touches bank; guardian silhouette appears above threshold | Boat hull scrape; low stone tone |
-| 2 | 12–25s | Medium two-shot, Pharaoh and guardian | Pharaoh offers title; gate remains shut | Royal motif flashes, then drops |
-| 3 | 25–40s | Insert on blank cartouche and Pharaoh's hand | Henu explains title is not the whole identity | Henu's missing-interval motif |
-| 4 | 40–55s | Tight on Pharaoh listening to daughter's distant voice | A syllable returns but breaks before the name completes | Living voice spatially distant; no apparition |
-| 5 | 55–78s | Low close-up of hand tracing dust sign | Pharaoh kneels rather than striking the gate | Dust scrape, one bright note |
-| 6 | 78–88s | Macro on sign glowing beneath hand | Gate stays closed; hook is the sign, not passage | Note sustains into EP007 |
+| 1 | 0–15s | Wide on a plain stone landing and closed gate | Boatman remains behind; Pharaoh and Henu face a smooth panel with no guardian or historical ornament | Hull scrape recedes; low stone tone |
+| 2 | 15–34s | Medium two-shot, Pharaoh and Henu | Pharaoh offers his title; Henu distinguishes title from the withheld personal name | Royal motif flashes, then drops |
+| 3 | 34–55s | Close insert on three abstract marks: vessel, blank cartouche-shaped space, open hands | Henu labels the test as their invented game grammar; marks are not hieroglyphs | Henu's missing-interval motif |
+| 4 | 55–76s | Close on Pharaoh's hand and the marks | First mark brightens; he stops before touching the blank name space; third mark stays dark | Three restrained pulses |
+| 5 | 76–90s | Low close-up on the gate base | Marks dim; gate stays closed; a thin line of light shows a path but not passage | Final pulse unresolved |
+| 6 | — | — | — | — |
 
-**Continuity:** personal name remains unassigned; gate remains closed; threshold is preliminary, not yet the formal Book of Gates sequence.
+**Continuity:** personal name remains withheld; Henu's papyrus and missing line persist; the boatman remains unnamed; the gate stays closed; the three symbols are fictional, not hieroglyphs; no daughter voice or guardian is introduced in this episode.
 
 ## EP 007 — THE DUST ROAD
 **Runtime target:** 80–95 sec · **Emotional line:** denial → recognition → unresolved responsibility.
