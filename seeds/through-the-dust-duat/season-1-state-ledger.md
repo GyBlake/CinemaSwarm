@@ -458,3 +458,16 @@
 4. The crown and sword remain behind unless explicitly revisited.
 5. Exact source selections for the later hours, gate sequence, judgment and Aaru scenes.
 6. Episode-specific historical review for every named being, spell, artifact and iconographic detail.
+
+
+## Screenplay reconciliation — EP004–EP009 · 2026-12-23
+
+The standalone screenplay drafts are authoritative for current scene-level continuity; earlier architecture notes are retained as history where they differ.
+
+- **EP004:** the daughter is voice-only and utters the withheld personal name once; no ancient ritual formula is recorded or quoted. Incense hiss and breath replace the earlier cue-sheet shorthand of ritual recitation.
+- **EP005:** ba and ka use separate teaching metaphors; offerings remain on their table and are not acquired by Pharaoh. The boatman asks what Pharaoh carries besides gold.
+- **EP006:** no guardian and no daughter voice appear. The gate remains closed; three abstract non-hieroglyphic game marks appear and fade; no resource changes.
+- **EP007:** ash road and memory footprints are fictional; possible provisioning injustice is seeded but not proven. Boatman remains off-screen until EP008.
+- **EP008:** fictional ferryman supplies a separate provision bundle at the bank; Pharaoh shares the loaf. Gold seal remains with Pharaoh and is not payment. The EP005 table offerings are not moved. Farmer-memory remains unresolved.
+- **EP009:** double river is a visual metaphor. Amduat is a specific composition describing Ra's nocturnal journey through twelve hours; Pharaoh's boat is not equated with the solar barque. Henu remains the existing scribe.
+- **Audio:** motifs continue and evolve across each handoff; no recorded audio or mixed master exists.
