@@ -623,3 +623,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Procession and burden-bearing action remain dramatic invention and are not mapped to a specific register.
 - No figure is named or assigned punished/virtuous status. Pharaoh's boat and solar strand remain separate.
 - Henu, Pharaoh's unresolved name, gold and farmer-memory states persist; Apep threat remains background.
+
+
+### EP032 screenplay continuity — 2026-12-23
+- UCL Chapter 126 reference is specific: rectangular lake, fire signs, four baboons at front of Ra's boat; cited version is Papyrus of Nu (British Museum EA10477).
+- Series' red-lit lake is explicitly not Chapter 126; no baboons or copied vignette are transplanted.
+- Two lamp-bearing silhouettes are unnamed fictional placeholders for EP033, not the Chapter 126 baboons.
+- Boat remains at lake edge; no crossing or resource change. Apep threat and unresolved identity/obligation states persist.
