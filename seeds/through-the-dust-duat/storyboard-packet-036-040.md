@@ -6,13 +6,13 @@
 **Runtime:** 80–95 sec · **Beat:** changing region requires renewed observation.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–15s | Wide narrow channel | Fourth-hour landscape closes around boat | Fourth pulse |
-| 2 | 15–30s | Tracking on figures carrying vessel | Distinct work and movement | Water channel texture |
-| 3 | 30–48s | Close on Pharaoh | Notes danger differs from prior region | Dialogue |
-| 4 | 48–70s | Two-shot with Henu | Henu cautions that each hour has own scenes | Henu motif |
-| 5 | 70–95s | Wide on dark mound | Sokar region foreshadowed | Earth resonance |
+| 1 | 0–14s | Wide narrow channel | Waterway narrows as series environment; no specific register scene | Fourth pulse |
+| 2 | 14–34s | Editorial source cards | Wereshnefer sarcophagus includes Amduat hours 1–7; Djedmutesankh papyrus is a separate 11th/12th-hour witness | Water channel texture |
+| 3 | 34–54s | Close on Pharaoh and source label | He asks whether this is the exact Fourth Hour landscape; Henu says register not mapped | Dialogue |
+| 4 | 54–74s | Two-shot with Henu | Player labels visible waterway “series environment,” not specific register | Henu motif |
+| 5 | 74–90s | Wide on dark mound beyond channel | Mound remains unnamed; Sokar is not asserted yet | Earth resonance |
 
-**Continuity:** fourth-hour source imagery remains to be verified.
+**Continuity:** Fourth Hour's place is supported by Wereshnefer witness; visible waterway and any figures remain unverified/invented.
 
 ## EP 037 — THE SANDBANK OF SOKAR
 **Runtime:** 85–100 sec · **Beat:** introduce Sokar distinctly.
