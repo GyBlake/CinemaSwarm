@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (10/150) | Direct recursive tree audit: ten standalone screenplay files EP001–010; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (11/150) | Direct recursive tree audit: eleven standalone screenplay files EP001–011; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -473,3 +473,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms ten standalone screenplay files EP001–EP010. Phase 3 remains IN PROGRESS, 10/150.
 - No generated assets, recorded audio, playable rendered masters or published episodes are claimed.
 - Next sequential dependency: EP011 Not One Underworld, preserving the distinction among funerary corpora and avoiding a single timeless itinerary.
+
+
+## 2026-12-23 · EP011 Not One Underworld
+
+- Created EP011 screenplay draft, 90-second target, distinguishing Pyramid Texts, Coffin Texts, Book of the Dead, Amduat and Book of Gates without imposing a single linear itinerary.
+- Kept the Amduat and Book of Gates as distinct compositions; Pharaoh's fictional route is not attributed to either.
+- Updated Season I continuity ledger and verification record.
+- Recursive tree audit confirms eleven standalone screenplay files EP001–EP011. Phase 3 remains IN PROGRESS, 11/150.
+- No generated media, recorded score, approved asset, playable render or published episode is claimed.
+- Next sequential dependency: EP012 The Hidden Chamber, with exact Amduat source boundary and no copied/unsourced vignette.
