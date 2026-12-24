@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (38/150) | Direct recursive tree audit: thirty-eight standalone screenplay files EP001–038; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (39/150) | Direct recursive tree audit: thirty-nine standalone screenplay files EP001–039; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -753,3 +753,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms thirty-eight standalone screenplay files EP001–EP038. Phase 3 remains IN PROGRESS, 38/150.
 - No generated assets, recorded audio, playable render or published episode is claimed.
 - Next sequential dependency: EP039 The Weight of a Crown, with crown/heart/ma'at sources reviewed and symbolic weight kept distinct from a literal ancient test.
+
+
+## 2026-12-23 · EP039 The Weight of a Crown
+
+- Created EP039 screenplay draft, 95-second target. Crown's weight is metaphorical; heart is weighed against maat, not a crown.
+- Added The Met's Heart Scarab with a Human Head (30.8.1080; New Kingdom, ca. 1550–1080 BCE) as a separate material witness for heart/maat and Chapter 30B context.
+- Reconciled storyboard and source annotation; crown form remains unfinalized pending period selection/Egyptologist review.
+- Recursive tree audit confirms thirty-nine standalone screenplay files EP001–EP039. Phase 3 remains IN PROGRESS, 39/150.
+- No generated assets, recorded audio, playable render or published episode is claimed.
+- Next sequential dependency: EP040 The Heart That Remembers, keeping heart scarab/Chapter 30B distinct from the weighing scene.
