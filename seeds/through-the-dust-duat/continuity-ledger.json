@@ -75,7 +75,8 @@
     "latest_ci": "50724401101_success_tests_build_python_compile_and_pytest",
     "screenplay_batch_001_040": "present_first_draft_40_scripts; recursive tree count verified",
     "episode_production_packets_001_017": "17 production packets present; EP018 added in current work unit",
-    "episode_production_packets_001_020": "20 production packets present; EP018–EP020 packet set re-fetched and verified"
+    "episode_production_packets_001_020": "20 production packets present; EP018–EP020 packet set re-fetched and verified",
+    "episode_production_packets_001_022": "22 production packets present; EP018–EP022 packet set re-fetched and verified"
   },
   "not_verified_as_complete": [
     "specialist historical sign-off and Creator-controlled canon decisions",
@@ -97,8 +98,8 @@
     "music_motif_and_cue_registry": "150 score and 150 SFX/ambience cue plans imported; no recorded or mixed masters",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "EP018–EP020 production packets created and re-fetched; EP019 state-ledger gate-opening contradiction repaired; recursive tree verified 20 packets, 40 standalone scripts EP001–EP040, 30 storyboard packets; all new media counts remain zero/unverified.",
-  "next_required_dependency": "Continue EP021 production packet after inspecting its screenplay, source annotation, storyboard and inherited state; separately continue standalone screenplay drafting at EP041 only after inspecting its source annotation and storyboard. Reconcile Studio import and production ledgers with the verified 40-script repository count.",
+  "last_verified_work_unit": "EP018–EP022 production packets created and re-fetched; EP019 gate-state, EP021 ferryman-hook, and EP022/EP023 farmer/gold/lake state-ledger contradictions repaired; tree audit now 22 packets, 40 standalone scripts EP001–EP040, 30 storyboard packets.",
+  "next_required_dependency": "Inspect EP023 screenplay, source annotation, storyboard and inherited state before the next packet; preserve Aaru as a source-dependent glimpse, not arrival or a universal Duat route. Separately inspect EP041 source annotation and storyboard before resuming screenplay drafting. No media completion claim.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -153,7 +154,7 @@
     "game_mechanic_register_entries": 150,
     "game_mechanic_register_status": "PASS_IMPORTED_DRAFTS_UNPLAYTESTED",
     "visual_direction_packets": 8,
-    "detailed_production_packets": 20
+    "detailed_production_packets": 22
   },
   "phase_3_audit": {
     "result": "PASS_STRUCTURAL_DRAFT_ONLY",
@@ -623,13 +624,13 @@
     "total": 150,
     "studioImported": 150,
     "importStatus": "PASS_CI_50724401101",
-    "detailedProductionPackets": 20,
+    "detailedProductionPackets": 22,
     "playtested": 0,
     "approved": 0,
     "status": "draft-not-playtested"
   },
   "visual_direction_progress": {
-    "packets": 20,
+    "packets": 22,
     "totalEpisodes": 150,
     "status": "draft-not-art-approved",
     "illustratedPanels": 0,
@@ -767,5 +768,54 @@
     "studioImport": "not-verified",
     "generatedMedia": 0,
     "scriptApproval": "not-approved"
+  },
+  "episode_packet_progress_021": {
+    "episode": "duat-s1-e021",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-021.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-021 Observe Before Crossing; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-010",
+      "ENV-008",
+      "VEH-001",
+      "CHR-001",
+      "CHR-002",
+      "CHR-004",
+      "FX-EP021-CURRENT-ROTATION",
+      "UI-EP021-CURRENT-OVERLAY"
+    ],
+    "incomingHandoff": "PASS_LOCAL_EP020_TO_EP021",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_EP021_TO_EP022",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "stateLedgerRepair": "EP021_FERRYMAN_TURN_AWAY_CAUSE_CORRECTED_AND_VERIFIED"
+  },
+  "episode_packet_progress_022": {
+    "episode": "duat-s1-e022",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-022.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-022 Account Not Transaction; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "CHR-004",
+      "CHR-001",
+      "CHR-002",
+      "PROP-ROYAL-GOLD-SEAL",
+      "MEM-EP007-GRANARY-TRACE",
+      "ENV-010",
+      "FX-EP022-CHANNEL-REVEAL"
+    ],
+    "incomingHandoff": "PASS_LOCAL_EP021_TO_EP022",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_EP022_TO_EP023",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "stateLedgerRepair": "NO_PLOUGH_NO_LEVY_GOLD_RETURNED_LAKE_UNCROSSED_VERIFIED"
   }
 }
