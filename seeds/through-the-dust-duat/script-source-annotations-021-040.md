@@ -82,7 +82,7 @@
 
 ## EP032 · The Lake of Fire
 - **Learning claim:** Fire imagery has context-specific roles. Book of the Dead Chapter 126, for example, addresses four baboons associated with a lake of fire; that is not evidence that every funerary fire lake is one thing.
-- **Evidence:** PRIMARY TEXT — UCL's Chapter 126 page identifies the baboons and their relation to the boat of Ra and the lake of fire. This episode's lake is not yet matched to that composition.
+- **Evidence:** PRIMARY TEXT — UCL's Chapter 126 page describes a rectangular lake surrounded by fire signs and four baboons at the front of Ra's boat; the deceased addresses them in relation to right order and wrongdoing. The cited version is Papyrus of Nu (British Museum EA10477); UCL notes no written sources earlier than the New Kingdom. This episode's lake is explicitly not that composition.
 - **Sources:** [UCL Digital Egypt, Book of the Dead 126](https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bd126.html); [UCL Digital Egypt, Book of the Dead chapters by number](https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bdbynumber.html).
 - **Dramatic invention:** This lake's geography, flames moving across water and the travelers' route around it.
 - **Open review:** Decide whether to adapt Chapter 126 specifically. If so, redesign the scene around that witness rather than generic fire-lake imagery.
