@@ -366,7 +366,7 @@
 ### EP 042 · THE WITNESS OF THOTH
 - **Runtime target:** 85–100 seconds  
 - **Learning:** Thoth's role in recording and knowledge must be placed in the selected judgment imagery; avoid making him a generic quest-giver.
-- **State delta:** Thoth appears as witness/recorder, not a helper who grants advantage; the Pharaoh recognizes that testimony cannot be rewritten by royal command.  
+- **State delta:** the Nauny papyrus source card shows a baboon representing Thoth seated on the balance beam and recording the result; no live Thoth avatar or advocate role appears. The separate blank board in the antechamber is dramatic invention.  
 - **Sound handoff:** reed pen scratches in rhythm with the scale resonance; Henu motif remains unresolved.  
 - **Next hook:** a single feather falls onto the blank board.
 - **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
