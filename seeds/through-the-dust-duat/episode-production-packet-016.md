@@ -18,7 +18,7 @@ EP015 ends with the two boats maintaining a narrow light path between them. EP01
 - The farmer/provisioning memory seeded in EP007 remains unresolved: empty granary, measuring vessel, waiting workers, and Pharaoh's admission that he ordered stores counted but did not verify the result. No confiscated plough or specific failed promise is established by the screenplay.
 - The oar's memory-bearing behavior is dramatic invention, not an attested artifact or spell.
 - No new recurring character is introduced. Any farmer image is a memory fragment, not a present-day encounter or new character biography.
-- Crown remains abandoned; sword remains lost; gold seal and bread states remain unchanged.
+- Crown and sword states are not established by the current standalone screenplays; do not introduce or mark a weapon lost without a sourced/approved scene. Gold seal and bread states remain unchanged.
 
 ## 2. Source provenance and teaching boundary
 
@@ -116,7 +116,7 @@ No generated image, model, animation, voice, sound master, or rendered shot is c
 - Pharaoh acknowledges he did not verify the consequences of his order.
 - Restitution is not completed; no item is returned and no debt is erased.
 - The oar's memory behavior remains dramatic invention.
-- Crown remains abandoned, sword remains lost, and existing provision/object states do not reset.
+- Crown and sword states remain unmeasured in the standalone screenplay sequence; existing provision/object states do not reset.
 - Soundless wind prepares the EP017 transition.
 
 **Local checks**
