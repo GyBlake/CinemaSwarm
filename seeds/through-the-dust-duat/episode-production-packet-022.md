@@ -98,7 +98,7 @@ No generated image, model, animation, voice, sound master, rendered shot or publ
 - Gold seal remains with Pharaoh.
 - Water and faint reed breath carry into the next episode.
 
-**Continuity defects found and repaired:** the Season I state ledger had claimed a confiscated plough/royal levy and that the gold seal was surrendered as a token. Both contradicted the EP022 screenplay and storyboard. The ledger was changed to match the script: no plough or levy is introduced; the ferryman returns the gold seal and Pharaoh retains it. The ledger's “lake parts” hook was also changed to distant reeds visible across the water while the boat remains at shore. The revised ledger must be re-fetched after the edit.
+**Continuity defects found and repaired:** the Season I state ledger had claimed a confiscated plough/royal levy and that the gold seal was surrendered as a token. Both contradicted the EP022 screenplay and storyboard. The ledger was changed to match the script: no plough or levy is introduced; the ferryman returns the gold seal and Pharaoh retains it. The ledger's “lake parts” hook was also changed to distant reeds visible across the water while the boat remains at shore. The revised EP021–EP023 ledger sections were re-fetched and verified after the edit.
 
 ## 8. Acceptance status
 
@@ -112,7 +112,7 @@ No generated image, model, animation, voice, sound master, rendered shot or publ
 | Gold seal returned and retained | PASS · SCRIPT/STORYBOARD CHECK |
 | Farmer obligation remains unresolved | PASS · LOCAL DOCUMENT CHECK |
 | Gate/lake remain uncrossed; reeds only a glimpse | PASS · SCRIPT/STORYBOARD CHECK |
-| Season I ledger repair | PASS · COMMITTED EDIT; RE-FETCH REQUIRED |
+| Season I ledger repair | PASS · RE-FETCHED AND VERIFIED |
 | Mechanic playtest | NOT RUN |
 | Specialist historical / narrative review | UNMEASURED |
 | Generated assets / recorded audio | NONE VERIFIED |
