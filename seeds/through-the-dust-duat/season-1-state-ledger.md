@@ -588,3 +588,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Coil retreats temporarily but remains; Apep/Apophis threat is recurrent, not defeated.
 - Pharaoh's boat remains distinct from solar vessel; fictional attendants remain separate from solar crew.
 - Apep disruption and oar rhythm continue in the evolving score; no victory reset.
+
+
+### EP027 screenplay continuity — 2026-12-23
+- Rope/timing mechanic is dramatic invention and links Pharaoh's boat to the third fictional attendant craft, not the solar barque.
+- Only the three established unnamed attendants appear in their provisional roles; no silent rower or additional NPC is introduced.
+- Early pull causes visible boat yaw; synchronized pull stabilizes movement. No damage or resource reset.
+- Apep coil remains active; solar light remains separate; all unresolved identity and farmer-memory states persist.
