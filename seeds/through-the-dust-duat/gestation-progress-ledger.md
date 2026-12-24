@@ -1488,3 +1488,52 @@
 **Phase status:** first standalone screenplay beyond EP040 now exists; verified screenplay inventory is 41/150. Production packet inventory is 41/150. All remain drafts/planning documentation; no approved/generated media, recorded audio, playable render or published episode is claimed.
 
 **Next eligible work:** inspect EP042 screenplay path, source annotation, storyboard and state. If no standalone script exists, draft it from the inspected evidence; keep Thoth as recorder, not advocate, and hold attributes until a specific judgment vignette is selected.
+
+
+## Run record — 2026-12-23 · EP042–EP045 scripts and packets
+
+### Pre-edit inspection and source audit
+- EP042 standalone screenplay was absent. Inspected EP042 annotation, storyboard, state and audio cue before drafting.
+- Opened The Met's Nauny Book of the Dead page. It identifies a baboon representing Thoth seated on the balance beam and recording the result in Spell 125 (Nauny, 30.3.31, Dynasty 21, ca. 1050 BCE). The prior storyboard's generic ibis-headed figure/writing board contradicted the selected witness.
+- Repaired EP041 state/storyboard to keep its shadow unidentified. Updated EP042 annotation, storyboard and state ledger to select Nauny as the source witness and show the baboon only on a source card; the blank board remains separate invention. Re-fetched all targets.
+- EP043 standalone screenplay was absent. Inspected annotation/storyboard/state/audio; drafted a feather scene that distinguishes Ma'at from the feather and avoids a numerical moral score or verdict.
+- EP044 standalone screenplay was absent. Opened The Met's Wereshnefer sarcophagus record: it documents the first hour at the exterior head and hours through seven in sequence; the Sixth Hour is within that witness. Drafted a distinct solar-sequence return with no exact register reconstruction.
+- EP045 standalone screenplay was absent. Opened The Met's Funerary Pectoral record: specific object 26.7.983 links solar and Osirian associations and is not evidence that the episode's wrapped body is Pharaoh. Drafted source card and separate invented body image.
+
+### Changed
+- Created standalone screenplays EP042–EP045.
+- Created production packets EP042–EP045.
+- Repaired EP041 shadow identity drift and EP042 Thoth depiction to match the Nauny witness.
+- Updated continuity JSON: 45 standalone screenplay drafts EP001–EP045; 105 remaining; 45 production packets.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] EP042 Thoth depiction grounded in Nauny 30.3.31: baboon on balance beam, source card only.
+- [x] No live ibis-headed Thoth avatar; blank board remains dramatic invention.
+- [x] EP043 Ma'at broader than feather; no numeric score or verdict.
+- [x] EP044 Sixth Hour tied to Wereshnefer; judgment and Amduat remain distinct.
+- [x] EP045 solar/Osirian relationship tied to specific pectoral; wrapped body not identified as Pharaoh.
+- [x] 45 standalone scripts and 45 production packets are now recorded in the continuity ledger.
+- [ ] Specialist reviews, playtests, final asset approvals, recorded audio, playable renders, publication and archive remain open/unverified.
+
+### Commits
+- EP041 state shadow repair: `c7f029cbd0bf740cbe07f6885f6a109323a5ddb4`.
+- EP041 storyboard shadow repair: `35324423ce0c54718a49a16bd521ff85ee91e06d`.
+- EP042 source annotation selection: `a141fb480b1f0d73ac938273c7813916ce5058a2`.
+- EP042 storyboard repair: `80b36719aa1c2f4df18b3fb7cd1fab07b14a427b`.
+- EP042 state ledger: `b5dc3a9a6bf10628533e3b8849cc06d600b51275`.
+- EP042 screenplay: `fc4616c9c3e7d6eef08f811d2dae855ab3319a22`.
+- EP042 packet: `5ed594aa6ad479742ca8fb3e98218b659be4de77`.
+- EP042 packet audit update: `1dfdd4e53fa5faca156d28f31d76c20e0a92e34c`.
+- EP043 screenplay: `4776bc8f28d3f049468f4e647b208e4f7d21160d`.
+- EP043 packet: `959cbee6fc8d8b054292065b556bd9e03b871146`.
+- EP044 annotation: `f27397b05b958b44444c4dc3361f43525b175ac8`.
+- EP044 screenplay: `d2876587c585a1b5cb669afad9e287fe094ac37c`.
+- EP044 packet: `e7480d00c327017fe115288a4f5646dbc9e6afbf`.
+- EP045 screenplay: `735205ef4e7b9b82166a84f4c0013aa73312a6b2`.
+- EP045 packet: `b26b820955ff9ac1b109258da63a4fc7bc9163d3`.
+- Continuity ledger through EP045: `1bb917ec998c36f6228f74d9664d56f9e416e6b9`.
+
+**Phase status:** first-draft screenplay inventory is 45/150, all Season 1 EP001–EP045. Production packet inventory is 45/150. These are drafts/planning documents; no approved/generated media, recorded audio, playable render or published episode is claimed.
+
+**Next eligible work:** inspect EP046 screenplay path, annotation, storyboard and state. If absent, draft from the inspected cinematic shadow sequence; do not label it a documented ritual or universal Egyptian doctrine.
