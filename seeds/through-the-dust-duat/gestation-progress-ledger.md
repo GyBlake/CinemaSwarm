@@ -827,3 +827,30 @@
 
 **Phase status:** standalone screenplay drafts 27/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP028 The Second Hour. Keep the Amduat's hour-specific scenes source-bound; no water-pouring figure or identity until exact manuscript/register evidence is selected.
+
+
+## Run record — 2026-12-23 · EP028 The Second Hour screenplay and source repair
+
+### Pre-edit evidence
+- Inspected EP028 source annotation, storyboard packet 026–030, EP027 screenplay and current Season I state ledger.
+- Annotation cited Djedmutesankh/Henettawy papyri but did not map the storyboard's water-pouring figure to a specific register.
+- Fresh Met record for Usermaatre's sarcophagus fragment (04.2.539, 360–300 BCE) confirms a distinct witness preserving first, second and third Amduat hours; this supports the second-hour reference but not the unverified figure.
+
+### Changed
+- `scripts/season-1/EP028-the-second-hour.md`: 90-second screenplay draft.
+- `storyboard-packet-026-030.md`: removed unverified water-pouring figure and used an abstract panel with separate source cards.
+- `script-source-annotations-021-040.md`: added the Usermaatre fragment as a distinct second-hour witness and explicitly left the figure unmapped.
+- `season-1-state-ledger.md`: recorded source-specific second-hour state.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Second Hour is tied to the Amduat, not a generic room.
+- [x] Djedmutesankh and Usermaatre witnesses are distinguished by object/date/context.
+- [x] No unverified figure/register scene is copied.
+- [x] Pharaoh's boat and solar strand remain separate.
+- [x] Apep disruption and unresolved identity states persist.
+- [x] Recursive tree audit confirms twenty-eight standalone screenplay files, EP001–EP028.
+- [ ] Specialist review, generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 28/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP029. Inspect its source annotation and storyboard; maintain source-specific hour/figure boundaries and preserve Apep continuity.
