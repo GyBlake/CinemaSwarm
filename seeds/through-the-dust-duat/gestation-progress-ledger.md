@@ -502,3 +502,31 @@
 
 **Phase status:** standalone screenplay drafts 15/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP016 The Oar That Remembers. Keep the oar's memory behavior fictional and distinguish material boat-model evidence from solar-barque imagery.
+
+
+## Run record — 2026-12-23 · EP016 The Oar That Remembers screenplay and continuity repair
+
+### Pre-edit evidence
+- Inspected the EP016 source annotation, production packet, storyboard packet 016–020, EP015 screenplay, EP007 screenplay and Season I state ledger.
+- The EP016 packet/storyboard claimed a confiscated plough and failed provision promise, but EP007's actual screenplay established an empty granary, measuring vessel, waiting workers and an unverified stores report. The mismatch was corrected rather than silently canonized.
+
+### Changed
+- `scripts/season-1/EP016-the-oar-that-remembers.md`: 90-second screenplay draft.
+- `episode-production-packet-016.md`: corrected incoming memory evidence and state flags.
+- `storyboard-packet-016-020.md`: replaced unsupported plough image with established granary/measuring-vessel/workers memory.
+- `season-1-state-ledger.md`: reconciled the farmer-memory thread to EP007/EP016.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Oar's memory behavior is explicitly dramatic invention.
+- [x] Met boat models remain distinct and are not treated as a universal boat design.
+- [x] EP016 memory fragments match EP007's established scene.
+- [x] Unsupported plough/promise claims removed from packet, storyboard and state ledger.
+- [x] Acknowledgment does not equal restitution; obligation remains unresolved.
+- [x] No farmer biography or present-time encounter invented.
+- [x] Recursive tree audit confirms sixteen standalone screenplay files, EP001–EP016.
+- [ ] EP017–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable masters, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 16/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP017 The Sand That Eats Sound. Keep the sound-erasing sand entirely fictional and make the mechanic accessible without requiring audio playback.
