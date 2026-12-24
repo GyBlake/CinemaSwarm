@@ -12,7 +12,7 @@
 
 ## EP022 · The Ferryman's Price
 - **Learning claim:** Ethical responsibility, provision and passage are meaningful themes, but this ferryman's demand is not a documented universal rite.
-- **Evidence:** PRIMARY TEXT — Book of the Dead 125C includes declarations concerning right conduct and provision for those in need; this is a distinct New Kingdom funerary composition, not evidence for a ferryman demanding restitution. The confiscated plough and payment exchange are DRAMATIC INVENTION.
+- **Evidence:** PRIMARY TEXT — Book of the Dead 125C includes declarations concerning right conduct and provision for those in need; this is a distinct New Kingdom funerary composition, not evidence for a ferryman demanding restitution. The confiscated plough and payment exchange are DRAMATIC INVENTION; the current screenplay draft does not introduce a plough, and the gold seal remains with Pharaoh.
 - **Sources:** [UCL Digital Egypt, Book of the Dead 125C](https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bd125c.html); [UCL Digital Egypt, Book of the Dead 125A](https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bd125a.html).
 - **Dramatic invention:** The ferryman's price, farmer debt, luminous plough-memory and rejected gold seal.
 - **Open review:** Keep restitution as the Pharaoh's moral arc, not as a claimed ancient toll custom. Reconcile the farmer event with earlier episode scripts before approval.
