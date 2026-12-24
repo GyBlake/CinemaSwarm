@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | PASS (first-draft gate) | 150 sequential scripts; runtime, learning, continuity, sound and cliffhanger/final-image fields; three 50-entry state ledgers |
+| Phase 3 — Episode scripts | IN PROGRESS (6/150) | Direct recursive tree audit: six standalone screenplay files EP001–006; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -430,3 +430,15 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - The proposed mechanic playtest threshold (4/5 first-time testers within 20 seconds) is a criterion only; no playtest was run.
 - No generated media, recorded audio, playable render, or published episode is claimed.
 - Next: locate the canonical EP017 source annotation and audio cue map, reconcile the packet, then script and playtest EP017 before advancing its production gate.
+
+
+## 2026-12-23 · EP004–EP006 screenplay tranche and phase-status reconciliation
+
+- Re-inspected branch tree and canonical source annotations before writing.
+- Created standalone screenplay drafts EP004 The Mouth Opens (90 sec), EP005 The Two Companions (95 sec), and EP006 A Name Is a Door (90 sec).
+- EP004 distinguishes UCL Digital Egypt's Book of the Dead Chapter 23 witness from the Met tomb-chapel visual reference; no ritual formula is quoted.
+- EP005 keeps the British Museum EA61884 ba-bird witness separate from scholarship on offerings/ka; ba and ka are not collapsed into one generic soul.
+- EP006's literal gate/password challenge and abstract symbols are explicitly dramatic invention because the annotation assigns no primary-text witness to that mechanism.
+- Recursive tree audit after commits found six standalone screenplay files, EP001–006. This corrects the earlier Phase 3 summary that claimed 150 complete scripts; slates, source annotations, cue sheets and production packets are not screenplays.
+- Current screenplay gate: 6/150 drafts. No specialist approval, generated asset, recorded audio, playable master or published episode is claimed.
+- Next sequential script dependency: EP007 The Dust Road. Preserve the established Pharaoh/Henu/boatman/ren/score state and inspect its source annotation and storyboard before drafting.
