@@ -6,13 +6,13 @@
 **Runtime:** 80–95 sec · **Beat:** maintain order; do not stage a boss kill.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–12s | Low close-up on sword sinking below boat | Pharaoh has no weapon | Metal fades underwater |
-| 2 | 12–28s | Medium on Henu and Pharaoh | Henu reframes the crisis | Apep motif remains |
-| 3 | 28–48s | Wide on solar crew, synchronized positions | Crew rhythm sustains passage | Collective rhythm |
+| 1 | 0–12s | Low close-up on Pharaoh's empty hands | No sword or weapon appears; title remains metaphorical | Apep motif remains |
+| 2 | 12–28s | Medium on Henu and Pharaoh | Henu reframes the coil as recurring threat, not a body to kill | Apep motif |
+| 3 | 28–48s | Wide on Pharaoh's boat and separate attendant craft | Ferryman, Pharaoh and fictional attendants synchronize practical actions; no solar crew/recitation | Collective rhythm |
 | 4 | 48–70s | Two-shot on Pharaoh taking oar | He joins rather than attacks | Oar rhythm stabilizes |
-| 5 | 70–95s | Wide as coil retreats but remains in darkness | Order maintained, not permanent victory | Apep motif recedes unresolved |
+| 5 | 70–95s | Wide as coil retreats but remains visible | Order is maintained temporarily; threat not destroyed | Apep motif recedes unresolved |
 
-**Continuity:** sword remains lost; Apep not destroyed.
+**Continuity:** title is metaphorical; no sword state; Apep/Apophis is not destroyed; no ancient spell is quoted.
 
 ## EP 027 — THE ROPES OF MANY HANDS
 **Runtime:** 80–95 sec · **Beat:** timing and cooperation.
