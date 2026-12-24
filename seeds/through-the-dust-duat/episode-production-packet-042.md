@@ -101,7 +101,7 @@ No live Thoth character/avatar is authorized. No generated image, model, animati
 - Source-card context remains Nauny/Spell 125; no other witness is silently substituted.
 - Farmer obligation remains unresolved.
 
-**Continuity defects found and repaired:** EP041 state/storyboard hook called the unidentified shadow a scribe before a source witness had been selected. It is now explicitly unidentified. EP042 storyboard previously showed an ibis-headed figure with a writing board, which contradicted the selected Nauny witness. It now shows the baboon representing Thoth on the balance beam in the source card only; the live-world blank board is separate dramatic invention. The state ledger and annotation now record the Nauny witness. Re-fetch all repaired targets after commit.
+**Continuity defects found and repaired:** EP041 state/storyboard hook called the unidentified shadow a scribe before a source witness had been selected. It is now explicitly unidentified. EP042 storyboard previously showed an ibis-headed figure with a writing board, which contradicted the selected Nauny witness. It now shows the baboon representing Thoth on the balance beam in the source card only; the live-world blank board is separate dramatic invention. The state ledger and annotation now record the Nauny witness. The repaired state ledger, storyboard and source annotation were re-fetched and verified.
 
 ## 8. Acceptance status
 
@@ -116,6 +116,7 @@ No live Thoth character/avatar is authorized. No generated image, model, animati
 | Blank board remains separate invention | PASS · SCRIPT/STORYBOARD CHECK |
 | Thoth recorder, not advocate | PASS · SCRIPT/STORYBOARD CHECK |
 | EP041 unidentified shadow preserved | PASS · LOCAL DOCUMENT CHECK |
+| EP041 state/storyboard and EP042 annotation/storyboard/source witness repairs | PASS · RE-FETCHED AND VERIFIED |
 | Egyptologist/visual crop approval | UNMEASURED |
 | Playtest | NOT RUN |
 | Generated assets / recorded audio | NONE VERIFIED |
