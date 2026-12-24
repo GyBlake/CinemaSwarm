@@ -1258,3 +1258,50 @@
 **Phase status:** EP018–EP020 production-planning packets pass local repository/source-boundary checks only. Script production remains 40/150; source annotations are not scripts. Audio generation remains unverified and no credit-spending action was attempted. No playable episode or approved media is claimed.
 
 **Next eligible work:** inspect EP021 screenplay, source annotation, storyboard and state ledger; continue sequentially without inferring an ancient lake/guardian identity. In parallel, inspect EP041 source annotation and storyboard before resuming standalone screenplay drafting.
+
+
+## Run record — 2026-12-23 · EP021–EP022 packets and continuity repairs
+
+### Pre-edit inspection
+- Inspected EP021 screenplay, source annotation, storyboard packet 021–025, Season I state ledger and audio cue sheet.
+- EP021 labels the black lake/blade forms/current mechanic as a composite dramatic invention; no crossing occurs.
+- Found a mismatch: the state ledger said the ferryman recognized a sign, but the screenplay/storyboard show no sign. Repaired the hook to say the ferryman turns the boat away and refuses blind passage.
+- Inspected EP022 screenplay, source annotation, storyboard and state ledger. EP022 shows the gold seal returned to Pharaoh, no plough/royal levy, no farmer face, and a distant reed glimpse with no crossing.
+- Found two more ledger mismatches: the state ledger invented a confiscated plough/royal levy and said the gold seal was surrendered; its next hook implied the lake parted. Repaired these to match the screenplay/storyboard: no plough/levy, gold returned and retained, distant reeds visible, boat still at shore.
+
+### Changed
+- Created `episode-production-packet-021.md` and `episode-production-packet-022.md`.
+- Updated `season-1-state-ledger.md` for EP021, EP022 and EP023.
+- Updated `episode-production-packet-021.md` and `episode-production-packet-022.md` to record the completed repairs.
+- Updated `continuity-ledger.json` with packet count 22 and EP021/EP022 packet state.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] EP021 script/source/storyboard/audio cue inspected.
+- [x] Lake, blade forms and current mechanic explicitly labeled dramatic invention.
+- [x] EP021 gate remains closed; boat stays near side; no crossing.
+- [x] Ferryman hook corrected; no shoreline sign introduced.
+- [x] EP022 script/source/storyboard inspected.
+- [x] Book of the Dead 125C kept as a distinct textual context, not a ferryman toll source.
+- [x] No plough, royal levy, farmer face or new biography added.
+- [x] Gold seal returned and retained by Pharaoh.
+- [x] Farmer obligation remains unresolved; no restitution or absolution.
+- [x] EP022–EP023 lake/reed glimpse remains uncrossed.
+- [x] Revised state-ledger sections re-fetched and verified.
+- [x] EP021/EP022 packets re-fetched; packet count now 22.
+- [ ] Specialist historical/narrative/visual review.
+- [ ] First-time-player tests.
+- [ ] Generated assets, recorded audio, playable render, publication and archive remain unverified.
+
+### Commits
+- EP021 packet: `c9585cabc2f6120eea8843e385b846c87e8c6c84`.
+- EP021 state-ledger repair: `e5c777017b49a07d07751a8064894a2fc4a6a09e`.
+- EP021 packet repair record: `753ca77913bd8701381183c23e7c5b8cc9701838`.
+- EP022 state-ledger repair: `44b2fdd39b515d4099ecabe0594e41436dc4948d`.
+- EP022 packet: `88973adb5bea4d4a46f3c9d6f638f946d1b41b31`.
+- EP022 packet repair record: `0dfb383b5615fa946a66ec298591118ed7daad77`.
+- Continuity ledger through EP022: `4ac082606107fc7da210162cedce40d09ca1dc15`.
+
+**Phase status:** EP021–EP022 packets pass local repository/source-boundary/continuity checks only. 40/150 standalone screenplay drafts remain verified; packet count is 22. No generated assets, recorded audio, playable render or published episode is claimed.
+
+**Next eligible work:** inspect EP023 screenplay, source annotation, storyboard and state ledger; preserve Aaru as a source-dependent glimpse and do not turn it into arrival or a universal route. Separately inspect EP041's annotation and storyboard before writing the next standalone screenplay.
