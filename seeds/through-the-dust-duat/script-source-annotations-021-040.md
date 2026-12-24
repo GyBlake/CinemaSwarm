@@ -55,7 +55,7 @@
 ## EP028 · The Second Hour
 - **Learning claim:** The Amduat's twelve-hour composition contains differentiated regions, beings and actions; it is not simply twelve interchangeable rooms.
 - **Evidence:** PRIMARY/MATERIAL EVIDENCE — the Met's Amduat papyri provide specific manuscript witnesses. This script's water-pouring figure and its identity are not yet mapped to a particular register.
-- **Sources:** [The Met, Amduat Papyrus of Djedmutesankh](https://www.metmuseum.org/art/collection/search/550898); [The Met, Amduat Papyrus of Henettawy](https://www.metmuseum.org/art/collection/search/551100).
+- **Sources:** [The Met, Amduat Papyrus of Djedmutesankh](https://www.metmuseum.org/art/collection/search/550898); [The Met, Amduat Papyrus of Henettawy](https://www.metmuseum.org/art/collection/search/551100); [The Met, Fragment from the sarcophagus of Usermaatre](https://www.metmuseum.org/art/collection/search/558315).
 - **Dramatic invention:** The star threshold, unnamed figure pouring water and the river responding.
 - **Open review:** Map each shot to a specific hour/register before assigning iconographic identity. Do not blend Book of Gates material into the Amduat.
 
