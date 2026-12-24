@@ -39,16 +39,16 @@
 **Continuity:** two guardians are unnamed fictional placeholders, not Chapter 126 baboons; lake remains uncrossed.
 
 ## EP 034 — A VOICE FROM THE TOMB
-**Runtime:** 85–100 sec · **Beat:** living/dead relationship through recitation.
+**Runtime:** 85–100 sec · **Beat:** living/dead relationship through voice and remembrance.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–15s | Close on thin line of light in wall | Daughter's voice heard, no body shown | Dry intimate voice |
-| 2 | 15–30s | Reaction close-up on Pharaoh | He recognizes daughter | Music drops out |
-| 3 | 30–48s | Two-shot with Henu | Henu distinguishes voice from literal crossing | Henu voice |
-| 4 | 48–70s | Pharaoh's hand against stone | He acknowledges remembrance | Warm sustained note |
-| 5 | 70–100s | Insert on untouched loaf beside light | Hook to offering | Bread cloth and water |
+| 1 | 0–15s | Close on thin line of light in wall | Same daughter's voice from EP004, no body shown | Dry intimate voice |
+| 2 | 15–34s | Reaction close-up on Pharaoh | Recognizes daughter; voice remains off-screen | Music drops beneath voice |
+| 3 | 34–54s | Two-shot with Henu and two editorial source cards | Henu distinguishes Book of the Dead 105 and 125C from daughter's modern dialogue | Henu voice |
+| 4 | 54–75s | Pharaoh's hand against stone | He acknowledges remembrance; no physical contact with an apparition | Warm sustained note |
+| 5 | 75–95s | Insert on dimming line of light and empty wall | No loaf or water item; hook to EP035's offering context | Voice fades; score continues |
 
-**Continuity:** daughter remains voice-only; no apparition or biography.
+**Continuity:** daughter remains voice-only from EP004; no apparition or biography; no ancient formula recited; no inventory item appears.
 
 ## EP 035 — BREAD FOR THE UNSEEN
 **Runtime:** 75–90 sec · **Beat:** offering is relational, not just food.
