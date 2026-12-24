@@ -76,7 +76,7 @@
 ## EP031 · The Third Hour
 - **Learning claim:** Amduat hours contain distinct scenes; moral status cannot be inferred from an isolated figure or action.
 - **Evidence:** MATERIAL/PRIMARY TEXTUAL EVIDENCE — the Met papyri are period-specific witnesses to the Amduat. The procession and burden-bearing action in this script are not yet identified in a specific hour register.
-- **Sources:** [The Met, Amduat Papyrus of Djedmutesankh](https://www.metmuseum.org/art/collection/search/550898); [The Met, Amduat Papyrus of Henettawy](https://www.metmuseum.org/art/collection/search/551100).
+- **Sources:** [The Met, Amduat Papyrus of Djedmutesankh](https://www.metmuseum.org/art/collection/search/550898); [The Met, Amduat Papyrus of Henettawy](https://www.metmuseum.org/art/collection/search/551100); [The Met, Fragment from the sarcophagus of Usermaatre](https://www.metmuseum.org/art/collection/search/558315).
 - **Dramatic invention:** The exact procession, its interaction and Pharaoh's personal response.
 - **Open review:** Match figures and actions to a selected register; do not label them punished or virtuous without textual evidence.
 
