@@ -39,16 +39,16 @@
 **Continuity:** this is a composite dramatic gate, not a formal Book of Gates passage or Amduat reconstruction; no guardian identity is assigned; no passage occurs.
 
 ## EP 019 — THREE QUESTIONS AT THE THRESHOLD
-**Runtime:** 80–95 sec · **Beat:** connect provision, identity and responsibility.
+**Runtime:** 85–95 sec · **Beat:** connect provision, identity and responsibility.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–12s | Close on three marks: boat, name, hands | Guardian poses questions | Three accents |
-| 2 | 12–30s | Medium on Pharaoh answering first mark | Names provision | Water/wood accent |
-| 3 | 30–48s | Close on broken cartouche | Admits ren remains incomplete | Henu interval |
-| 4 | 48–68s | Insert on hands mark and Pharaoh's hesitation | Names what he took and failed to give | Farmer pulse |
-| 5 | 68–95s | Wide as loaf is placed at threshold | Third mark brightens; gate opens only narrowly | Three accents resolve |
+| 1 | 0–14s | Close on three abstract marks: boat, blank name-space, open hands | Same composite gate remains closed; Henu frames the invented questions; no guardian | Three restrained accents |
+| 2 | 14–32s | Medium on boat mark and Pharaoh | Memory of already-shared bread appears; no new loaf or inventory item | Water/wood accent |
+| 3 | 32–50s | Close on incomplete cartouche and blank mark | Pharaoh refuses to invent his personal name | Henu interval |
+| 4 | 50–70s | Insert on open-hands mark and memory fragments | Empty granary, measuring vessel and waiting workers return; no farmer face | Farmer pulse |
+| 5 | 70–90s | Wide on same composite gate | Three marks brighten; a thin line appears, but gate remains closed and no passage occurs | Three accents form unresolved chord |
 
-**Continuity:** loaf is expended; no inventory reset; puzzle is fictional.
+**Continuity:** puzzle is fictional; no guardian; EP008 bread already consumed; no inventory reset; gate remains composite and closed; no absolution.
 
 ## EP 020 — THE WATCHERS WHO DO NOT SLEEP
 **Runtime:** 80–95 sec · **Beat:** restraint before interpretation.
