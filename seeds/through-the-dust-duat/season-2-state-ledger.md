@@ -447,3 +447,12 @@
 - Pharaoh learns to inspect composition, scene and role before assigning a label. No name, resource, gate or location is unlocked.
 - Ren, Henu's missing line, farmer obligation and gold seal remain unresolved/preserved.
 - The fractured name tone leads to a quiet reading pulse; stone-slide sound carries into EP053.
+
+
+### EP053 screenplay continuity — 2026-12-23
+- Episode title/terminology corrected to Amduat Eighth Hour; not a generic eighth division or Book of Gates division.
+- Selected exact witness: Royal Collection Trust RCIN 1145259, described as a damaged Eighth Hour fragment. Catalogue notes describe symmetric registers, five caverns/vaults and groups of three or sometimes four deities associated with clothing.
+- Catalogue description is not treated as a reconstruction. No missing content, deity image, hieroglyph or register detail is invented.
+- Fictional rope-bearing silhouettes remain unmapped and distinct from the papyrus witness.
+- EP052 blank panel persists; no gate opens. Ren, farmer obligation, gold seal and Henu's missing line persist.
+- Stone-slide texture develops into rope-and-water rhythm; no score reset.
