@@ -452,3 +452,27 @@
 
 **Phase status:** standalone screenplay drafts 13/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP014 The First Watch. Keep “watch” as the series' narrative pacing device, not an asserted universal ancient timekeeping system.
+
+
+## Run record — 2026-12-23 · EP014 The First Watch screenplay
+
+### Pre-edit evidence
+- Inspected the EP014 source annotation, production packet, EP013 screenplay and current Season I state ledger.
+- Annotation and packet classify “watch” and exact timing as dramatic invention; the Amduat's twelve hours remain composition-specific.
+
+### Changed
+- `scripts/season-1/EP014-the-first-watch.md`: 85-second screenplay draft.
+- `season-1-state-ledger.md`: recorded the parallel solar strand and pacing boundary.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] “Watch” is not presented as universal ancient timekeeping.
+- [x] Pharaoh's boat remains separate from the solar light/barque.
+- [x] Pharaoh is not identified as Ra or a solar crew member.
+- [x] No unsupported deity, named crew member or specific hour is introduced.
+- [x] Recursive tree audit confirms fourteen standalone screenplay files, EP001–EP014.
+- [ ] EP015–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable masters, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 14/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP015 Names of the Crew. Keep the crew fictional and unnamed/provisional until creator approval; do not borrow identities from attested deities or funerary figures.
