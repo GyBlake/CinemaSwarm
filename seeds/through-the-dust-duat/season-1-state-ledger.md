@@ -232,13 +232,13 @@
 - **Learning:** Apep/Apophis opposes solar order in relevant traditions; ritual protection and collective action matter more than a conventional boss fight.
 - **State delta:** Pharaoh chooses cooperation over violence; solar protection is framed as ritual/collective action; no unverified spell is quoted.  
 - **Sound handoff:** Apep motif disrupts the pulse; crew voices enter as rhythm, not fabricated ancient-language recitation.  
-- **Next hook:** the water darkens, and the sword slips from the Pharaoh's hand.
+- **Next hook:** the water darkens beneath the boat; no weapon state is established.
 - **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
 
 ### EP 026 · NO BLADE CAN KILL CHAOS
 - **Runtime target:** 80–95 seconds  
 - **Learning:** The Apep crisis is met through ritual defense and collective maintenance of order, not permanent physical victory.
-- **State delta:** Pharaoh accepts a supporting role; sword remains lost; collective action becomes a repeatable progression principle.  
+- **State delta:** Pharaoh accepts a supporting role; collective action becomes a repeatable progression principle; no weapon state is established.  
 - **Sound handoff:** crew rhythm stabilizes the disrupted score; Apep's motif recedes but does not disappear.  
 - **Next hook:** a second oar appears in the hands of a silent rower.
 - **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
@@ -442,7 +442,7 @@
 - **Royal identity:** crown abandoned at the Sokar mound; cartouche remains symbolically fractured.
 - **Farmer obligation:** empty granary, measuring vessel and waiting workers; Pharaoh did not verify the stores report identified; restitution not yet completed.
 - **Provision:** loaf used at the gate; offering bread in EP 035 was not acquired as inventory.
-- **Sword:** lost during the Apep encounter; not recovered.
+- **Weapon state:** no sword is established in the standalone screenplay sequence; no weapon loss is recorded.
 - **Ba / ka:** introduced as distinct personhood concepts; visual personifications remain explicitly dramatic.
 - **Henu:** guide with missing final line/name; relationship with Pharaoh is becoming reciprocal.
 - **Daughter:** voice/recitation only; no apparition or unapproved biography.
@@ -455,7 +455,7 @@
 1. Farmer restitution and the wider consequences of royal provisioning.
 2. Completion or deliberate non-completion of the Pharaoh's ren.
 3. Henu's missing line and personal name.
-4. The crown and sword remain behind unless explicitly revisited.
+4. The crown remains a planned continuity item; no sword state is established in the current screenplay sequence.
 5. Exact source selections for the later hours, gate sequence, judgment and Aaru scenes.
 6. Episode-specific historical review for every named being, spell, artifact and iconographic detail.
 
