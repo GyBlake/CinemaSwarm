@@ -81,7 +81,7 @@
     "episode_production_packets_001_030": "30 production packets present; EP018–EP030 packet set re-fetched and verified",
     "episode_production_packets_001_036": "36 production packets present; EP018–EP036 packet set re-fetched and verified",
     "screenplay_batch_001_041": "present_first_draft_41_scripts; recursive tree count verified",
-    "episode_production_packets_001_041": "41 production packets present; EP018–EP041 packet set created"
+    "episode_production_packets_001_041": "41 production packets present; EP018–EP041 packet set created and re-fetched"
   },
   "not_verified_as_complete": [
     "specialist historical sign-off and Creator-controlled canon decisions",
@@ -103,8 +103,8 @@
     "music_motif_and_cue_registry": "150 score and 150 SFX/ambience cue plans imported; no recorded or mixed masters",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "EP018–EP041 production packets created and audited; EP041 first standalone screenplay added after inspecting annotation/storyboard/state; corrected EP034/036/037 and EP039 cross-artifact continuity; current verified script count 41.",
-  "next_required_dependency": "Inspect EP042 screenplay path and source annotation/storyboard; if absent, draft from inspected source material and storyboard. Keep Thoth as recorder, not advocate, and do not finalize posture/attributes until a specific judgment vignette is selected.",
+  "last_verified_work_unit": "EP018–EP041 production packets created and audited; EP041 standalone screenplay drafted after inspecting annotation/storyboard/state; EP037 state/audio source drift repaired; EP039 crown wording repaired; current verified inventory 41 scripts and 41 packets.",
+  "next_required_dependency": "Inspect EP042 screenplay path, source annotation, storyboard and state. If no standalone script exists, draft from those inspected artifacts. Keep Thoth as recorder, not advocate, and leave attributes unfinalized until a specific judgment vignette is selected.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -1188,5 +1188,29 @@
     "generatedMedia": 0,
     "scriptApproval": "not-approved",
     "sourceContext": "Book_of_the_Dead_Chapter_125A_C; antechamber_is_editorial_bridge_not_universal_sequence"
+  },
+  "episode_packet_progress_040": {
+    "episode": "duat-s1-e040",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-040.md",
+    "version": "0.1.0",
+    "screenplay": "seeds/through-the-dust-duat/scripts/season-1/EP040-the-fifth-hour.md",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-040 Identify Sequence Without Claiming Register; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-023",
+      "UI-EP040-WITNESS-CARDS",
+      "FX-EP040-SCALE-SHADOW",
+      "PROP-EP039-CROWN",
+      "CHR-001",
+      "CHR-002"
+    ],
+    "incomingHandoff": "PASS_LOCAL_EP039_TO_EP040",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_EP040_TO_EP041",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "sourceContext": "Wereshnefer_14.7.1a_b_hours_1_7; Djedmutesankh_later_hours_distinct"
   }
 }
