@@ -139,7 +139,7 @@
 ## EP040 · The Fifth Hour
 - **Learning claim:** The fifth hour is a specific portion of the Amduat; visual content must be read from the selected witness rather than inferred from the episode title.
 - **Evidence:** MATERIAL/PRIMARY TEXTUAL EVIDENCE — the Met's Amduat papyri provide relevant manuscript witnesses, but this annotation does not yet identify the fifth-hour register or verify the episode's exact imagery.
-- **Sources:** [The Met, Amduat Papyrus of Djedmutesankh](https://www.metmuseum.org/art/collection/search/550898); [The Met, Amduat Papyrus of Henettawy](https://www.metmuseum.org/art/collection/search/551100).
+- **Sources:** [The Met, Amduat Papyrus of Djedmutesankh](https://www.metmuseum.org/art/collection/search/550898); [The Met, Amduat Papyrus of Henettawy](https://www.metmuseum.org/art/collection/search/551100); [The Met, Sarcophagus of Wereshnefer](https://www.metmuseum.org/art/collection/search/549534).
 - **Dramatic invention:** Any scene detail not yet mapped to a selected fifth-hour witness.
 - **Open review:** Before storyboarding revisions or asset approval, map every fifth-hour visual element to a register and record the manuscript, date, provenance and interpretive limits.
 
