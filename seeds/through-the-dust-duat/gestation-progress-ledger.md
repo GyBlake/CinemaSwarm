@@ -559,3 +559,29 @@
 
 **Phase status:** standalone screenplay drafts 17/150. Mechanic is specified but not playtested or implemented. No media master or published episode is claimed.
 **Next sequential dependency:** EP018 The First Gate. Keep any gate imagery tied to a named composition or explicitly label it a composite dramatic gate; do not merge Book of Gates and Amduat scenes.
+
+
+## Run record — 2026-12-23 · EP018 The First Gate screenplay
+
+### Pre-edit evidence
+- Inspected EP018 source annotation and storyboard packet 016–020, plus EP017 screenplay and current Season I state ledger.
+- Annotation requires either a named composition with an exact witness or an explicitly composite dramatic gate. No exact gate/guardian witness was assigned.
+
+### Changed
+- `scripts/season-1/EP018-the-first-gate.md`: 95-second screenplay draft.
+- `storyboard-packet-016-020.md`: replaced the “formal Book of Gates passage” staging with a composite dramatic gate and explicit source-label choice.
+- `season-1-state-ledger.md`: recorded that the gate remains closed and no guardian identity is assigned.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Gate is explicitly composite dramatic invention.
+- [x] Book of Gates and Amduat are kept distinct.
+- [x] No named guardian, copied vignette, ancient quotation or pseudo-hieroglyph is introduced.
+- [x] Gate response does not imply passage.
+- [x] EP017 tone handoff and all unresolved states persist.
+- [x] Recursive tree audit confirms eighteen standalone screenplay files, EP001–EP018.
+- [ ] EP019–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 18/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP019 Three Questions at the Threshold. Keep the question sequence and its answer rules as dramatic invention; do not attribute them to the Book of Gates without a specific passage.
