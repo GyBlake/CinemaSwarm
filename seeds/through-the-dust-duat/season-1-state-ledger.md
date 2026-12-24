@@ -479,3 +479,9 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - The Pharaoh's incomplete cartouche and Henu's missing papyrus line are parallel dramatic absences but remain distinct.
 - No ancient wording or pseudo-hieroglyphs are fabricated. The word “remember” is spoken dialogue, not written ancient text.
 - Henu's fictional status, the boat/ferryman, gold, consumed EP008 provision, and unresolved farmer-memory thread persist.
+
+
+### EP011 screenplay continuity — 2026-12-23
+- Henu distinguishes Pyramid Texts, Coffin Texts, Book of the Dead, Amduat and Book of Gates as separate traditions/compositions; the episode does not present them as one linear map.
+- The Amduat and Book of Gates are shown as separate abstract teaching panels, not copied ancient vignettes.
+- Pharaoh's route remains fictional; Henu's papyrus remains incomplete; boat, ferryman, gold and farmer-memory states persist.
