@@ -205,7 +205,7 @@
 - **Status:** CUE PLAN PRESENT / AUDIO MASTER UNMEASURED
 
 ### EP 037 · THE SANDBANK OF SOKAR
-- **Script cue:** low earth resonance and a restrained falcon-wing texture; avoid a battle cue.  
+- **Script cue:** low earth resonance and a restrained airy sweep; avoid a battle cue or unverified falcon imagery.  
 - **Incoming/outgoing continuity:** carry the cue into the next episode; exact edit points and stem IDs remain to be set in the music session.
 - **Status:** CUE PLAN PRESENT / AUDIO MASTER UNMEASURED
 
