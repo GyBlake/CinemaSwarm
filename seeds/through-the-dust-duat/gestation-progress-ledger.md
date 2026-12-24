@@ -932,3 +932,30 @@
 
 **Phase status:** standalone screenplay drafts 31/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP032 The Lake of Fire. Use the specific Book of the Dead Chapter 126 context without collapsing all fire-lake imagery into one universal scene.
+
+
+## Run record — 2026-12-23 · EP032 The Lake of Fire screenplay
+
+### Pre-edit evidence
+- Inspected EP032 source annotation, storyboard packet 031–035, EP031 screenplay and current Season I state ledger.
+- Opened UCL Digital Egypt's Book of the Dead Chapter 126 page. It describes a rectangular lake surrounded by fire signs and four baboons at the front of Ra's boat; the deceased addresses them in relation to right order and wrongdoing. UCL identifies the Papyrus of Nu (British Museum EA10477) as its version and notes no written sources earlier than the New Kingdom.
+
+### Changed
+- `scripts/season-1/EP032-the-lake-of-fire.md`: 90-second screenplay draft.
+- `storyboard-packet-031-035.md`: added a modern schematic reference card and separated it from the fictional series lake.
+- `script-source-annotations-021-040.md`: clarified Chapter 126 context and witness.
+- `season-1-state-ledger.md`: recorded that the series lake is not Chapter 126 and that EP033 silhouettes are separate fictional placeholders.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Chapter 126 context is specific and bounded.
+- [x] Papyrus of Nu / British Museum EA10477 is identified as the cited version.
+- [x] Series lake remains fictional and distinct; no baboons transplanted.
+- [x] Two lamp-bearing silhouettes remain unnamed fictional placeholders.
+- [x] Boat remains at edge; no crossing or resource change.
+- [x] Recursive tree audit confirms thirty-two standalone screenplay files, EP001–EP032.
+- [ ] EP033–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 32/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP033 The Ones Who Guard the Flame. Keep its two lamp-bearing guardians distinct from Chapter 126's four baboons.
