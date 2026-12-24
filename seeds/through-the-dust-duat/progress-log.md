@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (37/150) | Direct recursive tree audit: thirty-seven standalone screenplay files EP001–037; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (38/150) | Direct recursive tree audit: thirty-eight standalone screenplay files EP001–038; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -743,3 +743,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms thirty-seven standalone screenplay files EP001–EP037. Phase 3 remains IN PROGRESS, 37/150.
 - No generated assets, recorded audio, playable render or published episode is claimed.
 - Next sequential dependency: EP038 The Serpent with No Face, keeping the unnamed serpent distinct from Apep/Apophis.
+
+
+## 2026-12-23 · EP038 The Serpent with No Face
+
+- Created EP038 screenplay draft, 90-second target. Serpent remains unnamed and distinct from Apep/Apophis; Apep motif is absent.
+- Reconciled storyboard to remove sword reach and Sokar identification. Crown-like outline remains unassigned.
+- Updated Season I state ledger and verification ledger.
+- Recursive tree audit confirms thirty-eight standalone screenplay files EP001–EP038. Phase 3 remains IN PROGRESS, 38/150.
+- No generated assets, recorded audio, playable render or published episode is claimed.
+- Next sequential dependency: EP039 The Weight of a Crown, with crown/heart/ma'at sources reviewed and symbolic weight kept distinct from a literal ancient test.
