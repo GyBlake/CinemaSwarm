@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (16/150) | Direct recursive tree audit: sixteen standalone screenplay files EP001–016; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (17/150) | Direct recursive tree audit: seventeen standalone screenplay files EP001–017; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -533,3 +533,14 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms sixteen standalone screenplay files EP001–EP016. Phase 3 remains IN PROGRESS, 16/150.
 - No generated assets, recorded audio, playable masters or published episodes are claimed.
 - Next sequential dependency: EP017 The Sand That Eats Sound, with the silence mechanic remaining fictional and accessible without audio.
+
+
+## 2026-12-23 · EP017 The Sand That Eats Sound
+
+- Created EP017 screenplay draft, 90-second target. The sound-erasing sand is wholly fictional.
+- Reconciled the storyboard to the accessible oar-mark alignment-and-stillness mechanic. Captions and visual ripple feedback carry the rule without requiring audio.
+- Corrected the packet's stale source-status note after locating the canonical EP017 annotation.
+- Recursive tree audit confirms seventeen standalone screenplay files EP001–EP017. Phase 3 remains IN PROGRESS, 17/150.
+- First-time-player test is not run; no playable mechanic build is verified. Exact music stem mapping and recorded audio remain unavailable/unmeasured.
+- No generated assets, playable renders or published episodes are claimed.
+- Next sequential dependency: EP018 The First Gate, with explicit composition boundary and no copied/unsourced gate imagery.
