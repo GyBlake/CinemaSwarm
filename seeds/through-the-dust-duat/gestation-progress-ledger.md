@@ -663,3 +663,32 @@
 
 **Phase status:** standalone screenplay drafts 21/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP022 The Ferryman's Price. Reconcile the source annotation's plough/payment invention with earlier scripts before canonizing it; do not silently add a confiscated plough or surrender the gold seal.
+
+
+## Run record — 2026-12-23 · EP022 The Ferryman's Price screenplay and continuity repair
+
+### Pre-edit evidence
+- Inspected EP022 source annotation, storyboard packet 021–025, EP021 screenplay and Season I state ledger.
+- Annotation describes Book of the Dead 125C as context for right conduct/provision, not a ferryman toll. It also listed a plough and payment exchange as dramatic invention.
+- Earlier screenplays established empty granary, measuring vessel, waiting workers and an unverified stores report; no confiscated plough. Gold seal remained with Pharaoh.
+
+### Changed
+- `scripts/season-1/EP022-the-ferrymans-price.md`: 95-second screenplay draft.
+- `storyboard-packet-021-025.md`: removed unsupported plough and gold-surrender staging; gold is returned to Pharaoh.
+- `script-source-annotations-021-040.md`: clarified that the current draft does not introduce a plough and retains the gold seal.
+- `season-1-state-ledger.md`: recorded the no-toll, no-plough and no-surrender state.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Ferryman's price is labeled dramatic invention, not ancient toll custom.
+- [x] Book of the Dead 125C is not misrepresented as a ferryman source.
+- [x] Farmer memory matches EP007/EP016; no plough is added.
+- [x] Gold seal is returned and remains with Pharaoh.
+- [x] Farmer obligation remains unresolved; no restitution or absolution.
+- [x] Lake remains uncrossed; reeds are preview only.
+- [x] Recursive tree audit confirms twenty-two standalone screenplay files, EP001–EP022.
+- [ ] EP023–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 22/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP023 A Field Without Dawn. Treat Aaru/Field of Reeds as a source-dependent blessed landscape, not a universal next chamber or arrival.
