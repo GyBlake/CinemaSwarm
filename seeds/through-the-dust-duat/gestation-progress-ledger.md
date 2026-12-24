@@ -1395,3 +1395,49 @@
 **Phase status:** EP027–EP030 packets pass local source-boundary/continuity checks only. Packet count is 30; standalone screenplay count remains 40/150. No approved/generated media, recorded audio, playable render or published episode is claimed.
 
 **Next eligible work:** inspect EP031 screenplay, source annotation, storyboard and state ledger. Third-hour figures and actions remain unassigned until a specific Amduat witness/register is selected.
+
+
+## Run record — 2026-12-23 · EP031–EP036 packets and continuity repairs
+
+### Pre-edit inspection
+- EP031 screenplay/annotation/storyboard/state/audio inspected. Usermaatre fragment (04.2.539) supports Third-Hour reference; procession/burden-bearing image remains invented and morally unclassified.
+- EP032 screenplay/annotation/storyboard/state/audio inspected. UCL Book of the Dead Chapter 126 / Papyrus of Nu EA10477 is kept distinct from the fictional series lake; four baboons remain on the modern source card only.
+- EP033 screenplay/annotation/storyboard/state/audio inspected. Two lamp-bearing figures remain fictional and unnamed, not Chapter 126 baboons.
+- EP034 screenplay/annotation/storyboard/state/audio inspected; EP004 voice-only daughter source re-fetched. Found state-ledger contradiction: it said a loaf appears beside the light, while EP034 script/storyboard show no loaf or water item. Repaired to a dimming light and a separate EP035 symbolic offering image with no inventory change.
+- EP035 screenplay/annotation/storyboard/state/audio inspected. Chapter 105 and 125C remain distinct; offering is symbolic, no physical eating or inventory change, farmer obligation remains unresolved.
+- EP036 screenplay/annotation/storyboard/state/audio inspected. Wereshnefer sarcophagus 14.7.1a,b (380–300 BCE) supports hours 1–7; Djedmutesankh is a separate later-hour witness. Found annotation drift claiming unnamed vessel-bearers and state-ledger wording implying entry into a specific Fourth-Hour region. Both repaired to match script/storyboard: no figures/bearers; channel remains series environment.
+
+### Changed
+- Created `episode-production-packet-031.md` through `episode-production-packet-036.md`.
+- Updated EP034 state ledger to remove the unsupported loaf appearing in EP034; re-fetched and verified.
+- Updated EP036 source annotation and state ledger; re-fetched and verified.
+- Updated continuity JSON through EP036; this ledger and progress log updated.
+
+### Acceptance audit
+- [x] EP031 procession is invented and morally unclassified.
+- [x] EP032 Chapter 126 / Papyrus of Nu context separated from fictional series lake; no baboon transplant.
+- [x] EP033 two fictional lamp figures remain distinct from Chapter 126.
+- [x] EP034 daughter remains voice-only from EP004; dialogue modern; no physical item.
+- [x] EP035 symbolic offering distinct from inventory and restitution.
+- [x] EP036 Wereshnefer and Djedmutesankh witnesses kept distinct; no unverified figures.
+- [x] EP034/EP036 ledger and annotation repairs re-fetched and verified.
+- [x] 36 production packets; 40 standalone scripts EP001–EP040; 30 storyboard packets.
+- [ ] Specialist review, playtests, approved visual assets, recorded audio, playable renders, publication and archive remain open/unverified.
+
+### Commits
+- EP031 packet: `ac08d09ad68e64527dd3e2583e91ef2a80c2020e`.
+- EP032 packet: `deafe3b274db31f5f09b3fbe1ec4c11dd5444b8c`.
+- EP033 packet: `51a67b6b20f3da869e9dfed7c8e2659df81ca2b2`.
+- EP034 state repair: `65a7f0be135a44bd92addfaa9875cf93772e39e2`.
+- EP034 packet: `030763b7e7e17d767831dea6d911554d0a0ca011`.
+- EP034 packet audit update: `26f4a2d4faddbd4050fe680a2ee0c117106065d6`.
+- EP035 packet: `91fb97315b06c01e098e021fda35fd0cac42b817`.
+- EP036 annotation repair: `7a250ead6b7157d60147148c975402c7d71107c4`.
+- EP036 state repair: `29ceaf271409a00f5fee0b497383c376a3f44295`.
+- EP036 packet: `39077dd4451cb5504ce1aa4e0bf63bc26105933`.
+- EP036 packet audit update: `6371acc8c174eb8ef5d5d2abc316197d840b71f0`.
+- Continuity ledger through EP036: `06d9de5a3175553c06f2e3007f86befbbc75d1b4`.
+
+**Phase status:** EP031–EP036 packets pass local source-boundary/continuity checks only. Packet count 36; standalone screenplay count remains 40/150. No approved/generated media, recorded audio, playable render or published episode is claimed.
+
+**Next eligible work:** inspect EP037 screenplay, source annotation, storyboard and state ledger. Sokar is a distinct divine presence in the story plan, but the mound/figure must not receive a specific form or register without a direct reference.
