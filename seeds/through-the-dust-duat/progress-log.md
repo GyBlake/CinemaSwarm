@@ -787,3 +787,15 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - CI run `51507541686` succeeded on the pre-edit head `06c87494dbd7e135977a6b2384a31254916d5747`; it does not certify these documentation commits. The Vercel check on that head reported a build-rate-limit failure. New commits need their own CI association.
 - No generated media, recorded music, playable render or published episode was created. Earlier audio credit shortfall remains a recorded blocker; current balance and authorization were not rechecked.
 - Next dependency: inspect EP019 script, source annotation, storyboard and state; then create EP019 packet if its handoff passes. Continue script production from EP041 only after source and storyboard inspection.
+
+
+## 2026-12-23 · EP019–EP020 production packets and continuity repair
+
+- Inspected EP019 screenplay, source annotation, Season I state ledger, storyboard packet 016–020 and audio cue sheet.
+- Found and repaired a continuity contradiction: screenplay/storyboard kept the EP018 composite gate closed, while the Season I state ledger said it opened wide enough for one person. The state ledger now says a thin line of light appears but the gate remains closed and no one passes.
+- Created EP019 packet: three-question mechanic is explicitly invented; bread already shared at EP008 remains consumed; farmer obligation and incomplete identities persist; no passage or absolution.
+- Inspected EP020 screenplay, annotation and storyboard. Created EP020 packet: watcher silhouettes remain unnamed and unassigned; no copied Amduat/Book of Gates iconography; sealed vessel is not taken; gate remains closed.
+- Updated continuity ledger to 20 production packets and retained the audited standalone screenplay count at 40/150. 30 storyboard packets cover 150 episodes and 750 planned shot rows; they are textual boards, not illustrated panels.
+- Commits: EP019 gate-state repair `6ad46c276d3969aaf86534c244af37d2d0eae43a`; EP019 packet `fea5c79f0c6cb23011bc261d8b00f886263e2e45`; EP020 packet `09ce7b723fd24eff459d488644600af5ee7c941b`; continuity ledger `1fd54431bde1efe0df7155a7e227fed9c708ada0`; gestation ledger `38e7c7165e8b07b3670570b6d21c6d7ce353dfd9`.
+- No generated media, recorded music, playable render or published episode was produced. Specialist review and playtests remain unmeasured. Audio credit balance was not rechecked; no generation job was submitted.
+- Next dependency: inspect EP021 script/source/storyboard/state before its packet. Resume screenplay sequence at EP041 only after inspecting its annotation and storyboard.
