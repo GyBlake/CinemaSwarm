@@ -15,16 +15,16 @@
 **Continuity:** Fourth Hour's place is supported by Wereshnefer witness; visible waterway and any figures remain unverified/invented.
 
 ## EP 037 — THE SANDBANK OF SOKAR
-**Runtime:** 85–100 sec · **Beat:** introduce Sokar distinctly.
+**Runtime:** 85–100 sec · **Beat:** introduce Sokar cautiously, not as generic gatekeeper.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–15s | Wide dark mound in sand | Boat halts | Low earth tone |
-| 2 | 15–30s | Silhouette of falcon-headed presence | Pharaoh asks if guardian | Restrained wing texture |
-| 3 | 30–48s | Close on Henu | Names Sokar cautiously, not as generic gatekeeper | Henu motif |
-| 4 | 48–70s | Low angle on Pharaoh touching sand | Pulse answers; no combat | Earth resonance |
-| 5 | 70–100s | Shadow of serpent appears | Hook to EP038 | Granular movement |
+| 1 | 0–15s | Wide dark mound in sand | Boat halts at edge; no deity/guardian figure | Low earth tone |
+| 2 | 15–34s | Incomplete shadow across mound | Pharaoh asks who is there; shadow never resolves into a figure | Restrained granular texture |
+| 3 | 34–54s | Close on Henu and separate Sokar reference card | Henu distinguishes association from identification | Henu motif |
+| 4 | 54–74s | Low angle on Pharaoh touching sand | Pulse travels; no confirmed supernatural effect | Earth resonance |
+| 5 | 74–95s | Shadow of a second unnamed serpent-like form | Remains distinct from Apep; hook to EP038 | Granular movement |
 
-**Continuity:** Sokar's specific iconography and scene require source review; sandbank is invented.
+**Continuity:** Sokar association is contextual only; mound/figure not source-matched; no falcon-headed figure or guardian.
 
 ## EP 038 — THE SERPENT WITH NO FACE
 **Runtime:** 80–95 sec · **Beat:** do not conflate serpent beings.
