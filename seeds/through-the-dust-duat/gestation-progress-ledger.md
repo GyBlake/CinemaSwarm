@@ -1066,3 +1066,30 @@
 
 **Phase status:** standalone screenplay drafts 36/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP037 The Sandbank of Sokar. Sokar association is interpretive context; the mound and falcon-headed presence require exact source matching before depiction.
+
+
+## Run record — 2026-12-23 · EP037 The Sandbank of Sokar screenplay
+
+### Pre-edit evidence
+- Inspected EP037 source annotation, storyboard packet 036–040, EP036 screenplay and current Season I state ledger.
+- Annotation classifies Sokar's funerary/underworld associations as scholarly context but says the falcon-headed presence, mound interaction and exact location are not source-matched.
+
+### Changed
+- `scripts/season-1/EP037-the-sandbank-of-sokar.md`: 95-second screenplay draft.
+- `storyboard-packet-036-040.md`: removed falcon-headed presence; mound and shadow remain unnamed.
+- `script-source-annotations-021-040.md`: clarified no-figure choice and unverified location.
+- `season-1-state-ledger.md`: recorded cautious Sokar association and ambiguous pulse.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Sokar association is contextual, not an identification of the mound.
+- [x] No falcon-headed figure, guardian or copied iconography appears.
+- [x] Pulse is not confirmed as supernatural.
+- [x] Second shadow remains unnamed and distinct from Apep.
+- [x] No passage/resource change; continuity persists.
+- [x] Recursive tree audit confirms thirty-seven standalone screenplay files, EP001–EP037.
+- [ ] Direct Sokar image/text reference and specialist review before iconographic design.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 37/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP038 The Serpent with No Face. Keep the unnamed serpent distinct from Apep/Apophis and do not assign it a deity identity.
