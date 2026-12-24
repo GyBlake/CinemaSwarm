@@ -692,3 +692,29 @@
 
 **Phase status:** standalone screenplay drafts 22/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP023 A Field Without Dawn. Treat Aaru/Field of Reeds as a source-dependent blessed landscape, not a universal next chamber or arrival.
+
+
+## Run record — 2026-12-23 · EP023 A Field Without Dawn screenplay
+
+### Pre-edit evidence
+- Inspected EP023 source annotation, storyboard packet 021–025, EP022 screenplay and Season I state ledger.
+- UCL Digital Egypt's Book of the Dead chapter catalogue identifies Chapter 110 with the Fields of Hetep and sailing/farming imagery. The annotation cautions that Aaru's relationship to a Duat itinerary is corpus- and period-dependent.
+
+### Changed
+- `scripts/season-1/EP023-a-field-without-dawn.md`: 85-second screenplay draft.
+- `storyboard-packet-021-025.md`: aligned EP023 to a distant preview, no crossing and no copied vignette.
+- `season-1-state-ledger.md`: recorded the Chapter 110 source context and uncrossed-lake state.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Book of the Dead Chapter 110 is named as source context for Fields of Hetep.
+- [x] Field is a glimpse, not arrival or universal next chamber.
+- [x] No specific manuscript vignette or ancient quotation is copied.
+- [x] Boat remains at near shore; lake remains uncrossed.
+- [x] Gold, farmer obligation, Henu's line and Pharaoh's name persist.
+- [x] Recursive tree audit confirms twenty-three standalone screenplay files, EP001–EP023.
+- [ ] EP024–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 23/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP024 The Solar Boat. Keep any solar-vessel image source-specific and separate from Pharaoh's boat; no divine crew is appropriated.
