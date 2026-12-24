@@ -471,3 +471,11 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - **EP008:** fictional ferryman supplies a separate provision bundle at the bank; Pharaoh shares the loaf. Gold seal remains with Pharaoh and is not payment. The EP005 table offerings are not moved. Farmer-memory remains unresolved.
 - **EP009:** double river is a visual metaphor. Amduat is a specific composition describing Ra's nocturnal journey through twelve hours; Pharaoh's boat is not equated with the solar barque. Henu remains the existing scribe.
 - **Audio:** motifs continue and evolve across each handoff; no recorded audio or mixed master exists.
+
+
+### EP010 screenplay reconciliation — 2026-12-23
+- Henu is already present from EP001; EP010 deepens his scribe identity rather than introducing a new person.
+- Henu's papyrus is a fictional story prop; its missing line is not an attested ancient fragment.
+- The Pharaoh's incomplete cartouche and Henu's missing papyrus line are parallel dramatic absences but remain distinct.
+- No ancient wording or pseudo-hieroglyphs are fabricated. The word “remember” is spoken dialogue, not written ancient text.
+- Henu's fictional status, the boat/ferryman, gold, consumed EP008 provision, and unresolved farmer-memory thread persist.
