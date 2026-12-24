@@ -10,7 +10,7 @@
 | 2 | 15–32s | Close on scale | It remains still | No verdict music |
 | 3 | 32–48s | Two-shot Pharaoh/Henu | Henu says this is a narrative threshold | Henu motif |
 | 4 | 48–70s | Close on Pharaoh watching scale | He understands distance is not only physical | Farmer pulse faint |
-| 5 | 70–95s | Shadow crosses scale | Hook introduces scribe | Reed pen scrape |
+| 5 | 70–95s | Unidentified shadow crosses scale | Identity remains unknown; EP042 examines recorder role through a selected source witness | Reed pen scrape |
 
 **Continuity:** no judgment verdict; farmer debt unresolved.
 
