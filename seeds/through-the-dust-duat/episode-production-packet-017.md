@@ -11,7 +11,7 @@
 
 The canonical EP017 source annotation was subsequently located in `seeds/through-the-dust-duat/script-source-annotations-001-020.md`. It classifies the sound-erasing sand and its physical rules as DRAMATIC INVENTION and cites the project cosmology/source matrix as a guardrail against turning the invented road into a universal Duat map.
 
-**Historical status:** the episode's central hazard is verified as dramatic invention by the canonical annotation. No historical claim about sound-erasing sand is made. The cited source matrix remains a broad research scaffold, not evidence for the hazard.
+**Historical status:** the episode's central hazard is verified as dramatic invention by the canonical annotation in `script-source-annotations-001-020.md`. No historical claim about sound-erasing sand is made. The cited source matrix remains a broad research scaffold, not evidence for the hazard.
 
 **Dramatic invention:** the dune region that suppresses voices and selected sound is a fictional puzzle environment. It is not presented as a universal map, ancient doctrine, attested ritual, or archaeological fact. The oar's memory behavior from EP016 also remains fictional.
 
@@ -94,7 +94,7 @@ No generated image, model, animation, voice, sound master, rendered shot, or pub
 - Mechanic includes observable feedback and a non-audio accessibility path: PASS · DESIGN REVIEW ONLY.
 - Farmer obligation and unresolved ren/Henu states preserved: PASS · LOCAL DOCUMENT CHECK.
 - Exact motif/stem reference against canonical audio cue map: UNMEASURED.
-- EP017 source annotation and historical review: UNMEASURED.
+- EP017 canonical annotation inspected; historical specialist review: UNMEASURED.
 - First-time-player mechanic test: NOT RUN.
 - Visual/canon specialist approval: UNMEASURED.
 
@@ -106,11 +106,11 @@ No generated image, model, animation, voice, sound master, rendered shot, or pub
 | EP017 dramatic invention boundary | PASS · PACKET REVIEW |
 | Mechanic specification | DRAFT · NOT PLAYTESTED |
 | Accessibility feedback | SPECIFIED · NOT IMPLEMENTED/TESTED |
-| Source annotation | NOT LOCATED AT ATTEMPTED PATH |
+| Source annotation | LOCATED · DRAMATIC INVENTION BOUNDARY CONFIRMED |
 | Historical specialist review | UNMEASURED |
 | Canon / visual approval | UNMEASURED |
 | Script approval | NOT APPROVED |
 | Generated assets / recorded audio | NONE |
 | Playable render / published episode | NONE |
 
-**Next dependency:** locate the canonical EP017 source annotation and audio cue map, then verify this packet against them. If those records confirm no historical claims are being smuggled into the fictional silence mechanic, advance the episode script and playtest specification. Do not mark the episode production-ready until source review and playtest evidence exist.
+**Next dependency:** the canonical EP017 source annotation has been located and inspected. Advance the screenplay and execute the first-time-player test; map the returning motif to an approved stem before recording. The audio cue sheet remains a cue plan, not a music master. Do not mark the episode production-ready until source review and playtest evidence exist.
