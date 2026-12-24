@@ -959,3 +959,29 @@
 
 **Phase status:** standalone screenplay drafts 32/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP033 The Ones Who Guard the Flame. Keep its two lamp-bearing guardians distinct from Chapter 126's four baboons.
+
+
+## Run record — 2026-12-23 · EP033 The Ones Who Guard the Flame screenplay
+
+### Pre-edit evidence
+- Inspected EP033 source annotation, storyboard packet 031–035, EP032 screenplay and current Season I state ledger.
+- Annotation explicitly distinguishes the two lamp-bearing guardians from Chapter 126's four baboons.
+
+### Changed
+- `scripts/season-1/EP033-the-ones-who-guard-the-flame.md`: 90-second screenplay draft.
+- `storyboard-packet-031-035.md`: aligned to two fictional unnamed guardians and a path that appears but is not crossed.
+- `season-1-state-ledger.md`: recorded guardian distinction and distant voice handoff.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Two guardians are fictional and unnamed.
+- [x] They are not identified with Chapter 126's four baboons.
+- [x] No copied iconography, named deity or ancient quotation is introduced.
+- [x] Path remains uncrossed; lake state persists.
+- [x] Distant human voice cues EP034 without identifying a new character.
+- [x] Recursive tree audit confirms thirty-three standalone screenplay files, EP001–EP033.
+- [ ] EP034–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 33/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP034 A Voice from the Tomb. Keep the daughter's voice as a narrative device; distinguish Book of the Dead provision texts from the exact exchange in this story.
