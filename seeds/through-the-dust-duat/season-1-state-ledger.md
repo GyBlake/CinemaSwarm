@@ -660,3 +660,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Narrowing waterway is a series environment, not a mapped fourth-hour register. No vessel-bearer or figure is copied.
 - Dark mound remains unnamed; no Sokar attribution until a specific source is reviewed.
 - All unresolved character, farmer-memory and score states persist.
+
+
+### EP037 screenplay continuity — 2026-12-23
+- Sokar is mentioned only as a deity associated with funerary/underworld traditions; mound is not identified as a specific Sokar scene.
+- Falcon-headed presence and guardian identity are removed; shadow remains incomplete and unnamed.
+- Mound pulse is ambiguous physical/dramatic effect, not confirmed miracle.
+- Second shadow is unnamed and distinct from the Apep coil. No passage/resource change; unresolved identity and obligation states persist.
