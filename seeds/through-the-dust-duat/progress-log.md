@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-20  
 **Branch:** world/through-the-dust-duat-150ep-20261218  
-**Status:** ACTIVE / 52 screenplay drafts verified (Season I 50/50; Season II 2/50) / no rendered audiovisual episodes claimed.
+**Status:** ACTIVE / 53 screenplay drafts verified (Season I 50/50; Season II 3/50) / no rendered audiovisual episodes claimed.
 
 **Latest CI-verified code state:** a8100c7ee9fe1ebb036e76340b3c5a64335715ac (GitHub Actions 50724401101, success).
 
@@ -891,3 +891,10 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - EP052 screenplay and production packet committed and re-fetched.
 - Wrong-name mechanic remains a fictional context-reading lesson; no ancient name, guardian or hieroglyph invented; serpent morph is not Apep.
 - Script and packet inventory now 52 each; all remain drafts/planning documents.
+
+
+## Latest verified work unit — EP053
+- Selected the Amduat Eighth Hour and exact Royal Collection Trust witness RCIN 1145259.
+- Updated source annotation, created screenplay and production packet, and re-fetched all artifacts.
+- Damaged witness is not reconstructed; Book of Gates remains distinct.
+- Script/packet inventory now 53 each; all remain drafts/planning documents.
