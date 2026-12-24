@@ -854,3 +854,29 @@
 
 **Phase status:** standalone screenplay drafts 28/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP029. Inspect its source annotation and storyboard; maintain source-specific hour/figure boundaries and preserve Apep continuity.
+
+
+## Run record — 2026-12-23 · EP029 The Names Beneath the Sand screenplay
+
+### Pre-edit evidence
+- Inspected EP029 source annotation, storyboard packet 026–030, EP028 screenplay and current Season I state ledger.
+- Annotation classifies buried names as a series metaphor with no identified ancient witness; Smarthistory is broad context only.
+
+### Changed
+- `scripts/season-1/EP029-the-names-beneath-the-sand.md`: 90-second screenplay draft.
+- `storyboard-packet-026-030.md`: removed readable partial names and aligned to abstract unreadable marks.
+- `season-1-state-ledger.md`: recorded unknown identities and symbolic cartouche transition.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Buried-name mechanism is labeled dramatic invention.
+- [x] No ancient names, pseudo-hieroglyphs or copied inscriptions are shown.
+- [x] Farmer/workers remain unnamed; no biography is invented.
+- [x] Pharaoh's personal name and Henu's missing line remain unresolved.
+- [x] Cartouche outline is symbolic and contains no readable name.
+- [x] Recursive tree audit confirms twenty-nine standalone screenplay files, EP001–EP029.
+- [ ] EP030–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 29/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP030 The Cartouche Cracked. Explain the cartouche as a royal-name enclosure without assigning a historical king or making the cracked wall a documented magical object.
