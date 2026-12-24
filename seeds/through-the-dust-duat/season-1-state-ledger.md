@@ -485,3 +485,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Henu distinguishes Pyramid Texts, Coffin Texts, Book of the Dead, Amduat and Book of Gates as separate traditions/compositions; the episode does not present them as one linear map.
 - The Amduat and Book of Gates are shown as separate abstract teaching panels, not copied ancient vignettes.
 - Pharaoh's route remains fictional; Henu's papyrus remains incomplete; boat, ferryman, gold and farmer-memory states persist.
+
+
+### EP012 screenplay continuity — 2026-12-23
+- Amduat is introduced as a specific composition with its own nocturnal solar journey; no precise hour or vignette is copied.
+- Pharaoh's boat remains on its own track and is not identified with Ra's solar barque.
+- Twelve ceiling lights are a transition cue only, not twelve gates or a specific hour.
+- Henu's incomplete papyrus, Pharaoh's withheld name, farmer-memory, gold seal and provision state persist.
