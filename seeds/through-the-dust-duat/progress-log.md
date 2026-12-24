@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (12/150) | Direct recursive tree audit: twelve standalone screenplay files EP001–012; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (13/150) | Direct recursive tree audit: thirteen standalone screenplay files EP001–013; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -493,3 +493,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms twelve standalone screenplay files EP001–EP012. Phase 3 remains IN PROGRESS, 12/150.
 - No generated assets, recorded audio, playable masters or published episodes are claimed.
 - Next sequential dependency: EP013 Twelve Divisions, with Amduat hours and Book of Gates structure kept distinct.
+
+
+## 2026-12-23 · EP013 Twelve Divisions
+
+- Created EP013 screenplay draft, 90-second target. Twelve lights are explicitly tied to the Amduat's twelve-hour framework, not twelve gates.
+- Kept the Book of Gates distinct and avoided borrowing Amduat labels, hour-specific iconography or guardian names.
+- Updated Season I state ledger and verification ledger.
+- Recursive tree audit confirms thirteen standalone screenplay files EP001–EP013. Phase 3 remains IN PROGRESS, 13/150.
+- No generated media, recorded score, approved asset, playable render or published episode is claimed.
+- Next sequential dependency: EP014 The First Watch, retaining the distinction between narrative pacing and ancient timekeeping.
