@@ -611,3 +611,29 @@
 
 **Phase status:** standalone screenplay drafts 19/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP020 The Watchers Who Do Not Sleep. Keep watcher identities and arrangements source-specific; do not merge Amduat and Book of Gates figures.
+
+
+## Run record — 2026-12-23 · EP020 The Watchers Who Do Not Sleep screenplay
+
+### Pre-edit evidence
+- Inspected EP020 source annotation, storyboard packet 016–020, EP019 screenplay and Season I state ledger.
+- Annotation identifies specific Amduat and Book of Gates figure arrangements but does not assign a named watcher to this episode. It classifies the encounter's appearances/dialogue as dramatic invention.
+
+### Changed
+- `scripts/season-1/EP020-the-watchers-who-do-not-sleep.md`: 95-second screenplay draft.
+- `storyboard-packet-016-020.md`: aligned EP020 to unnamed fictional silhouettes, closed-gate continuity and no vessel acquisition.
+- `season-1-state-ledger.md`: recorded source-specific watcher boundary and no-passage state.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Watchers remain unnamed fictional placeholders.
+- [x] Amduat and Book of Gates figure arrangements remain distinct.
+- [x] No copied iconography, named guardian or ancient quotation is introduced.
+- [x] Pharaoh does not take the sealed vessel.
+- [x] Composite gate remains closed; no passage occurs.
+- [x] Recursive tree audit confirms twenty standalone screenplay files, EP001–EP020.
+- [ ] EP021–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 20/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP021. Inspect its source annotation, episode slate and storyboard before drafting; preserve the EP020 water reveal and all unresolved character/obligation states.
