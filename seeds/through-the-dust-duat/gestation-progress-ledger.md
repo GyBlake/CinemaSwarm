@@ -530,3 +530,32 @@
 
 **Phase status:** standalone screenplay drafts 16/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP017 The Sand That Eats Sound. Keep the sound-erasing sand entirely fictional and make the mechanic accessible without requiring audio playback.
+
+
+## Run record — 2026-12-23 · EP017 The Sand That Eats Sound screenplay and mechanic alignment
+
+### Pre-edit evidence
+- Inspected EP017 canonical source annotation, production packet, storyboard 016–020, audio cue sheet, EP016 screenplay and Season I state ledger.
+- The canonical annotation classifies the sound-erasing sand and rules as dramatic invention. The audio cue sheet has only a cue plan; no stem ID or recorded master is available.
+
+### Changed
+- `scripts/season-1/EP017-the-sand-that-eats-sound.md`: 90-second screenplay draft.
+- `storyboard-packet-016-020.md`: replaced the conflicting daughter-name/sign sequence with the oar-mark alignment-and-stillness mechanic.
+- `episode-production-packet-017.md`: corrected source-annotation status and next dependency.
+- `season-1-state-ledger.md`: recorded the accessible mechanic and unresolved states.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Sound-erasing sand remains wholly fictional.
+- [x] EP016 oar/grain mark is inherited; no new symbol or pseudo-writing is added.
+- [x] Alignment-and-stillness mechanic has observable success/failure feedback.
+- [x] Captions and visual ripple make the mechanic understandable without audio.
+- [x] Distant doorway remains closed; no passage is implied.
+- [x] Farmer obligation, Pharaoh's incomplete cartouche and Henu's missing line persist.
+- [x] Recursive tree audit confirms seventeen standalone screenplay files, EP001–EP017.
+- [ ] First-time-player test not run; no playable mechanic build/test harness evidence.
+- [ ] Exact motif/stem mapping not verified; no recorded audio.
+- [ ] EP018–EP150 screenplay drafts, specialist review, generated assets, renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 17/150. Mechanic is specified but not playtested or implemented. No media master or published episode is claimed.
+**Next sequential dependency:** EP018 The First Gate. Keep any gate imagery tied to a named composition or explicitly label it a composite dramatic gate; do not merge Book of Gates and Amduat scenes.
