@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (32/150) | Direct recursive tree audit: thirty-two standalone screenplay files EP001–032; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (33/150) | Direct recursive tree audit: thirty-three standalone screenplay files EP001–033; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -693,3 +693,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms thirty-two standalone screenplay files EP001–EP032. Phase 3 remains IN PROGRESS, 32/150.
 - No generated assets, recorded audio, playable render or published episode is claimed.
 - Next sequential dependency: EP033 The Ones Who Guard the Flame, with lamp-bearing guardians kept distinct from Chapter 126 baboons.
+
+
+## 2026-12-23 · EP033 The Ones Who Guard the Flame
+
+- Created EP033 screenplay draft, 90-second target. Two lamp-bearing guardians are fictional and unnamed, distinct from Chapter 126's four baboons.
+- Reconciled storyboard to remove any ambiguity between the guardians and the Book of the Dead 126 figures. Path appears but is not crossed.
+- Updated Season I state ledger and verification ledger.
+- Recursive tree audit confirms thirty-three standalone screenplay files EP001–EP033. Phase 3 remains IN PROGRESS, 33/150.
+- No generated assets, recorded audio, playable render or published episode is claimed.
+- Next sequential dependency: EP034 A Voice from the Tomb, preserving daughter voice as narrative device and source boundaries for provision texts.
