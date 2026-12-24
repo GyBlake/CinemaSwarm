@@ -838,3 +838,18 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Commits: EP027 packet `f488e318376a9121611eed2782259d76e20ac6ae`; EP028 annotation `42ccc3f21958f25652975546b935e2f7a749b709`; EP028 state ledger `3f51ae88869787676f536bbdd28837d22311e2e0`; EP028 packet `7d65d2618d7b1e4325e4fa23800ba5ab38b2572f`; EP029 packet `98874fe08ac3b36bdcd84da2df1f4e14e2095154`; EP026 storyboard `49e2ae9ac8e9dbc330d4f97d4ac31600e006903c`; EP030 packet `b2776a376bcd98acc6c87c01fbd7559ffaa5d145`; EP028 packet audit `987d0e8697f34c53a6cf63052463af9d703ed7e6`; EP026 packet audit `8666a515227ff8a193bba0c879b96b8076a6c7d5`; continuity ledger `375ca3e7bd5d5e6788b9e8e513a928577b184c90`; gestation ledger `bd77e892ec76d85ae2ca59857bcadc0ddd16f922`.
 - No generated media, recorded music, playable render or published episode was produced. Specialist reviews and playtests remain unmeasured.
 - Next dependency: inspect EP031 screenplay/source/storyboard/state before packet; third-hour figures/actions remain unassigned until an exact Amduat witness/register is selected.
+
+
+## 2026-12-23 · EP031–EP036 production packets and continuity repairs
+
+- Inspected EP031–EP036 scripts, source annotations, storyboards, state ledger and audio cue entries before packet creation.
+- EP031: Usermaatre fragment supports Third-Hour reference; procession remains invented and morally unclassified.
+- EP032: Book of the Dead Chapter 126 / Papyrus of Nu EA10477 kept distinct from fictional series lake; no baboon transplant.
+- EP033: two lamp-bearing figures remain fictional and unnamed, distinct from Chapter 126.
+- EP034: daughter voice-only continuity rechecked against EP004. Repaired state ledger that had introduced a loaf in EP034, contradicting script/storyboard; no physical item in EP034.
+- EP035: Chapter 105 and 125C kept distinct; symbolic offering is not inventory, no physical eating, farmer obligation remains unresolved.
+- EP036: Wereshnefer sarcophagus 14.7.1a,b (380–300 BCE) supports hours 1–7; Djedmutesankh remains a separate later-hour witness. Repaired source annotation that mentioned vessel-bearers absent from current script and state wording that implied a specific Fourth-Hour region.
+- Created packets EP031–EP036; updated continuity ledger to 36 packets. Standalone screenplay count remains 40/150; 30 storyboard packets are textual plans.
+- Commits: EP031 `ac08d09ad68e64527dd3e2583e91ef2a80c2020e`; EP032 `deafe3b274db31f5f09b3fbe1ec4c11dd5444b8c`; EP033 `51a67b6b20f3da869e9dfed7c8e2659df81ca2b2`; EP034 state `65a7f0be135a44bd92addfaa9875cf93772e39e2`; EP034 packet `030763b7e7e17d767831dea6d911554d0a0ca011`; EP034 packet audit `26f4a2d4faddbd4050fe680a2ee0c117106065d6`; EP035 `91fb97315b06c01e098e021fda35fd0cac42b817`; EP036 annotation `7a250ead6b7157d60147148c975402c7d71107c4`; EP036 state `29ceaf271409a00f5fee0b497383c376a3f44295`; EP036 packet `39077dd4451cb5504ce1aa4e0bf63bc26105933`; EP036 packet audit `6371acc8c174eb8ef5d5d2abc316197d840b71f0`; continuity ledger `06d9de5a3175553c06f2e3007f86befbbc75d1b4`; gestation ledger `7cfc00982521c40b4786952aadc4ae82d93a6be8`.
+- No generated media, recorded music, playable render or published episode was produced. Specialist reviews and playtests remain unmeasured.
+- Next dependency: inspect EP037 screenplay/source/storyboard/state before packet; Sokar's specific form/register requires direct reference.
