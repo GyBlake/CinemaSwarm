@@ -609,3 +609,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Farmer and workers remain unnamed; no identities are fabricated. Pharaoh's personal name and Henu's papyrus line remain incomplete.
 - Cracked cartouche-shaped outline is symbolic only and contains no readable name; no historical king is assigned.
 - Farmer/granary obligation remains unresolved; sand/water and Henu's score interval continue.
+
+
+### EP030 screenplay continuity — 2026-12-23
+- Cartouche is explained as a royal-name enclosure; cracked empty wall is fictional symbolic damage.
+- No royal name, historical king, hieroglyph or sign arrangement is invented. Period selection and Egyptologist review remain required before final art.
+- Pharaoh's personal name and Henu's papyrus line remain incomplete; farmer/granary obligation and gold seal state persist.
+- Light handoff uses the existing fictional light tender; no historical procession or new character is introduced.
