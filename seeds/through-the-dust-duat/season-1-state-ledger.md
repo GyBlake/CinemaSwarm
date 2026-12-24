@@ -360,7 +360,7 @@
 - **Learning:** Judgment imagery is approached through specific textual traditions; this is a narrative threshold, not a claim of one universal sequence.
 - **State delta:** judgment is foreshadowed but not yet performed; Pharaoh's unresolved farmer obligation remains active; source-specific sequence is preserved.  
 - **Sound handoff:** distant scale resonance, no verdict motif; fifth-hour tone continues underneath.  
-- **Next hook:** a scribe's shadow crosses the scale.
+- **Next hook:** an unidentified shadow crosses the scale; EP042 examines the recorder role through a selected Book of the Dead witness.
 - **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
 
 ### EP 042 · THE WITNESS OF THOTH
