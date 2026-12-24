@@ -718,3 +718,29 @@
 
 **Phase status:** standalone screenplay drafts 23/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP024 The Solar Boat. Keep any solar-vessel image source-specific and separate from Pharaoh's boat; no divine crew is appropriated.
+
+
+## Run record — 2026-12-23 · EP024 The Solar Boat screenplay
+
+### Pre-edit evidence
+- Inspected EP024 source annotation, storyboard packet 021–025, EP023 screenplay and current Season I state ledger.
+- Annotation cites specific Met Amduat papyri but requires an exact witness/hour before assigning vessel silhouette, crew or iconographic details. It distinguishes solar barque imagery from other funerary boat models.
+
+### Changed
+- `scripts/season-1/EP024-the-solar-boat.md`: 90-second screenplay draft.
+- `storyboard-packet-021-025.md`: replaced detailed barque/crew imagery with an abstract distant vessel-shaped light; kept Pharaoh's boat separate.
+- `season-1-state-ledger.md`: recorded channel-mouth and no-crossing state.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] No detailed solar-vessel reconstruction without a selected witness/hour.
+- [x] Pharaoh's boat remains separate from solar barque; no divine crew is appropriated.
+- [x] Funerary boat models are not used as direct solar-barque templates.
+- [x] Channel is revealed but crossing is not completed.
+- [x] EP023 preview and all unresolved identity/obligation states persist.
+- [x] Recursive tree audit confirms twenty-four standalone screenplay files, EP001–EP024.
+- [ ] EP025–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 24/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP025 The Enemy in the Coil. Keep Apep/Apophis opposition source-aware; avoid a conventional monster duel or invented spell.
