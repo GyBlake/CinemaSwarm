@@ -78,7 +78,8 @@
     "episode_production_packets_001_020": "20 production packets present; EP018–EP020 packet set re-fetched and verified",
     "episode_production_packets_001_022": "22 production packets present; EP018–EP022 packet set re-fetched and verified",
     "episode_production_packets_001_026": "26 production packets present; EP018–EP026 packet set re-fetched and verified",
-    "episode_production_packets_001_030": "30 production packets present; EP018–EP030 packet set re-fetched and verified"
+    "episode_production_packets_001_030": "30 production packets present; EP018–EP030 packet set re-fetched and verified",
+    "episode_production_packets_001_036": "36 production packets present; EP018–EP036 packet set re-fetched and verified"
   },
   "not_verified_as_complete": [
     "specialist historical sign-off and Creator-controlled canon decisions",
@@ -100,8 +101,8 @@
     "music_motif_and_cue_registry": "150 score and 150 SFX/ambience cue plans imported; no recorded or mixed masters",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "EP018–EP030 production packets created and re-fetched; repaired EP019 gate state, EP021 ferryman hook, EP022/023 gold/plough/lake state, EP025/026 weapon-state references, and EP028 figure/water hook; tree inventory and packet ledger reconciled through EP030.",
-  "next_required_dependency": "Inspect EP031 screenplay, source annotation, storyboard and inherited state before creating its packet. Third-hour figures/actions remain unassigned until a specific Amduat witness/register is selected. Continue standalone screenplay drafting from EP041 only after inspecting its annotation and storyboard.",
+  "last_verified_work_unit": "EP018–EP036 production packets created and audited; repaired EP019/021/022/023/028/034/036 state hooks, EP025/026 weapon-state references, EP028/036 source-annotation drift; packet count 36 and script count 40 verified.",
+  "next_required_dependency": "Inspect EP037 screenplay, source annotation, storyboard and state ledger before creating its packet. Sokar's identity may be discussed as a distinct deity, but do not assign the current mound/figure a specific form or register without a direct reference. Continue standalone screenplay drafting from EP041 only after inspecting its annotation and storyboard.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -156,7 +157,7 @@
     "game_mechanic_register_entries": 150,
     "game_mechanic_register_status": "PASS_IMPORTED_DRAFTS_UNPLAYTESTED",
     "visual_direction_packets": 8,
-    "detailed_production_packets": 30
+    "detailed_production_packets": 36
   },
   "phase_3_audit": {
     "result": "PASS_STRUCTURAL_DRAFT_ONLY",
@@ -626,13 +627,13 @@
     "total": 150,
     "studioImported": 150,
     "importStatus": "PASS_CI_50724401101",
-    "detailedProductionPackets": 30,
+    "detailedProductionPackets": 36,
     "playtested": 0,
     "approved": 0,
     "status": "draft-not-playtested"
   },
   "visual_direction_progress": {
-    "packets": 30,
+    "packets": 36,
     "totalEpisodes": 150,
     "status": "draft-not-art-approved",
     "illustratedPanels": 0,
@@ -1017,5 +1018,149 @@
     "generatedMedia": 0,
     "scriptApproval": "not-approved",
     "sourceContext": "cartouche_function_checked; creator_period_selection_and_specialist_form_review_pending"
+  },
+  "episode_packet_progress_031": {
+    "episode": "duat-s1-e031",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-031.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-031 Observe Before Judging; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-016",
+      "UI-EP031-THIRD-HOUR-SOURCE",
+      "CHR-001",
+      "CHR-002",
+      "CHR-UNNAMED-PROCESSION-PLACEHOLDERS",
+      "FX-EP031-HEAT-SHIMMER"
+    ],
+    "incomingHandoff": "PASS_LOCAL_PREVIOUS_EPISODE_TO_CURRENT",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_NEXT_HANDOFF",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "sourceContext": "Usermaatre_04.2.539_third_hour; procession_invented"
+  },
+  "episode_packet_progress_032": {
+    "episode": "duat-s1-e032",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-032.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-032 Compare Source Context; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-017",
+      "UI-EP032-CH126-SCHEMATIC",
+      "FX-EP032-SURFACE-FLAMES",
+      "CHR-001",
+      "CHR-002",
+      "CHR-004",
+      "CHR-UNNAMED-LAMP-SILHOUETTES-001-002"
+    ],
+    "incomingHandoff": "PASS_LOCAL_PREVIOUS_EPISODE_TO_CURRENT",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_NEXT_HANDOFF",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "sourceContext": "Book_of_the_Dead_126_Papyrus_of_Nu_EA10477; series_lake_distinct"
+  },
+  "episode_packet_progress_033": {
+    "episode": "duat-s1-e033",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-033.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-033 Observe Boundary, Do Not Assign Identity; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-017",
+      "CHR-UNNAMED-LAMP-GUARDIANS-001-002",
+      "PROP-EP033-LAMPS-001-002",
+      "FX-EP033-PATH-BETWEEN-FLAMES",
+      "CHR-001",
+      "CHR-002",
+      "CHR-004",
+      "UI-EP033-SOURCE-BOUNDARY"
+    ],
+    "incomingHandoff": "PASS_LOCAL_PREVIOUS_EPISODE_TO_CURRENT",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_NEXT_HANDOFF",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "sourceContext": "Chapter_126_four_baboons_distinct_from_two_fictional_guardians"
+  },
+  "episode_packet_progress_034": {
+    "episode": "duat-s1-e034",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-034.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-034 Distinguish Memory from Textual Evidence; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-018",
+      "CHR-001",
+      "CHR-002",
+      "VOX-DAUGHTER-EP004-CANON",
+      "UI-EP034-SOURCE-CARDS",
+      "FX-EP034-LIGHT-DIM"
+    ],
+    "incomingHandoff": "PASS_LOCAL_PREVIOUS_EPISODE_TO_CURRENT",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_NEXT_HANDOFF",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "sourceContext": "Book_of_the_Dead_105_and_125C_separate; daughter_dialogue_modern"
+  },
+  "episode_packet_progress_035": {
+    "episode": "duat-s1-e035",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-035.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-035 Recognize Offering, Do Not Consume; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-019",
+      "PROP-EP035-SYMBOLIC-LOAF",
+      "PROP-EP035-SYMBOLIC-VESSEL",
+      "UI-EP035-SOURCE-CARDS",
+      "CHR-001",
+      "CHR-002",
+      "MEM-EP007-GRANARY-TRACE"
+    ],
+    "incomingHandoff": "PASS_LOCAL_PREVIOUS_EPISODE_TO_CURRENT",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_NEXT_HANDOFF",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "sourceContext": "Book_of_the_Dead_105_and_125C_separate; symbolic_offering_not_inventory"
+  },
+  "episode_packet_progress_036": {
+    "episode": "duat-s1-e036",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-036.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-036 Classify Scene Evidence Level; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-020",
+      "UI-EP036-WITNESS-CARDS",
+      "ENV-021",
+      "VEH-001",
+      "VEH-002",
+      "CHR-001",
+      "CHR-002",
+      "CHR-004"
+    ],
+    "incomingHandoff": "PASS_LOCAL_PREVIOUS_EPISODE_TO_CURRENT",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_NEXT_HANDOFF",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "sourceContext": "Wereshnefer_14.7.1a_b_hours_1_7; Djedmutesankh_later_hours_distinct"
   }
 }
