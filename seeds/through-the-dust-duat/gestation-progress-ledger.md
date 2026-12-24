@@ -1175,3 +1175,46 @@
 
 **Phase status:** standalone screenplay drafts 40/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP041. Inspect the next source annotation and storyboard before drafting; do not infer a title from prior planning notes.
+
+
+## Run record — 2026-12-23 · EP018 production packet and repository-state reconciliation
+
+### Pre-edit repository audit
+- Verified target branch ref and current tree before edits; initial audited head was `06c87494dbd7e135977a6b2384a31254916d5747`.
+- Recursive tree of `seeds/through-the-dust-duat` confirmed 17 production packets, EP001–EP017; EP018 packet was absent.
+- Recursive tree of the same world directory confirmed 30 storyboard packets covering EP001–EP150. Each packet contains five episode boards, for 750 planned shot rows. These are textual shot plans, not illustrated panels.
+- Recursive tree confirmed 40 standalone screenplay files, all in `scripts/season-1/`, EP001–EP040. No Season 2 or Season 3 screenplay files were present in the inspected tree. The 150 source annotations and 150 game-mechanic register entries are separate artifacts and must not be counted as screenplays.
+- Inspected EP016 and EP017 screenplay drafts, EP018 screenplay draft, storyboard packet 016–020, EP018 source annotation, the 150-episode audio cue sheet, continuity JSON and progress logs.
+- EP018's source annotation says the Book of Gates and Amduat are distinct compositions; the gate's exact design, guardian identity and challenge are dramatic invention unless an exact witness is selected.
+- Public references checked: Global Egyptian Museum Book of Gates entry; Museo Egizio research article on Amduat papyri; The Met Amduat Papyrus of Henettawy. None is evidence for the invented gate itself.
+
+### Changed
+- Created `episode-production-packet-018.md`: evidence boundary, classification mechanic, five-shot production direction, asset dependencies, continuous-score handoff, incoming/outgoing continuity and explicit acceptance states.
+- Updated `continuity-ledger.json`: corrected screenplay count to 40 verified standalone drafts (EP001–EP040), marked 110 remaining, recorded 18 production packets, and added EP018 packet state. Separated 150 source annotations and 150 mechanic drafts from screenplay count.
+- This ledger and `progress-log.md` updated with the same evidence and blockers.
+
+### Acceptance audit
+- [x] Existing EP018 screenplay inspected before packet creation.
+- [x] Existing EP018 storyboard inspected before packet creation.
+- [x] EP018 source annotation inspected before packet creation.
+- [x] EP017 residual-tone handoff and all unresolved states preserved.
+- [x] Book of Gates and Amduat kept distinct; no exact gate/guardian copied.
+- [x] Composite gate, three light bands and classifier mechanic labeled dramatic invention.
+- [x] Gate remains closed; no passage, reward or state reset.
+- [x] Continuous score inherits EP017's fragment; exact stem mapping remains unmeasured.
+- [x] Tree audit: 18 packets after creation; 40 standalone scripts; 30 storyboard packets.
+- [ ] Specialist Egyptology review.
+- [ ] EP018 first-time-player test (proposed 4/5 in 20 seconds) executed.
+- [ ] Exact approved music stem mapped; no recorded audio exists.
+- [ ] Generated assets, illustrated storyboards, playable render, publication and archive remain unverified.
+- [ ] CI for documentation commits after the audited head.
+
+### CI and commit evidence
+- EP018 packet commit: `db52d0b20bc4abf5ca6abf7e24d18edb5482a4e5`.
+- Continuity JSON reconciliation commit: `c23c4be48a5c4cef420b0c36ba594d91566abdc6`.
+- CI run `51507541686` succeeded on the pre-packet head `06c87494dbd7e135977a6b2384a31254916d5747`; it does not verify the new documentation commits. Vercel status on that pre-packet head reported build-rate-limit failure. Latest commits require their own check association.
+- Earlier audio credit shortfall remains recorded in the production log; balance and authorization were not rechecked or used in this run.
+
+**Phase status:** EP018 documentation packet PASS at local repository/source-boundary review only. Screenplay gate remains 40/150 first drafts. Audio, generated assets, render, publication and archive gates remain OPEN/BLOCKED/UNMEASURED as specified above.
+
+**Next eligible work:** inspect EP019 screenplay, source annotation, storyboard and state ledger; create EP019's production packet only after confirming no gate passage, no bread/inventory reset, and no erasure of the farmer obligation. Continue the screenplay sequence at EP041 only after inspecting its source annotation and storyboard.
