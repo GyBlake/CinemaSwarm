@@ -21,7 +21,7 @@
 | 1 | 0–12s | Close on syllable in air | Pharaoh repeats sound | Single note |
 | 2 | 12–30s | Tight on Henu | Warns not to complete what is unknown | Henu interval |
 | 3 | 30–50s | Soft memory insert: courtyard and child's hand | Pharaoh recalls learning to write | Childhood ambience |
-| 4 | 50–72s | Macro on one sign in palm | One fragment recovered | Name motif partly fills |
+| 4 | 50–72s | Macro on one abstract light mark in palm | One unassigned fragment is sensed; no hieroglyph or spelling appears | Name motif partly fills |
 | 5 | 72–100s | Wide on dark water and seventh pulse | New sequence begins | Distant cry |
 
 **Continuity:** one fragment only; full personal name remains Creator-controlled.
