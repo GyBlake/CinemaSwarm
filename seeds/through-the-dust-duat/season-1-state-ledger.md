@@ -528,3 +528,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Alignment plus stillness is the mechanic; failure/success use visible feedback and captions, so audio is not required.
 - Distant doorway remains closed; farmer obligation, Pharaoh's incomplete cartouche and Henu's missing line remain unresolved.
 - Exact returning motif/stem remains unmeasured pending music-session inspection; no audio master exists.
+
+
+### EP018 screenplay continuity — 2026-12-23
+- EP018 gate is a composite dramatic gate, not a reconstruction of the Book of Gates or Amduat.
+- Guarded gates/scenes are discussed only at composition level; no named guardian, copied vignette or ancient inscription is introduced.
+- Book of Gates and Amduat remain distinct. The gate remains closed; its light response is not passage.
+- EP017's motif fragment arrives; exact stem mapping remains unmeasured. Henu, Pharaoh, papyrus, name, gold and farmer-memory states persist.
