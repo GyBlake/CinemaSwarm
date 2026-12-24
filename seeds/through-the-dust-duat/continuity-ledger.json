@@ -14,8 +14,8 @@
     "0_nucleus": "pass",
     "1_world_genesis": "pass_draft_foundation",
     "2_season_architecture": "pass_draft_architecture_3_seasons_150_episodes",
-    "3_episode_scripts": "40 standalone screenplay drafts verified by recursive repository tree (EP001–EP040, Season 1); 110 remaining; 150 source annotations are research records, not scripts",
-    "4_storyboards": "30 storyboard packets covering EP001–EP150; 750 planned shot rows; textual planning only, illustrated panels unmeasured",
+    "3_episode_scripts": "40 standalone screenplay drafts verified by recursive tree (EP001–EP040, Season 1); 110 remaining; source annotations and game-mechanic drafts are separate artifacts",
+    "4_storyboards": "30 storyboard packets cover EP001–EP150; 750 planned shot rows; textual planning only, illustrated panels unmeasured",
     "5_audio_music": "150_score_and_150_sfx_plans_imported; 0_recorded_audio_masters; generation_credit_blocked",
     "6_assets": "43 reusable asset plans; 16 reference-linked; 27 open; 16 one-shot dependencies; 1 generated environment concept preview pending review; 0 approved media",
     "7_render_edit": "unmeasured; 0_rendered_episode_masters_verified",
@@ -74,7 +74,8 @@
     "society_template": "SOC-EMBALMING-WORKCREW-001_draft_evidence_bound",
     "latest_ci": "50724401101_success_tests_build_python_compile_and_pytest",
     "screenplay_batch_001_040": "present_first_draft_40_scripts; recursive tree count verified",
-    "episode_production_packets_001_017": "17 production packets present; EP018 added in current work unit"
+    "episode_production_packets_001_017": "17 production packets present; EP018 added in current work unit",
+    "episode_production_packets_001_020": "20 production packets present; EP018–EP020 packet set re-fetched and verified"
   },
   "not_verified_as_complete": [
     "specialist historical sign-off and Creator-controlled canon decisions",
@@ -96,8 +97,8 @@
     "music_motif_and_cue_registry": "150 score and 150 SFX/ambience cue plans imported; no recorded or mixed masters",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "EP018 production packet created and audited against existing EP018 screenplay, storyboard, source annotation, EP017 handoff and external source references; repository tree verified 17 packets, 40 standalone scripts EP001–EP040, 30 storyboard packets; CI 51507541686 success on pre-packet head 06c87494dbd7e135977a6b2384a31254916d5747; latest documentation commit db52d0b pending CI association.",
-  "next_required_dependency": "Continue ordered production packets with EP019 after inspecting its screenplay, source annotation, storyboard and inherited state; independently continue standalone scripts from EP041 only after its source annotation and storyboard are inspected. Resolve stale script-count claims; no audio generation without confirmed credit availability and explicit approval.",
+  "last_verified_work_unit": "EP018–EP020 production packets created and re-fetched; EP019 state-ledger gate-opening contradiction repaired; recursive tree verified 20 packets, 40 standalone scripts EP001–EP040, 30 storyboard packets; all new media counts remain zero/unverified.",
+  "next_required_dependency": "Continue EP021 production packet after inspecting its screenplay, source annotation, storyboard and inherited state; separately continue standalone screenplay drafting at EP041 only after inspecting its source annotation and storyboard. Reconcile Studio import and production ledgers with the verified 40-script repository count.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -152,7 +153,7 @@
     "game_mechanic_register_entries": 150,
     "game_mechanic_register_status": "PASS_IMPORTED_DRAFTS_UNPLAYTESTED",
     "visual_direction_packets": 8,
-    "detailed_production_packets": 18
+    "detailed_production_packets": 20
   },
   "phase_3_audit": {
     "result": "PASS_STRUCTURAL_DRAFT_ONLY",
@@ -622,13 +623,13 @@
     "total": 150,
     "studioImported": 150,
     "importStatus": "PASS_CI_50724401101",
-    "detailedProductionPackets": 18,
+    "detailedProductionPackets": 20,
     "playtested": 0,
     "approved": 0,
     "status": "draft-not-playtested"
   },
   "visual_direction_progress": {
-    "packets": 18,
+    "packets": 20,
     "totalEpisodes": 150,
     "status": "draft-not-art-approved",
     "illustratedPanels": 0,
@@ -718,6 +719,51 @@
     "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
     "crossEpisodeContinuity": "UNMEASURED_EP018_TO_EP019",
     "externalReferences": "checked_2026-12-23_specialist_review_unmeasured",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved"
+  },
+  "episode_packet_progress_019": {
+    "episode": "duat-s1-e019",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-019.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-019 Three Questions, No False Clearance; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-008",
+      "UI-EP019-THREE-MARKS",
+      "FX-EP019-THREE-LIGHT-RESPONSES",
+      "CHR-001",
+      "CHR-002",
+      "MEM-EP007-GRANARY-TRACE"
+    ],
+    "incomingHandoff": "PASS_LOCAL_EP018_TO_EP019",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_EP019_TO_EP020",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "stateLedgerRepair": "EP019_GATE_REMAINS_CLOSED_CONFIRMED"
+  },
+  "episode_packet_progress_020": {
+    "episode": "duat-s1-e020",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-020.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-020 Observe Before Touching; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-008",
+      "ENV-009",
+      "CHR-001",
+      "CHR-002",
+      "PROP-EP020-SEALED-VESSEL",
+      "CHR-UNNAMED-WATCHER-PLACEHOLDER"
+    ],
+    "incomingHandoff": "PASS_LOCAL_EP019_TO_EP020",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_EP020_TO_EP021",
     "studioImport": "not-verified",
     "generatedMedia": 0,
     "scriptApproval": "not-approved"
