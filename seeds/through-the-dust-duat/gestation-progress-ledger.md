@@ -289,3 +289,33 @@
 - [ ] Storyboard illustration, generated assets, recorded audio, playable renders, publication and archive remain open.
 
 **Phase status:** standalone screenplay drafts 6/150. This direct file inventory supersedes any earlier summary that described 150 full scripts as complete; episode slates, source annotations, cue sheets and production packets are not full screenplay files.
+
+
+## Run record — 2026-12-23 · EP007 screenplay and continuity repair
+
+### Pre-edit evidence
+- Inspected EP007's canonical source annotation, storyboard packet 006–010, EP006 screenplay, and Season I state ledger.
+- EP007's road and memory-footprint mechanic are explicitly DRAMATIC INVENTION; no historical route or universal Duat map is supported.
+- Audit found the EP006 screenplay, storyboard and state ledger disagreed: the screenplay had no guardian or daughter voice, while the storyboard/state ledger implied both. The storyboard and state ledger were repaired to match the screenplay before advancing.
+
+### Changed
+- `scripts/season-1/EP007-the-dust-road.md`: created a 90-second screenplay draft.
+- `storyboard-packet-006-010.md`: aligned EP006 shots and continuity to the screenplay; removed unsupported guardian/daughter staging.
+- `season-1-state-ledger.md`: reconciled EP004–EP006 sound, character and next-hook states with the actual screenplay drafts.
+- `episode-production-packet-017.md`: corrected the evidence note after locating the canonical EP017 annotation in `script-source-annotations-001-020.md`; the sound-erasing sand remains explicitly fictional.
+- This ledger and the progress log updated.
+
+### Acceptance audit
+- [x] EP007 source annotation and storyboard inspected before drafting.
+- [x] EP007 road/footprint mechanic is labeled dramatic invention.
+- [x] No ancient place-name or fixed Duat route is invented.
+- [x] Farmer/granary injustice is seeded as unresolved memory, not asserted as established fact.
+- [x] Boatman remains off-screen until EP008.
+- [x] EP006 storyboard and state ledger now match the EP006 screenplay.
+- [x] EP017 canonical source annotation located and packet provenance corrected.
+- [x] Recursive tree re-audit confirms seven standalone screenplay files EP001–EP007.
+- [ ] EP008–EP150 screenplay drafts.
+- [ ] Specialist review, storyboard illustration, generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 7/150. No generated asset, recorded audio, playable rendered master or published episode is claimed.
+**Next sequential dependency:** inspect EP008's source annotation and existing storyboard, then draft The First Ferryman while distinguishing the Met's funerary boat model from solar-barque compositions.
