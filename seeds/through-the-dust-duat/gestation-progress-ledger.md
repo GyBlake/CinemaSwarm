@@ -256,3 +256,36 @@
 
 **Phase status:** EP016 packet and storyboard correction committed as draft planning artifacts. No generated asset, recorded audio, playable render or published episode.
 **Next eligible dependency:** inspect EP017's source annotation and storyboard; preserve the sound-erasing sand as dramatic invention and make the silence mechanic fair and legible.
+
+
+## Run record — 2026-12-23 · EP004–EP006 screenplay tranche
+
+### Pre-edit repository audit
+- Inspected the target branch head and recursive Git tree before editing.
+- Direct tree enumeration found exactly three standalone screenplay files in `scripts/season-1`: EP001, EP002 and EP003. The production packets for later episodes are planning artifacts, not substitutes for full screenplays.
+- Inspected the canonical EP004–EP006 source annotations, EP001–005 storyboard packet, season architecture, music score bible and episode audio cue map.
+- EP004 source annotation separates UCL Digital Egypt's Book of the Dead Chapter 23 text witness from the Met tomb-chapel visual witness. No ritual wording was quoted.
+- EP005 source annotation keeps British Museum EA61884 ba-bird imagery distinct from scholarship on offerings and ka.
+- EP006 source annotation does not assign a primary-text witness to the literal gate test; the password mechanic therefore remains explicitly fictional.
+
+### Changed
+- `scripts/season-1/EP004-the-mouth-opens.md`: 90-second screenplay draft.
+- `scripts/season-1/EP005-the-two-companions.md`: 95-second screenplay draft.
+- `scripts/season-1/EP006-a-name-is-a-door.md`: 90-second screenplay draft.
+- This ledger and the production progress log updated to reconcile the measured script inventory.
+
+### Acceptance audit
+- [x] All three source annotations inspected before drafting.
+- [x] All three drafts target 1–2 minutes.
+- [x] EP004 does not quote an ancient formula or identify an unsupported ritual implement.
+- [x] EP005 distinguishes ba and ka and labels personifications as teaching metaphors.
+- [x] EP006 labels the literal password gate and abstract symbols as dramatic invention.
+- [x] Personal name remains withheld; Henu's missing papyrus interval remains unresolved.
+- [x] Afrocentric Ta-Merry Kemet visual direction and world canon isolation are preserved.
+- [x] Score motifs are inherited and evolved; no audio master is claimed.
+- [x] Recursive tree re-audit confirms six standalone screenplay files, EP001–EP006, with no gaps in that range.
+- [ ] Screenplay specialist review.
+- [ ] EP007–EP150 full screenplay drafts.
+- [ ] Storyboard illustration, generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 6/150. This direct file inventory supersedes any earlier summary that described 150 full scripts as complete; episode slates, source annotations, cue sheets and production packets are not full screenplay files.
