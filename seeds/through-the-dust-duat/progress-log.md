@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (6/150) | Direct recursive tree audit: six standalone screenplay files EP001–006; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (7/150) | Direct recursive tree audit: seven standalone screenplay files EP001–007; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -442,3 +442,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit after commits found six standalone screenplay files, EP001–006. This corrects the earlier Phase 3 summary that claimed 150 complete scripts; slates, source annotations, cue sheets and production packets are not screenplays.
 - Current screenplay gate: 6/150 drafts. No specialist approval, generated asset, recorded audio, playable master or published episode is claimed.
 - Next sequential script dependency: EP007 The Dust Road. Preserve the established Pharaoh/Henu/boatman/ren/score state and inspect its source annotation and storyboard before drafting.
+
+
+## 2026-12-23 · EP007 screenplay and continuity repair
+
+- Created standalone EP007 screenplay draft, 90-second target. Its ash road and memory-bearing footprints are explicitly fictional; no universal Duat map or ancient place-name is asserted.
+- Reconciled EP006 screenplay/storyboard/state-ledger mismatch. The screenplay's closed gate, abstract marks, no guardian, and no daughter voice now govern the storyboard and state ledger.
+- Located the canonical EP017 annotation in `script-source-annotations-001-020.md` and corrected EP017 packet provenance. Its sound-erasing sand is explicitly dramatic invention; the earlier note only meant a different attempted per-episode path was absent.
+- Recursive tree audit confirms seven standalone screenplay files EP001–007. Phase 3 remains IN PROGRESS, 7/150; no downstream planning packet counts as a full screenplay.
+- No rendered audiovisual media, recorded score, approved generated asset, or published episode is claimed.
+- Next sequential dependency: EP008 The First Ferryman. Inspect source annotation and storyboard, distinguish funerary boat models from the Amduat solar barque, and carry forward the unresolved farmer-memory thread.
