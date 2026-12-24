@@ -6,13 +6,13 @@
 **Runtime:** 80–95 sec · **Beat:** observe before crossing.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–15s | Wide lake surface, blades rising like reeds | Boat reaches shore; blades turn | Metal-under-water tone |
-| 2 | 15–30s | Close on Pharaoh's shadow near blade | Hazard reacts to careless movement | Held low string |
-| 3 | 30–48s | Insert on shoreline signs | Henu insists on reading the source/context | Finger on stone |
-| 4 | 48–70s | Over-shoulder on Pharaoh tracing signs without touching water | Blades stop turning | Tone steadies |
-| 5 | 70–95s | Medium on ferryman turning away | Sign recognized; passage unresolved | Single metallic note |
+| 1 | 0–14s | Wide lake surface visible beyond closed composite gate | Boat remains on near side; blade-like forms rise like reeds | Metal-under-water tone |
+| 2 | 14–34s | Close on current and blade forms | Visible current turns blades; no one enters water | Held low string |
+| 3 | 34–54s | Insert on surface and current direction | Player observes rotation; simple modern overlay, no shoreline inscription | Water/metal texture |
+| 4 | 54–74s | Over-shoulder on Pharaoh, Henu and ferryman | They identify the hazard as a fictional composite; no crossing | Tone steadies |
+| 5 | 74–90s | Medium on ferryman turning boat slightly away | Boat remains near side; ferryman refuses blind passage | Single metallic note into EP022 |
 
-**Continuity:** lake is composite until source-matched; no crossing yet.
+**Continuity:** lake and blades are dramatic invention; gate remains closed; no crossing or resource change; ferryman is the same unnamed fictional character.
 
 ## EP 022 — THE FERRYMAN'S PRICE
 **Runtime:** 85–100 sec · **Beat:** restitution cannot be purchased with gold.
