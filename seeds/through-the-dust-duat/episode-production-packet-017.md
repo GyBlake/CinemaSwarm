@@ -9,9 +9,9 @@
 
 ## 1. Evidence boundary
 
-The currently inspected repository material for this unit includes the EP016 production packet, the 016–020 storyboard packet, the EP015 production packet, and the project progress log. A dedicated EP017 source-annotation file was not located at the attempted path `seeds/through-the-dust-duat/source-annotations/017.md`; therefore this packet does not claim that an episode-specific source annotation has been reviewed.
+The canonical EP017 source annotation was subsequently located in `seeds/through-the-dust-duat/script-source-annotations-001-020.md`. It classifies the sound-erasing sand and its physical rules as DRAMATIC INVENTION and cites the project cosmology/source matrix as a guardrail against turning the invented road into a universal Duat map.
 
-**Historical status:** UNMEASURED pending retrieval and review of the canonical EP017 source annotation and its cited primary/secondary references. Do not add historical claims about acoustics, sand, gates, names, or ritual practice until that review is complete.
+**Historical status:** the episode's central hazard is verified as dramatic invention by the canonical annotation. No historical claim about sound-erasing sand is made. The cited source matrix remains a broad research scaffold, not evidence for the hazard.
 
 **Dramatic invention:** the dune region that suppresses voices and selected sound is a fictional puzzle environment. It is not presented as a universal map, ancient doctrine, attested ritual, or archaeological fact. The oar's memory behavior from EP016 also remains fictional.
 
