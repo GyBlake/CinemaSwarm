@@ -513,3 +513,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Provisional role labels are descriptive only; personal names, biographies, powers and final designs remain unassigned pending creator approval.
 - Pharaoh remains on his own boat; distant solar light remains separate. Henu's papyrus and missing interval, Pharaoh's withheld name, gold and farmer-memory persist.
 - No inventory item is acquired or consumed; the oar is a visual handoff only.
+
+
+### EP016 screenplay and memory-state reconciliation — 2026-12-23
+- EP007 established an empty granary, measuring vessel, waiting workers and Pharaoh's failure to verify the stores report.
+- EP016 expands those exact memory fragments through the fictional memory-bearing oar.
+- The earlier packet/storyboard references to a confiscated plough and failed provision promise were unsupported by the actual EP007 screenplay and have been removed.
+- The farmer obligation remains unresolved; acknowledgment is not restitution. No farmer identity or new present-time encounter is invented.
