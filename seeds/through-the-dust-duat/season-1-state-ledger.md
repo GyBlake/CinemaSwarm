@@ -637,3 +637,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - No named deity, copied iconography or ancient dialogue is used.
 - Path appears between flames but remains uncrossed; distant human voice cues EP034 without identifying a new character.
 - Lake, boat, ferryman, Henu, gold, farmer-memory and unresolved identity states persist.
+
+
+### EP034 screenplay continuity — 2026-12-23
+- Daughter's voice is the same off-screen voice from EP004; no body, apparition, new biography or personal name.
+- Book of the Dead 105 and 125C are separate textual contexts for sustenance/offerings; neither is presented as the daughter's exact dialogue.
+- No ancient formula is quoted; no physical bread/water item appears and no inventory state changes.
+- Henu, Pharaoh, farmer obligation, gold and unresolved name/papyrus states persist.
