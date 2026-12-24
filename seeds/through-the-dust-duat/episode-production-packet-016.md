@@ -15,7 +15,7 @@ EP015 ends with the two boats maintaining a narrow light path between them. EP01
 - Pharaoh remains aboard VEH-001; the distant solar vessel remains separate.
 - Henu (CHR-002) remains the same guide with the same papyrus and unresolved line/name.
 - Pharaoh's cartouche remains incomplete; no new name fragment is recovered.
-- The farmer/provisioning memory seeded in EP007 remains unresolved: confiscated plough and failed provision promise. This episode makes the obligation more explicit but does not complete restitution.
+- The farmer/provisioning memory seeded in EP007 remains unresolved: empty granary, measuring vessel, waiting workers, and Pharaoh's admission that he ordered stores counted but did not verify the result. No confiscated plough or specific failed promise is established by the screenplay.
 - The oar's memory-bearing behavior is dramatic invention, not an attested artifact or spell.
 - No new recurring character is introduced. Any farmer image is a memory fragment, not a present-day encounter or new character biography.
 - Crown remains abandoned; sword remains lost; gold seal and bread states remain unchanged.
@@ -38,7 +38,7 @@ No invented ancient quotation, hieroglyphic inscription, or unsupported historic
 
 ### Player experience
 1. A wooden oar lies across Pharaoh's boat and does not move when he pulls.
-2. The player inspects the oar and sees a brief memory fragment: a farmer's empty granary and a confiscated plough.
+2. The player inspects the oar and sees a brief memory fragment: an empty granary, measuring vessel and waiting workers.
 3. Pharaoh must state both the action he ordered and the consequence he failed to verify.
 4. The oar responds only when he acknowledges the gap between royal intention and lived outcome.
 5. Acknowledgment does not erase the debt or restore the plough. The obligation remains active for later restitution.
@@ -50,7 +50,7 @@ No invented ancient quotation, hieroglyphic inscription, or unsupported historic
 - The event changes knowledge and accountability, not inventory.
 - The farmer's identity, location, and future appearance remain unassigned beyond the established memory.
 
-**State flags:** `farmer_obligation_explicit=true`, `confiscated_plough_not_returned=true`, `provision_promise_not_fulfilled=true`, `oar_memory_function_dramatic_invention=true`, `restitution_not_completed=true`, `pharaoh_crown_still_abandoned=true`, `henu_missing_interval_unresolved=true`.
+**State flags:** `farmer_memory_granary_and_measure=true`, `farmer_obligation_unresolved=true`, `oar_memory_function_dramatic_invention=true`, `restitution_not_completed=true`, `pharaoh_crown_still_abandoned=true`, `henu_missing_interval_unresolved=true`.
 
 **Narrative payoff:** Pharaoh begins distinguishing what he intended as king from what his actions actually did to others.
 
