@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (27/150) | Direct recursive tree audit: twenty-seven standalone screenplay files EP001–027; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (28/150) | Direct recursive tree audit: twenty-eight standalone screenplay files EP001–028; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -643,3 +643,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms twenty-seven standalone screenplay files EP001–EP027. Phase 3 remains IN PROGRESS, 27/150.
 - No generated assets, recorded audio, playable render or published episode is claimed.
 - Next sequential dependency: EP028 The Second Hour, requiring exact source context before any hour-specific figure or scene is visualized.
+
+
+## 2026-12-23 · EP028 The Second Hour
+
+- Created EP028 screenplay draft, 90-second target. The Second Hour is tied to the Amduat, not a generic room/level.
+- Added the Met's Usermaatre sarcophagus fragment (04.2.539, 360–300 BCE) as a distinct witness preserving the first, second and third hours. Djedmutesankh papyrus remains a separate 11th/12th-hour witness.
+- Removed the unverified water-pouring figure from the storyboard and annotation; no figure/identity is copied.
+- Recursive tree audit confirms twenty-eight standalone screenplay files EP001–EP028. Phase 3 remains IN PROGRESS, 28/150.
+- No generated assets, recorded audio, playable render or published episode is claimed.
+- Next sequential dependency: EP029, following its source annotation and storyboard inspection.
