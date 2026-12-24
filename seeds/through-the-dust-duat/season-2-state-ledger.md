@@ -439,3 +439,11 @@
 - No named gate, guardian, deity, inscription or hieroglyph is copied or invented.
 - Player leaves an abstract mark unassigned until its composition, scene and role are known; no gate opens and no resource changes.
 - Seven-pulse motif recedes as a memory device; night theme continues. Farmer obligation, gold seal, incomplete ren and Henu's missing papyrus interval persist.
+
+
+### EP052 screenplay continuity — 2026-12-23
+- The abstract mark and fictional wall from EP051 persist; no historical name, gate or guardian is introduced.
+- The looping corridor and boat/serpent morph are dramatic invention; serpent is not Apep.
+- Pharaoh learns to inspect composition, scene and role before assigning a label. No name, resource, gate or location is unlocked.
+- Ren, Henu's missing line, farmer obligation and gold seal remain unresolved/preserved.
+- The fractured name tone leads to a quiet reading pulse; stone-slide sound carries into EP053.
