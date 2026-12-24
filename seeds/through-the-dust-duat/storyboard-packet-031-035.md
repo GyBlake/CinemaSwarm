@@ -30,13 +30,13 @@
 **Runtime:** 80–95 sec · **Beat:** observe protective function without overclaiming.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–12s | Medium-wide lamp bearers at far bank | They turn toward travelers | Steady fire tone |
-| 2 | 12–28s | Close on first guardian | Asks what fire protects | Lamp resonance |
-| 3 | 28–48s | Reverse on Pharaoh studying boundary | He sees passage framed by fire | Low string shifts |
-| 4 | 48–68s | Close on Henu | Observation distinguished from source interpretation | Henu motif |
-| 5 | 68–95s | Wide path appears between flames | Voice crosses lake | Living voice enters |
+| 1 | 0–14s | Medium-wide two lamp-bearing silhouettes at far bank | They turn toward travelers; faces/attributes remain indistinct | Steady fire tone |
+| 2 | 14–34s | Close on first fictional guardian | Asks what flame protects; no source identity | Lamp resonance |
+| 3 | 34–54s | Insert on separate Chapter 126 reference card | Four baboons/Ra's boat are shown only as editorial text; two lamp figures remain separate | Low string shifts |
+| 4 | 54–74s | Close on Henu and Pharaoh | Henu distinguishes source interpretation from the fictional guardians | Henu motif |
+| 5 | 74–90s | Wide path between flames | Path appears but boat does not cross; distant human voice enters for EP034 | Fire tone plus distant voice |
 
-**Continuity:** guardians unnamed; fire meaning not generalized.
+**Continuity:** two guardians are unnamed fictional placeholders, not Chapter 126 baboons; lake remains uncrossed.
 
 ## EP 034 — A VOICE FROM THE TOMB
 **Runtime:** 85–100 sec · **Beat:** living/dead relationship through recitation.
