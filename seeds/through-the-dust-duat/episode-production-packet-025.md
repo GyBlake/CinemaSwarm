@@ -100,7 +100,7 @@ No weapon or sword asset is required. No generated image, model, animation, voic
 - Attendants and ferryman remain in their established roles.
 - Continuous score carries disruption and oar rhythm forward.
 
-**Continuity defect found and repaired:** the cross-packet footer in `storyboard-packet-021-025.md` said EP025 “loses sword,” contradicting EP025 screenplay, annotation and state ledger. The storyboard footer now says no weapon is present or lost and no sword state is established. The revised storyboard must be re-fetched after the edit.
+**Continuity defect found and repaired:** the cross-packet footer in `storyboard-packet-021-025.md` said EP025 “loses sword,” contradicting EP025 screenplay, annotation and state ledger. The storyboard footer now says no weapon is present or lost and no sword state is established. The revised storyboard was re-fetched and verified after the edit.
 
 ## 8. Acceptance status
 
@@ -115,7 +115,7 @@ No weapon or sword asset is required. No generated image, model, animation, voic
 | No sword/weapon state | PASS · SCRIPT/ANNOTATION CHECK |
 | Attendants remain fictional and unnamed | PASS · SCRIPT/STORYBOARD CHECK |
 | Threat remains active; no victory claimed | PASS · SCRIPT/STORYBOARD CHECK |
-| Storyboard cross-packet weapon-state repair | PASS · COMMITTED EDIT; RE-FETCH REQUIRED |
+| Storyboard cross-packet weapon-state repair | PASS · RE-FETCHED AND VERIFIED |
 | Specialist historical review / exact witness | UNMEASURED |
 | Playtest | NOT RUN |
 | Generated assets / recorded audio | NONE VERIFIED |
