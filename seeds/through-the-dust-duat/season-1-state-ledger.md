@@ -440,7 +440,7 @@
 
 - **Pharaoh's ren:** one fragment recovered; full personal name intentionally unassigned.
 - **Royal identity:** crown abandoned at the Sokar mound; cartouche remains symbolically fractured.
-- **Farmer obligation:** confiscated plough and failed provision promise identified; restitution not yet completed.
+- **Farmer obligation:** empty granary, measuring vessel and waiting workers; Pharaoh did not verify the stores report identified; restitution not yet completed.
 - **Provision:** loaf used at the gate; offering bread in EP 035 was not acquired as inventory.
 - **Sword:** lost during the Apep encounter; not recovered.
 - **Ba / ka:** introduced as distinct personhood concepts; visual personifications remain explicitly dramatic.
