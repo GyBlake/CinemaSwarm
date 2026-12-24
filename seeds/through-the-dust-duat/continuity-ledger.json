@@ -76,7 +76,8 @@
     "screenplay_batch_001_040": "present_first_draft_40_scripts; recursive tree count verified",
     "episode_production_packets_001_017": "17 production packets present; EP018 added in current work unit",
     "episode_production_packets_001_020": "20 production packets present; EP018–EP020 packet set re-fetched and verified",
-    "episode_production_packets_001_022": "22 production packets present; EP018–EP022 packet set re-fetched and verified"
+    "episode_production_packets_001_022": "22 production packets present; EP018–EP022 packet set re-fetched and verified",
+    "episode_production_packets_001_026": "26 production packets present; EP018–EP026 packet set re-fetched and verified"
   },
   "not_verified_as_complete": [
     "specialist historical sign-off and Creator-controlled canon decisions",
@@ -98,8 +99,8 @@
     "music_motif_and_cue_registry": "150 score and 150 SFX/ambience cue plans imported; no recorded or mixed masters",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "EP018–EP022 production packets created and re-fetched; EP019 gate-state, EP021 ferryman-hook, and EP022/EP023 farmer/gold/lake state-ledger contradictions repaired; tree audit now 22 packets, 40 standalone scripts EP001–EP040, 30 storyboard packets.",
-  "next_required_dependency": "Inspect EP023 screenplay, source annotation, storyboard and inherited state before the next packet; preserve Aaru as a source-dependent glimpse, not arrival or a universal Duat route. Separately inspect EP041 source annotation and storyboard before resuming screenplay drafting. No media completion claim.",
+  "last_verified_work_unit": "EP018–EP026 production packets created and re-fetched; EP019 gate-state, EP021 ferryman hook, EP022/023 gold/plough/lake state, EP025 storyboard weapon note and EP026 source-annotation weapon note reconciled against scripts/storyboards; recursive tree inventory updated through EP026.",
+  "next_required_dependency": "Inspect EP027 screenplay, source annotation, storyboard and inherited state before creating its packet; preserve rope mechanism as dramatic invention and the three established fictional attendants. Continue standalone screenplay drafting from EP041 only after inspecting its annotation and storyboard.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -154,7 +155,7 @@
     "game_mechanic_register_entries": 150,
     "game_mechanic_register_status": "PASS_IMPORTED_DRAFTS_UNPLAYTESTED",
     "visual_direction_packets": 8,
-    "detailed_production_packets": 22
+    "detailed_production_packets": 26
   },
   "phase_3_audit": {
     "result": "PASS_STRUCTURAL_DRAFT_ONLY",
@@ -624,13 +625,13 @@
     "total": 150,
     "studioImported": 150,
     "importStatus": "PASS_CI_50724401101",
-    "detailedProductionPackets": 22,
+    "detailedProductionPackets": 26,
     "playtested": 0,
     "approved": 0,
     "status": "draft-not-playtested"
   },
   "visual_direction_progress": {
-    "packets": 22,
+    "packets": 26,
     "totalEpisodes": 150,
     "status": "draft-not-art-approved",
     "illustratedPanels": 0,
@@ -817,5 +818,106 @@
     "generatedMedia": 0,
     "scriptApproval": "not-approved",
     "stateLedgerRepair": "NO_PLOUGH_NO_LEVY_GOLD_RETURNED_LAKE_UNCROSSED_VERIFIED"
+  },
+  "episode_packet_progress_023": {
+    "episode": "duat-s1-e023",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-023.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-023 Image Versus Arrival; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-010",
+      "ENV-011",
+      "VEH-001",
+      "CHR-001",
+      "CHR-002",
+      "CHR-004",
+      "FX-EP023-FIELD-FADE",
+      "UI-EP023-ARRIVAL-STATUS"
+    ],
+    "incomingHandoff": "PASS_LOCAL_EP022_TO_EP023",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_EP023_TO_EP024",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "sourceContext": "Book_of_the_Dead_Chapter_110_Fields_of_Hetep; specialist_review_unmeasured"
+  },
+  "episode_packet_progress_024": {
+    "episode": "duat-s1-e024",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-024.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-024 Follow the Channel, Not the Vessel; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-010",
+      "ENV-012",
+      "VEH-001",
+      "CHR-001",
+      "CHR-002",
+      "CHR-004",
+      "FX-EP024-CHANNEL-REVEAL",
+      "FX-EP024-UNDERWATER-COIL"
+    ],
+    "incomingHandoff": "PASS_LOCAL_EP023_TO_EP024",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_EP024_TO_EP025",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "sourceContext": "Amduat_papyri_specific_witnesses_not_hour_selected"
+  },
+  "episode_packet_progress_025": {
+    "episode": "duat-s1-e025",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-025.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-025 Hold the Vessel Steady; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-010",
+      "FX-EP025-COIL-SHIFT",
+      "VEH-001",
+      "VEH-002",
+      "CHR-001",
+      "CHR-002",
+      "CHR-004",
+      "CHR-UNNAMED-ATTENDANTS-001-003"
+    ],
+    "incomingHandoff": "PASS_LOCAL_EP024_TO_EP025",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_EP025_TO_EP026",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "sourceContext": "Apep_solar_opposition_interpretive_frame; exact_text_witness_unmeasured",
+    "stateLedgerRepair": "storyboard_no_sword_state_corrected_and_verified"
+  },
+  "episode_packet_progress_026": {
+    "episode": "duat-s1-e026",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-026.md",
+    "version": "0.1.0",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-026 Maintain the Shared Rhythm; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-010",
+      "FX-EP026-COIL-RETREAT",
+      "VEH-001",
+      "VEH-002",
+      "CHR-001",
+      "CHR-002",
+      "CHR-004",
+      "CHR-UNNAMED-ATTENDANTS-001-003"
+    ],
+    "incomingHandoff": "PASS_LOCAL_EP025_TO_EP026",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_EP026_TO_EP027",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "stateLedgerRepair": "source_annotation_no_sword_state_corrected_and_verified"
   }
 }
