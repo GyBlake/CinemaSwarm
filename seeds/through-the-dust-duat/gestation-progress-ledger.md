@@ -1348,3 +1348,50 @@
 **Phase status:** EP023–EP026 packets pass local source-boundary and continuity checks only. Script count remains 40/150; packet count is 26. No approved/generated media, recorded audio, playable render or published episode is claimed.
 
 **Next eligible work:** inspect EP027 screenplay, source annotation, storyboard and state ledger. Keep the rope/timed-pull mechanic fictional, retain the three established attendants, and do not connect their craft to the solar barque.
+
+
+## Run record — 2026-12-23 · EP027–EP030 packets and source-boundary repairs
+
+### Pre-edit inspection
+- Inspected EP027 screenplay, annotation, storyboard, state and audio cue. Rope/timed-pull is explicit dramatic invention; only the three established fictional attendants appear, and the rope links the fictional craft, not the solar barque.
+- Inspected EP028 screenplay, annotation, storyboard, state and audio cue. Usermaatre fragment (04.2.539; 360–300 BCE) is a separate witness for the first–third hours; Djedmutesankh papyrus is a distinct later-hour witness. The current script shows no water-pouring figure.
+- Found and repaired EP028 annotation drift: it still described an unnamed water-pouring figure. The annotation now says the current script shows no figure and the water-like line/abstract panel are invented.
+- Found and repaired EP028 state-ledger drift: it said “poured water carries a name” despite the script/storyboard's empty silhouette and no readable name. The hook now leads to an invented buried-mark image with no readable name.
+- Inspected EP029 screenplay, annotation, storyboard and state. Buried marks remain unreadable and fictional; no farmer/worker identity is invented.
+- Inspected EP030 screenplay, annotation, storyboard and state. Cartouche function is grounded in scholarship; cracked wall remains fictional and empty.
+
+### Changed
+- Created `episode-production-packet-027.md`, `episode-production-packet-028.md`, `episode-production-packet-029.md`, and `episode-production-packet-030.md`.
+- Updated EP028 source annotation and Season I state ledger to match the script/storyboard.
+- Repaired EP026 cross-packet storyboard footer to remove false “sword lost” claim; no weapon state exists.
+- Updated EP026 and EP028 packet audit notes after re-fetching repair targets.
+- Updated continuity JSON through EP030; this ledger and progress log updated.
+
+### Acceptance audit
+- [x] EP027 rope/timed-pull is labeled dramatic invention; three attendants and craft separation preserved.
+- [x] EP028 Usermaatre and Djedmutesankh witnesses distinguished by object and hour coverage.
+- [x] EP028 no water-pouring figure or identity shown; source annotation and state hook repaired.
+- [x] EP029 buried marks unreadable; no historical or personal identity invented.
+- [x] EP030 cartouche function checked against UCLA Encyclopedia of Egyptology; no name/signs fabricated.
+- [x] EP026 source annotation and cross-packet storyboard no longer claim a dropped/lost sword.
+- [x] 30 production packets present; 40 standalone screenplay files EP001–EP040; 30 storyboard packets.
+- [ ] Specialist historical/narrative/visual review.
+- [ ] First-time-player tests.
+- [ ] Creator period selection and Egyptologist review of cartouche form.
+- [ ] Generated assets, recorded audio, playable render, publication and archive remain unverified.
+
+### Commits
+- EP027 packet: `f488e318376a9121611eed2782259d76e20ac6ae`.
+- EP028 annotation repair: `42ccc3f21958f25652975546b935e2f7a749b709`.
+- EP028 state-ledger repair: `3f51ae88869787676f536bbdd28837d22311e2e0`.
+- EP028 packet: `7d65d2618d7b1e4325e4fa23800ba5ab38b2572f`.
+- EP029 packet: `98874fe08ac3b36bdcd84da2df1f4e14e2095154`.
+- EP026 storyboard cross-packet repair: `49e2ae9ac8e9dbc330d4f97d4ac31600e006903c`.
+- EP030 packet: `b2776a376bcd98acc6c87c01fbd7559ffaa5d145`.
+- EP028 packet audit update: `987d0e8697f34c53a6cf63052463af9d703ed7e6`.
+- EP026 packet audit update: `8666a515227ff8a193bba0c879b96b8076a6c7d5`.
+- Continuity ledger: `375ca3e7bd5d5e6788b9e8e513a928577b184c90`.
+
+**Phase status:** EP027–EP030 packets pass local source-boundary/continuity checks only. Packet count is 30; standalone screenplay count remains 40/150. No approved/generated media, recorded audio, playable render or published episode is claimed.
+
+**Next eligible work:** inspect EP031 screenplay, source annotation, storyboard and state ledger. Third-hour figures and actions remain unassigned until a specific Amduat witness/register is selected.
