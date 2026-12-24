@@ -1581,3 +1581,14 @@
 - Continuity update: EP050 threshold remains fictional and uncrossed; seven-pulse motif recedes as memory; farmer obligation, gold seal, incomplete ren and Henu's missing line persist.
 - Phase status: screenplay drafts 51/150; 50 in Season I and 1 in Season II. Production packets 51/150. No generated assets, recorded audio, playable render or published episode claimed.
 - Next: inspect EP052 source annotation/storyboard/state and draft only after confirming the wrong-name mechanic remains explicitly fictional.
+
+
+## Run record — 2026-12-23 · EP052 screenplay and packet
+
+- Inspected EP052 source annotation, storyboard packet 051–055, Season II state ledger and EP051 outgoing state before drafting.
+- Created `scripts/season-2/EP052-the-wrong-name.md` and `episode-production-packet-052.md`, both 90-second production-planning drafts.
+- The wrong-name mechanic is explicitly fictional/interpretive. No ancient name, gate, guardian or hieroglyph is invented; the serpent-like morph is explicitly not Apep.
+- Re-fetched both artifacts. Episode ID, runtime, source boundary and continuity language are present. No actual media is claimed.
+- Continuity: EP051 wall/abstract mark persist; no name/gate/resource/location unlock; Ren, Henu's missing line, farmer obligation and gold seal remain preserved.
+- Phase status: 52/150 first screenplay drafts; 52 production packets. None are script-approved or rendered.
+- Next: resolve EP053's “Eighth Division” corpus before drafting; keep Amduat and Book of Gates distinct.
