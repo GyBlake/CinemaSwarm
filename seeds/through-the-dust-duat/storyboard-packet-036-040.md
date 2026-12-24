@@ -39,16 +39,16 @@
 **Continuity:** serpent identity unverified and distinct from Apep; mound unnamed; no sword state; crown-like outline not yet identified.
 
 ## EP 039 — THE WEIGHT OF A CROWN
-**Runtime:** 85–100 sec · **Beat:** release royal authority.
+**Runtime:** 85–100 sec · **Beat:** royal authority weighed against maat, not regalia.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–15s | Close on crown half-buried | Pharaoh lifts it; body strains | Low metal resonance |
-| 2 | 15–32s | Flash images of farmer, granary, seal | Crown tied to consequences | Farmer pulse |
-| 3 | 32–50s | Two-shot with Henu | Kingship cannot guarantee rightness | Royal motif drops |
-| 4 | 50–72s | Medium on Pharaoh placing crown down | Mound steadies | Metal on sand |
-| 5 | 72–100s | Wide passage opening | Fifth pulse begins | Sustained low note |
+| 1 | 0–15s | Close on crown emerging from sand | Crown recognized as Pharaoh's; exact period/form remains abstract | Low tone |
+| 2 | 15–34s | Medium on Pharaoh lifting crown | Physical weight unchanged; memory reflections make its meaning heavy | Memory pulse |
+| 3 | 34–54s | Editorial Met heart-scarab reference card | Heart associated with thought, memory, moral value; weighed against maat, not crown | Henu motif |
+| 4 | 54–74s | Insert on schematic Chapter 30B card | No copied inscription; scarab remains separate museum witness | Heartbeat-like score cue |
+| 5 | 74–95s | Wide on Pharaoh setting crown down | Crown remains beside him; no absolution or discarded regalia | Pulse into EP040 |
 
-**Continuity:** crown remains at mound; do not retrieve it silently.
+**Continuity:** crown identified as Pharaoh's but period/form unfinalized; heart/maat judgment distinct from crown; no inscription copied.
 
 ## EP 040 — THE FIFTH HOUR
 **Runtime:** 80–95 sec · **Beat:** identity beyond regalia.
