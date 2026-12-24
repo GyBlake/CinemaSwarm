@@ -42,13 +42,13 @@
 **Runtime:** 80–95 sec · **Beat:** remembrance extends beyond self.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–12s | Low shot on water sinking into sand | Lines appear beneath surface | Sand/water |
-| 2 | 12–30s | Macro on partial names | Pharaoh asks if forgotten | Soft name tones |
-| 3 | 30–48s | Close on Henu cautioning that a mark alone is not a story | Uncertainty preserved | Henu interval |
-| 4 | 48–70s | Close on Pharaoh covering a fading line | Careful gesture | Wind hush |
-| 5 | 70–95s | Cut to cracked cartouche on wall | Pharaoh's own identity returns | Stone fracture |
+| 1 | 0–14s | Low shot on water sinking into sand | Abstract lines appear beneath surface; no readable writing | Sand/water |
+| 2 | 14–34s | Macro on fading marks | Pharaoh asks whether they are names; Henu warns that marks are not lives | Soft name tones |
+| 3 | 34–54s | Close on marks with distant granary memory | Farmer/workers remain unnamed; no invented identity | Henu interval |
+| 4 | 54–74s | Close on Pharaoh shielding a fading line | Careful gesture; he does not claim or decipher it | Wind hush |
+| 5 | 74–90s | Cut to cracked cartouche-shaped outline | No inscription or personal name; symbolic transition to EP030 | Stone fracture |
 
-**Continuity:** names remain unassigned; memory becomes care for others.
+**Continuity:** buried-name mechanism is dramatic invention; marks unreadable; no farmer/worker identities assigned; cartouche remains empty.
 
 ## EP 030 — THE CARTOUCHE CRACKED
 **Runtime:** 85–100 sec · **Beat:** kingship challenged.
