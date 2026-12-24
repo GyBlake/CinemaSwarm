@@ -905,3 +905,30 @@
 
 **Phase status:** standalone screenplay drafts 30/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP031 The Third Hour. Do not use an unidentified procession or burden-bearing figure until an exact Amduat register/witness is selected.
+
+
+## Run record — 2026-12-23 · EP031 The Third Hour screenplay
+
+### Pre-edit evidence
+- Inspected EP031 source annotation, storyboard packet 031–035, EP030 screenplay and Season I state ledger.
+- Added the Met's Usermaatre sarcophagus fragment (04.2.539; 360–300 BCE) as a distinct witness preserving the first, second and third Amduat hours. The procession/burden-bearing action remains unmapped to a specific register.
+
+### Changed
+- `scripts/season-1/EP031-the-third-hour.md`: 90-second screenplay draft.
+- `storyboard-packet-031-035.md`: aligned to an abstract procession and no moral classification.
+- `script-source-annotations-021-040.md`: added Usermaatre witness and clarified that procession/action is not register-mapped.
+- `season-1-state-ledger.md`: recorded third-hour source and moral-status boundary.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Third Hour tied to an identified Amduat witness.
+- [x] Usermaatre fragment distinguished from later-hour papyri.
+- [x] Procession/burden image remains dramatic invention.
+- [x] No moral status or named figure inferred.
+- [x] Pharaoh's boat and solar strand remain separate.
+- [x] Recursive tree audit confirms thirty-one standalone screenplay files, EP001–EP031.
+- [ ] EP032–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 31/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP032 The Lake of Fire. Use the specific Book of the Dead Chapter 126 context without collapsing all fire-lake imagery into one universal scene.
