@@ -14,7 +14,7 @@
     "0_nucleus": "pass",
     "1_world_genesis": "pass_draft_foundation",
     "2_season_architecture": "pass_draft_architecture_3_seasons_150_episodes",
-    "3_episode_scripts": "42 standalone screenplay drafts verified by recursive tree (EP001–EP042, Season 1); 108 remaining; source annotations and game-mechanic drafts are separate artifacts",
+    "3_episode_scripts": "45 standalone screenplay drafts verified by recursive tree (EP001–EP045, Season 1); 105 remaining; source annotations and game-mechanic drafts are separate artifacts",
     "4_storyboards": "30 storyboard packets cover EP001–EP150; 750 planned shot rows; textual planning only, illustrated panels unmeasured",
     "5_audio_music": "150_score_and_150_sfx_plans_imported; 0_recorded_audio_masters; generation_credit_blocked",
     "6_assets": "43 reusable asset plans; 16 reference-linked; 27 open; 16 one-shot dependencies; 1 generated environment concept preview pending review; 0 approved media",
@@ -45,7 +45,7 @@
     "screenplay_batch_001_060": "present_first_draft_60_scripts_ordered_required_fields_audited",
     "screenplay_batch_001_100": "present_first_draft_100_scripts_ordered_required_fields_audited",
     "season_2_state_ledger": "present_50_entries",
-    "screenplay_batch_001_150": "NOT_VERIFIED; recursive tree currently contains 42 standalone screenplay files EP001–EP042 in Season 1 only",
+    "screenplay_batch_001_150": "NOT_VERIFIED; recursive tree currently contains 45 standalone screenplay files EP001–EP045 in Season 1 only",
     "season_3_state_ledger": "present_50_entries",
     "storyboards_001_050": "present_textual_storyboard_drafts_50_episodes_250_shot_rows",
     "storyboards_001_100": "present_textual_storyboard_drafts_100_episodes_500_shot_rows",
@@ -83,7 +83,9 @@
     "screenplay_batch_001_041": "present_first_draft_41_scripts; recursive tree count verified",
     "episode_production_packets_001_041": "41 production packets present; EP018–EP041 packet set created and re-fetched",
     "screenplay_batch_001_042": "present_first_draft_42_scripts; recursive tree count verified",
-    "episode_production_packets_001_042": "42 production packets present; EP018–EP042 packet set created"
+    "episode_production_packets_001_042": "42 production packets present; EP018–EP042 packet set created",
+    "screenplay_batch_001_045": "present_first_draft_45_scripts; recursive tree count verified",
+    "episode_production_packets_001_045": "45 production packets present; EP018–EP045 packet set created"
   },
   "not_verified_as_complete": [
     "specialist historical sign-off and Creator-controlled canon decisions",
@@ -105,8 +107,8 @@
     "music_motif_and_cue_registry": "150 score and 150 SFX/ambience cue plans imported; no recorded or mixed masters",
     "retcon_log": "to_be_built"
   },
-  "last_verified_work_unit": "EP018–EP042 production packets created; EP041 and EP042 standalone screenplays drafted after inspecting annotation/storyboard/state; EP042 Thoth depiction corrected to selected Nauny papyrus witness (baboon on balance beam); EP041 shadow remains unidentified.",
-  "next_required_dependency": "Inspect EP043 screenplay path, source annotation, storyboard and state. If no standalone script exists, draft from inspected evidence; keep Ma'at broader than the feather and do not convert it into a numerical morality score.",
+  "last_verified_work_unit": "EP018–EP045 production packets created; standalone scripts EP041–EP045 drafted from inspected annotations/storyboards/state; EP042 Thoth depiction aligned to Nauny papyrus; EP037/039/041/042/034/036 continuity repairs recorded.",
+  "next_required_dependency": "Inspect EP046 screenplay path, source annotation, storyboard and state. If no standalone script exists, draft from inspected evidence; keep the shadow sequence a cinematic visualization, not a documented ritual or universal doctrine.",
   "acceptance_policy": "No phase passes without actual artifacts and recorded verification evidence.",
   "phase_1_open_items": [
     "Verify source matrix claims against primary texts and specialist scholarship at episode-relevant granularity",
@@ -129,11 +131,11 @@
     "caveat": "Architecture and first-pass dependency mapping passed; per-episode screenplay continuity remains to be proven."
   },
   "phase_3_progress": {
-    "scripts_drafted": 42,
-    "scripts_remaining": 108,
-    "script_status": "42 standalone first-pass screenplay files present, EP001–EP042; 108 not present in recursive tree; source annotations and game-mechanic drafts are separate artifacts",
-    "structural_audit": "PASS_FOR_42_PRESENT_FILES_ONLY",
-    "audited_through_episode": 42,
+    "scripts_drafted": 45,
+    "scripts_remaining": 105,
+    "script_status": "45 standalone first-pass screenplay files present, EP001–EP045; 105 not present in recursive tree; source annotations and game-mechanic drafts are separate artifacts",
+    "structural_audit": "PASS_FOR_45_PRESENT_FILES_ONLY",
+    "audited_through_episode": 45,
     "total_words": 32099,
     "average_words": 214,
     "dialogue": 150,
@@ -161,7 +163,7 @@
     "game_mechanic_register_entries": 150,
     "game_mechanic_register_status": "PASS_IMPORTED_DRAFTS_UNPLAYTESTED",
     "visual_direction_packets": 8,
-    "detailed_production_packets": 42
+    "detailed_production_packets": 45
   },
   "phase_3_audit": {
     "result": "PASS_STRUCTURAL_DRAFT_ONLY",
@@ -631,13 +633,13 @@
     "total": 150,
     "studioImported": 150,
     "importStatus": "PASS_CI_50724401101",
-    "detailedProductionPackets": 42,
+    "detailedProductionPackets": 45,
     "playtested": 0,
     "approved": 0,
     "status": "draft-not-playtested"
   },
   "visual_direction_progress": {
-    "packets": 42,
+    "packets": 45,
     "totalEpisodes": 150,
     "status": "draft-not-art-approved",
     "illustratedPanels": 0,
@@ -1239,5 +1241,79 @@
     "generatedMedia": 0,
     "scriptApproval": "not-approved",
     "sourceContext": "Nauny_Book_of_the_Dead_30.3.31_Spell125_baboon_representing_Thoth_on_balance_beam"
+  },
+  "episode_packet_progress_043": {
+    "episode": "duat-s1-e043",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-043.md",
+    "version": "0.1.0",
+    "screenplay": "seeds/through-the-dust-duat/scripts/season-1/EP043-a-feather-in-the-dark.md",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-043 Distinguish Symbol from Score; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "PROP-EP043-FEATHER",
+      "UI-EP043-NAUNY-MAAT-CARD",
+      "FX-EP043-FEATHER-REFLECTION",
+      "ENV-022",
+      "CHR-001",
+      "CHR-002",
+      "MEM-EP007-GRANARY-TRACE"
+    ],
+    "incomingHandoff": "PASS_LOCAL_PREVIOUS_EPISODE_TO_CURRENT",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_NEXT_HANDOFF",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "sourceContext": "Nauny_Spell125_Maat_feather_attribute; loose_feather_reflection_invented"
+  },
+  "episode_packet_progress_044": {
+    "episode": "duat-s1-e044",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-044.md",
+    "version": "0.1.0",
+    "screenplay": "seeds/through-the-dust-duat/scripts/season-1/EP044-the-sixth-hour.md",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-044 Identify Sequence, Not Image; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "ENV-024",
+      "UI-EP044-WERESHNEFER-CARD",
+      "UI-EP044-DJEDMUTESANKH-CARD",
+      "FX-EP044-LUMINOUS-FORM",
+      "PROP-EP044-WRAPPED-BODY",
+      "CHR-001",
+      "CHR-002"
+    ],
+    "incomingHandoff": "PASS_LOCAL_PREVIOUS_EPISODE_TO_CURRENT",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_NEXT_HANDOFF",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "sourceContext": "Wereshnefer_14.7.1a_b_sixth_hour_in_hours_1_7; exact_register_unmapped"
+  },
+  "episode_packet_progress_045": {
+    "episode": "duat-s1-e045",
+    "packet": "seeds/through-the-dust-duat/episode-production-packet-045.md",
+    "version": "0.1.0",
+    "screenplay": "seeds/through-the-dust-duat/scripts/season-1/EP045-the-mummy-in-the-sun.md",
+    "sourceAnnotation": "present-unreviewed",
+    "gameMechanic": "DUAT-GM-045 Separate Object Witness from Cinematic Image; draft-not-playtested",
+    "visualDirection": "draft-not-art-approved",
+    "assetDependencies": [
+      "PROP-EP045-WRAPPED-FORM",
+      "UI-EP045-FUNERARY-PECTORAL-CARD",
+      "FX-EP045-PULSE-UNDER-LINEN",
+      "FX-EP045-SHADOW-RISE",
+      "CHR-001",
+      "CHR-002"
+    ],
+    "incomingHandoff": "PASS_LOCAL_PREVIOUS_EPISODE_TO_CURRENT",
+    "localContinuity": "PASS_LOCAL_DOCUMENT_CHECK",
+    "crossEpisodeContinuity": "UNMEASURED_NEXT_HANDOFF",
+    "studioImport": "not-verified",
+    "generatedMedia": 0,
+    "scriptApproval": "not-approved",
+    "sourceContext": "Met_Funerary_Pectoral_26.7.983_solar_Osirian_context; wrapped_form_invented"
   }
 }
