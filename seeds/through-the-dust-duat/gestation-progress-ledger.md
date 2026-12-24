@@ -1120,3 +1120,31 @@
 
 **Phase status:** standalone screenplay drafts 38/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP039 The Weight of a Crown. Verify crown/heart/ma'at sources and avoid treating symbolic weight as a literal ancient test.
+
+
+## Run record — 2026-12-23 · EP039 The Weight of a Crown screenplay
+
+### Pre-edit evidence
+- Inspected EP039 source annotation, storyboard packet 036–040, EP038 screenplay and current Season I state ledger.
+- Opened The Met's Heart Scarab with a Human Head (30.8.1080), New Kingdom, ca. 1550–1080 BCE. The Met describes the heart's association with life, thought, memory and moral values, its weighing against maat, and Chapter 30B on the underside.
+
+### Changed
+- `scripts/season-1/EP039-the-weight-of-a-crown.md`: 95-second screenplay draft.
+- `storyboard-packet-036-040.md`: aligned crown/heart distinction and removed any literal crown weighing.
+- `script-source-annotations-021-040.md`: added the Met heart-scarab witness and clarified the crown metaphor.
+- `season-1-state-ledger.md`: recorded crown identity, unfinalized period/form and heart/maat distinction.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Crown's weight is metaphorical, not a literal test.
+- [x] Heart is weighed against maat, not crown.
+- [x] Met heart scarab identified by object number, period and date.
+- [x] Chapter 30B identified without reproducing inscription.
+- [x] Crown period/form remains unfinalized; no signs invented.
+- [x] Crown set down but not discarded; gold and unresolved obligations persist.
+- [x] Recursive tree audit confirms thirty-nine standalone screenplay files, EP001–EP039.
+- [ ] Creator period selection and Egyptologist review.
+- [ ] Specialist review, generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 39/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP040 The Heart That Remembers. Keep heart scarab/Chapter 30B distinct from the weighing scene and avoid inventing a spell recitation.
