@@ -1038,3 +1038,31 @@
 
 **Phase status:** standalone screenplay drafts 35/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP036 The Fourth Hour. Keep any fourth-hour landscape/figures tied to a selected Amduat witness/register; no generic waterway or vessel-bearer identity.
+
+
+## Run record — 2026-12-23 · EP036 The Fourth Hour screenplay and witness update
+
+### Pre-edit evidence
+- Inspected EP036 source annotation, storyboard packet 036–040, EP035 screenplay and current Season I state ledger.
+- Fresh Met record for the Sarcophagus of Wereshnefer (14.7.1a,b; 380–300 BCE) describes an Amduat sequence including hours 1–7. This supports the Fourth Hour's place in that witness; it does not identify the episode's narrowing waterway or vessel-bearers.
+- Djedmutesankh papyrus remains a separate 11th/12th-hour witness.
+
+### Changed
+- `scripts/season-1/EP036-the-fourth-hour.md`: 90-second screenplay draft.
+- `storyboard-packet-036-040.md`: removed unverified vessel-bearer figures and added separate source cards.
+- `script-source-annotations-021-040.md`: added Wereshnefer witness and retained the unassigned-register boundary.
+- `season-1-state-ledger.md`: recorded source-specific hour and unnamed mound.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Fourth Hour tied to a specific Amduat witness.
+- [x] Wereshnefer and Djedmutesankh witnesses remain distinct.
+- [x] Narrowing waterway remains series invention; no figure/register copied.
+- [x] Mound remains unnamed; no premature Sokar attribution.
+- [x] Continuity and unresolved story states persist.
+- [x] Recursive tree audit confirms thirty-six standalone screenplay files, EP001–EP036.
+- [ ] Specialist review and exact register mapping for any future visual adaptation.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 36/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP037 The Sandbank of Sokar. Sokar association is interpretive context; the mound and falcon-headed presence require exact source matching before depiction.
