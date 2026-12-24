@@ -117,7 +117,7 @@
 
 ## EP037 · The Sandbank of Sokar
 - **Learning claim:** Sokar is associated with funerary and underworld traditions; the episode's sandbank and its response are not yet source-matched.
-- **Evidence:** SCHOLARLY INTERPRETATION — Sokar's funerary associations are present in the project's research dossier. The falcon-headed presence, mound interaction and exact location remain unverified as a specific Amduat scene.
+- **Evidence:** SCHOLARLY INTERPRETATION — Sokar's funerary associations are present in the project's research dossier. The falcon-headed presence, mound interaction and exact location remain unverified as a specific Amduat scene; the current screenplay removes the falcon-headed presence and keeps the mound/figure unnamed.
 - **Sources:** [The Met, Egyptian Art collection](https://www.metmuseum.org/art/collection/search?department=10); [project cosmology/source matrix](cosmology-source-matrix.md); [project visual reference register](visual-reference-register-v1.md).
 - **Dramatic invention:** The sandbank, the halted boat and the mound's pulse.
 - **Open review:** Obtain a direct image/text reference for Sokar's relevant appearance in the selected composition. Do not identify the figure's exact form from a generic deity template.
