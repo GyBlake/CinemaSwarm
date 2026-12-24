@@ -27,16 +27,16 @@
 **Continuity:** soundless dune is invention; oar mark is inherited from EP016; no daughter's name, new writing, guardian or universal map claim; muted-accessibility feedback is required.
 
 ## EP 018 — THE FIRST GATE
-**Runtime:** 85–100 sec · **Beat:** formal Book of Gates passage, distinct from earlier threshold.
+**Runtime:** 85–100 sec · **Beat:** source boundary before passage.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–15s | Symmetrical wide of carved formal gate | Note enters; gate figures appear | Gate rhythm |
-| 2 | 15–30s | Medium on Pharaoh recognizing threshold motif | He notes earlier gate encounter | Low stone tone |
-| 3 | 30–48s | Two-shot with Henu | Henu distinguishes preliminary threshold from formal Book of Gates sequence | Henu motif |
-| 4 | 48–70s | Close on guardian and staff | Pharaoh admits he does not know the required name | Stone resonance |
-| 5 | 70–100s | Insert on three marks lighting up | Narrow light opens, not full passage | Three-note hook |
+| 1 | 0–15s | Symmetrical wide of a plain composite stone gate | EP017's note arrives; an unidentified shadow remains behind the threshold | Gate rhythm begins; stone resonance |
+| 2 | 15–34s | Medium on Pharaoh and Henu | Henu distinguishes guarded passages in specific compositions; Book of Gates and Amduat remain separate | Henu motif, measured |
+| 3 | 34–54s | Insert on two separate editorial reference cards | Neither source card is attached to the gate; third label identifies it as a composite dramatic gate | Two separate phrases, no merge |
+| 4 | 54–75s | Close on Pharaoh and three narrow light bands | Player selects the composite label; unsupported source labels prompt correction | Three restrained pulses |
+| 5 | 75–95s | Low close-up at gate base | Bands settle into a narrow line; gate remains closed and shadow does not emerge | Gate rhythm unresolved |
 
-**Continuity:** formal sequence is separate; guardian identity remains unverified.
+**Continuity:** this is a composite dramatic gate, not a formal Book of Gates passage or Amduat reconstruction; no guardian identity is assigned; no passage occurs.
 
 ## EP 019 — THREE QUESTIONS AT THE THRESHOLD
 **Runtime:** 80–95 sec · **Beat:** connect provision, identity and responsibility.
