@@ -18,13 +18,13 @@
 **Runtime:** 80–95 sec · **Beat:** timing and cooperation.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–15s | Wide ropes between boats | Silent rower grips rope | Rope strain |
-| 2 | 15–32s | Medium on Pharaoh pulling too early | Boat turns sideways | Off-beat percussion |
-| 3 | 32–50s | Close on crew rhythm | Henu tells him to watch timing | Ensemble pulse |
-| 4 | 50–72s | Side tracking as Pharaoh pulls with crew | Boat moves | Rope percussion aligns |
-| 5 | 72–95s | Wide on star-marked region ahead | New region appears | Single star tone |
+| 1 | 0–14s | Wide between Pharaoh's boat and separate fictional attendant craft | Line keeper passes rope; solar light remains distant and unconnected | Rope strain |
+| 2 | 14–32s | Medium on Pharaoh pulling too early | Boat yaws sideways; rope slackens; no damage | Off-beat percussion |
+| 3 | 32–52s | Close on the three established attendant roles | Direction keeper steadies craft, line keeper signals, light tender shields lamp | Ensemble pulse |
+| 4 | 52–72s | Side tracking as Pharaoh pulls with ferryman | Two fictional boats move in alignment | Rope percussion aligns |
+| 5 | 72–90s | Wide on star-marked water ahead | Boats move a short distance; coil remains; solar light stays separate | Single star tone |
 
-**Continuity:** collective action/trust increases; rope mechanism labeled as invention.
+**Continuity:** rope mechanic is dramatic invention; it links Pharaoh's boat to the third fictional craft, never to the solar barque; only three established attendants appear.
 
 ## EP 028 — THE SECOND HOUR
 **Runtime:** 75–90 sec · **Beat:** distinct scenes in the Amduat sequence.
