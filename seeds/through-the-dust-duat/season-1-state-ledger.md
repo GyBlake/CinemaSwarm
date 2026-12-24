@@ -644,3 +644,11 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Book of the Dead 105 and 125C are separate textual contexts for sustenance/offerings; neither is presented as the daughter's exact dialogue.
 - No ancient formula is quoted; no physical bread/water item appears and no inventory state changes.
 - Henu, Pharaoh, farmer obligation, gold and unresolved name/papyrus states persist.
+
+
+### EP035 screenplay continuity — 2026-12-23
+- Symbolic offering table is a teaching image, not inventory; no loaf/water item is acquired or consumed.
+- Book of the Dead 105 and 125C remain separate textual contexts; no ancient formula is quoted.
+- No disembodied physical eating is shown.
+- Farmer/granary obligation remains unresolved; funerary offering does not equal restitution.
+- EP005 offerings and EP008 shared/consumed bread states remain unchanged.
