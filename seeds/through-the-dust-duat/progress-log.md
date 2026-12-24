@@ -773,3 +773,17 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms forty standalone screenplay files EP001–EP040. Phase 3 remains IN PROGRESS, 40/150.
 - No generated assets, recorded audio, playable render or published episode is claimed.
 - Next sequential dependency: EP041, after inspecting its source annotation and storyboard.
+
+
+## 2026-12-23 · EP018 The First Gate production packet and state reconciliation
+
+- Audited target branch and recursive world tree before editing. The world directory contained 17 production packets (001–017), 30 storyboard packets (001–150), and 40 standalone screenplay files (EP001–EP040 in Season 1 only).
+- Corrected a material ledger inconsistency: 150 source annotations and 150 game-mechanic drafts are not 150 screenplays. The verified standalone screenplay count is 40/150; 110 remain. No Season 2 or Season 3 standalone screenplay files were present in the inspected tree.
+- Inspected EP016 and EP017 screenplays, EP018 screenplay, storyboard packet 016–020, EP018 source annotation, audio cue sheet, continuity JSON and progress ledgers.
+- Created `episode-production-packet-018.md`. It treats the gate, shadow, light bands and player classifier as dramatic invention; preserves the distinction between Book of Gates and Amduat; keeps the gate closed; and inherits the unresolved ren, Henu interval and farmer obligation.
+- Public research checked: Global Egyptian Museum Book of Gates entry; Museo Egizio scholarly article on Amduat papyri; The Met Amduat Papyrus of Henettawy. These support source distinctions and material context, not the invented gate. Specialist review remains unmeasured.
+- Updated continuity JSON and gestation ledger. Packet count is now 18. Storyboard inventory remains 30 packets / 750 planned shot rows, not illustrated panels.
+- Commits: packet `db52d0b20bc4abf5ca6abf7e24d18edb5482a4e5`; continuity ledger `c23c4be48a5c4cef420b0c36ba594d91566abdc6`; gestation ledger `d44d2a6bffd67e74520236ab22022534eee9193d`.
+- CI run `51507541686` succeeded on the pre-edit head `06c87494dbd7e135977a6b2384a31254916d5747`; it does not certify these documentation commits. The Vercel check on that head reported a build-rate-limit failure. New commits need their own CI association.
+- No generated media, recorded music, playable render or published episode was created. Earlier audio credit shortfall remains a recorded blocker; current balance and authorization were not rechecked.
+- Next dependency: inspect EP019 script, source annotation, storyboard and state; then create EP019 packet if its handoff passes. Continue script production from EP041 only after source and storyboard inspection.
