@@ -54,13 +54,13 @@
 **Runtime:** 80–95 sec · **Beat:** identity beyond regalia.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–12s | Insert on fifth pulse under sand | Passage lights from below | Fifth pulse |
-| 2 | 12–30s | Medium on Pharaoh looking back at crown | Asks if he remains king | Royal motif absent |
-| 3 | 30–48s | Close on Henu | Reframes question toward continued identity | Henu interval |
-| 4 | 48–70s | Rear tracking into light | Pharaoh leaves crown behind | Low sustained harmonic |
-| 5 | 70–95s | Wide on doorway with scale silhouette | Judgment imagery foreshadowed | Scale resonance |
+| 1 | 0–14s | Insert on fifth pulse under sand | Editorial pacing cue; crown remains behind | Fifth pulse |
+| 2 | 14–34s | Medium on Pharaoh looking back at crown | Asks if he remains king; no period-specific crown detail | Royal motif absent |
+| 3 | 34–54s | Close on Henu and source card | Wereshnefer Amduat witness includes hours 1–7; no register copied | Henu interval |
+| 4 | 54–74s | Rear tracking into light | Pharaoh steps away from crown but does not destroy/surrender it | Low sustained harmonic |
+| 5 | 74–95s | Wide on abstract scale-like shadow | Foreshadow only; no heart/feather/deity or judgment verdict | Distant heartbeat-like pulse |
 
-**Continuity:** fifth-hour sequence begins; crown abandoned; no judgment verdict yet.
+**Continuity:** Fifth Hour tied to Wereshnefer witness; crown remains behind, not destroyed/surrendered; scale is abstract foreshadow, not a judgment scene.
 
 ## Cross-packet continuity
 - EP036–038 keep Sokar and unnamed serpent distinct from Apep.
