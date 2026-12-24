@@ -1148,3 +1148,30 @@
 
 **Phase status:** standalone screenplay drafts 39/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP040 The Heart That Remembers. Keep heart scarab/Chapter 30B distinct from the weighing scene and avoid inventing a spell recitation.
+
+
+## Run record — 2026-12-23 · EP040 The Fifth Hour screenplay
+
+### Pre-edit evidence
+- Inspected EP040 source annotation, storyboard packet 036–040, EP039 screenplay and current Season I state ledger.
+- Added the Met's Sarcophagus of Wereshnefer (14.7.1a,b; 380–300 BCE) as a witness including Amduat hours 1–7; this supports the Fifth Hour's place in the sequence but not the storyboard's exact light/scale imagery.
+
+### Changed
+- `scripts/season-1/EP040-the-fifth-hour.md`: 90-second screenplay draft.
+- `storyboard-packet-036-040.md`: aligned crown and scale foreshadow to no-verdict state.
+- `script-source-annotations-021-040.md`: added Wereshnefer witness and retained unverified-register boundary.
+- `season-1-state-ledger.md`: recorded crown remains behind and scale shadow is only foreshadow.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Fifth Hour tied to Wereshnefer Amduat witness.
+- [x] Wereshnefer and Djedmutesankh witnesses remain distinct.
+- [x] Fifth pulse and scale shadow are dramatic invention; no exact register copied.
+- [x] Crown remains behind, not destroyed or surrendered.
+- [x] No judgment verdict or scale scene is implied.
+- [x] Recursive tree audit confirms forty standalone screenplay files, EP001–EP040.
+- [ ] Specialist review and exact fifth-hour register mapping before detailed art.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 40/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP041. Inspect the next source annotation and storyboard before drafting; do not infer a title from prior planning notes.
