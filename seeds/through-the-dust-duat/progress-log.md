@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (33/150) | Direct recursive tree audit: thirty-three standalone screenplay files EP001–033; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (34/150) | Direct recursive tree audit: thirty-four standalone screenplay files EP001–034; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -703,3 +703,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms thirty-three standalone screenplay files EP001–EP033. Phase 3 remains IN PROGRESS, 33/150.
 - No generated assets, recorded audio, playable render or published episode is claimed.
 - Next sequential dependency: EP034 A Voice from the Tomb, preserving daughter voice as narrative device and source boundaries for provision texts.
+
+
+## 2026-12-23 · EP034 A Voice from the Tomb
+
+- Created EP034 screenplay draft, 95-second target. The daughter's voice remains the same voice-only narrative device introduced in EP004.
+- Inspected UCL Book of the Dead 105 and 125C contexts. They support funerary provision themes but are not the daughter's dialogue; no ancient formula is quoted.
+- Reconciled storyboard to remove a physical loaf/water prop and preserve no-inventory-change continuity.
+- Recursive tree audit confirms thirty-four standalone screenplay files EP001–EP034. Phase 3 remains IN PROGRESS, 34/150.
+- No generated assets, recorded audio, playable render or published episode is claimed.
+- Next sequential dependency: EP035 Bread for the Unseen, with offerings framed as funerary provision for the ka, not ordinary physical eating.
