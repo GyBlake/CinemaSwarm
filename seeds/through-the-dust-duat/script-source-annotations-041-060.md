@@ -53,10 +53,10 @@
 
 ## EP048 · The Seventh Hour
 - **Learning claim:** The seventh hour of the Amduat contains its own beings and crisis; it is not a generic monster level.
-- **Evidence:** MATERIAL/PRIMARY TEXTUAL EVIDENCE — the Met Amduat papyri are relevant witnesses, but this script does not yet identify the specific seventh-hour register or the dark presence.
-- **Sources:** [The Met, Amduat Papyrus of Djedmutesankh](https://www.metmuseum.org/art/collection/search/550898); [The Met, Amduat Papyrus of Henettawy](https://www.metmuseum.org/art/collection/search/551100).
+- **Evidence:** MATERIAL/PRIMARY TEXTUAL EVIDENCE — The Met's Sarcophagus of Wereshnefer (14.7.1a,b; 380–300 BCE) preserves the first through seventh hours of the Amduat, supporting the Seventh-Hour reference. Djedmutesankh and Henettawy papyri are separate witnesses to other portions; the exact seventh-hour register and dark presence are not yet mapped.
+- **Sources:** [The Met, Sarcophagus of Wereshnefer](https://www.metmuseum.org/art/collection/search/549534); [The Met, Amduat Papyrus of Djedmutesankh](https://www.metmuseum.org/art/collection/search/550898); [The Met, Amduat Papyrus of Henettawy](https://www.metmuseum.org/art/collection/search/551100).
 - **Dramatic invention:** The exact crisis, dark presence and crew positions.
-- **Open review:** Map the scene to a chosen seventh-hour witness before naming any being. Keep Apep's identity unassigned unless the source confirms it.
+- **Open review:** Map the scene to the selected seventh-hour register before naming any being. Keep Apep's identity unassigned unless the source confirms it.
 
 ## EP049 · The Night Is Not Empty
 - **Learning claim:** Many funerary compositions depict the Duat as populated and structured, not as an empty void.
