@@ -506,3 +506,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - The distant solar light remains a parallel cosmological strand; Pharaoh's boat remains distinct, and Pharaoh is not Ra or a solar crew member.
 - No named solar crew member, specific hour, or hour-specific vignette is introduced.
 - Henu's papyrus, missing interval, Pharaoh's withheld name, gold and farmer-memory remain unresolved.
+
+
+### EP015 screenplay continuity — 2026-12-23
+- Three attendants are original fictional characters on a separate third craft; they are not identified as the solar crew, deities, gatekeepers or historical deceased persons.
+- Provisional role labels are descriptive only; personal names, biographies, powers and final designs remain unassigned pending creator approval.
+- Pharaoh remains on his own boat; distant solar light remains separate. Henu's papyrus and missing interval, Pharaoh's withheld name, gold and farmer-memory persist.
+- No inventory item is acquired or consumed; the oar is a visual handoff only.
