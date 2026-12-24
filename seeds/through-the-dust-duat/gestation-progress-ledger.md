@@ -1305,3 +1305,46 @@
 **Phase status:** EP021–EP022 packets pass local repository/source-boundary/continuity checks only. 40/150 standalone screenplay drafts remain verified; packet count is 22. No generated assets, recorded audio, playable render or published episode is claimed.
 
 **Next eligible work:** inspect EP023 screenplay, source annotation, storyboard and state ledger; preserve Aaru as a source-dependent glimpse and do not turn it into arrival or a universal route. Separately inspect EP041's annotation and storyboard before writing the next standalone screenplay.
+
+
+## Run record — 2026-12-23 · EP023–EP026 packets and cross-artifact repairs
+
+### Pre-edit inspection
+- Inspected EP023 screenplay, source annotation, storyboard, state ledger and audio cue. Book of the Dead Chapter 110 is used as a source context for Fields of Hetep; the distant field remains a glimpse, not arrival.
+- Inspected EP024 screenplay, source annotation, storyboard, state ledger and audio cue. The solar vessel is abstract because no exact Amduat witness/hour is selected; Pharaoh's boat remains separate.
+- Inspected EP025 screenplay, source annotation, storyboard, state ledger and audio cue. Apep/Apophis is source-aware, but the coil/crisis and cooperative response are dramatic invention; no spell is quoted.
+- Inspected EP026 screenplay, source annotation, storyboard, state ledger and audio cue. The title is metaphorical; no sword appears.
+
+### Changed
+- Created `episode-production-packet-023.md`, `episode-production-packet-024.md`, `episode-production-packet-025.md`, and `episode-production-packet-026.md`.
+- Repaired `storyboard-packet-021-025.md` cross-packet footer: removed the false “EP025 loses sword” statement; EP025 establishes no weapon state.
+- Repaired `script-source-annotations-021-040.md` EP026: removed the false “dropped sword” claim; screenplay/storyboard show no sword.
+- Updated `continuity-ledger.json` through EP026; this ledger and progress log updated.
+
+### Acceptance audit
+- [x] EP023 source context checked; Aaru remains glimpse, not arrival; lake uncrossed.
+- [x] EP024 solar vessel kept abstract; no exact Amduat hour, crew or iconography copied; Pharaoh's boat distinct.
+- [x] EP025 Apep/Apophis remains source-aware; coil/crisis is invented; no spell wording.
+- [x] EP026 cooperative rhythm remains modern mechanic; coil recedes but is not destroyed.
+- [x] EP025 storyboard cross-packet weapon-state contradiction repaired and re-fetched.
+- [x] EP026 source-annotation weapon-state contradiction repaired and re-fetched.
+- [x] 26 production packets present; 40 standalone screenplay files EP001–EP040; 30 storyboard packets.
+- [ ] Specialist Egyptology/narrative/visual sign-off.
+- [ ] First-time-player tests.
+- [ ] Exact music stem mappings, recorded audio and mixed masters.
+- [ ] Generated assets, playable renders, publication and archive remain unverified.
+
+### Commits
+- EP023 packet: `03b47def2854584a6a440a2fae6357c6edcf6dc7` (target branch copy verified; an unintended duplicate on main was removed in commit `5ef9a9441adbe4652516b75cb5a8104c4b5488c1`).
+- EP024 packet: `1e71b6275f636616d36e70e9f692e9ad73859221`.
+- EP025 storyboard repair: `8eab6ac2dcbcc0b6f1356a64e4ec91e97340fad8`.
+- EP025 packet: `5ad6305666cad5eb464a0db8d25402113a66ecd5`.
+- EP025 packet audit update: `7b259c1a4a3fa73416183ed42bef66a7cb651881`.
+- EP026 source annotation repair: `1400de53ee56dc23ea17d5fde35c91a476986cdb`.
+- EP026 packet: `7065c66fe8769d8b3d3d419ebdd95e704f4b1163`.
+- EP026 packet audit update: `0ae884a7da28b21cf24a56a6697cf30ae656f497`.
+- Continuity ledger: `1c2bdff9d32a3a0572adb0191cbbb4aff18276c6`.
+
+**Phase status:** EP023–EP026 packets pass local source-boundary and continuity checks only. Script count remains 40/150; packet count is 26. No approved/generated media, recorded audio, playable render or published episode is claimed.
+
+**Next eligible work:** inspect EP027 screenplay, source annotation, storyboard and state ledger. Keep the rope/timed-pull mechanic fictional, retain the three established attendants, and do not connect their craft to the solar barque.
