@@ -112,7 +112,7 @@
 - **Learning claim:** The fourth hour belongs to the Amduat's specific nocturnal sequence; its landscape and beings require direct scene-level reference.
 - **Evidence:** MATERIAL/PRIMARY TEXTUAL EVIDENCE — the Met's Sarcophagus of Wereshnefer (14.7.1a,b; 380–300 BCE) includes Amduat hours 1–7, supporting the Fourth Hour's place in that sequence. Djedmutesankh and Henettawy papyri are separate later-hour witnesses; no panel/register is assigned to this episode's narrowing waterway or vessel-bearers.
 - **Sources:** [The Met, Amduat Papyrus of Djedmutesankh](https://www.metmuseum.org/art/collection/search/550898); [The Met, Amduat Papyrus of Henettawy](https://www.metmuseum.org/art/collection/search/551100); [The Met, Sarcophagus of Wereshnefer](https://www.metmuseum.org/art/collection/search/549534).
-- **Dramatic invention:** The boat's exact narrowing route and the unnamed figures carrying a vessel.
+- **Dramatic invention:** The boat's exact narrowing route, dark mound and channel environment. The current screenplay shows no vessel-bearers or figures.
 - **Open review:** Identify the chosen papyrus and fourth-hour register before final visual design. Do not fill missing details with generic underworld imagery.
 
 ## EP037 · The Sandbank of Sokar
