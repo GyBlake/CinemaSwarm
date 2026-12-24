@@ -51,16 +51,16 @@
 **Continuity:** puzzle is fictional; no guardian; EP008 bread already consumed; no inventory reset; gate remains composite and closed; no absolution.
 
 ## EP 020 — THE WATCHERS WHO DO NOT SLEEP
-**Runtime:** 80–95 sec · **Beat:** restraint before interpretation.
+**Runtime:** 85–95 sec · **Beat:** restraint before interpretation.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–15s | Deep wide of passage lined with watchers | Pharaoh enters; Henu remains behind light line | Quiet footsteps |
-| 2 | 15–30s | Insert on vessel and sealed doorway | Pharaoh reaches, then stops | Vessel resonance |
-| 3 | 30–48s | Medium on Henu warning him | He withdraws hand; does not take what is not given | Henu motif |
-| 4 | 48–68s | Slow pan across watchers' distinct orientations | Pharaoh observes who faces passage and who guards door | Cloth and silence |
-| 5 | 68–95s | Wide as one watcher steps aside | Path reveals water glittering beneath blades | Water shimmer into EP021 |
+| 1 | 0–15s | Deep wide beyond the closed composite gate | Corridor and distant unnamed silhouettes visible beyond the light line; Pharaoh and Henu remain near side | Quiet footsteps; unresolved gate rhythm |
+| 2 | 15–34s | Insert on sealed vessel at threshold | Pharaoh reaches, then stops before touching it | Vessel resonance |
+| 3 | 34–54s | Medium on Henu, then pan across silhouettes | Henu distinguishes source-specific Amduat and Book of Gates figures; no copied iconography | Henu motif |
+| 4 | 54–74s | Slow pan across varied orientations | Pharaoh observes; one silhouette turns aside, revealing water glimmer | Cloth and silence |
+| 5 | 74–95s | Wide on gate and distant water | Water glimmer widens; gate remains closed; no passage and no vessel taken | Water shimmer into EP021 |
 
-**Continuity:** watchers remain unnamed until source review; the formal gate passage is entered.
+**Continuity:** watchers are unnamed fictional placeholders; their identities/roles are not sourced; composite gate remains closed; no passage occurs.
 
 ## Cross-packet continuity
 - EP016 pays off EP007's granary and EP008's provision setup.
