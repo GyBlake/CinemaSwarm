@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (30/150) | Direct recursive tree audit: thirty standalone screenplay files EP001–030; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (31/150) | Direct recursive tree audit: thirty-one standalone screenplay files EP001–031; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -673,3 +673,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms thirty standalone screenplay files EP001–EP030. Phase 3 remains IN PROGRESS, 30/150.
 - No generated assets, recorded audio, playable render or published episode is claimed.
 - Next sequential dependency: EP031 The Third Hour, requiring exact register/witness before any unidentified procession or burden-bearing figure is depicted.
+
+
+## 2026-12-23 · EP031 The Third Hour
+
+- Created EP031 screenplay draft, 90-second target. The Third Hour is tied to the Met's Usermaatre sarcophagus fragment (04.2.539; 360–300 BCE), distinct from later-hour papyri.
+- Procession/burden-bearing imagery remains an abstract dramatic teaching device; no specific figure, register or moral status is inferred.
+- Updated source annotation, storyboard and Season I state ledger.
+- Recursive tree audit confirms thirty-one standalone screenplay files EP001–EP031. Phase 3 remains IN PROGRESS, 31/150.
+- No generated assets, recorded audio, playable render or published episode is claimed.
+- Next sequential dependency: EP032 The Lake of Fire, with Chapter 126 context kept distinct from other fire-lake imagery.
