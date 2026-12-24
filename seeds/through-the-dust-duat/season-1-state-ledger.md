@@ -652,3 +652,11 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - No disembodied physical eating is shown.
 - Farmer/granary obligation remains unresolved; funerary offering does not equal restitution.
 - EP005 offerings and EP008 shared/consumed bread states remain unchanged.
+
+
+### EP036 screenplay continuity — 2026-12-23
+- Fourth Hour's place in the Amduat sequence is supported by the Met's Sarcophagus of Wereshnefer (14.7.1a,b; 380–300 BCE), whose Amduat sequence includes hours 1–7.
+- Djedmutesankh papyrus remains a separate 11th/12th-hour witness; no iconography is merged.
+- Narrowing waterway is a series environment, not a mapped fourth-hour register. No vessel-bearer or figure is copied.
+- Dark mound remains unnamed; no Sokar attribution until a specific source is reviewed.
+- All unresolved character, farmer-memory and score states persist.
