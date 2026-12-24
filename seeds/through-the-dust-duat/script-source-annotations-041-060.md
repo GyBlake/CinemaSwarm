@@ -86,12 +86,12 @@
 - **Dramatic invention:** The misreading animation and the gate's response.
 - **Open review:** Any actual gate/guardian name must be transcribed from an identified witness and reviewed; no fabricated hieroglyphic signs.
 
-## EP053 · The Eighth Division
-- **Learning claim:** The eighth division is part of a specific underworld composition; its content cannot be borrowed from another corpus.
-- **Evidence:** MATERIAL/PRIMARY TEXTUAL EVIDENCE — the Amduat and Book of Gates are distinct source families with their own internal divisions. This script does not identify which one it follows.
-- **Sources:** [The Met, Amduat Papyrus of Djedmutesankh](https://www.metmuseum.org/art/collection/search/550898); [Global Egyptian Museum, Book of Gates](https://www.globalegyptianmuseum.org/glossary.aspx?id=373).
-- **Dramatic invention:** The unfolding register, rope-bearing figures and channel.
-- **Open review:** Resolve the title's terminology: “hour” or “division” must follow the chosen corpus. Identify the manuscript and register before art approval.
+## EP053 · The Eighth Hour
+- **Learning claim:** The Eighth Hour is a specific section of the Amduat's twelve-hour nocturnal solar composition; it must not be treated as a generic “eighth division” shared with the Book of Gates.
+- **Evidence:** MATERIAL/PRIMARY TEXTUAL WITNESS — Royal Collection Trust papyrus fragment RCIN 1145259 is identified as the Eighth Hour of the Amduat. Its description reports damage in the fragment and describes symmetrically arranged upper/lower registers with five caverns or vaults; groups of three or sometimes four deities are associated with the hieroglyph for clothing. These details are source-record descriptions, not permission to invent missing details or reproduce an unreviewed vignette.
+- **Sources:** [Royal Collection Trust, Amduat (the eighth hour), RCIN 1145259](https://www.rct.uk/collection/1145259/amduat-the-eighth-hour); [Museo Egizio, Anonymous Amduat papyrus Cat. 1776](https://collezionepapiri.museoegizio.it/en-GB/document/233/).
+- **Dramatic invention:** The series' unfolding wall, rope-bearing figures and channel remain fictional and are not mapped to RCIN 1145259.
+- **Open review:** Use “hour” for this Amduat episode. Keep the damaged witness caveat visible. Do not copy or reconstruct its figures/caverns until exact image provenance, rights and specialist review are recorded. Keep Book of Gates terminology separate.
 
 ## EP054 · The Oarsmen of the Deep
 - **Learning claim:** Organized crews and labor appear in funerary imagery; this particular rowing lesson is a modern dramatic abstraction.
