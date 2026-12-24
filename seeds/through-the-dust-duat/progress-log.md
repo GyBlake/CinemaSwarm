@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (14/150) | Direct recursive tree audit: fourteen standalone screenplay files EP001–014; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (15/150) | Direct recursive tree audit: fifteen standalone screenplay files EP001–015; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -513,3 +513,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms fourteen standalone screenplay files EP001–EP014. Phase 3 remains IN PROGRESS, 14/150.
 - No generated assets, recorded score, playable render or published episode is claimed.
 - Next sequential dependency: EP015 Names of the Crew, with all crew identities remaining fictional and subject to creator approval.
+
+
+## 2026-12-23 · EP015 Names of the Crew
+
+- Created EP015 screenplay draft, 90-second target. Three attendants are fictional and remain unnamed; provisional role labels describe visible actions only.
+- Kept the third craft separate from Pharaoh's boat and the distant solar light. No deity or attested gatekeeper identity is borrowed.
+- Updated Season I state ledger and verification ledger.
+- Recursive tree audit confirms fifteen standalone screenplay files EP001–EP015. Phase 3 remains IN PROGRESS, 15/150.
+- No generated assets, recorded score, playable render or published episode is claimed.
+- Next sequential dependency: EP016 The Oar That Remembers, with the oar's memory behavior explicitly fictional.
