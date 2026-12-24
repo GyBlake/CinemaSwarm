@@ -184,7 +184,7 @@
 - **Learning:** Knowledge progression requires understanding and context, not random guessing or combat.
 - **State delta:** Pharaoh connects three previously introduced concepts; the shared loaf is expended as an offering/provision choice; farmer obligation remains unresolved.  
 - **Sound handoff:** three rhythmic marks resolve into one sustained note; the score does not become a victory fanfare.  
-- **Next hook:** the gate opens only wide enough for one person.
+- **Next hook:** a thin line of light appears at the gate base, but the gate remains closed; no one passes. This replaces the earlier contradictory “opens only wide enough” wording.
 - **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
 
 ### EP 020 · THE WATCHERS WHO DO NOT SLEEP
