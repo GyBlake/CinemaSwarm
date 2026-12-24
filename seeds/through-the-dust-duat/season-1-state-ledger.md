@@ -580,3 +580,11 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Pharaoh's boat remains distinct from the solar barque; no divine crew or identity is appropriated.
 - Channel is revealed and boat reaches only its mouth; crossing is not completed.
 - Dark coil beneath water sets up EP025 without a combat/victory cue. Farmer obligation, gold, Pharaoh's name and Henu's missing line persist.
+
+
+### EP026 screenplay continuity — 2026-12-23
+- EP026 title is metaphorical; no literal sword is introduced, drawn, dropped or recovered.
+- Cooperative rowing is a modern dramatic/game mechanic, not an ancient protective rite.
+- Coil retreats temporarily but remains; Apep/Apophis threat is recurrent, not defeated.
+- Pharaoh's boat remains distinct from solar vessel; fictional attendants remain separate from solar crew.
+- Apep disruption and oar rhythm continue in the evolving score; no victory reset.
