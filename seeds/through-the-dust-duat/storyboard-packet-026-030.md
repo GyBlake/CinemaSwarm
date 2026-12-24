@@ -54,13 +54,13 @@
 **Runtime:** 85–100 sec · **Beat:** kingship challenged.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–15s | Symmetrical wide on cartouche wall | Outer oval intact, signs fractured | Stone resonance |
-| 2 | 15–32s | Insert on Pharaoh touching signs | He says name once protected by shape | Royal motif muted |
-| 3 | 32–50s | Two-shot with Henu | Cartouche explained as royal-name enclosure | Henu motif |
-| 4 | 50–72s | Reflection montage of victories and omissions | Pharaoh cannot answer what legacy should hold | Farmer pulse |
-| 5 | 72–100s | Wide on procession carrying light | Hook to EP031 | Unshadowed light tone |
+| 1 | 0–15s | Symmetrical wide on empty cartouche-shaped enclosure | Surface cracked; no signs or name | Stone resonance |
+| 2 | 15–34s | Insert on Pharaoh touching empty enclosure | No name spoken or supplied; crack spreads then stops | Muted royal motif |
+| 3 | 34–54s | Two-shot with Henu | Cartouche explained as royal-name enclosure; this wall is fictional | Henu motif |
+| 4 | 54–75s | Reflection montage of storehouse, measuring vessel, waiting workers and returned gold seal | Pharaoh faces omissions; no complete flashback | Farmer pulse |
+| 5 | 75–95s | Wide on light tender's lamp reflected as moving lights | Same fictional attendant craft; no historical procession | Unshadowed light tone |
 
-**Continuity:** Pharaoh's personal name remains unassigned; cartouche is symbolic damage, not a historical artifact claim.
+**Continuity:** personal name remains unassigned; no fabricated sign arrangement; cartouche is symbolic damage, not a historical artifact claim.
 
 ## Cross-packet continuity
 - EP026 maintains recurring Apep crisis and keeps sword lost.
