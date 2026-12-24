@@ -100,7 +100,7 @@ No historical crown reconstruction or copied scarab image is authorized until pr
 - Royal motif remains absent; identity continues without using regalia as proof.
 - No judgment verdict is performed.
 
-**Continuity defect found and repaired:** the storyboard cross-packet footer said EP039 “explicitly abandons crown,” contradicting the screenplay, which says Pharaoh sets it down and the crown remains beside him. The footer now says the crown is set down but not discarded or destroyed. The revised storyboard must be re-fetched after the edit.
+**Continuity defect found and repaired:** the storyboard cross-packet footer said EP039 “explicitly abandons crown,” contradicting the screenplay, which says Pharaoh sets it down and the crown remains beside him. The footer now says the crown is set down but not discarded or destroyed. The revised storyboard was re-fetched and verified after the edit.
 
 ## 8. Acceptance status
 
@@ -114,7 +114,7 @@ No historical crown reconstruction or copied scarab image is authorized until pr
 | Crown weight metaphorical | PASS · SCRIPT/STORYBOARD CHECK |
 | Crown set down but not discarded | PASS · SCRIPT/STORYBOARD CHECK |
 | No name/sign/historical king invented | PASS · SCRIPT/STORYBOARD CHECK |
-| Storyboard crown-disposal repair | PASS · COMMITTED EDIT; RE-FETCH REQUIRED |
+| Storyboard crown-disposal repair | PASS · RE-FETCHED AND VERIFIED |
 | Specialist wording / crown-period review | UNMEASURED |
 | Playtest | NOT RUN |
 | Generated assets / recorded audio | NONE VERIFIED |
