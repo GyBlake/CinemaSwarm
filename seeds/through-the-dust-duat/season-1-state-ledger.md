@@ -535,3 +535,11 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - Guarded gates/scenes are discussed only at composition level; no named guardian, copied vignette or ancient inscription is introduced.
 - Book of Gates and Amduat remain distinct. The gate remains closed; its light response is not passage.
 - EP017's motif fragment arrives; exact stem mapping remains unmeasured. Henu, Pharaoh, papyrus, name, gold and farmer-memory states persist.
+
+
+### EP019 screenplay continuity — 2026-12-23
+- Three-question threshold puzzle is entirely fictional and is not attributed to the Book of Gates.
+- The same composite dramatic gate remains closed; no guardian or ancient identity is introduced.
+- EP008 bread was already consumed; EP019 recalls the sharing but creates no new loaf or inventory item.
+- Pharaoh's gold remains with him; farmer-memory, incomplete personal name and Henu's missing line persist.
+- The three-mark response is not passage, restitution or absolution.
