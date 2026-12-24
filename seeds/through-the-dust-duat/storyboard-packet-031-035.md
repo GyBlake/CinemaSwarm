@@ -54,13 +54,13 @@
 **Runtime:** 75–90 sec · **Beat:** offering is relational, not just food.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–12s | Insert on loaf and water vessel | Offering table appears | Grain rustle |
-| 2 | 12–28s | Medium on Pharaoh reaching then stopping | He asks if it is for him | Dialogue |
-| 3 | 28–45s | Two-shot with Henu | Offering meaning explained | Ka motif |
-| 4 | 45–68s | Reflection in water shows empty granary | Pharaoh connects offerings and earthly provision | Farmer pulse |
-| 5 | 68–90s | Wide on loaf returned to stone | Next door opens | Water/stone transition |
+| 1 | 0–14s | Insert on symbolic loaf and water vessel | Teaching image appears; no inventory item | Grain rustle |
+| 2 | 14–34s | Medium on Pharaoh reaching then stopping | He asks if it is for him; no physical eating | Dialogue |
+| 3 | 34–54s | Two-shot with Henu and two separate source cards | Chapter 105 and 125C contexts explained distinctly | Ka-related harmonic |
+| 4 | 54–74s | Reflection in water shows empty granary/measuring vessel/waiting workers | Pharaoh distinguishes funerary offering from living obligation | Farmer pulse |
+| 5 | 74–85s | Wide on untouched symbolic offering table | Image remains; no bread consumed or inventory change | Water/stone transition |
 
-**Continuity:** bread is not inventory; farmer obligation persists.
+**Continuity:** symbolic offering only; no physical eating; farmer obligation persists; EP005 offerings and EP008 consumed bread are unchanged.
 
 ## Cross-packet continuity
 - EP031–033 retain source caution around third-hour and fire imagery.
