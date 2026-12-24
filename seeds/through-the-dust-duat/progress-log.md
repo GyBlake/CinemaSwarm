@@ -13,7 +13,7 @@
 | Phase 0 — Nucleus | PASS | Existing seed audited; production-control and continuity ledgers established |
 | Phase 1 — World genesis | PASS (draft foundation) | Series brief, world index, source map, canon boundaries and guardrails |
 | Phase 2 — Season architecture | PASS (draft architecture) | Three seasons × 50 episodes; ordered 150-episode slate |
-| Phase 3 — Episode scripts | IN PROGRESS (24/150) | Direct recursive tree audit: twenty-four standalone screenplay files EP001–024; later packets/annotations are not full scripts |
+| Phase 3 — Episode scripts | IN PROGRESS (25/150) | Direct recursive tree audit: twenty-five standalone screenplay files EP001–025; later packets/annotations are not full scripts |
 | Phase 4 — Storyboards | PASS (textual planning gate) | 30 packets, 150 episodes, 750 shot rows; visual direction, character model specs and environment design bible |
 
 ## Phase 5 — Audio/Music
@@ -613,3 +613,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Recursive tree audit confirms twenty-four standalone screenplay files EP001–EP024. Phase 3 remains IN PROGRESS, 24/150.
 - No generated assets, recorded audio, playable render or published episode is claimed.
 - Next sequential dependency: EP025 The Enemy in the Coil, with Apep/Apophis treated source-aware and not as a conventional boss fight.
+
+
+## 2026-12-23 · EP025 The Enemy in the Coil
+
+- Created EP025 screenplay draft, 95-second target. Apep/Apophis is framed as a source-aware adversary to solar order; coil and boat crisis are dramatic invention, with no spell quoted.
+- Reconciled storyboard: removed sword draw/loss and solar-crew recitation. The response is cooperation among Pharaoh, ferryman and fictional unnamed attendants.
+- Corrected unsupported sword-loss assumptions in the EP016 packet and Season I state ledger. No sword is established in the standalone screenplay sequence.
+- Recursive tree audit confirms twenty-five standalone screenplay files EP001–EP025. Phase 3 remains IN PROGRESS, 25/150.
+- No generated assets, recorded audio, playable render or published episode is claimed.
+- Next sequential dependency: EP026 No Blade Can Kill Chaos. Its title/metaphor must not silently introduce a literal sword.
