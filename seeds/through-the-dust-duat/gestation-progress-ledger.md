@@ -773,3 +773,31 @@
 
 **Phase status:** standalone screenplay drafts 25/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP026 No Blade Can Kill Chaos. Reconcile its title/metaphor with the fact that no sword state exists; do not introduce a literal blade unless a prior scene establishes it.
+
+
+## Run record — 2026-12-23 · EP026 No Blade Can Kill Chaos screenplay and state repair
+
+### Pre-edit evidence
+- Inspected EP026 source annotation, storyboard packet 026–030, EP025 screenplay and current Season I state ledger.
+- Annotation frames collective protection as interpretive synthesis, not a direct spell. It listed a dropped sword, but prior screenplay audit found no sword established in EP001–025.
+
+### Changed
+- `scripts/season-1/EP026-no-blade-can-kill-chaos.md`: 90-second screenplay draft; title is metaphorical and no literal sword appears.
+- `storyboard-packet-026-030.md`: removed sword sinking and solar-crew recitation; retained cooperative rowing by fictional characters.
+- `script-source-annotations-021-040.md`: clarified no literal sword in the current screenplay and retained dramatic-invention boundary.
+- `season-1-state-ledger.md`: recorded recurrent threat and no-weapon state.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Apep/Apophis threat is recurring, not a boss kill.
+- [x] Cooperative rowing is labeled modern dramatic/game invention.
+- [x] No ancient spell or exact Amduat protective rite is reproduced.
+- [x] No literal sword is introduced, drawn, dropped or recovered.
+- [x] Fictional attendants remain distinct from solar crew.
+- [x] Coil retreats temporarily but remains.
+- [x] Recursive tree audit confirms twenty-six standalone screenplay files, EP001–EP026.
+- [ ] EP027–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable renders, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 26/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP027 The Ropes of Many Hands. Keep ropes and synchronized pull as dramatic invention; do not imply a documented Amduat episode.
