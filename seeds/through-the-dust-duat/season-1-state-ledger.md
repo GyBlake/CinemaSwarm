@@ -616,3 +616,10 @@ The standalone screenplay drafts are authoritative for current scene-level conti
 - No royal name, historical king, hieroglyph or sign arrangement is invented. Period selection and Egyptologist review remain required before final art.
 - Pharaoh's personal name and Henu's papyrus line remain incomplete; farmer/granary obligation and gold seal state persist.
 - Light handoff uses the existing fictional light tender; no historical procession or new character is introduced.
+
+
+### EP031 screenplay continuity — 2026-12-23
+- Third Hour reference is supported by Usermaatre sarcophagus fragment (04.2.539; 360–300 BCE), distinct from later-hour Djedmutesankh/Henettawy papyri.
+- Procession and burden-bearing action remain dramatic invention and are not mapped to a specific register.
+- No figure is named or assigned punished/virtuous status. Pharaoh's boat and solar strand remain separate.
+- Henu, Pharaoh's unresolved name, gold and farmer-memory states persist; Apep threat remains background.
