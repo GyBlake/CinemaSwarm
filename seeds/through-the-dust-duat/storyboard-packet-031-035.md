@@ -18,13 +18,13 @@
 **Runtime:** 80–95 sec · **Beat:** fire imagery is context-dependent.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–15s | Wide red-lit lake, flames over water | Pharaoh recoils | Low crackle |
-| 2 | 15–30s | Close on flames not consuming water | Henu asks him to read scene | Water/fire blend |
-| 3 | 30–48s | Long lens on figures standing near flame | Pharaoh notices they do not flee | Held string |
-| 4 | 48–70s | Two-shot with Henu | Meaning depends on composition | Dialogue |
-| 5 | 70–95s | Wide on lamps raised at far bank | Hook to guardians | Lamp tone |
+| 1 | 0–14s | Wide red-lit lake beyond channel | Flames travel over water; boat remains at edge | Low crackle |
+| 2 | 14–34s | Editorial reference card | Book of the Dead Chapter 126 / Papyrus of Nu: rectangular lake, fire signs, four baboons at front of Ra's boat; modern schematic only | Water/fire blend |
+| 3 | 34–54s | Split frame between card and fictional lake | Card separates; no baboons appear in series lake | Held string |
+| 4 | 54–74s | Two-shot with Henu and Pharaoh | Henu distinguishes source context from invented lake | Dialogue |
+| 5 | 74–90s | Wide on two distant lamp-bearing silhouettes | They are unnamed fictional placeholders, not Chapter 126 baboons | Lamp tones |
 
-**Continuity:** lake's precise source remains unverified; no generic evil-fire coding.
+**Continuity:** series lake is not Chapter 126; no crossing; no baboons transplanted; two lamp silhouettes remain unnamed and fictional.
 
 ## EP 033 — THE ONES WHO GUARD THE FLAME
 **Runtime:** 80–95 sec · **Beat:** observe protective function without overclaiming.
