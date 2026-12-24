@@ -427,3 +427,28 @@
 
 **Phase status:** standalone screenplay drafts 12/150. No generated media or published episode is claimed.
 **Next sequential dependency:** EP013 Twelve Divisions. Keep the Amduat's twelve hours distinct from the Book of Gates' own structure and terminology.
+
+
+## Run record — 2026-12-23 · EP013 Twelve Divisions screenplay
+
+### Pre-edit evidence
+- Inspected the EP013 source annotation, production packet, storyboard packet 011–015, EP012 screenplay and current Season I state ledger.
+- The production packet assigns twelve lights to the Amduat's twelve-hour framework and explicitly keeps the Book of Gates separate. It prohibits calling the lights twelve gates or inventing hour-specific figures.
+
+### Changed
+- `scripts/season-1/EP013-twelve-divisions.md`: 90-second screenplay draft.
+- `season-1-state-ledger.md`: recorded the Amduat-specific count and separate composition state.
+- This ledger and progress log updated.
+
+### Acceptance audit
+- [x] Twelve-hour framework attached specifically to the Amduat.
+- [x] Book of Gates remains a distinct composition and is not assigned Amduat labels.
+- [x] No specific hour, guardian, deity or vignette is invented.
+- [x] Twelve lights are not called twelve gates.
+- [x] Pharaoh's route remains distinct from the solar journey.
+- [x] Recursive tree audit confirms thirteen standalone screenplay files, EP001–EP013.
+- [ ] EP014–EP150 screenplay drafts and specialist review.
+- [ ] Generated assets, recorded audio, playable masters, publication and archive remain open.
+
+**Phase status:** standalone screenplay drafts 13/150. No generated media or published episode is claimed.
+**Next sequential dependency:** EP014 The First Watch. Keep “watch” as the series' narrative pacing device, not an asserted universal ancient timekeeping system.
