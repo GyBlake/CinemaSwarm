@@ -32,13 +32,13 @@
 - **Next hook:** the rope leads to oars moving against the current.
 - **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
 
-### EP 054 · HE OARSMEN OF THE DEEP
-- **Runtime target:** 80–95 seconds  
-- **Learning:** Underworld compositions depict organized crews and labor; this rowing scene is a dramatized image until tied to a specific passage.
-- **State delta:** Pharaoh learns timing and cooperation; the ferryman/crew relationship advances; no new divine crew identity is assigned.  
-- **Sound handoff:** oar strokes establish a new repeating rhythm that carries into the next episode.  
-- **Next hook:** the current reverses beneath the boat.
-- **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
+### EP 054 · THE OARSMEN OF THE DEEP
+- **Runtime target:** 90 seconds
+- **Learning:** Middle Kingdom boat models document distinct river-travel, funerary and solar boat contexts; they do not prove a single underworld crew or universal Duat flotilla.
+- **State delta:** Pharaoh lowers his commanding hand and follows the crew's count; coordination advances without new divine identities, inventory changes or location unlocks. Ren, Henu's missing line, farmer obligation, gold seal and unrecovered sword persist.
+- **Sound handoff:** EP053 rope-and-water rhythm becomes a shared rowing pulse; a low reversed-water tone enters for EP055. No score reset.
+- **Next hook:** current reverses beneath the boat.
+- **Audit:** LOCAL DOCUMENT CHECK PASS / SPECIALIST, PLAYTEST AND CROSS-EPISODE REVIEW UNMEASURED.
 
 ### EP 055 ·  RIVER THAT FLOWS UPWARD
 - **Runtime target:** 80–95 seconds  
