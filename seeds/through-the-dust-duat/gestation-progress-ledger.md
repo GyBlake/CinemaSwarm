@@ -1638,3 +1638,13 @@
 
 **Phase status:** 54/150 standalone screenplay first drafts and 54/150 production packets; none are script-approved or audiovisual episodes. No generated media or playable master produced.
 **Next eligible dependency:** inspect EP055 source annotation, screenplay path, storyboard and Season II state; retain the reverse-current sequence as dramatic invention unless a specific source is established.
+
+## Run record — 2026-12-24 · EP055 screenplay and source boundary
+
+- Inspected EP054 screenplay, EP055 source annotation, storyboard 051–055, Season II state and audio cue before drafting.
+- Created `scripts/season-2/EP055-a-river-that-flows-upward.md` (90-second first draft) and `episode-production-packet-055.md`.
+- Djedmutesankh and Henettawy remain separate Amduat manuscript witnesses; neither is claimed to depict the reverse-current scene. Upward-flowing water remains explicit dramatic invention.
+- Added EP055 state delta and continuous-score cue handoff; no character, inventory or location state was silently changed.
+- Updated continuity JSON to v3.5.0 and recorded 55 screenplay drafts / 55 packets.
+- No generated assets, recorded audio, playable master or published episode.
+- Next: inspect EP056's source, screenplay path and inherited voice/identity thread before drafting. Keep the island and voices explicitly fictional; farmer remains unnamed.
