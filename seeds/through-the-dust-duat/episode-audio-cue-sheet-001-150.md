@@ -290,8 +290,8 @@
 - **Status:** CUE PLAN PRESENT / AUDIO MASTER UNMEASURED
 
 ### EP 054 · THE OARSMEN OF THE DEEP
-- **Script cue:** oar strokes establish a new repeating rhythm that carries into the next episode.  
-- **Incoming/outgoing continuity:** carry the cue into the next episode; exact edit points and stem IDs remain to be set in the music session.
+- **Script cue:** EP053 rope-and-water rhythm becomes three uneven wood/water strokes, settling into a shared rowing pulse; low reversed-water tone enters at the final transition.
+- **Incoming/outgoing continuity:** carry the rowing pulse into EP055; add reversed-water tone without resetting M-PHARAOH, M-HENU or farmer-memory pulse. Exact edit points and stem IDs remain UNMEASURED until recording.
 - **Status:** CUE PLAN PRESENT / AUDIO MASTER UNMEASURED
 
 ### EP 055 · A RIVER THAT FLOWS UPWARD
