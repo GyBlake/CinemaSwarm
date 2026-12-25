@@ -94,11 +94,11 @@
 - **Open review:** Use “hour” for this Amduat episode. Keep the damaged witness caveat visible. Do not copy or reconstruct its figures/caverns until exact image provenance, rights and specialist review are recorded. Keep Book of Gates terminology separate.
 
 ## EP054 · The Oarsmen of the Deep
-- **Learning claim:** Organized crews and labor appear in funerary imagery; this particular rowing lesson is a modern dramatic abstraction.
-- **Evidence:** MATERIAL EVIDENCE — funerary boat models document boats in burial contexts, but they are not direct proof of this underworld crew scene.
-- **Sources:** [The Met, Model Sailing Boat Transporting a Mummy](https://www.metmuseum.org/art/collection/search/555733); [The Met, Model Solar Boat of Imhotep](https://www.metmuseum.org/art/collection/search/544259).
-- **Dramatic invention:** The unnamed rowers, the mistimed stroke and the crew's instruction.
-- **Open review:** Keep model-boat evidence distinct from solar-barque textual imagery. Identify a specific composition if the crew is to be depicted as ancient beings.
+- **Learning claim:** Middle Kingdom boat models document different boat functions and represented crew arrangements; they do not establish the identity of an underworld crew in this fictional scene.
+- **Evidence:** MATERIAL EVIDENCE — The Met object 20.3.1, *Travelling Boat being Rowed* (ca. 1981–1975 BCE), documents a river-travel boat with rowers, steersman and sounding man. Object 32.1.124a, *Model Sailing Boat Transporting a Mummy* (ca. 1900–1885 BCE), is a specific funerary bark for Djehuty. Object 14.3.22, *Model Solar Boat of Imhotep* (ca. 1859–1640 BCE), is specifically catalogued as a solar boat. These are separate Middle Kingdom objects with different purposes.
+- **Sources:** [The Met, Travelling Boat being Rowed, 20.3.1](https://www.metmuseum.org/de/art/collection/search/544214); [The Met, Model Sailing Boat Transporting a Mummy, 32.1.124a](https://www.metmuseum.org/art/collection/search/555733); [The Met, Model Solar Boat of Imhotep, 14.3.22](https://www.metmuseum.org/art/collection/search/544259).
+- **Dramatic invention:** The deep channel, unnamed rowers, mistimed stroke, Pharaoh's coordination lesson, timing mechanic and reversing current.
+- **Open review:** Keep all three models separate. Do not use their images as a composite design or claim they depict this underworld crew. Verify image rights/provenance before embedding source imagery; The Met marks Open Access status on individual object records.
 
 ## EP055 · A River That Flows Upward
 - **Learning claim:** The otherworldly river in this episode is a visual metaphor, not a universal Egyptian cosmological law.
