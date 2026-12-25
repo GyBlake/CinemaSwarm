@@ -1605,3 +1605,36 @@
 - Continuity: EP052 blank panel persists; no gate opens; Ren, farmer obligation, gold seal and Henu's missing line persist. Rope-bearing silhouettes remain fictional/unmapped.
 - Phase status: 53/150 first screenplay drafts and 53 production packets. None approved/rendered.
 - Next: inspect EP054 source annotation and model-boat evidence; keep funerary boat models distinct from solar-barque textual imagery.
+
+## Run record — 2026-12-24 · EP054 screenplay and source-bound production packet
+
+### Pre-edit inspection
+- Confirmed target branch head `c3870f6fecfd5e76bccee0c3f26dfe6ce3c0989a`.
+- Recursive tree showed 53 standalone screenplay files (EP001–EP050 Season I; EP051–EP053 Season II), 53 episode packets, and pre-existing EP054 storyboard plan.
+- Inspected EP053 screenplay, EP054 source annotation, Season II state ledger, continuity JSON, audio cue sheet, score bible and game-mechanics register before writing.
+- Public collection checks: The Met object 20.3.1 is a Middle Kingdom travelling boat model with rowers/steersman/sounding man; 32.1.124a is a funerary bark transporting Djehuty; 14.3.22 is a specifically solar boat. These are distinct material witnesses, not evidence of one underworld crew.
+
+### Changed
+- Created `scripts/season-2/EP054-the-oarsmen-of-the-deep.md` (90-second first screenplay draft).
+- Created `episode-production-packet-054.md` with five-shot textual board plan, gameplay contract, asset dependencies and source boundaries.
+- Replaced EP054 annotation with three object-specific Met references and explicit evidence/invention separation.
+- Reconciled EP054 Season II state ledger.
+- Added EP054 continuous-score cue handoff.
+- Updated continuity JSON to v3.4.0 and recorded 54 scripts / 54 packets.
+- Updated both progress ledgers.
+
+### Acceptance audit
+- [x] Target branch and existing paths inspected before edits.
+- [x] EP054 script and packet created on requested branch.
+- [x] Three Middle Kingdom objects identified separately by title, accession and function.
+- [x] No model is presented as proof of a Duat crew or universal flotilla.
+- [x] Fictional rowers and timing mechanic labeled as invention.
+- [x] EP053 rope-and-water rhythm carries into EP054; rowing pulse/reversed-water tone hands off to EP055.
+- [x] Pharaoh ren, Henu missing line, farmer obligation, gold seal and unrecovered sword remain unresolved/preserved.
+- [x] No cross-world character or asset imports.
+- [ ] Egyptologist/specialist review, Creator approval and gameplay/accessibility playtest.
+- [ ] Image rights/provenance check before source imagery is embedded.
+- [ ] Illustrated storyboard, approved assets, recorded audio, rendered master, publication and archive checksum remain open.
+
+**Phase status:** 54/150 standalone screenplay first drafts and 54/150 production packets; none are script-approved or audiovisual episodes. No generated media or playable master produced.
+**Next eligible dependency:** inspect EP055 source annotation, screenplay path, storyboard and Season II state; retain the reverse-current sequence as dramatic invention unless a specific source is established.
