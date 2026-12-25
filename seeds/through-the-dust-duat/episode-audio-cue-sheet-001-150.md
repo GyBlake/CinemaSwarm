@@ -295,8 +295,8 @@
 - **Status:** CUE PLAN PRESENT / AUDIO MASTER UNMEASURED
 
 ### EP 055 · A RIVER THAT FLOWS UPWARD
-- **Script cue:** rowing rhythm inverts, then resolves into the established water motif.  
-- **Incoming/outgoing continuity:** carry the cue into the next episode; exact edit points and stem IDs remain to be set in the music session.
+- **Script cue:** rowing pulse reverses for one measure, stabilizes, then layered non-lexical whispers enter; farmer-memory pulse remains audible.
+- **Incoming/outgoing continuity:** incoming EP054 rowing pulse and reversed-water tone; outgoing whispers over rowing pulse into EP056. No score reset; exact edit points/stems remain UNMEASURED until recording.
 - **Status:** CUE PLAN PRESENT / AUDIO MASTER UNMEASURED
 
 ### EP 056 · THE ISLAND OF SLEEPING VOICES
