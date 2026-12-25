@@ -1,8 +1,8 @@
 # Through the Dust — Production Progress Log
 
-**Last updated:** 2026-12-20  
+**Last updated:** 2026-12-24  
 **Branch:** world/through-the-dust-duat-150ep-20261218  
-**Status:** ACTIVE / 53 screenplay drafts verified (Season I 50/50; Season II 3/50) / no rendered audiovisual episodes claimed.
+**Status:** ACTIVE / 54 screenplay drafts verified (Season I 50/50; Season II 4/50) / no rendered audiovisual episodes claimed.
 
 **Latest CI-verified code state:** a8100c7ee9fe1ebb036e76340b3c5a64335715ac (GitHub Actions 50724401101, success).
 
@@ -898,3 +898,12 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Updated source annotation, created screenplay and production packet, and re-fetched all artifacts.
 - Damaged witness is not reconstructed; Book of Gates remains distinct.
 - Script/packet inventory now 53 each; all remain drafts/planning documents.
+
+## Latest verified work unit — EP054
+
+- Created and re-fetched EP054 standalone 90-second screenplay and production packet.
+- The Met objects 20.3.1 (travelling boat), 32.1.124a (funerary bark) and 14.3.22 (solar boat) are treated as separate Middle Kingdom material witnesses; none proves the fictional underworld crew.
+- Reconciled EP054 source annotation, Season II state ledger, continuity JSON v3.4.0 and audio cue handoff.
+- Script and packet inventory: 54 each (EP001–050 Season I; EP051–054 Season II). All are first-draft/planning artifacts, not approvals or finished media.
+- No generated visual asset, recorded music/dialogue, playable render or published episode was produced.
+- Next dependency: inspect EP055's exact source/continuity and draft only if the source boundary remains explicit.
