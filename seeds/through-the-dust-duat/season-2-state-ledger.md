@@ -40,13 +40,13 @@
 - **Next hook:** current reverses beneath the boat.
 - **Audit:** LOCAL DOCUMENT CHECK PASS / SPECIALIST, PLAYTEST AND CROSS-EPISODE REVIEW UNMEASURED.
 
-### EP 055 ·  RIVER THAT FLOWS UPWARD
-- **Runtime target:** 80–95 seconds  
-- **Learning:** Underworld waters may follow cosmological rather than ordinary terrestrial logic; this reverse current is a visual metaphor.
-- **State delta:** Pharaoh applies adaptive cooperation; the crew rhythm is retained; the source-specific identity of the river remains UNVERIFIED.  
-- **Sound handoff:** rowing rhythm inverts, then resolves into the established water motif.  
-- **Next hook:** voices rise from an island where no one is visible.
-- **Audit:** STRUCTURAL PASS / CANON REVIEW UNMEASURED
+### EP 055 · A RIVER THAT FLOWS UPWARD
+- **Runtime target:** 90 seconds
+- **Learning:** The reverse-current encounter is a local cinematic metaphor; it is not a universal Egyptian cosmological law or mapped Duat district.
+- **State delta:** Pharaoh reads boat shadow, reed drift and oar angle, then follows a recoverable crew cadence. No new identity, location, inventory or resource unlock. Ren, Henu's missing line, farmer obligation, gold seal and unrecovered sword persist.
+- **Sound handoff:** EP054 rowing pulse reverses for one measure, stabilizes, then carries layered non-lexical whispers and farmer-memory pulse into EP056.
+- **Next hook:** indistinct voices move through reeds; no name or speaker is identified.
+- **Audit:** LOCAL DOCUMENT CHECK PASS / SPECIALIST, PLAYTEST AND CROSS-EPISODE REVIEW UNMEASURED.
 
 ### EP 056 · HE ISLAND OF SLEEPING VOICES
 - **Runtime target:** 80–95 seconds  
