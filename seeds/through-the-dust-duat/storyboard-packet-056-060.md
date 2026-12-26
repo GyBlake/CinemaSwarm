@@ -7,9 +7,9 @@
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
 | 1 | 0–15s | Wide island in upward river | Boat arrives among reeds | Whispers layered |
-| 2 | 15–30s | Close on Pharaoh listening | Voices repeat title and farmer name | Farmer pulse |
+| 2 | 15–30s | Close on Pharaoh listening | Whispers echo fragments of the royal title; no farmer name or speaker is identified | Farmer pulse |
 | 3 | 30–48s | Two-shot with Henu | Henu says a voice is not always summons | Henu motif |
-| 4 | 48–70s | Close on Pharaoh turning toward farmer's name | He recognizes without claiming repair | Silence |
+| 4 | 48–70s | Close on Pharaoh recalling the farmer's damaged granary without identifying him | He recognizes without claiming repair | Silence |
 | 5 | 70–95s | Insert on Henu's papyrus marked 17 | Hook | Papyrus rustle |
 
 **Continuity:** farmer remains unnamed; island is invention.
