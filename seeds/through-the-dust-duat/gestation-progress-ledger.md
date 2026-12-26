@@ -1674,3 +1674,21 @@
 **Phase status:** EP056 screenplay and planning packet locally pass document-level checks; not approved and not audiovisual media. Phase 3 inventory is 56/150 first drafts. Phase 5 remains blocked at actual audio generation pending the previously recorded credit gate.
 
 **Next eligible dependency:** research EP057 Spell 17 with a named manuscript witness and edition/translation. The Yale Peabody overview and UCLA dissertation establish that the modern numbering and textual history are complex; they are research orientation, not a license to invent dialogue or substitute a composite manuscript.
+
+
+## Run record — 2026-12-25 · EP056 and EP057
+
+### EP056
+- Created screenplay and production packet; corrected the EP056 storyboard's contradiction that voices repeated the farmer's name.
+- Farmer remains unnamed; no farmer voice, face or identifying mark is supplied. Recognition is not restitution.
+- EP054/055 rowing and farmer-memory motifs persist. Local document checks passed.
+
+### EP057
+- Created screenplay and production packet after reviewing annotation, storyboard, Season II state and continuity.
+- Selected Papyrus of Ani, British Museum EA10470 (19th Dynasty), with Lapp 2006 as modern edition/transcription reference. UCLA dissertation and Tarasenko 2024 paper inform textual-history framing; no ancient wording is quoted.
+- Updated annotation, storyboard, Season II state ledger, continuity JSON v3.7.0 and progress log.
+- “Spell 17” is explicitly modern scholarly numbering. Exact passage/line mapping, translation comparison, rights and specialist review remain open.
+
+**Inventory:** 57 standalone screenplay first drafts and 57 production packets; all remain unapproved. No new generated visual assets, recorded audio, playable render or published episode.
+
+**Next eligible dependency:** inspect EP058 source and select a period/material-specific mask witness before drafting. The shifting face remains a dramatic metaphor; do not invent an artifact design.
