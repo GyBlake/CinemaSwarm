@@ -30,9 +30,9 @@
 **Runtime:** 80–95 sec · **Beat:** identity without royal mask.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–15s | Wide mask floating on water | Face shifts between royal and human | Soft harmonic |
+| 1 | 0–15s | Wide fictional mask-like reflection on water; separate source card for Hatnefer 36.3.1 | Face shifts between royal and human | Soft harmonic |
 | 2 | 15–32s | Close on Pharaoh asking which face is his | Reflection shows no crown | Stripped Pharaoh motif |
-| 3 | 32–50s | Two-shot with Henu | Henu notes mask meanings vary | Henu motif |
+| 3 | 32–50s | Two-shot with Henu | Henu distinguishes the Hatnefer burial object from the fictional water reflection | Henu motif |
 | 4 | 50–72s | Close on mask sinking, reflection remaining | Pharaoh does not choose flattering image | Water tone |
 | 5 | 72–95s | Wide on ninth pulse beyond island | Hook | Ninth pulse |
 
