@@ -456,3 +456,13 @@
 - Fictional rope-bearing silhouettes remain unmapped and distinct from the papyrus witness.
 - EP052 blank panel persists; no gate opens. Ren, farmer obligation, gold seal and Henu's missing line persist.
 - Stone-slide texture develops into rope-and-water rhythm; no score reset.
+
+
+### EP056 screenplay continuity — 2026-12-25
+- EP055 upward current and boat persist into the invented island; no geographic claim is made.
+- EP056 whispers are non-lexical and unidentified. The Pharaoh's title may be echoed, but no farmer name, face, voice or identifying mark is supplied.
+- Farmer's damaged granary returns as memory; recognition is not restitution. Obligation remains open.
+- Spell 17 is introduced as a modern scholarly numbering label, not an ancient manuscript heading or magic key.
+- Ren incomplete; Henu missing line/name unresolved; gold seal remains; sword located but unrecovered. No inventory, ability or location unlock.
+- Rowing pulse and farmer-memory pulse continue; whisper layer does not resolve Henu's interval.
+- Audit: LOCAL DOCUMENT CHECK PASS / SPECIALIST AND PLAYTEST UNMEASURED.
