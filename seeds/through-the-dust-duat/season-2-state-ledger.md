@@ -466,3 +466,13 @@
 - Ren incomplete; Henu missing line/name unresolved; gold seal remains; sword located but unrecovered. No inventory, ability or location unlock.
 - Rowing pulse and farmer-memory pulse continue; whisper layer does not resolve Henu's interval.
 - Audit: LOCAL DOCUMENT CHECK PASS / SPECIALIST AND PLAYTEST UNMEASURED.
+
+
+### EP057 screenplay continuity — 2026-12-25
+- Spell 17 introduced through the selected context of Papyrus of Ani, British Museum EA10470 (19th Dynasty); Lapp 2006 is the modern edition/transcription reference.
+- Modern number “Spell 17” is explicitly editorial metadata, not an ancient manuscript heading.
+- The script quotes no ancient wording and does not treat Ani as a universal or complete witness. Exact passage/line mapping and translation comparison await specialist review.
+- The broken cartouche remains a fictional story prop; no personal name is inferred or assigned.
+- Farmer remains unnamed; obligation unrepaired; Pharaoh's ren incomplete; Henu's missing line/name unresolved; gold seal remains; sword located but unrecovered.
+- EP056 whispers transition into measured reading pulse; rowing and farmer-memory motifs persist.
+- Audit: LOCAL DOCUMENT CHECK PASS / SPECIALIST AND RIGHTS REVIEW UNMEASURED.
