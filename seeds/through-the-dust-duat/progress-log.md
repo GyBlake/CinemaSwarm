@@ -915,3 +915,15 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Inventory: 55 standalone screenplay drafts and 55 episode packets (EP001–050 Season I; EP051–055 Season II). None approved or rendered.
 - No generated visual assets, recorded audio, playable render or published episode produced.
 - Next dependency: inspect EP056 source annotation, storyboard and inherited farmer-memory thread before drafting.
+
+
+## Latest verified work unit — EP056 (2026-12-25)
+- Inspected EP056 source annotation (041–060), storyboard packet 056–060, Season II state ledger, EP055 screenplay, audio cue plan, continuity JSON and progress ledgers before editing.
+- Created and committed `scripts/season-2/EP056-the-island-of-sleeping-voices.md` and `episode-production-packet-056.md`.
+- Corrected storyboard conflict: EP056 no longer has voices repeating or revealing the farmer's name. No farmer voice, face, name or identifying mark is introduced.
+- Screenplay distinguishes recognition of harm from restitution; the island and whispers remain dramatic invention.
+- Spell 17 is labeled as modern scholarly numbering, not an ancient manuscript heading; no ancient quotation or pseudo-ancient speech.
+- Updated Season II state ledger and continuity JSON v3.6.0. Inventory now 56 standalone screenplay drafts and 56 production packets (EP001–050 Season I; EP051–056 Season II).
+- Re-fetched artifacts after writes; local document checks passed. Specialist review and playtest remain unmeasured.
+- No generated visual asset, recorded music/dialogue, playable render or published episode was produced.
+- Next dependency: research EP057 against a specific Book of the Dead Spell 17 manuscript/edition and translation; do not quote or paraphrase without a selected witness.
