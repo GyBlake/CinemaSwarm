@@ -476,3 +476,12 @@
 - Farmer remains unnamed; obligation unrepaired; Pharaoh's ren incomplete; Henu's missing line/name unresolved; gold seal remains; sword located but unrecovered.
 - EP056 whispers transition into measured reading pulse; rowing and farmer-memory motifs persist.
 - Audit: LOCAL DOCUMENT CHECK PASS / SPECIALIST AND RIGHTS REVIEW UNMEASURED.
+
+
+### EP058 screenplay continuity — 2026-12-25
+- Selected source-card witness: The Met Funerary Mask of Hatnefer 36.3.1, early Dynasty 18, ca. 1491–1473 BCE; its specific materials and burial context remain attached.
+- Hatnefer's mask is a separate woman's funerary object, not a portrait or design template for the fictional Pharaoh.
+- Floating/shifting reflection and crownless face remain dramatic invention; no ancient supernatural mask behavior is asserted.
+- Farmer remains unnamed; obligation unrepaired; ren incomplete; Henu's missing line/name unresolved; gold seal remains; sword located but unrecovered.
+- EP057 water reflection persists; rowing and farmer-memory motifs continue; ninth pulse enters without score reset.
+- Audit: LOCAL DOCUMENT CHECK PASS / SPECIALIST, RIGHTS AND CREATOR REVIEW UNMEASURED.
