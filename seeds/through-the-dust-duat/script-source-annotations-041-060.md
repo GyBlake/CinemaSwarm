@@ -116,10 +116,10 @@
 
 ## EP057 · Spell 17: The Question of Identity
 - **Learning claim:** Book of the Dead Spell 17 is a specific composition with complex interpretation and manuscript variation; it must not be reduced to an invented one-line definition.
-- **Evidence:** PRIMARY TEXTUAL WITNESS — UCL's catalogue lists Chapter 17 within the Book of the Dead sequence. The episode does not quote it, and the papyrus in Henu's hands is not yet identified as a particular manuscript.
-- **Sources:** [UCL Digital Egypt, Book of the Dead chapters by number](https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bdbynumber.html); [Smarthistory, Ancient Egyptian mortuary texts](https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/).
-- **Dramatic invention:** The obscured heading, papyrus dialogue and its connection to the Pharaoh's broken cartouche.
-- **Open review:** Select an edition, translation and manuscript witness before explaining Spell 17 in dialogue. No pseudo-recitation or composite translation.
+- **Evidence:** PRIMARY TEXTUAL WITNESS — Papyrus of Ani, British Museum EA10470, 19th Dynasty, is selected as the episode's manuscript context. Günther Lapp's 2006 edition/transcription is the selected modern scholarly reference. A UCLA dissertation discusses the relation of BD 17 to Coffin Text 335 and the development of commentary; Mykola Tarasenko's 2024 paper discusses the Ramesside vignette tradition and cites Lapp 2006 for its translation basis. These are distinct modern scholarly works, not interchangeable manuscript witnesses.
+- **Sources:** [UCLA dissertation, Interpretation and Authority](https://escholarship.org/content/qt7j29g3qg/qt7j29g3qg_noSplash_279f18aab70ff27b364e87dc7eef516f.pdf#page=47); [Tarasenko, Current Research in Egyptology 2024](https://www.archaeopress.com/Archaeopress/download/9781805831136#page=337); [UCL Digital Egypt, Book of the Dead chapters by number](https://www.ucl.ac.uk/museums-static/digitalegypt/literature/religious/bdbynumber.html).
+- **Dramatic invention:** Henu's dialogue, editorial source cards, the broken-cartouche reflection and its connection to the Pharaoh's identity question.
+- **Open review:** Confirm exact passage/line mapping and compare translation against the selected witness before final recording. No direct quotation, pseudo-recitation or claim that Ani represents every Spell 17 manuscript.
 
 ## EP058 · The Face Behind the Mask
 - **Learning claim:** Funerary masks vary by period, material, status and function; the shifting face is a symbolic invention.
