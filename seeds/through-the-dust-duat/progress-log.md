@@ -927,3 +927,12 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Re-fetched artifacts after writes; local document checks passed. Specialist review and playtest remain unmeasured.
 - No generated visual asset, recorded music/dialogue, playable render or published episode was produced.
 - Next dependency: research EP057 against a specific Book of the Dead Spell 17 manuscript/edition and translation; do not quote or paraphrase without a selected witness.
+
+
+## Latest verified work units — EP056–057 (2026-12-25)
+- EP056: created and re-fetched 90-second first screenplay draft and production packet. Corrected storyboard conflict that had voices repeating the farmer's name. Farmer remains unnamed; no farmer voice, face or identifying mark is assigned. Recognition is not restitution.
+- EP057: created and re-fetched 95-second first screenplay draft and production packet. Selected Papyrus of Ani, British Museum EA10470 (19th Dynasty), with Lapp 2006 as the modern edition/transcription reference. UCLA dissertation and Tarasenko's 2024 paper used for textual-history context; no direct quotation.
+- Updated EP057 source annotation and storyboard to label “Spell 17” as modern scholarly numbering, not an ancient manuscript heading. Exact passage/line mapping and translation comparison remain open for specialist review.
+- Updated Season II state ledger and continuity JSON v3.7.0. Inventory now 57 standalone screenplay drafts and 57 production packets (EP001–050 Season I; EP051–057 Season II). All are unapproved drafts/planning documents.
+- No generated visual asset, recorded music/dialogue, playable render or published episode produced. Phase 5 remains blocked at actual audio generation pending explicit credit gate.
+- Next dependency: inspect EP058 mask source/material context and select a period-specific artifact before drafting; the shifting face remains dramatic invention and must not be given an unapproved mask design.
