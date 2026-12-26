@@ -1692,3 +1692,12 @@
 **Inventory:** 57 standalone screenplay first drafts and 57 production packets; all remain unapproved. No new generated visual assets, recorded audio, playable render or published episode.
 
 **Next eligible dependency:** inspect EP058 source and select a period/material-specific mask witness before drafting. The shifting face remains a dramatic metaphor; do not invent an artifact design.
+
+
+## Run record — 2026-12-25 · EP058 mask source and screenplay
+- Inspected EP058 annotation, storyboard 056–060, EP057 screenplay, Season II state, continuity JSON and progress records.
+- Created EP058 90-second screenplay and production packet.
+- Selected The Met Funerary Mask of Hatnefer 36.3.1 (early Dynasty 18, ca. 1491–1473 BCE) as a separate source-card witness. It is not a design template for the fictional Pharaoh.
+- Updated annotation, storyboard, Season II state and continuity JSON v3.8.0. The shifting water reflection remains explicitly fictional.
+- Inventory: 58 standalone screenplay first drafts and 58 production packets; all unapproved. No generated media, recorded audio, playable render or published episode.
+- Next: inspect EP059 source mapping; no lamp-bearer identity or iconography until an exact composition/register is selected.
