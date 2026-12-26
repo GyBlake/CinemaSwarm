@@ -123,10 +123,10 @@
 
 ## EP058 · The Face Behind the Mask
 - **Learning claim:** Funerary masks vary by period, material, status and function; the shifting face is a symbolic invention.
-- **Evidence:** MATERIAL CULTURE GATE — no specific mask artifact has been selected for this episode. The Met's Egyptian Art collection can provide object-level references, but a broad collection page is not evidence for this supernatural effect.
-- **Sources:** [The Met, Egyptian Art collection](https://www.metmuseum.org/art/collection/search?department=10); [project visual reference register](visual-reference-register-v1.md).
-- **Dramatic invention:** The floating mask, changing face and crownless reflection.
-- **Open review:** Select a period- and material-specific mask before model-sheet design. Do not merge royal gold funerary masks with other burial-mask traditions without labeling.
+- **Evidence:** MATERIAL CULTURE — The Met's Funerary Mask of Hatnefer (36.3.1), early Dynasty 18, ca. 1491–1473 BCE, is selected as a separate source-card witness. The catalogue identifies cartonnage, gold, travertine (Egyptian alabaster), obsidian and ebony, and its burial context. It is a woman's specific funerary object, not a portrait or design template for the fictional Pharaoh.
+- **Sources:** [The Met, Funerary Mask of Hatnefer, 36.3.1](https://www.metmuseum.org/art/collection/search/545147); [The Met, Canopic box of Hatnefer, 36.3.53a,b](https://www.metmuseum.org/art/collection/search/548979) (separate burial object, contextual only).
+- **Dramatic invention:** The floating mask-like reflection, changing face and crownless reflection.
+- **Open review:** Use the object only as a separately captioned source card after image provenance/rights check. Do not copy its form into the fictional Pharaoh's mask or imply that masks changed faces.
 
 ## EP059 · The Ninth Division
 - **Learning claim:** The ninth division/hour belongs to a chosen composition; unnamed lamp-bearers cannot be assigned identities by visual guesswork.
