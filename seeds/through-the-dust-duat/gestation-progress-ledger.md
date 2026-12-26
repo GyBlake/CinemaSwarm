@@ -1648,3 +1648,29 @@
 - Updated continuity JSON to v3.5.0 and recorded 55 screenplay drafts / 55 packets.
 - No generated assets, recorded audio, playable master or published episode.
 - Next: inspect EP056's source, screenplay path and inherited voice/identity thread before drafting. Keep the island and voices explicitly fictional; farmer remains unnamed.
+
+
+## Run record — 2026-12-25 · EP056 screenplay and storyboard repair
+
+**Inspected before edits:** EP056 source annotation, storyboard 056–060, Season II state ledger, EP055 screenplay, cue sheet, continuity JSON, progress log and gestation ledger.
+
+**Changed**
+- Created `scripts/season-2/EP056-the-island-of-sleeping-voices.md`.
+- Created `episode-production-packet-056.md`.
+- Corrected `storyboard-packet-056-060.md`: removed the storyboard's contradictory instruction that voices repeat the farmer's name.
+- Updated `season-2-state-ledger.md`, `continuity-ledger.json` (v3.6.0), and `progress-log.md`.
+
+**Acceptance audit**
+- [x] Source annotation explicitly classifies island and voices as dramatic invention.
+- [x] Farmer remains unnamed; no farmer voice or identifying visual is assigned.
+- [x] Recognition of harm is not treated as restitution.
+- [x] EP055 upward current, rowing pulse and farmer-memory pulse persist.
+- [x] Spell 17 identified as modern scholarly numbering; no ancient quotation or pseudo-ancient recitation.
+- [x] Screenplay and packet created; repository ledgers reconciled to 56 screenplay drafts and 56 packets.
+- [x] Conflicting EP056 storyboard detail repaired.
+- [ ] Specialist historical review and first-time-player/accessibility playtest.
+- [ ] Illustrated boards, approved assets, recorded music/dialogue, playable render, publication and archive checksum.
+
+**Phase status:** EP056 screenplay and planning packet locally pass document-level checks; not approved and not audiovisual media. Phase 3 inventory is 56/150 first drafts. Phase 5 remains blocked at actual audio generation pending the previously recorded credit gate.
+
+**Next eligible dependency:** research EP057 Spell 17 with a named manuscript witness and edition/translation. The Yale Peabody overview and UCLA dissertation establish that the modern numbering and textual history are complex; they are research orientation, not a license to invent dialogue or substitute a composite manuscript.
