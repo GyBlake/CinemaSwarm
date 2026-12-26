@@ -1,6 +1,6 @@
 {
   "world_id": "world-through-the-dust-duat",
-  "version": "3.7.0",
+  "version": "3.8.0",
   "status": "active_development",
   "branch": "world/through-the-dust-duat-150ep-20261218",
   "episode_count": 150,
@@ -14,12 +14,12 @@
     "0_nucleus": "pass",
     "1_world_genesis": "pass_draft_foundation",
     "2_season_architecture": "pass_draft_architecture_3_seasons_150_episodes",
-    "3_episode_scripts": "57 standalone first-draft screenplay files verified: EP001–EP050 Season I and EP051–EP057 Season II; 93 remain. None script-approved.",
-    "4_storyboards": "Textual storyboard plans 150 episodes; EP056 farmer-anonymity conflict repaired; EP057 modern Spell 17 label clarified; illustrated panels 0.",
+    "3_episode_scripts": "58 standalone first-draft screenplay files verified: EP001–EP050 Season I and EP051–EP058 Season II; 92 remain. None script-approved.",
+    "4_storyboards": "Textual storyboard plans 150 episodes; EP056 farmer anonymity corrected; EP057 modern Spell 17 label clarified; EP058 Hatnefer source card separated from fictional mask effect; illustrated panels 0.",
     "5_audio_music": "150 score/SFX cue plans; EP056 preserves EP054 rowing pulse and farmer-memory pulse; no recorded audio masters; generation blocked pending credit authorization.",
     "6_assets": "43 reusable asset plans; 16 reference-linked; 27 open; 16 one-shot dependencies; 1 generated environment concept preview pending review; 0 approved media",
     "7_render_edit": "unmeasured; 0_rendered_episode_masters_verified",
-    "8_continuity_qa": "EP056–057 local document continuity checks pass; specialist review, playtest and full cross-episode QA unmeasured.",
+    "8_continuity_qa": "EP056–058 local document continuity checks pass; specialist review, rights, playtest and full cross-episode QA unmeasured.",
     "9_delivery_archive": "unmeasured",
     "studio_native_estate_import": "PASS_CI_50724401101; 150_source_annotations; 150_game_mechanic_drafts; 8_episode_production_packets; 760_textual_storyboard_panels; 300_audio_cue_plans; 43_reusable_asset_plans; 16_one_shot_dependencies; 1_pending_review_environment_preview; 1_society_template"
   },
@@ -102,7 +102,10 @@
     "storyboard_056_060": "present_textual_plan_EP056_farmer_anonymity_corrected",
     "screenplay_EP057": "present_first_draft_95_seconds_not_approved",
     "production_packet_EP057": "present_planning_document_not_approved",
-    "source_annotation_EP057": "Papyrus_of_Ani_EA10470_Lapp_2006_context_exact_passage_review_open"
+    "source_annotation_EP057": "Papyrus_of_Ani_EA10470_Lapp_2006_context_exact_passage_review_open",
+    "screenplay_EP058": "present_first_draft_90_seconds_not_approved",
+    "production_packet_EP058": "present_planning_document_not_approved",
+    "source_annotation_EP058": "Met_Hatnefer_mask_36_3_1_early_Dynasty_18_source_card_only"
   },
   "not_verified_as_complete": [
     "specialist historical sign-off and Creator-controlled canon decisions",
@@ -1405,5 +1408,5 @@
     "scriptApproval": "not-approved",
     "generatedMedia": 0
   },
-  "latest_verified_work_unit": "EP057"
+  "latest_verified_work_unit": "EP058"
 }
