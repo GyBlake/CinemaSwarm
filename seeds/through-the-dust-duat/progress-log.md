@@ -936,3 +936,13 @@ Resolve the audio prototype credit gate. Once authorized, generate and review on
 - Updated Season II state ledger and continuity JSON v3.7.0. Inventory now 57 standalone screenplay drafts and 57 production packets (EP001–050 Season I; EP051–057 Season II). All are unapproved drafts/planning documents.
 - No generated visual asset, recorded music/dialogue, playable render or published episode produced. Phase 5 remains blocked at actual audio generation pending explicit credit gate.
 - Next dependency: inspect EP058 mask source/material context and select a period-specific artifact before drafting; the shifting face remains dramatic invention and must not be given an unapproved mask design.
+
+
+## Latest verified work unit — EP058 (2026-12-25)
+- Inspected EP058 source annotation, storyboard 056–060, EP057 screenplay, Season II state, continuity JSON and progress ledgers before drafting.
+- Created and re-fetched 90-second EP058 screenplay and production packet.
+- Selected The Met's Funerary Mask of Hatnefer 36.3.1 (early Dynasty 18, ca. 1491–1473 BCE) as a separately captioned material-culture source card. The mask belongs to Hatnefer and is not a portrait/design template for the fictional Pharaoh.
+- Updated EP058 source annotation and storyboard to separate the museum object from the fictional shifting water reflection. No claim of ancient supernatural mask behavior.
+- Updated Season II state and continuity JSON v3.8.0. Inventory now 58 standalone screenplay drafts and 58 production packets (EP001–050 Season I; EP051–058 Season II). All remain unapproved.
+- No generated visual asset, recorded music/dialogue, playable render or published episode produced. Specialist, image-rights and Creator reviews remain unmeasured.
+- Next dependency: inspect EP059 ninth-division source mapping and identify the exact composition/register before naming or depicting lamp-bearers.
