@@ -18,7 +18,7 @@
 **Runtime:** 85–100 sec · **Beat:** specific spell, no fabricated quote.
 | Shot | Time | Frame / camera | Action | Sound |
 |---|---:|---|---|---|
-| 1 | 0–15s | Close on papyrus heading | Henu opens scroll | Papyrus |
+| 1 | 0–15s | Close on editorial card: “Book of the Dead · Spell 17 / modern scholarly numbering” | Henu opens scroll; separate museum source card identifies Papyrus of Ani EA10470 | Papyrus |
 | 2 | 15–32s | Over-shoulder on obscured text | Pharaoh asks if it tells who he is | Low reading pulse |
 | 3 | 32–50s | Medium on Henu | He explains variants and complexity | Henu motif |
 | 4 | 50–72s | Close on broken cartouche | Pharaoh reflects on names given by others | Name motif |
