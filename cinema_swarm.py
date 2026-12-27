@@ -75,6 +75,20 @@ def world_seed_to_brief(payload: dict) -> str:
     provenance = payload.get("provenance", {})
     if not isinstance(metadata, dict) or not isinstance(provenance, dict):
         raise ValueError("World seed metadata and provenance must be objects")
+    asset_manifest = metadata.get("assetManifest")
+    asset_manifest_line = "ASSET MANIFEST: none supplied"
+    if asset_manifest is not None:
+        if not isinstance(asset_manifest, dict):
+            raise ValueError("World seed metadata.assetManifest must be an object")
+        if asset_manifest.get("schema") != "nexus.world-assets.v1":
+            raise ValueError("World seed metadata.assetManifest.schema is unsupported")
+        asset_uri = asset_manifest.get("uri")
+        if not isinstance(asset_uri, str) or not (asset_uri.startswith("https://") or asset_uri.startswith("/assets/")):
+            raise ValueError("World seed metadata.assetManifest.uri must be HTTPS or an /assets/ package path")
+        asset_revision = asset_manifest.get("revision")
+        if isinstance(asset_revision, bool) or not isinstance(asset_revision, int) or asset_revision < 1:
+            raise ValueError("World seed metadata.assetManifest.revision must be a positive integer")
+        asset_manifest_line = f"ASSET MANIFEST: {asset_manifest['schema']} · {asset_uri} · revision {asset_revision}"
     for field in ("source", "createdAt"):
         if not isinstance(provenance.get(field), str) or not provenance[field].strip():
             raise ValueError(f"World seed provenance.{field} is required")
