@@ -19,7 +19,7 @@ Requires Python 3.11 or later.
 
 **Offline preview (no installation or API key):**
 
-Nexus can export a versioned world-seed JSON file from the 3D Gate. CinemaSwarm accepts that handoff as canonical world context for its production-planning agents:
+Nexus can export a versioned world-seed JSON file from the 3D Gate. CinemaSwarm accepts that handoff as canonical world context for its production-planning agents. When present, the seed's optional `metadata.assetManifest` pointer is validated and carried into the production brief. It is a reference only: CinemaSwarm does not download, import, or certify 3D assets, hashes, or licenses yet:
 
 ```bash
 python cinema_swarm.py --dry-run
