@@ -110,7 +110,31 @@
       }
     },
     "metadata": {
-      "type": "object"
+      "type": "object",
+      "properties": {
+        "assetManifest": {
+          "type": "object",
+          "required": [
+            "schema",
+            "uri",
+            "revision"
+          ],
+          "properties": {
+            "schema": {
+              "const": "nexus.world-assets.v1"
+            },
+            "uri": {
+              "type": "string",
+              "pattern": "^(https://|/assets/)"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      }
     },
     "provenance": {
       "type": "object",
