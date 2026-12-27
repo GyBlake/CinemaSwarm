@@ -83,7 +83,9 @@ def test_nexus_world_seed_becomes_canonical_production_brief():
     assert "Forge World" in brief
     assert "siren.instance.001" in brief
     assert "forge-arrival" in brief
-    assert "Preserve the stable world ID" in brief\n    assert "nexus.world-assets.v1" in brief\n    assert "/assets/worlds/shamayim-harbor/manifest.json" in brief
+    assert "Preserve the stable world ID" in brief
+    assert "nexus.world-assets.v1" in brief
+    assert "/assets/worlds/shamayim-harbor/manifest.json" in brief
 
 
 def test_world_seed_rejects_wrong_schema_and_duplicate_records():
