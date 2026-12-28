@@ -47,19 +47,20 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Narrative/historical/visual/technical QA: **NOT PASSED** — specialist review and evidence remain open.
 - Delivery/archive: **NOT VERIFIED**.
 
-## Latest bounded work units — EP001–EP004 (2026-12-27)
+## Latest bounded work units — EP001–EP005 (2026-12-27)
 
 - **EP001:** screenplay seed links, final image and metadata repaired; EP001→EP002 handoff re-performed. [Audit](through-dust-ep001-bounded-source-audit-2026-12-27.md).
-- **EP002:** added scholarly source for the broad `ren`/name learning focus; gate challenge remains dramatic invention; screenplay links/final image repaired; EP002→EP003 handoff re-performed. [Audit](through-dust-ep002-bounded-source-audit-2026-12-27.md).
+- **EP002:** added scholarship for the broad `ren`/name focus; gate challenge remains dramatic invention; screenplay links/final image repaired; EP002→EP003 handoff re-performed. [Audit](through-dust-ep002-bounded-source-audit-2026-12-27.md).
 - **EP003:** removed unsupported amulet-symbol specificity, qualified the historical learning line, added final image and source/packet/BODY-01 links; six textual shots and EP003→EP004 handoff checked. [Audit](through-dust-ep003-bounded-source-audit-2026-12-27.md).
 - **EP004:** removed an invented ritualist line that could be mistaken for an ancient quotation; implement remains unidentified, final image and source/packet/SENSE-01 links added; six textual shots and EP004→EP005 handoff checked. [Audit](through-dust-ep004-bounded-source-audit-2026-12-27.md).
-- Continuity records for EP001–EP004 now include dated outgoing-handoff re-performances. These are structural repository checks, not specialist historical approvals.
-- All four scripts remain first-pass drafts and **UNAPPROVED**. No creator period lock, playtest, approved art, recorded audio, rendered master or published episode is claimed.
+- **EP005:** added UCLA Encyclopedia of Egyptology references for ba and ka; qualified both concepts, removed a pilot appendix accidentally embedded in the screenplay, reconciled the boatman hook, added final image and source/packet/COMPANIONS-01 links; EP005→EP006 handoff re-performed. [Audit](through-dust-ep005-bounded-source-audit-2026-12-27.md).
+- Continuity records EP001–EP005 now include dated outgoing-handoff re-performances. These are structural repository checks, not specialist historical approvals.
+- All five scripts remain first-pass drafts and **UNAPPROVED**. No creator period lock, playtest, approved art, recorded audio, rendered master or published episode is claimed.
 - Repository integrity issue remains: generated screenplay records cite an opening-five Markdown source path that was not found at the expected location. Recover or explicitly supersede the source with provenance before treating generated JS as canonical.
 
 ## Immediate next work unit
 
-Audit EP005's ba/ka distinction and offering scene against named scholarship and primary witnesses. Keep ba and ka differentiated without flattening either into a generic “soul”; keep offerings out of game-currency framing. Repair script, evidence and metadata only after inspecting the linked packet and mechanic; then re-perform EP005→EP006. Continue sequentially.
+Audit EP006's ren/cartouche puzzle, ensure it inherits EP005's unresolved boatman challenge without merging the boatman and guardian, verify the source note and REN-02 mechanic, then re-perform EP006→EP007. Continue sequentially.
 
 ## Ledger discipline
 
