@@ -64,7 +64,7 @@ export const DUAT_CONTINUITY_STATE_SEED_V1 = [
     "nextHook": "the daughter's voice repeats the name, but one sign is missing.",
     "runtimeTarget": "75–95 seconds",
     "sourcePath": "seeds/through-the-dust-duat/season-1-state-ledger.md",
-    "sourceAudit": "STRUCTURAL PASS / CANON REVIEW UNMEASURED",
+    "sourceAudit": "STRUCTURAL PASS / EP004→EP005 HANDOFF RE-PERFORMED 2026-12-27 / CANON REVIEW UNMEASURED",
     "status": "Imported draft continuity · unmeasured",
     "createdAt": "2026-12-20T00:00:00.000Z"
   },
