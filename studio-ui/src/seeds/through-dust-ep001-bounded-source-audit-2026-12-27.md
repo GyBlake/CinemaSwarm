@@ -40,8 +40,8 @@ These sources reinforce the need to distinguish material witnesses, textual corp
 1. Keep the Pharaoh's death and the ba's appearance as dramatic staging, not a claim that every Egyptian funerary tradition described the event this way.
 2. Revise Henu's line from an absolute definition to a contextual explanation, e.g. “The ba is one part of you. In the stories and rites we are following, it can move beyond the body.” The final wording remains subject to specialist review.
 3. Remove any implication that the ba is the entire person or a generic ghost.
-4. Add an explicit final image to the script record. Current script metadata reports `hasFinalImage: false`; the draft currently cuts to black without a documented closing composition.
-5. The linked EP001 production packet already supplies sourceAnnotationId `duat-source-note-e001` and the BA-01 “Recognition and Return” mechanic, explicitly labeled modern game abstraction and not playtested. The separate game-mechanics registry also contains BA-01. Do not duplicate the mechanic; repair the screenplay seed's stale embedded metadata and ensure the Studio links the existing packet and mechanic.
+4. **Repaired in the screenplay seed:** added a documented final overhead composition and set `hasFinalImage: true`. This is a script artifact change, not an illustrated storyboard or rendered shot.
+5. The linked EP001 production packet already supplies sourceAnnotationId `duat-source-note-e001` and the BA-01 “Recognition and Return” mechanic, explicitly labeled modern game abstraction and not playtested. The separate game-mechanics registry also contains BA-01. **Repaired in the screenplay seed:** added explicit source-note, production-packet, and mechanic IDs and reconciled the three embedded metadata flags. The game mechanic remains a draft and is not playtested.
 6. Keep the visual-historical frame unassigned. Do not generate final Pharaoh, chamber, linen, or ritual assets from this draft until the period/style lock is made.
 
 ## Continuity and audio handoff audit
@@ -67,4 +67,8 @@ These sources reinforce the need to distinguish material witnesses, textual corp
 - [ ] Independently re-perform adjacent EP001→EP002 continuity audit against both screenplay drafts and packet handoff.
 - [ ] Recorded score/SFX assets and audio handoff validation.
 
-**Gate result:** EP001 remains a first-pass screenplay draft. This audit is repository documentation, not a completed screenplay, generated asset, playable master, or published episode.
+## Additional repository integrity finding
+
+The screenplay records cite `seeds/through-the-dust-duat/opening-five-scripts.md` as their source path, but the corresponding expected path under `studio-ui/src/` returned NOT_FOUND in the inspected branch. The production packet source prose is embedded in the JS module, but the original Markdown source file was not located. Treat this as a source-of-truth traceability defect; do not assume the generated seed is the only canonical copy. Recover or explicitly supersede the missing source document before broad script regeneration.
+
+**Gate result:** EP001's bounded script/metadata and EP001→EP002 handoff repair passed repository-level checks. Historical review, period lock, playtesting, art approval, and media production remain open. This audit is repository documentation, not a generated asset, playable master, or published episode.
