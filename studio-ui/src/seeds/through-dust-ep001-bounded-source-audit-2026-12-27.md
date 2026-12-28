@@ -41,14 +41,14 @@ These sources reinforce the need to distinguish material witnesses, textual corp
 2. Revise Henu's line from an absolute definition to a contextual explanation, e.g. “The ba is one part of you. In the stories and rites we are following, it can move beyond the body.” The final wording remains subject to specialist review.
 3. Remove any implication that the ba is the entire person or a generic ghost.
 4. Add an explicit final image to the script record. Current script metadata reports `hasFinalImage: false`; the draft currently cuts to black without a documented closing composition.
-5. Add a source-note reference and explicit game mechanic to the screenplay record or its linked production packet. Current script metadata reports both absent. The source dossier is separate and must be linked, not silently counted as embedded evidence.
+5. The linked EP001 production packet already supplies sourceAnnotationId `duat-source-note-e001` and the BA-01 “Recognition and Return” mechanic, explicitly labeled modern game abstraction and not playtested. The separate game-mechanics registry also contains BA-01. Do not duplicate the mechanic; repair the screenplay seed's stale embedded metadata and ensure the Studio links the existing packet and mechanic.
 6. Keep the visual-historical frame unassigned. Do not generate final Pharaoh, chamber, linen, or ritual assets from this draft until the period/style lock is made.
 
 ## Continuity and audio handoff audit
 
 - Incoming state: series genesis; death has occurred; Pharaoh is disoriented; Henu is not yet known to him.
 - Outgoing state supported by current draft: ba has appeared; Henu has entered; the first threshold is visible; Pharaoh's request to return to his throne is refused.
-- Missing continuity fields: exact location/realm identifier, stable time/watch convention, Pharaoh's body/ba relation, Henu's knowledge boundary, and a specific unresolved emotional objective beyond “reach the throne.”
+- The linked production packet records incoming/outgoing state and reports local continuity PASS and EP001→EP002 PASS. This is an existing packet assertion, not yet an independent beat-by-beat re-performance. The seed state delta remains a concise summary. Additional fields to reconcile in the detailed ledger: exact location/realm identifier, stable time/watch convention, and Henu's knowledge boundary.
 - EP002 must inherit the threshold, Henu relationship state, ba visibility, Pharaoh's disorientation, and the unresolved throne demand. No reset.
 - Audio plan says a low breath-like reed tone begins. Preserve that as a motif seed, not a completed recording. The next episode must transform or answer it rather than restart the score.
 - EP001 score record has no asset ID and no duration; SFX cue has no recorded asset. Both remain plan-only.
@@ -64,7 +64,7 @@ These sources reinforce the need to distinguish material witnesses, textual corp
 - [ ] Specialist review of ba wording and selected primary-text witness.
 - [ ] Script repair and metadata reconciliation.
 - [ ] Final image and explicit gameplay mechanic.
-- [ ] Adjacent EP001→EP002 continuity audit after repair.
+- [ ] Independently re-perform adjacent EP001→EP002 continuity audit against both screenplay drafts and packet handoff.
 - [ ] Recorded score/SFX assets and audio handoff validation.
 
 **Gate result:** EP001 remains a first-pass screenplay draft. This audit is repository documentation, not a completed screenplay, generated asset, playable master, or published episode.
