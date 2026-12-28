@@ -19,8 +19,8 @@
 |---|---|---|
 | World genesis | `duat-studio-seed-v1.js` world index, premise, season map, entities, historical guardrails | Present as structured seed; not a fully approved world bible |
 | Episode architecture | 150 episode records in `DUAT_EPISODE_SEED_V1` | Present; architecture records, not scripts |
-| Screenplays | `duat-script-seed-v1.js` contains 150 first-pass screenplay draft records | Present; explicitly unapproved |
-| Script evidence | Script audit reports 150 learning-focus, on-screen-learning, continuity-delta and sound-direction entries; 149 end hooks; its embedded audit counters show 0 source notes, 0 game mechanics and 0 visual-direction entries. A separate source-annotation module contains 150 episode-level annotation records, all explicitly UNMEASURED pending specialist review. Separate mechanics and visual-direction modules exist, but their episode-by-episode linkage and approval are not established by this count | Source dossiers exist; embedded script audit is incomplete and evidence review remains open |
+| Screenplays | `duat-script-seed-v1.js` contains 150 first-pass screenplay draft records; EP001 now has explicit source/packet/mechanic links and a final-image beat | Present; explicitly unapproved. EP001 repair does not approve the script or generalize to EP002–150 |
+| Script evidence | A separate source-annotation module contains 150 episode-level records, all UNMEASURED pending specialist review. A separate mechanics registry and per-episode production packets exist. The screenplay seed's embedded audit counters are not a complete measure of linked records; EP001's stale flags were reconciled and re-fetched, but the remaining 149 records have not been reconciled individually | Source dossiers and mechanics exist; linked evidence review remains open |
 | Storyboards | Eight storyboard modules cover ranges 001–150; module comments and records classify these as textual shot plans/drafts, not final art | Textual storyboard layer present; panel count and full shot coverage require structural audit; no illustrated boards established |
 | Continuity | `duat-continuity-seed-v1.js` contains 150 episode-level state-delta records | Draft state ledger present; audits remain unmeasured and require adjacent-episode validation |
 | Audio | `duat-audio-cue-seed-v1.js` contains 150 score plans and 150 SFX plans | Cue plans only; no recorded audio or approved continuous score master |
@@ -49,11 +49,11 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 
 ## Latest bounded work unit — EP001 (2026-12-27)
 
-Created and re-fetched `through-dust-ep001-bounded-source-audit-2026-12-27.md` after commit `5e941f9252def12675f6817c4c81d293f9fc3e18`. The audit inspected the exact screenplay, source annotation, continuity delta, and score/SFX cue records; checked current institutional references; separated material evidence, scholarly interpretation, and dramatic invention; and recorded repair requirements. EP001 remains **REPAIR REQUIRED / NOT APPROVED**. The visual-historical period lock and specialist review are external decisions; script metadata, final image, explicit mechanic, and EP001→EP002 continuity handoff remain repair work.
+Created `through-dust-ep001-bounded-source-audit-2026-12-27.md` and re-fetched it after commit `5e941f9252def12675f6817c4c81d293f9fc3e18`. Reconciled the screenplay seed's source/packet/mechanic links and final-image metadata in commit `2d677f2b6b89cec00a5e93b7ea49bffdc58b2fc5`. Re-performed EP001→EP002 handoff against both screenplay drafts and production packets, then updated the EP001 continuity record in commit `2deb1a0705cff57dece0641549d0a3129c57014e`. Re-fetched and checked the edited artifacts. The bounded repository-level repair passed. EP001 remains **UNAPPROVED** pending historical specialist review, visual-period lock, playtesting, art approval and media production. The original Markdown source path cited by the generated seed was not found at the expected repository path; traceability defect recorded in the EP001 audit.
 
 ## Immediate next work unit
 
-Repair the EP001 screenplay and its linked metadata only after preserving the unapproved draft and checking all current source/production-packet artifacts. Then re-audit EP001 against EP002 and update the continuity ledger. Continue sequentially through EP008, then expand to the remaining episodes. Do not infer historical certainty from fictional staging.
+Audit EP002's script, source annotation, mechanic, production packet, storyboard and continuity bridge; reconcile its stale screenplay metadata, then independently verify EP002→EP003. Continue sequentially through EP008, then expand to the remaining episodes. Resolve the missing original source-document path without treating generated JS as an unquestioned canonical source. Do not infer historical certainty from fictional staging.
 
 ## Ledger discipline
 
