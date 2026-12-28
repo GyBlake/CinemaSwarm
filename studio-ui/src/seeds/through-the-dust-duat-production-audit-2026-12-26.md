@@ -47,17 +47,19 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Narrative/historical/visual/technical QA: **NOT PASSED** — specialist review and evidence remain open.
 - Delivery/archive: **NOT VERIFIED**.
 
-## Latest bounded work units — EP001–EP003 (2026-12-27)
+## Latest bounded work units — EP001–EP004 (2026-12-27)
 
-- **EP001:** bounded audit and seed repair verified. Source/packet/BA-01 links and final image reconciled; EP001→EP002 handoff re-performed; continuity ledger updated. Audit: [EP001](through-dust-ep001-bounded-source-audit-2026-12-27.md).
-- **EP002:** added scholarly support for the broad `ren`/name learning focus while preserving the gate test as dramatic invention. Reconciled source/packet/REN-01 links and final image; EP002→EP003 handoff re-performed; continuity ledger updated. Audit: [EP002](through-dust-ep002-bounded-source-audit-2026-12-27.md).
-- **EP003:** reconciled the material-culture claim against three distinct Met objects; removed unsupported amulet-symbol specificity; added a final image; linked source/packet/BODY-01; checked six textual storyboard shots and EP003→EP004 handoff; continuity ledger updated. Audit: [EP003](through-dust-ep003-bounded-source-audit-2026-12-27.md).
-- All three screenplay records remain first-pass drafts and **UNAPPROVED**. No specialist sign-off, creator period lock, playtest, approved art, recorded audio, rendered master or published episode is claimed.
-- Repository integrity issue remains: the generated screenplay seed cites an opening-five Markdown source path that was not found at the expected location. Recover or explicitly supersede the source with provenance before treating generated JS as canonical.
+- **EP001:** screenplay seed links, final image and metadata repaired; EP001→EP002 handoff re-performed. [Audit](through-dust-ep001-bounded-source-audit-2026-12-27.md).
+- **EP002:** added scholarly source for the broad `ren`/name learning focus; gate challenge remains dramatic invention; screenplay links/final image repaired; EP002→EP003 handoff re-performed. [Audit](through-dust-ep002-bounded-source-audit-2026-12-27.md).
+- **EP003:** removed unsupported amulet-symbol specificity, qualified the historical learning line, added final image and source/packet/BODY-01 links; six textual shots and EP003→EP004 handoff checked. [Audit](through-dust-ep003-bounded-source-audit-2026-12-27.md).
+- **EP004:** removed an invented ritualist line that could be mistaken for an ancient quotation; implement remains unidentified, final image and source/packet/SENSE-01 links added; six textual shots and EP004→EP005 handoff checked. [Audit](through-dust-ep004-bounded-source-audit-2026-12-27.md).
+- Continuity records for EP001–EP004 now include dated outgoing-handoff re-performances. These are structural repository checks, not specialist historical approvals.
+- All four scripts remain first-pass drafts and **UNAPPROVED**. No creator period lock, playtest, approved art, recorded audio, rendered master or published episode is claimed.
+- Repository integrity issue remains: generated screenplay records cite an opening-five Markdown source path that was not found at the expected location. Recover or explicitly supersede the source with provenance before treating generated JS as canonical.
 
 ## Immediate next work unit
 
-Audit EP004's Opening of the Mouth claim, source witness, exact instrument/recitation, screenplay, mechanic, visual plan and EP003→EP004 continuity. Preserve the rite as a distinct funerary sequence; do not invent an exact implement or quote. Continue sequentially after the bounded audit, and keep all period-dependent assets gated.
+Audit EP005's ba/ka distinction and offering scene against named scholarship and primary witnesses. Keep ba and ka differentiated without flattening either into a generic “soul”; keep offerings out of game-currency framing. Repair script, evidence and metadata only after inspecting the linked packet and mechanic; then re-perform EP005→EP006. Continue sequentially.
 
 ## Ledger discipline
 
