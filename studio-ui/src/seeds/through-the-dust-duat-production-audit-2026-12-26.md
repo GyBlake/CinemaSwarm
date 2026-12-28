@@ -47,9 +47,13 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Narrative/historical/visual/technical QA: **NOT PASSED** — specialist review and evidence remain open.
 - Delivery/archive: **NOT VERIFIED**.
 
+## Latest bounded work unit — EP001 (2026-12-27)
+
+Created and re-fetched `through-dust-ep001-bounded-source-audit-2026-12-27.md` after commit `5e941f9252def12675f6817c4c81d293f9fc3e18`. The audit inspected the exact screenplay, source annotation, continuity delta, and score/SFX cue records; checked current institutional references; separated material evidence, scholarly interpretation, and dramatic invention; and recorded repair requirements. EP001 remains **REPAIR REQUIRED / NOT APPROVED**. The visual-historical period lock and specialist review are external decisions; script metadata, final image, explicit mechanic, and EP001→EP002 continuity handoff remain repair work.
+
 ## Immediate next work unit
 
-Audit and complete the historical-source annotation layer for EP001–EP008, beginning with a file-by-file review of the existing source annotations and production packets. Then reconcile script claims against primary museum/catalogue and scholarly sources, preserving distinctions among Pyramid Texts, Amduat, Book of Gates, and Book of the Dead. Do not infer historical certainty from the fictional narrative.
+Repair the EP001 screenplay and its linked metadata only after preserving the unapproved draft and checking all current source/production-packet artifacts. Then re-audit EP001 against EP002 and update the continuity ledger. Continue sequentially through EP008, then expand to the remaining episodes. Do not infer historical certainty from fictional staging.
 
 ## Ledger discipline
 
