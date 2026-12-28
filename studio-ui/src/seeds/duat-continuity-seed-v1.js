@@ -78,10 +78,10 @@ export const DUAT_CONTINUITY_STATE_SEED_V1 = [
     "learningBeat": "Distinguishing ba and ka without reducing either to a generic 'soul'.",
     "changeNotes": "ka introduced through visual metaphor; offerings become a recurring resource.",
     "soundHandoff": "dark water, low reed melody, wooden hull against stone.",
-    "nextHook": "the boatman asks for the Pharaoh's name.",
+    "nextHook": "the boatman asks what Pharaoh carries beyond royal gold; no crossing occurs.",
     "runtimeTarget": "85–105 seconds",
     "sourcePath": "seeds/through-the-dust-duat/season-1-state-ledger.md",
-    "sourceAudit": "STRUCTURAL PASS / CANON REVIEW UNMEASURED",
+    "sourceAudit": "STRUCTURAL PASS / EP005→EP006 HANDOFF RE-PERFORMED 2026-12-27 / CANON REVIEW UNMEASURED",
     "status": "Imported draft continuity · unmeasured",
     "createdAt": "2026-12-20T00:00:00.000Z"
   },
