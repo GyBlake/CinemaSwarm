@@ -112,8 +112,16 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "episodeNumber": 5,
     "title": "The Two Companions",
     "learningClaim": "Ba and ka are distinct concepts and should not be collapsed into one generic soul.",
-    "evidence": "MATERIAL EVIDENCE — ba-bird iconography is attested in British Museum EA61884. SCHOLARLY INTERPRETATION — the source matrix anchors ka in studies of offerings and ancestor veneration, while warning that its meanings vary by context.",
+    "evidence": "SCHOLARLY INTERPRETATION — Janák's UCLA Encyclopedia of Egyptology entry describes ba as a complex religious concept with varied manifestations, not a single universal bird-form. Mendoza's UEE discussion of Old Kingdom ka statues describes a specific funerary context in which statues, names and offerings served the ka; this does not establish a universal ka definition. MATERIAL EVIDENCE — British Museum EA61884 is a later-period ba-bird object, not a period-neutral template.",
     "sources": [
+      {
+        "label": "Jiří Janák, Ba, UCLA Encyclopedia of Egyptology (2016)",
+        "url": "https://escholarship.org/uc/item/9tf6x6xp"
+      },
+      {
+        "label": "Barbara Mendoza, Reserve Head, UCLA Encyclopedia of Egyptology (2017), especially discussion of ka statues and offerings",
+        "url": "https://escholarship.org/uc/item/9g46r4fv"
+      },
       {
         "label": "British Museum guide, EA61884",
         "url": "https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum_2.pdf#page=118"
@@ -127,8 +135,8 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
         "url": "https://www.archaeopress.com/Archaeopress/download/9781784911171"
       }
     ],
-    "dramaticInvention": "The visible sustaining presence of the ka is an explanatory visual metaphor.",
-    "openReview": "Add a period-specific primary source for the ka scene and verify the exact language used in the final dialogue.",
+    "dramaticInvention": "The ba's exact bird-like movement in this scene, the warm non-humanoid ka visualization, bread dissolving into light, and the boatman's challenge are dramatic devices. The challenge is not a documented ferry toll or universal ritual.",
+    "openReview": "Keep the ba/ka explanations explicitly contextual and avoid reducing either to one fixed form or definition. Add a period-specific primary textual/artifact witness for the chosen scene frame. Verify final dialogue with an Egyptologist; all annotations remain UNMEASURED pending specialist review.",
     "status": "UNMEASURED · human/specialist review required",
     "sourcePath": "seeds/through-the-dust-duat/script-source-annotations-001-020.md",
     "sourcePaths": []
