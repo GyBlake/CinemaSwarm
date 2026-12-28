@@ -32,8 +32,12 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "episodeNumber": 2,
     "title": "Who Is Still Here?",
     "learningClaim": "Ren/name is a dimension of identity and remembrance.",
-    "evidence": "SCHOLARLY INTERPRETATION — the cosmology matrix records ren as a personhood concept, but this script's gate test is not sourced to a named ancient composition.",
+    "evidence": "SCHOLARLY INTERPRETATION — Günter Vittmann's UCLA Encyclopedia of Egyptology survey describes the personal name (rn) as important to identity in society, the hereafter and social memory. This supports the episode's broad learning focus, not the specific gate test.",
     "sources": [
+      {
+        "label": "Günter Vittmann, Personal Names: Function and Significance, UCLA Encyclopedia of Egyptology (2013)",
+        "url": "https://escholarship.org/uc/item/7t12z11t"
+      },
       {
         "label": "Smarthistory, Ancient Egyptian mortuary texts",
         "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/"
@@ -43,8 +47,8 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
         "path": "cosmology-source-matrix.md"
       }
     ],
-    "dramaticInvention": "The damaged cartouche, the gatekeeper's refusal and the idea that speaking the name unlocks this specific gate are dramatic mechanics.",
-    "openReview": "Add a specific primary-text or artifact reference for ren before presenting the gate test as historical practice. Keep the puzzle labeled DRAMATIC INVENTION.",
+    "dramaticInvention": "The damaged cartouche, the gatekeeper's refusal, the fragmented family-memory sequence and the idea that speaking the name unlocks this specific gate are dramatic mechanics, not a documented universal funerary procedure.",
+    "openReview": "The cited scholarship supports the importance of personal names, but no named primary witness has been assigned to this scene. Keep the gate puzzle explicitly labeled DRAMATIC INVENTION; specialist review remains required for the final learning wording.",
     "status": "UNMEASURED · human/specialist review required",
     "sourcePath": "seeds/through-the-dust-duat/script-source-annotations-001-020.md",
     "sourcePaths": []
