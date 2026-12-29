@@ -181,7 +181,7 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "episodeId": "duat-s1-e007",
     "episodeNumber": 7,
     "title": "The Dust Road",
-    "learningClaim": "Desert and threshold imagery can support a passage sequence, but it is not a literal universal map of the Duat.",
+    "learningClaim": "This ash road and its memory-bearing footprints are fictional threshold imagery, not a historical location or universal Duat route.",
     "evidence": "DRAMATIC INVENTION — the ash road, memory-bearing footprints and its route are invented for the series. The source matrix explicitly cautions against turning threshold imagery into a fixed map.",
     "sources": [
       {
@@ -193,11 +193,13 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
         "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/"
       }
     ],
-    "dramaticInvention": "Entire road geography and memory-footprint mechanic.",
-    "openReview": "Keep the scene labeled DRAMATIC INVENTION; do not add invented place names to historical maps.",
+    "dramaticInvention": "Entire ash-road geography, memory-bearing footprints, village/granary/workers images and the pole-strike cliffhanger. These are not archaeological evidence, an attested Duat district or a historical case record.",
+    "openReview": "Keep all route and memory imagery labeled DRAMATIC INVENTION. Do not infer a named historical village, actual provisioning event, guilty official or fixed Duat geography. Specialist review remains required.",
     "status": "UNMEASURED · human/specialist review required",
     "sourcePath": "seeds/through-the-dust-duat/script-source-annotations-001-020.md",
-    "sourcePaths": []
+    "sourcePaths": [],
+    "repositoryRecordPath": "studio-ui/src/seeds/duat-script-source-annotations-001-150.js",
+    "sourceRecoveryStatus": "originating Markdown annotation path not found; repository record is present but specialist review remains open"
   },
   {
     "id": "duat-source-note-e008",
