@@ -232,12 +232,12 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Created EP020 production packet and source document; integrated an idempotent Studio DB import validating the Duat world, adjacent episode records, source annotation and five storyboard panels.
 - Added EP020 packet-import test.
 - Added [EP020 bounded audit](through-dust-ep020-bounded-source-audit-2026-12-28.md).
-- Latest GitHub Actions test run for commit `2f9188311b5bb6af03587bded6e246699d54cf93` was queued at last check; technical QA remains PENDING until a completed result is fetched.
+- GitHub Actions run for commit `2c7a8562fbd8b2520f9422a414f54eb3a1138b8f` completed SUCCESS: `npm test`, `npm run build`, Python dependency installation, `compileall`, and `pytest` all passed.
 - Watcher identities remain unassigned pending a composition-specific witness. Gameplay playtest, specialist review, approved art, recorded audio, rendered master and published episode remain incomplete.
 
 ## Immediate next work unit
 
-Poll the current GitHub Actions run and repair any failures. Then audit EP020's incoming/outgoing continuity in the live Studio import, confirm the packet's exact five panel links and source-dossier record, and proceed to EP021's lake-of-blades/navigation sequence without conflating the fictional hazard with a named ancient composition.
+EP020 repository and CI gate passed. Proceed to EP021's lake-of-blades/navigation sequence: preserve the source note's explicit dramatic-invention boundary, reconcile the visible shoreline marks with the mechanic, and keep the ferryman's recognition in EP022 fictional rather than historical.
 
 ## Ledger discipline
 
