@@ -383,7 +383,7 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "episodeId": "duat-s1-e014",
     "episodeNumber": 14,
     "title": "The First Watch",
-    "learningClaim": "The episode's watch is a narrative pacing device.",
+    "learningClaim": "The episode's 'first watch' is a narrative pacing device, not an ancient universal timekeeping system; the Amduat's twelve hours belong to that composition.",
     "evidence": "DRAMATIC INVENTION — the series' “watch” and its exact timing are not claimed as an ancient universal timekeeping system. The Amduat's twelve hours belong to that composition.",
     "sources": [
       {
@@ -396,10 +396,12 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       }
     ],
     "dramaticInvention": "The watch sequence, its duration and its effect on the crew.",
-    "openReview": "Avoid implying that all Egyptian funerary texts used the same watch structure.",
+    "openReview": "Avoid implying that all Egyptian funerary texts used the same watch structure. Do not assign the story's first watch to a specific Amduat hour without a named witness and scene-level source review.",
     "status": "UNMEASURED · human/specialist review required",
     "sourcePath": "seeds/through-the-dust-duat/script-source-annotations-001-020.md",
-    "sourcePaths": []
+    "sourcePaths": [],
+    "repositoryRecordPath": "studio-ui/src/seeds/duat-script-source-annotations-001-150.js",
+    "sourceRecoveryStatus": "project source matrix and originating annotation Markdown not found at expected paths; repository record is present but specialist review remains open"
   },
   {
     "id": "duat-source-note-e015",
