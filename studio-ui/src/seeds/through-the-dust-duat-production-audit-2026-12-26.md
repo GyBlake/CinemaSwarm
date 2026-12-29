@@ -224,18 +224,20 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 
 ## Latest bounded work unit — EP020 (2026-12-28)
 
-- Inspected the existing screenplay, source annotation, five storyboard panel records, continuity record, mechanic, score cue and SFX cue.
-- Found a concrete mismatch: `DUAT-GM-020` asks the player to inspect a symbol/inscription, but the screenplay contains no visible symbol or inscription. The new packet proposes Role Inference from visible orientation/context; the canonical mechanic registry is not yet changed.
-- Found the EP016–EP020 continuity appendix embedded inside EP020's screenplay text, inflating the recorded word count. It has not yet been removed; preserve it in a separate checkpoint before editing.
-- Found an empty EP020 score note and incomplete SFX note (`Runtime: `). Audio remains cue-plan-only.
-- Created `duat-production-packet-020-v1.js` with source boundaries, role-inference mechanic draft, five storyboard references, asset dependencies, continuity and continuous-score cue design. It is not yet imported into Studio DB.
+- Removed the EP016–EP020 production appendix from the screenplay body and preserved it in [a separate continuity checkpoint](through-dust-episodes-016-020-continuity-checkpoint-2026-12-28.md).
+- Recalculated EP020 screenplay word-count metadata to 230 whitespace-delimited tokens; this is not a measured spoken-word or runtime test.
+- Added final-image and source/packet/mechanic links to the screenplay record.
+- Replaced the mismatched Symbol Context mechanic with Role Inference, which uses visible orientation/context and allows uncertain roles to remain unassigned.
+- Completed EP020 score and SFX cue notes with the EP019 three-accent carry, farmer-memory pulse, silence under dialogue, and water/metallic transition into EP021. These remain plans, not recordings.
+- Created EP020 production packet and source document; integrated an idempotent Studio DB import validating the Duat world, adjacent episode records, source annotation and five storyboard panels.
+- Added EP020 packet-import test.
 - Added [EP020 bounded audit](through-dust-ep020-bounded-source-audit-2026-12-28.md).
-- EP019→EP020 and EP020→EP021 are structural script/storyboard hooks, not yet reconciled Studio-ledger passes.
-- Watcher identities remain unassigned; specialist historical/visual review remains UNMEASURED. No approved art, recorded audio, rendered master or published episode is claimed.
+- Latest GitHub Actions test run for commit `2f9188311b5bb6af03587bded6e246699d54cf93` was queued at last check; technical QA remains PENDING until a completed result is fetched.
+- Watcher identities remain unassigned pending a composition-specific witness. Gameplay playtest, specialist review, approved art, recorded audio, rendered master and published episode remain incomplete.
 
 ## Immediate next work unit
 
-Remove and preserve the EP016–EP020 screenplay appendix as a separate continuity checkpoint; reconcile EP020 screenplay metadata, Role Inference mechanic, score/SFX cue notes, and Studio DB packet import; then add packet-import tests and re-perform EP019→EP020 and EP020→EP021.
+Poll the current GitHub Actions run and repair any failures. Then audit EP020's incoming/outgoing continuity in the live Studio import, confirm the packet's exact five panel links and source-dossier record, and proceed to EP021's lake-of-blades/navigation sequence without conflating the fictional hazard with a named ancient composition.
 
 ## Ledger discipline
 
