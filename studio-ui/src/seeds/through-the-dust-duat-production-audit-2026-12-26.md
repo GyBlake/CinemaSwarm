@@ -98,7 +98,20 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Added [EP009 bounded audit](through-dust-ep009-bounded-source-audit-2026-12-28.md).
 - Gameplay remains unplaytested; specialist review and source Markdown provenance remain open; no approved art, recorded audio, rendered master or published episode is claimed.
 
+## Latest bounded work unit — EP010 (2026-12-28)
+
+- Removed the series-level EP006–EP010 continuity appendix from the screenplay and preserved it in [a separate checkpoint](through-dust-episodes-006-010-continuity-checkpoint-2026-12-28.md).
+- Added final image and source/packet/DUAT-GM-010 links; reconciled word-count metadata.
+- Created and integrated EP010 production packet into Studio DB migration with six storyboard-panel checks.
+- Recorded Henu identity as UNMEASURED: EP009 already has Henu beside Pharaoh, while EP010 identifies the waiting figure as Henu older in appearance. No unsupported explanation or duplicate-body depiction is authorized.
+- Added [EP010 bounded audit](through-dust-ep010-bounded-source-audit-2026-12-28.md).
+- Source paths for Henu's canon assertion remain BLOCKED; gameplay, historical/specialist review, art and audio remain incomplete.
+
 ## Immediate next work unit
+
+Audit EP011's two-scroll comparison and distinguish the Amduat from the Book of Gates at the object/text level. Re-perform EP010→EP011 “Remember” handoff, verify the Henu identity hold is not silently resolved, and create/import the next production packet if eligible.
+
+
 
 Audit EP010's Henu reappearance against EP009's already-present Henu, resolve the identity/manifestation continuity without inventing a canon explanation, inspect the missing production packet, and verify the EP009 papyrus-rustle handoff. Preserve the unresolved state until the script provides a grounded explanation or creator approval is required.
 
