@@ -211,7 +211,22 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Added [EP018 bounded audit](through-dust-ep018-bounded-source-audit-2026-12-29.md).
 - Gameplay and specialist review remain UNMEASURED; source provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
 
+## Latest bounded work unit — EP019 (2026-12-29)
+
+- Added final image and source/packet/DUAT-GM-019 links; reconciled screenplay metadata.
+- Replaced Current Reading with Three-Part Ledger, an original teaching/game abstraction linking provision, ren and responsibility.
+- Repaired the loaf continuity: EP008 shared half and did not consume/remove food from state; EP019 now places the remaining half-loaf from that same bundle beside the threshold.
+- Preserved the three-question puzzle as original invention, not an ancient ritual or Book of Gates passage.
+- Created and integrated EP019 production packet into Studio DB migration with five storyboard-panel checks.
+- Re-performed EP018→EP019 and EP019→EP020 handoffs; farmer obligation remains unresolved.
+- Added [EP019 bounded audit](through-dust-ep019-bounded-source-audit-2026-12-29.md).
+- Gameplay and specialist review remain UNMEASURED; source provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
+
 ## Immediate next work unit
+
+Audit EP020's watcher roles and the rule against taking what has not been given. Verify the gate passage from EP019, preserve Henu's position behind the line of light, distinguish unnamed fictional watchers from named figures in specific compositions, and re-perform EP020→EP021 hazard/water handoff. Create/import the next packet.
+
+
 
 Audit EP019's three-question puzzle as an original teaching device, verify the provision/ren/responsibility links against earlier episodes, keep the guardian's name unknown, and preserve the farmer obligation as unresolved. Re-perform EP018→EP019 and EP019→EP020 handoffs, then create/import the next packet.
 
