@@ -58,6 +58,16 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - All five scripts remain first-pass drafts and **UNAPPROVED**. No creator period lock, playtest, approved art, recorded audio, rendered master or published episode is claimed.
 - Repository integrity issue remains: generated screenplay records cite an opening-five Markdown source path that was not found at the expected location. Recover or explicitly supersede the source with provenance before treating generated JS as canonical.
 
+## Latest bounded work unit — EP006 (2026-12-28)
+
+- Repaired the EP005→EP006 crossing contradiction: the boat remains moored on the same bank; no crossing, toll, payment, or implied passage occurs. The boatman's question remains unresolved.
+- Aligned EP006 screenplay, production packet, first storyboard panel, continuity state, source annotation and audio cue plan.
+- Added explicit screenplay links to `duat-source-note-e006`, `duat-production-packet-e006-v1`, and `REN-02`; added final-image metadata and reconciled the word-count field.
+- EP006→EP007 handoff structurally re-performed: the missing sign glows at EP006 end and is the EP007 opening cue.
+- Added [EP006 bounded audit](through-dust-ep006-bounded-source-audit-2026-12-28.md).
+- Historical review remains UNMEASURED; REN-02 remains unplaytested; the source Markdown provenance path remains BLOCKED; no art, recorded audio, rendered master or published episode is claimed.
+- EP006 remains a first-pass, unapproved screenplay.
+
 ## Immediate next work unit
 
 Audit EP006's ren/cartouche puzzle, ensure it inherits EP005's unresolved boatman challenge without merging the boatman and guardian, verify the source note and REN-02 mechanic, then re-perform EP006→EP007. Continue sequentially.
