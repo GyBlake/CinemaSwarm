@@ -441,7 +441,7 @@ test("Through the Dust imports EP011 Concept Weaving packet and keeps corpus sep
   assert.equal(ep011.gameMechanic.isHistoricalClaim, false);
   assert.equal(ep011.visualDirection.storyboardPanelIds.length, 5);
   assert.equal(ep011.continuityAudit.incomingHandoffStatus, "PASS_EP010_TO_EP011");
-  assert.equal(ep011.continuityAudit.crossEpisodeStatus, "UNMEASURED_PENDING_EP012");
+  assert.equal(ep011.continuityAudit.crossEpisodeStatus, "PASS_EP011_TO_EP012");
   assert.equal(ep011.productionPacket.acceptance.ep010ToEp011, "PASS");
   assert.equal(ep011.productionPacket.acceptance.generatedMedia, 0);
   assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-production-packet-011.md"));
