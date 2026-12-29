@@ -166,7 +166,7 @@ export const DUAT_CONTINUITY_STATE_SEED_V1 = [
     "nextHook": "the papyrus writes one word by itself: “Remember.”",
     "runtimeTarget": "85–100 seconds",
     "sourcePath": "seeds/through-the-dust-duat/season-1-state-ledger.md",
-    "sourceAudit": "STRUCTURAL PASS / CANON REVIEW UNMEASURED",
+    "sourceAudit": "STRUCTURAL PASS / EP009→EP010 HENU IDENTITY UNMEASURED / CANON REVIEW UNMEASURED",
     "status": "Imported draft continuity · unmeasured",
     "createdAt": "2026-12-20T00:00:00.000Z"
   },
