@@ -327,8 +327,8 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "episodeId": "duat-s1-e012",
     "episodeNumber": 12,
     "title": "The Hidden Chamber",
-    "learningClaim": "The Amduat includes specific nocturnal regions and scenes within its own composition.",
-    "evidence": "PRIMARY/MATERIAL EVIDENCE — the Djedmutesankh and Henettawy papyri preserve particular Amduat hours.",
+    "learningClaim": "The Amduat describes the sun god's nocturnal journey through the Duat; this chamber is a composite dramatic environment, not one complete historical manuscript.",
+    "evidence": "PRIMARY/MATERIAL EVIDENCE — The Met's Amduat Papyrus of Djedmutesankh (25.3.27; Dynasty 21; ca. 1000–945 BCE) illustrates the 11th and 12th hours. The Amduat Papyrus of Henettawy (25.3.28; Dynasty 21; ca. 990–970 BCE) includes the Tenth Hour. These are distinct manuscripts and selected sections; neither is used as a complete template for this fictional chamber.",
     "sources": [
       {
         "label": "The Met, Amduat Papyrus of Djedmutesankh",
@@ -339,11 +339,13 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
         "url": "https://www.metmuseum.org/art/collection/search/551100"
       }
     ],
-    "dramaticInvention": "This chamber's architecture, the Pharaoh's route and the dialogue.",
-    "openReview": "Record the exact hour and vignette if a specific Amduat scene is adapted. Otherwise label the chamber as a composite dramatic environment.",
+    "dramaticInvention": "This chamber's architecture, the Pharaoh's route, the dialogue and the exact arrangement of figures. No specific hour or vignette is reproduced.",
+    "openReview": "Record the exact hour and vignette if any specific Amduat scene is adapted. Otherwise keep the chamber labeled as composite dramatic environment; do not imply all papyrus witnesses contain the same scene.",
     "status": "UNMEASURED · human/specialist review required",
     "sourcePath": "seeds/through-the-dust-duat/script-source-annotations-001-020.md",
-    "sourcePaths": []
+    "sourcePaths": [],
+    "repositoryRecordPath": "studio-ui/src/seeds/duat-script-source-annotations-001-150.js",
+    "sourceRecoveryStatus": "originating annotation Markdown path not found; repository record is present but specialist review remains open"
   },
   {
     "id": "duat-source-note-e013",
