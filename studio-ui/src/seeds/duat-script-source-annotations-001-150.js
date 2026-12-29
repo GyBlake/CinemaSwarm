@@ -289,27 +289,37 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "episodeId": "duat-s1-e011",
     "episodeNumber": 11,
     "title": "Not One Underworld",
-    "learningClaim": "Egyptian funerary cosmologies varied by period, corpus and funerary context; there is no single universal underworld itinerary.",
-    "evidence": "SCHOLARLY INTERPRETATION — the source matrix distinguishes Pyramid Texts, Coffin Texts, Book of the Dead, Amduat, Book of Gates and other underworld books.",
+    "learningClaim": "The Amduat and Book of Gates are distinct funerary compositions with overlapping solar-journey themes but different textual and iconographic arrangements; they are not interchangeable maps.",
+    "evidence": "SCHOLARLY INTERPRETATION — museum and specialist overviews describe the Amduat and Book of Gates as distinct compositions, both engaging the sun god's nocturnal journey but with different arrangements and gate/guardian emphasis. The Met's Amduat papyrus provides a specific material witness for the Amduat; the Global Egyptian Museum overview provides contextual description of the Book of Gates. These sources do not establish the episode's floating sheets as historical objects.",
     "sources": [
       {
         "label": "Smarthistory, Ancient Egyptian mortuary texts",
-        "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/"
+        "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts/"
       },
       {
         "label": "Museo Egizio lecture, Tales from the Other Side",
         "url": "https://www.youtube.com/watch?v=IhEA2UBUoHM"
       },
       {
+        "label": "The Met, Amduat Papyrus of Djedmutesankh",
+        "url": "https://www.metmuseum.org/art/collection/search/550898"
+      },
+      {
+        "label": "Global Egyptian Museum, The Book of Gates",
+        "url": "https://globalegyptianmuseum.org/glossary.aspx?id=373"
+      },
+      {
         "label": "project source matrix",
         "path": "cosmology-source-matrix.md"
       }
     ],
-    "dramaticInvention": "Henu's exact lesson and the visual demonstration.",
-    "openReview": "Name the specific corpus in each later scene. Do not use “the Egyptian underworld” as a single timeless text.",
+    "dramaticInvention": "Henu's exact lesson and the two floating didactic sheets. They are not claimed reproductions of specific historical manuscripts.",
+    "openReview": "If any sheet is visually adapted from a specific witness, identify that witness and its date. Keep the Amduat and Book of Gates distinct; do not confuse Book of Gates imagery with Book of the Dead gate spells 144–147. Specialist review required.",
     "status": "UNMEASURED · human/specialist review required",
     "sourcePath": "seeds/through-the-dust-duat/script-source-annotations-001-020.md",
-    "sourcePaths": []
+    "sourcePaths": [],
+    "repositoryRecordPath": "studio-ui/src/seeds/duat-script-source-annotations-001-150.js",
+    "sourceRecoveryStatus": "project cosmology-source-matrix.md and originating annotation Markdown not found at expected paths; repository record is present but specialist review remains open"
   },
   {
     "id": "duat-source-note-e012",
