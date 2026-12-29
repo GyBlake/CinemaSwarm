@@ -754,7 +754,7 @@ export const DUAT_AUDIO_CUE_SEED_V1 = [
     "id": "duat-score-e020",
     "title": "Duat continuous score plan · EP 020",
     "category": "Score",
-    "notes": "",
+    "notes": "Carry EP019’s three accents into a held unresolved tone; thin the arrangement under the vessel warning and dialogue; retain the farmer-memory pulse; introduce a glassy water harmonic and restrained metallic partials into EP021. Cue design only; no recording or mix.",
     "status": "Planned · not recorded",
     "musicPresenceTarget": 0.9,
     "sourcePath": "seeds/through-the-dust-duat/episode-audio-cue-sheet-001-150.md",
