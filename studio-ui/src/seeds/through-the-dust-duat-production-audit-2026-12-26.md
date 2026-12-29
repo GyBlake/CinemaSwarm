@@ -201,7 +201,21 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Added [EP017 bounded audit](through-dust-ep017-bounded-source-audit-2026-12-28.md).
 - Gameplay and specialist review remain UNMEASURED; source provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
 
+## Latest bounded work unit — EP018 (2026-12-29)
+
+- Added final image and source/packet/DUAT-GM-018 links; reconciled screenplay metadata.
+- Preserved EP007's unnamed preliminary threshold as distinct from EP018's formal Book of Gates-inspired gate.
+- Replaced Current Reading with Gate Recognition; guardian name remains unverified until a specific source passage is selected.
+- Created and integrated EP018 production packet into Studio DB migration with five storyboard-panel checks.
+- Re-performed EP017→EP018 note-to-gate-tone and EP018→EP019 three-mark handoffs.
+- Added [EP018 bounded audit](through-dust-ep018-bounded-source-audit-2026-12-29.md).
+- Gameplay and specialist review remain UNMEASURED; source provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
+
 ## Immediate next work unit
+
+Audit EP019's three-question puzzle as an original teaching device, verify the provision/ren/responsibility links against earlier episodes, keep the guardian's name unknown, and preserve the farmer obligation as unresolved. Re-perform EP018→EP019 and EP019→EP020 handoffs, then create/import the next packet.
+
+
 
 Audit EP018's First Gate as a separately sourced Book of Gates-inspired sequence. Identify the exact gate/guardian witness before assigning a name or iconography, keep the earlier First Gate threshold distinct, verify the three-mark handoff into EP019, and create/import its production packet.
 
