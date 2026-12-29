@@ -279,7 +279,9 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "openReview": "Preserve Henu's fictional status. Papyrus is a material prop, not evidence that this fictional priest existed.",
     "status": "UNMEASURED · human/specialist review required",
     "sourcePath": "seeds/through-the-dust-duat/script-source-annotations-001-020.md",
-    "sourcePaths": []
+    "sourcePaths": [],
+    "repositoryRecordPath": "studio-ui/src/seeds/duat-script-source-annotations-001-150.js",
+    "sourceRecoveryStatus": "referenced canon-registry.md and source-map.md paths not found at expected locations; Henu's fictional status is retained as project-canon assertion pending provenance recovery"
   },
   {
     "id": "duat-source-note-e011",
