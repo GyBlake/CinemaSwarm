@@ -206,10 +206,10 @@ test("Through the Dust imports 150 first-pass scripts and links every storyboard
   assert.ok(episodes.every((item) => item.canonicalScriptDraft && item.scriptWordCount > 0 && item.scriptStatus === "draft-incomplete-gate"));
   assert.ok(episodes.every((item) => item.scriptAudit.hasDialogue && item.scriptAudit.hasLearningFocus && item.scriptAudit.hasContinuityDelta && item.scriptAudit.hasSoundDirection));
   assert.equal(episodes.filter((item) => item.scriptAudit.hasEndHook).length, 149);
-  assert.equal(episodes.filter((item) => item.scriptAudit.hasFinalImage).length, 21);
-  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitSourceNote).length, 20);
-  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitGameMechanic).length, 20);
-  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitVisualDirection).length, 15);
+  assert.equal(episodes.filter((item) => item.scriptAudit.hasFinalImage).length, 22);
+  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitSourceNote).length, 21);
+  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitGameMechanic).length, 21);
+  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitVisualDirection).length, 16);
   assert.equal(episodes.filter((item) => item.scriptAudit.hasSceneHeading).length, 141);
   assert.equal(episodes.reduce((sum,item)=>sum+item.storyboardPanelCount,0), 760);
   assert.ok(episodes.every((item) => item.storyboardPanelIds.length === item.storyboardPanelCount));
