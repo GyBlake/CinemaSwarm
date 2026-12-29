@@ -135,6 +135,13 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Added [EP012 bounded audit](through-dust-ep012-bounded-source-audit-2026-12-28.md).
 - Gameplay and specialist review remain UNMEASURED; source provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
 
+## Technical verification update — 2026-12-28
+
+- GitHub checks run **1853** completed SUCCESS: `npm test`, `npm run build`, Python compile and `pytest` all passed. This run includes the corrected 150-script metadata expectations and EP009–EP011 packet-import tests.
+- EP012 script/source/continuity/audio and its production packet/Studio DB migration were committed after that run. The EP012 packet-import test and updated metadata counts (13 final-image flags, 12 source links, 12 mechanic links, 7 visual-direction links) are now in the branch but await a fresh CI run.
+- Vercel build for the EP011 Studio integration reached READY. The most recent EP012/test/ledger deployment has not yet been confirmed READY.
+- The earlier duplicate-comma syntax error in EP008 SFX was corrected. The prior failed assertions were updated to reflect the verified handoff and actual seed metadata counts.
+
 ## Immediate next work unit
 
 Audit EP013's twelve-hour framework and compare it with the Book of Gates' twelve divisions without conflating hour count with gate count. Re-perform EP012→EP013 and EP013→EP014 handoffs, identify exact textual witnesses for any adapted imagery, and create/import the next production packet.
