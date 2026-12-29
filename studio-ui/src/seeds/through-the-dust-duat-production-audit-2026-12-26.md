@@ -125,7 +125,21 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - The latest Vercel build for the EP011 Studio integration commit `19360d4e4742361d4df5302c129bf2f8a324b03e` reached READY. The deployment for the later test-update commit is BUILDING at last check.
 - A clean GitHub test rerun for the updated assertions has not yet been observed. Do not mark technical QA PASS until it completes.
 
+## Latest bounded work unit — EP012 (2026-12-28)
+
+- Clarified the Amduat learning line and preserved the chamber as a composite environment, not a direct reproduction of one manuscript.
+- Added distinct Djedmutesankh 11th/12th-hour and Henettawy Tenth-Hour witness boundaries.
+- Added final image and source/packet/DUAT-GM-012 links; reconciled screenplay metadata.
+- Created and integrated EP012 production packet into Studio DB migration with five storyboard-panel checks.
+- Re-performed EP011→EP012 and EP012→EP013 handoffs; Henu identity hold remains carried forward.
+- Added [EP012 bounded audit](through-dust-ep012-bounded-source-audit-2026-12-28.md).
+- Gameplay and specialist review remain UNMEASURED; source provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
+
 ## Immediate next work unit
+
+Audit EP013's twelve-hour framework and compare it with the Book of Gates' twelve divisions without conflating hour count with gate count. Re-perform EP012→EP013 and EP013→EP014 handoffs, identify exact textual witnesses for any adapted imagery, and create/import the next production packet.
+
+
 
 Audit EP012's Amduat-specific chamber, verify the solar motif and twelve-light hook, identify exact hour/vignette witnesses before adapting any figures, and create/import its production packet. Keep the Pharaoh's personal passage distinct from Ra's solar cycle and carry the Henu identity hold forward.
 
