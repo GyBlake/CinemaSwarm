@@ -590,6 +590,24 @@ test("Through the Dust imports EP020 Role Inference packet and preserves unnamed
   assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-production-packet-020.md"));
 });
 
+test("Through the Dust imports EP021 Hazard Observation packet and preserves fictional shoreline marks", async () => {
+  const first = await initializeDatabase();
+  const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
+  const ep021 = first.episodes.find((item) => item.id === "duat-s1-e021");
+  assert.equal(ep021.productionPacket.id, "duat-production-packet-e021-v1");
+  assert.equal(ep021.gameMechanic.id, "DUAT-GM-021");
+  assert.equal(ep021.gameMechanic.name, "Hazard Observation");
+  assert.equal(ep021.gameMechanic.status, "draft-not-playtested");
+  assert.equal(ep021.gameMechanic.isHistoricalClaim, false);
+  assert.ok(ep021.gameMechanic.playerAction.includes("do not translate"));
+  assert.equal(ep021.visualDirection.storyboardPanelIds.length, 5);
+  assert.equal(ep021.continuityAudit.incomingHandoffStatus, "PASS_EP020_TO_EP021");
+  assert.equal(ep021.continuityAudit.crossEpisodeStatus, "PASS_EP021_TO_EP022");
+  assert.equal(ep021.productionPacket.acceptance.generatedMedia, 0);
+  assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-production-packet-021.md"));
+});
+
+
 
 test("Through the Dust imports EP007 witness-trail packet and preserves unresolved injustice", async () => {
   const first = await initializeDatabase();
