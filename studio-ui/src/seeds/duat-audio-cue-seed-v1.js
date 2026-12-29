@@ -774,7 +774,7 @@ export const DUAT_AUDIO_CUE_SEED_V1 = [
     "id": "duat-sfx-e020",
     "title": "Duat sound design plan · EP 020",
     "category": "SFX / Ambience",
-    "notes": "Runtime: ",
+    "notes": "Vessel resonance is close and dry; cloth and measured footfalls recede under dialogue; leave a deliberate silence after Henu’s warning; introduce distant water shimmer and restrained blade-like metallic partials for EP021. Runtime target 80–95 seconds; plan only, no recording.",
     "status": "Planned · not recorded",
     "sourcePath": "seeds/through-the-dust-duat/episode-sfx-ambience-cue-sheet-001-150.md",
     "timingSourcePath": "seeds/through-the-dust-duat/episode-audio-timing-map-001-150.md",
