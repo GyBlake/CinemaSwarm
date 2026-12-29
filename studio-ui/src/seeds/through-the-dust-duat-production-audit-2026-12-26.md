@@ -152,7 +152,21 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Added [EP013 bounded audit](through-dust-ep013-bounded-source-audit-2026-12-28.md).
 - Gameplay and specialist review remain UNMEASURED; source provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
 
+## Latest bounded work unit — EP014 (2026-12-28)
+
+- Clarified the “first watch” as narrative pacing, not universal ancient timekeeping.
+- Added final image and source/packet/DUAT-GM-014 links; reconciled screenplay metadata.
+- Created and integrated EP014 production packet into Studio DB migration with five storyboard-panel checks.
+- Re-performed EP013→EP014 and EP014→EP015 handoffs; solar barque remains separate from Pharaoh's boat.
+- Recorded EP008/EP014 ferryman identity as UNMEASURED; no unsupported same/different identity claim.
+- Added [EP014 bounded audit](through-dust-ep014-bounded-source-audit-2026-12-28.md).
+- Gameplay and specialist review remain UNMEASURED; source provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
+
 ## Immediate next work unit
+
+Audit EP015's three solar-barque attendants and the source boundary for names/functions in specific funerary compositions. Verify that the attendants remain unnamed unless a specific witness supports identification, re-perform EP014→EP015 and EP015→EP016 oar-mark handoffs, and create/import its production packet.
+
+
 
 Audit EP014's distant solar barque and the Pharaoh's decision to follow at respectful distance. Verify the barque remains separate from Pharaoh's boat, the ferryman's pole/permission logic, the “first watch” as a narrative pacing device rather than universal Egyptian timekeeping, and EP014→EP015 handoff. Create/import its production packet if eligible.
 
