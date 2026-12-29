@@ -162,7 +162,22 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Added [EP014 bounded audit](through-dust-ep014-bounded-source-audit-2026-12-28.md).
 - Gameplay and specialist review remain UNMEASURED; source provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
 
+## Latest bounded work unit — EP015 (2026-12-28)
+
+- Removed the S01E011–E015 continuity appendix from the screenplay and preserved it in [a separate checkpoint](through-dust-episodes-011-015-continuity-checkpoint-2026-12-28.md).
+- Added final image and source/packet/DUAT-GM-015 links; reconciled screenplay metadata.
+- Replaced the mismatched Collective Rhythm mechanic with Role Inference: infer provisional roles from visible evidence, leave names blank without a specific witness.
+- Strengthened source boundary: the three attendants and their exact roles are fictional; no universal ancient crew roster is asserted.
+- Created and integrated EP015 production packet into Studio DB migration with five storyboard-panel checks.
+- Re-performed EP014→EP015 and EP015→EP016 handoffs; Henu and ferryman identity holds remain unresolved.
+- Added [EP015 bounded audit](through-dust-ep015-bounded-source-audit-2026-12-28.md).
+- Gameplay and specialist review remain UNMEASURED; source provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
+
 ## Immediate next work unit
+
+Audit EP016's memory-bearing oar as dramatic invention, verify the farmer/provisioning obligation and the EP015 oar-mark handoff, distinguish material boat/oar evidence from the fictional speaking/memory mechanic, and create/import its production packet.
+
+
 
 Audit EP015's three solar-barque attendants and the source boundary for names/functions in specific funerary compositions. Verify that the attendants remain unnamed unless a specific witness supports identification, re-perform EP014→EP015 and EP015→EP016 oar-mark handoffs, and create/import its production packet.
 
