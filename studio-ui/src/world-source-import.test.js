@@ -206,10 +206,10 @@ test("Through the Dust imports 150 first-pass scripts and links every storyboard
   assert.ok(episodes.every((item) => item.canonicalScriptDraft && item.scriptWordCount > 0 && item.scriptStatus === "draft-incomplete-gate"));
   assert.ok(episodes.every((item) => item.scriptAudit.hasDialogue && item.scriptAudit.hasLearningFocus && item.scriptAudit.hasContinuityDelta && item.scriptAudit.hasSoundDirection));
   assert.equal(episodes.filter((item) => item.scriptAudit.hasEndHook).length, 149);
-  assert.equal(episodes.filter((item) => item.scriptAudit.hasFinalImage).length, 15);
-  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitSourceNote).length, 14);
-  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitGameMechanic).length, 14);
-  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitVisualDirection).length, 9);
+  assert.equal(episodes.filter((item) => item.scriptAudit.hasFinalImage).length, 16);
+  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitSourceNote).length, 15);
+  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitGameMechanic).length, 15);
+  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitVisualDirection).length, 10);
   assert.equal(episodes.filter((item) => item.scriptAudit.hasSceneHeading).length, 141);
   assert.equal(episodes.reduce((sum,item)=>sum+item.storyboardPanelCount,0), 760);
   assert.ok(episodes.every((item) => item.storyboardPanelIds.length === item.storyboardPanelCount));
@@ -491,6 +491,22 @@ test("Through the Dust imports EP014 first-watch packet and keeps the solar barq
   assert.equal(ep014.productionPacket.acceptance.ep008FerrymanIdentity, "UNMEASURED");
   assert.equal(ep014.productionPacket.acceptance.generatedMedia, 0);
   assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-production-packet-014.md"));
+});
+
+test("Through the Dust imports EP015 Role Inference packet without inventing attendant names", async () => {
+  const first = await initializeDatabase();
+  const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
+  const ep015 = first.episodes.find((item) => item.id === "duat-s1-e015");
+  assert.equal(ep015.productionPacket.id, "duat-production-packet-e015-v1");
+  assert.equal(ep015.gameMechanic.id, "DUAT-GM-015");
+  assert.equal(ep015.gameMechanic.name, "Role Inference");
+  assert.equal(ep015.gameMechanic.status, "draft-not-playtested");
+  assert.equal(ep015.gameMechanic.isHistoricalClaim, false);
+  assert.equal(ep015.visualDirection.storyboardPanelIds.length, 5);
+  assert.equal(ep015.continuityAudit.incomingHandoffStatus, "PASS_EP014_TO_EP015");
+  assert.equal(ep015.continuityAudit.crossEpisodeStatus, "PASS_EP015_TO_EP016");
+  assert.equal(ep015.productionPacket.acceptance.generatedMedia, 0);
+  assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-production-packet-015.md"));
 });
 
 test("Through the Dust imports EP007 witness-trail packet and preserves unresolved injustice", async () => {
