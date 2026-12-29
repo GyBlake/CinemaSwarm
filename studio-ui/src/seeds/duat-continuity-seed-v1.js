@@ -268,7 +268,7 @@ export const DUAT_CONTINUITY_STATE_SEED_V1 = [
     "nextHook": "the wind rises, but no sound comes from the sails.",
     "runtimeTarget": "80–95 seconds",
     "sourcePath": "seeds/through-the-dust-duat/season-1-state-ledger.md",
-    "sourceAudit": "STRUCTURAL PASS / CANON REVIEW UNMEASURED",
+    "sourceAudit": "STRUCTURAL PASS / EP015→EP016 OAR-MARK HANDOFF RE-PERFORMED / EP016→EP017 SILENT-WIND HANDOFF RE-PERFORMED / FARMER OBLIGATION REMAINS UNRESOLVED / CANON REVIEW UNMEASURED",
     "status": "Imported draft continuity · unmeasured",
     "createdAt": "2026-12-20T00:00:00.000Z"
   },
