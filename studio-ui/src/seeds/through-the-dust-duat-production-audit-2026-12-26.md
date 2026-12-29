@@ -222,62 +222,21 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Added [EP019 bounded audit](through-dust-ep019-bounded-source-audit-2026-12-29.md).
 - Gameplay and specialist review remain UNMEASURED; source provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
 
+## Latest bounded work unit — EP020 (2026-12-28)
+
+- Inspected the existing screenplay, source annotation, five storyboard panel records, continuity record, mechanic, score cue and SFX cue.
+- Found a concrete mismatch: `DUAT-GM-020` asks the player to inspect a symbol/inscription, but the screenplay contains no visible symbol or inscription. The new packet proposes Role Inference from visible orientation/context; the canonical mechanic registry is not yet changed.
+- Found the EP016–EP020 continuity appendix embedded inside EP020's screenplay text, inflating the recorded word count. It has not yet been removed; preserve it in a separate checkpoint before editing.
+- Found an empty EP020 score note and incomplete SFX note (`Runtime: `). Audio remains cue-plan-only.
+- Created `duat-production-packet-020-v1.js` with source boundaries, role-inference mechanic draft, five storyboard references, asset dependencies, continuity and continuous-score cue design. It is not yet imported into Studio DB.
+- Added [EP020 bounded audit](through-dust-ep020-bounded-source-audit-2026-12-28.md).
+- EP019→EP020 and EP020→EP021 are structural script/storyboard hooks, not yet reconciled Studio-ledger passes.
+- Watcher identities remain unassigned; specialist historical/visual review remains UNMEASURED. No approved art, recorded audio, rendered master or published episode is claimed.
+
 ## Immediate next work unit
 
-Audit EP020's watcher roles and the rule against taking what has not been given. Verify the gate passage from EP019, preserve Henu's position behind the line of light, distinguish unnamed fictional watchers from named figures in specific compositions, and re-perform EP020→EP021 hazard/water handoff. Create/import the next packet.
-
-
-
-Audit EP019's three-question puzzle as an original teaching device, verify the provision/ren/responsibility links against earlier episodes, keep the guardian's name unknown, and preserve the farmer obligation as unresolved. Re-perform EP018→EP019 and EP019→EP020 handoffs, then create/import the next packet.
-
-
-
-Audit EP018's First Gate as a separately sourced Book of Gates-inspired sequence. Identify the exact gate/guardian witness before assigning a name or iconography, keep the earlier First Gate threshold distinct, verify the three-mark handoff into EP019, and create/import its production packet.
-
-
-
-Audit EP017's sound-swallowing sand as dramatic invention, verify the daughter's name is remembered without inventing biography, ensure the silence mechanic remains fair and recoverable, and re-perform EP016→EP017 and EP017→EP018 note/gate-tone handoffs. Create/import its production packet if eligible.
-
-
-
-Audit EP016's memory-bearing oar as dramatic invention, verify the farmer/provisioning obligation and the EP015 oar-mark handoff, distinguish material boat/oar evidence from the fictional speaking/memory mechanic, and create/import its production packet.
-
-
-
-Audit EP015's three solar-barque attendants and the source boundary for names/functions in specific funerary compositions. Verify that the attendants remain unnamed unless a specific witness supports identification, re-perform EP014→EP015 and EP015→EP016 oar-mark handoffs, and create/import its production packet.
-
-
-
-Audit EP014's distant solar barque and the Pharaoh's decision to follow at respectful distance. Verify the barque remains separate from Pharaoh's boat, the ferryman's pole/permission logic, the “first watch” as a narrative pacing device rather than universal Egyptian timekeeping, and EP014→EP015 handoff. Create/import its production packet if eligible.
-
-
-
-Audit EP013's twelve-hour framework and compare it with the Book of Gates' twelve divisions without conflating hour count with gate count. Re-perform EP012→EP013 and EP013→EP014 handoffs, identify exact textual witnesses for any adapted imagery, and create/import the next production packet.
-
-
-
-Audit EP012's Amduat-specific chamber, verify the solar motif and twelve-light hook, identify exact hour/vignette witnesses before adapting any figures, and create/import its production packet. Keep the Pharaoh's personal passage distinct from Ra's solar cycle and carry the Henu identity hold forward.
-
-
-
-Audit EP011's two-scroll comparison and distinguish the Amduat from the Book of Gates at the object/text level. Re-perform EP010→EP011 “Remember” handoff, verify the Henu identity hold is not silently resolved, and create/import the next production packet if eligible.
-
-
-
-Audit EP010's Henu reappearance against EP009's already-present Henu, resolve the identity/manifestation continuity without inventing a canon explanation, inspect the missing production packet, and verify the EP009 papyrus-rustle handoff. Preserve the unresolved state until the script provides a grounded explanation or creator approval is required.
-
-
-
-Audit EP009's river/current composite, source attribution to specific Amduat papyrus witnesses, distinguish the solar nocturnal journey from the Pharaoh's fictional personal route, verify the current-reading mechanic, and re-perform EP008→EP009 and EP009→EP010 handoffs.
-
-
-
-Audit EP008's riverbank encounter, ferryman continuity, provision mechanic, source distinction between funerary boat models and solar-barque compositions, and EP008→EP009 music/visual handoff. Re-perform the incoming EP007 pole-strike reveal and verify that no earlier crossing is implied.
-
-
-
-Audit EP006's ren/cartouche puzzle, ensure it inherits EP005's unresolved boatman challenge without merging the boatman and guardian, verify the source note and REN-02 mechanic, then re-perform EP006→EP007. Continue sequentially.
+Remove and preserve the EP016–EP020 screenplay appendix as a separate continuity checkpoint; reconcile EP020 screenplay metadata, Role Inference mechanic, score/SFX cue notes, and Studio DB packet import; then add packet-import tests and re-perform EP019→EP020 and EP020→EP021.
 
 ## Ledger discipline
 
-A gate may advance only on inspectable artifacts and recorded checks. Repository documentation, generated assets, playable rendered masters, and published episodes must be counted separately. Any missing or unmeasured field remains explicitly UNMEASURED, not PASS.
+A gate advances only on inspectable artifacts and recorded checks. Repository documentation, generated assets, playable rendered masters, and published episodes are counted separately. Any missing or unmeasured field remains explicitly UNMEASURED, not PASS.
