@@ -314,7 +314,7 @@ export const DUAT_CONTINUITY_STATE_SEED_V1 = [
     "stateScope": "character-and-world-delta",
     "title": "EP 019 · Three Questions at the Threshold",
     "learningBeat": "Knowledge progression requires understanding and context, not random guessing or combat.",
-    "changeNotes": "Pharaoh connects three previously introduced concepts; the shared loaf is expended as an offering/provision choice; farmer obligation remains unresolved.",
+    "changeNotes": "Pharaoh connects provision, ren and responsibility; the remaining half-loaf from EP008's provision bundle is placed beside the threshold. EP008 shared only half the bread and did not consume or remove the food from world state; farmer obligation remains unresolved.",
     "soundHandoff": "three rhythmic marks resolve into one sustained note; the score does not become a victory fanfare.",
     "nextHook": "the gate opens only wide enough for one person.",
     "runtimeTarget": "80–95 seconds",
