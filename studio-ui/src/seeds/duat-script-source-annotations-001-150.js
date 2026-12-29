@@ -576,7 +576,7 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "episodeNumber": 21,
     "title": "A Lake of Knives",
     "learningClaim": "Some funerary compositions describe hazardous regions and protective knowledge; this episode's blade lake is not yet matched to a named scene.",
-    "evidence": "DRAMATIC INVENTION — the black lake, blades, shoreline inscription and puzzle rule are currently unverified composites. UCL's catalogue of Book of the Dead chapters shows a wide range of distinct protective and passage formulae, but does not establish this episode's lake.",
+    "evidence": "DRAMATIC INVENTION — the black lake, blades, shoreline marks and their response to observation are currently unverified composites. UCL's catalogue of Book of the Dead chapters shows a wide range of distinct protective and passage formulae, but does not establish this episode's lake.",
     "sources": [
       {
         "label": "UCL Digital Egypt, Book of the Dead chapters by number",
@@ -587,8 +587,8 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
         "path": "source-map.md"
       }
     ],
-    "dramaticInvention": "The lake, blades, inscriptions and their response to observation.",
-    "openReview": "Identify a specific textual witness before assigning this hazard to the Amduat or Book of Gates. Until then retain the script's explicit composite label.",
+    "dramaticInvention": "The lake, blades, unassigned shoreline marks and their response to observation. The marks are fictional design, not readable hieroglyphs or a translated ancient text.",
+    "openReview": "Identify a specific textual witness before assigning this hazard to the Amduat or Book of Gates. Until then retain the explicit dramatic-composite label and do not render the marks as hieroglyphs.",
     "status": "UNMEASURED · human/specialist review required",
     "sourcePath": "seeds/through-the-dust-duat/script-source-annotations-021-040.md",
     "sourcePaths": []
