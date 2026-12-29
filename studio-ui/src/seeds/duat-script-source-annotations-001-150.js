@@ -439,8 +439,8 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "episodeId": "duat-s1-e016",
     "episodeNumber": 16,
     "title": "The Oar That Remembers",
-    "learningClaim": "Boat forms and funerary transport have material evidence; the memory-bearing oar is a narrative device.",
-    "evidence": "MATERIAL EVIDENCE — Middle Kingdom funerary boat model 32.1.124a and solar boat model 14.3.22. The oar's memory function is DRAMATIC INVENTION.",
+    "learningClaim": "The memory-bearing oar is dramatic invention; material boat models document distinct funerary and solar vessel representations, not this artifact.",
+    "evidence": "MATERIAL EVIDENCE — The Met's Middle Kingdom Model Sailing Boat Transporting a Mummy (32.1.124a; ca. 1900–1885 BCE) is a funerary bark model. The separate Model Solar Boat of Imhotep (14.3.22; ca. 1859–1640 BCE) is a distinct solar-vessel model. Neither is a speaking or memory-bearing oar. The oar's memory function and the broken village-supply promise are DRAMATIC INVENTION, not a historical case record.",
     "sources": [
       {
         "label": "The Met, Model Sailing Boat Transporting a Mummy",
@@ -451,11 +451,13 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
         "url": "https://www.metmuseum.org/art/collection/search/544259"
       }
     ],
-    "dramaticInvention": "The oar remembers names and memories.",
-    "openReview": "Do not imply the oar or its memory mechanic is an attested artifact or spell.",
+    "dramaticInvention": "The oar remembers names and memories; the Pharaoh's specific broken promise and the village delivery failure are fictional narrative events.",
+    "openReview": "Do not imply the oar or its memory mechanic is an attested artifact or spell. Keep the village-supply obligation as fictional story evidence, not a claim about a documented historical Pharaoh or delivery event.",
     "status": "UNMEASURED · human/specialist review required",
     "sourcePath": "seeds/through-the-dust-duat/script-source-annotations-001-020.md",
-    "sourcePaths": []
+    "sourcePaths": [],
+    "repositoryRecordPath": "studio-ui/src/seeds/duat-script-source-annotations-001-150.js",
+    "sourceRecoveryStatus": "originating annotation Markdown not found at expected path; repository record is present but specialist review remains open"
   },
   {
     "id": "duat-source-note-e017",
