@@ -147,8 +147,8 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "episodeId": "duat-s1-e006",
     "episodeNumber": 6,
     "title": "A Name Is a Door",
-    "learningClaim": "Names and correct invocation matter in selected Egyptian ritual contexts.",
-    "evidence": "SCHOLARLY INTERPRETATION — ren is treated as a dimension of personhood in the source matrix. No specific primary-text witness has yet been assigned to this episode's gate test.",
+    "learningClaim": "Names and naming are significant in selected Egyptian contexts; this episode does not claim a universal spoken-name password or a documented gate test.",
+    "evidence": "SCHOLARLY INTERPRETATION — the project source matrix treats ren (name) as a dimension of personhood and remembrance. Museum and scholarly overviews document diverse, manuscript-specific funerary compositions and examples of personal-name spaces, but they do not attest this fictional gate test or a universal password action. No episode-specific primary-text witness has yet been assigned.",
     "sources": [
       {
         "label": "Project cosmology/source matrix",
@@ -156,14 +156,24 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       },
       {
         "label": "Smarthistory, Ancient Egyptian mortuary texts",
-        "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/"
+        "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts/"
+      },
+      {
+        "label": "Yale Peabody Museum, Egyptian Book of the Dead",
+        "url": "https://echoesofegypt.peabody.yale.edu/hieroglyphs/egyptian-book-dead"
+      },
+      {
+        "label": "University of Chicago ISAC, Book of the Dead documents",
+        "url": "https://isac.uchicago.edu/publications/egyptian-book-dead-documents-oi-museum"
       }
     ],
     "dramaticInvention": "The gatekeeper demanding a spoken ren as a literal password is a game/story mechanic, not a verified universal ritual.",
-    "openReview": "Find a primary text that supports the exact naming action or retain it explicitly as DRAMATIC INVENTION.",
+    "openReview": "A primary-text witness for this exact gate action remains unassigned. Keep the guardian challenge and glowing missing sign explicitly DRAMATIC INVENTION; specialist review is still required for the ren learning line and selected historical framing.",
     "status": "UNMEASURED · human/specialist review required",
     "sourcePath": "seeds/through-the-dust-duat/script-source-annotations-001-020.md",
-    "sourcePaths": []
+    "sourcePaths": [],
+    "repositoryRecordPath": "studio-ui/src/seeds/duat-script-source-annotations-001-150.js",
+    "sourceRecoveryStatus": "originating Markdown annotation path not found; repository record is present but specialist review remains open"
   },
   {
     "id": "duat-source-note-e007",
