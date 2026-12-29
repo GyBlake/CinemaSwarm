@@ -409,19 +409,29 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "episodeId": "duat-s1-e015",
     "episodeNumber": 15,
     "title": "Names of the Crew",
-    "learningClaim": "The story uses names and roles to establish a cooperative crew.",
-    "evidence": "DRAMATIC INVENTION — the named crew and their exact roles are fictional. No ancient crew roster is asserted.",
+    "learningClaim": "The three solar-barque attendants are fictional; names and functions in funerary compositions are source-specific and must be tied to a named witness.",
+    "evidence": "DRAMATIC INVENTION — the three attendants and their exact roles in this episode are fictional. Museum overviews document named beings and gatekeepers within particular compositions, but they do not establish this crew or a universal attendant roster. No attendant is assigned an attested divine name.",
     "sources": [
       {
-        "label": "Canon registry",
+        "label": "Global Egyptian Museum, The Book of Gates (context for composition-specific gatekeepers)",
+        "url": "https://globalegyptianmuseum.org/glossary.aspx?id=373"
+      },
+      {
+        "label": "The Met, Amduat Papyrus of Djedmutesankh (specific manuscript witness)",
+        "url": "https://www.metmuseum.org/art/collection/search/550898"
+      },
+      {
+        "label": "Project canon registry (path unverified)",
         "path": "canon-registry.md"
       }
     ],
-    "dramaticInvention": "Crew members, their names, roles, powers and relationships.",
-    "openReview": "Keep fictional crew names separate from attested deities, gatekeepers and deceased persons in any future asset or dialogue.",
+    "dramaticInvention": "Crew members, their names, exact roles, powers and relationships. The oar's familiar mark is abstract and not a translated hieroglyph.",
+    "openReview": "Keep fictional crew names separate from attested deities, gatekeepers and deceased persons. Do not assign a name to any attendant without a specific textual witness; the three role labels remain provisional visual inference.",
     "status": "UNMEASURED · human/specialist review required",
     "sourcePath": "seeds/through-the-dust-duat/script-source-annotations-001-020.md",
-    "sourcePaths": []
+    "sourcePaths": [],
+    "repositoryRecordPath": "studio-ui/src/seeds/duat-script-source-annotations-001-150.js",
+    "sourceRecoveryStatus": "canon-registry.md and originating annotation Markdown not found at expected paths; repository record is present but specialist review remains open"
   },
   {
     "id": "duat-source-note-e016",
