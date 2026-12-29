@@ -88,7 +88,21 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Added [EP008 bounded audit](through-dust-ep008-bounded-source-audit-2026-12-28.md).
 - Historical review remains UNMEASURED; PROVISION-01 remains unplaytested; source Markdown provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
 
+## Latest bounded work unit — EP009 (2026-12-28)
+
+- Clarified that the Amduat's solar nocturnal journey is distinct from the Pharaoh's fictional personal route; the double river remains fictional synthesis.
+- Added specific witness/hour/date distinctions for the Met Djedmutesankh (11th/12th hours) and Henettawy (Tenth Hour) papyri.
+- Added final image and source/packet/DUAT-GM-009 links; reconciled screenplay metadata.
+- Created and integrated EP009 production packet into Studio DB migration, with six storyboard-panel integrity checks, source dossier entry and explicit UNMEASURED EP009→EP010 Henu identity status.
+- Re-performed EP008→EP009 current handoff; added evolving score/SFX plan into EP010.
+- Added [EP009 bounded audit](through-dust-ep009-bounded-source-audit-2026-12-28.md).
+- Gameplay remains unplaytested; specialist review and source Markdown provenance remain open; no approved art, recorded audio, rendered master or published episode is claimed.
+
 ## Immediate next work unit
+
+Audit EP010's Henu reappearance against EP009's already-present Henu, resolve the identity/manifestation continuity without inventing a canon explanation, inspect the missing production packet, and verify the EP009 papyrus-rustle handoff. Preserve the unresolved state until the script provides a grounded explanation or creator approval is required.
+
+
 
 Audit EP009's river/current composite, source attribution to specific Amduat papyrus witnesses, distinguish the solar nocturnal journey from the Pharaoh's fictional personal route, verify the current-reading mechanic, and re-perform EP008→EP009 and EP009→EP010 handoffs.
 
