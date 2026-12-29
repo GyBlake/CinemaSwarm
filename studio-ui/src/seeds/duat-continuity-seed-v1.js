@@ -132,7 +132,7 @@ export const DUAT_CONTINUITY_STATE_SEED_V1 = [
     "nextHook": "the river flows away from the stars.",
     "runtimeTarget": "75–90 seconds",
     "sourcePath": "seeds/through-the-dust-duat/season-1-state-ledger.md",
-    "sourceAudit": "STRUCTURAL PASS / CANON REVIEW UNMEASURED",
+    "sourceAudit": "STRUCTURAL PASS / EP007→EP008 POLE-STRIKE REVEAL RE-PERFORMED 2026-12-28 / EP008→EP009 CURRENT HANDOFF RE-PERFORMED 2026-12-28 / CANON REVIEW UNMEASURED",
     "status": "Imported draft continuity · unmeasured",
     "createdAt": "2026-12-20T00:00:00.000Z"
   },
