@@ -183,6 +183,13 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Added [EP016 bounded audit](through-dust-ep016-bounded-source-audit-2026-12-28.md).
 - Gameplay and specialist review remain UNMEASURED; source provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
 
+## Technical verification update — 2026-12-29
+
+- GitHub checks run **1903** completed SUCCESS on commit `2affd7ad65ff103a0090aafbc16790199e212b34`: `npm test`, `npm run build`, Python compile and `pytest` all passed. This snapshot includes EP009–EP016 packet imports, EP015 Role Inference, EP016 Evidence Observation, and the corresponding packet-import tests.
+- The duplicate-comma errors in EP008/EP014 audio cues were corrected; the latest passing CI run includes those fixes.
+- Vercel deployments for older commits failed before the audio syntax repair. A fresh deployment request was rejected by Vercel with **402 payment_required**: more than 100 API deployments on the free daily allowance; retry window reported as 24 hours. No new deployment was created. Billing/plan changes were not attempted. This blocks a fresh live preview deployment, not repository work.
+- The current source branch has a passing CI build, but the latest changes are not yet deployed to Vercel. Do not claim a live preview or published episode.
+
 ## Immediate next work unit
 
 Audit EP017's sound-swallowing sand as dramatic invention, verify the daughter's name is remembered without inventing biography, ensure the silence mechanic remains fair and recoverable, and re-perform EP016→EP017 and EP017→EP018 note/gate-tone handoffs. Create/import its production packet if eligible.
