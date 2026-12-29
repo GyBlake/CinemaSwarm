@@ -411,7 +411,7 @@ test("Through the Dust imports EP009 Current Reading packet and keeps the solar 
   assert.equal(ep009.gameMechanic.isHistoricalClaim, false);
   assert.equal(ep009.visualDirection.storyboardPanelIds.length, 6);
   assert.equal(ep009.continuityAudit.incomingHandoffStatus, "PASS_EP008_TO_EP009");
-  assert.equal(ep009.continuityAudit.crossEpisodeStatus, "UNMEASURED_PENDING_EP010_HENU_IDENTITY");
+  assert.equal(ep009.continuityAudit.crossEpisodeStatus, "UNMEASURED_HENU_IDENTITY");
   assert.equal(ep009.productionPacket.acceptance.ep009ToEp010, "UNMEASURED_HENU_IDENTITY");
   assert.equal(ep009.productionPacket.acceptance.generatedMedia, 0);
   assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-production-packet-009.md"));
@@ -425,7 +425,7 @@ test("Through the Dust imports EP010 Memory Witness packet and preserves the Hen
   assert.equal(ep010.gameMechanic.id, "DUAT-GM-010");
   assert.equal(ep010.gameMechanic.status, "draft-not-playtested");
   assert.equal(ep010.continuityAudit.incomingHandoffStatus, "UNMEASURED_HENU_IDENTITY");
-  assert.equal(ep010.continuityAudit.crossEpisodeStatus, "UNMEASURED_PENDING_EP011");
+  assert.equal(ep010.continuityAudit.crossEpisodeStatus, "PASS_EP010_TO_EP011");
   assert.equal(ep010.productionPacket.acceptance.ep009ToEp010, "UNMEASURED_HENU_IDENTITY");
   assert.equal(ep010.productionPacket.acceptance.generatedMedia, 0);
   assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-production-packet-010.md"));
