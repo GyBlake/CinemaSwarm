@@ -160,7 +160,7 @@ export const DUAT_PRODUCTION_PACKET_008_V1 = {
     "outgoing": [
       "gold seal refused and remains with Pharaoh",
       "bread divided; water and linen offered as provision",
-      "sharing, not purchase, permits this story crossing",
+      "sharing makes passage possible; EP009 opens with the boat leaving the bank",
       "ferryman takes pole",
       "farmer/provisioning memory remains unresolved",
       "river flows away from stars"
@@ -178,7 +178,7 @@ export const DUAT_PRODUCTION_PACKET_008_V1 = {
       "goldNotAccepted": "PASS",
       "sharingNotRestitution": "PASS",
       "provisionNotCurrency": "PASS",
-      "ep008ToEp009": "UNMEASURED",
+      "ep008ToEp009": "PASS — current-away-from-stars hook hands to boat leaving bank",
       "specialistReview": "UNMEASURED"
     }
   },
@@ -198,7 +198,7 @@ export const DUAT_PRODUCTION_PACKET_008_V1 = {
     "gameMechanic": "draft-not-playtested",
     "visualDirection": "draft-not-art-approved",
     "ep007ToEp008": "PASS",
-    "ep008ToEp009": "UNMEASURED",
+    "ep008ToEp009": "PASS — current-away-from-stars hook hands to boat leaving bank",
     "scriptApproval": "not-approved",
     "generatedMedia": 0
   }
