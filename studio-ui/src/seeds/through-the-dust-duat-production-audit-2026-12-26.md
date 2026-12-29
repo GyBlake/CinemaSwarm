@@ -107,7 +107,21 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Added [EP010 bounded audit](through-dust-ep010-bounded-source-audit-2026-12-28.md).
 - Source paths for Henu's canon assertion remain BLOCKED; gameplay, historical/specialist review, art and audio remain incomplete.
 
+## Latest bounded work unit — EP011 (2026-12-28)
+
+- Carried EP010's “Remember” word visibly into EP011's opening.
+- Clarified that the Amduat and Book of Gates share a nocturnal solar-journey theme but remain distinct compositions; floating sheets are didactic devices, not claimed historical manuscripts.
+- Added final image and source/packet/DUAT-GM-011 links; reconciled screenplay metadata.
+- Created and integrated EP011 production packet into Studio DB migration with five storyboard-panel checks.
+- Re-performed EP010→EP011 and EP011→EP012 handoffs; Henu identity hold remains UNMEASURED and carried forward.
+- Added [EP011 bounded audit](through-dust-ep011-bounded-source-audit-2026-12-28.md).
+- Source matrix and originating annotation Markdown remain BLOCKED; gameplay, specialist review, art and audio remain incomplete.
+
 ## Immediate next work unit
+
+Audit EP012's Amduat-specific chamber, verify the solar motif and twelve-light hook, identify exact hour/vignette witnesses before adapting any figures, and create/import its production packet. Keep the Pharaoh's personal passage distinct from Ra's solar cycle and carry the Henu identity hold forward.
+
+
 
 Audit EP011's two-scroll comparison and distinguish the Amduat from the Book of Gates at the object/text level. Re-perform EP010→EP011 “Remember” handoff, verify the Henu identity hold is not silently resolved, and create/import the next production packet if eligible.
 
