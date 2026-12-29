@@ -217,7 +217,7 @@ export const DUAT_CONTINUITY_STATE_SEED_V1 = [
     "nextHook": "the first light moves onto the water and becomes a distant boat.",
     "runtimeTarget": "80–95 seconds",
     "sourcePath": "seeds/through-the-dust-duat/season-1-state-ledger.md",
-    "sourceAudit": "STRUCTURAL PASS / CANON REVIEW UNMEASURED",
+    "sourceAudit": "STRUCTURAL PASS / EP012→EP013 TWELVE-LIGHT HANDOFF RE-PERFORMED / EP013→EP014 DISTANT-BARQUE HANDOFF RE-PERFORMED / HENU IDENTITY HOLD CARRIED / CANON REVIEW UNMEASURED",
     "status": "Imported draft continuity · unmeasured",
     "createdAt": "2026-12-20T00:00:00.000Z"
   },
