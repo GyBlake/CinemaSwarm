@@ -237,8 +237,8 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "episodeId": "duat-s1-e009",
     "episodeNumber": 9,
     "title": "The River Beneath the River",
-    "learningClaim": "The Amduat depicts the sun god's nocturnal journey through its own twelve-hour composition.",
-    "evidence": "PRIMARY/MATERIAL EVIDENCE — the Met Amduat papyri of Djedmutesankh (25.3.27) and Henettawy (25.3.28) preserve specific hour sections and scenes.",
+    "learningClaim": "The Amduat depicts the sun god's nocturnal journey through the Duat in twelve hours; this episode's double river is fictional synthesis, not a historical map of the Pharaoh's personal route.",
+    "evidence": "PRIMARY/MATERIAL EVIDENCE — The Met's Amduat Papyrus of Djedmutesankh (25.3.27; Dynasty 21; ca. 1000–945 BCE) illustrates the 11th and 12th hours of the sun god's nocturnal journey. The Amduat Papyrus of Henettawy (25.3.28; Dynasty 21; ca. 990–970 BCE) includes the Tenth Hour. These are distinct Third Intermediate Period manuscripts preserving selected sections, not a complete universal map or the Pharaoh's personal itinerary.",
     "sources": [
       {
         "label": "The Met, Amduat Papyrus of Djedmutesankh",
@@ -249,11 +249,13 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
         "url": "https://www.metmuseum.org/art/collection/search/551100"
       }
     ],
-    "dramaticInvention": "The Nile becoming a hidden river beneath itself is a metaphor; it is not a literal universal Egyptian cosmological map.",
-    "openReview": "Identify which papyrus/hour informs each visual element and avoid merging Amduat and Book of Gates scenes.",
+    "dramaticInvention": "The Nile becoming a hidden river beneath itself, the double-current visualization and the Pharaoh's personal route are fictional synthesis; they are not literal universal Egyptian cosmological geography or an Amduat plate.",
+    "openReview": "Do not composite the Djedmutesankh 11th/12th-hour material and Henettawy Tenth-Hour material into one historical scene. Identify a specific witness for any borrowed visual element. Keep the personal route distinct from the Amduat's solar journey; specialist review required.",
     "status": "UNMEASURED · human/specialist review required",
     "sourcePath": "seeds/through-the-dust-duat/script-source-annotations-001-020.md",
-    "sourcePaths": []
+    "sourcePaths": [],
+    "repositoryRecordPath": "studio-ui/src/seeds/duat-script-source-annotations-001-150.js",
+    "sourceRecoveryStatus": "originating Markdown annotation path not found; repository record is present but specialist review remains open"
   },
   {
     "id": "duat-source-note-e010",
