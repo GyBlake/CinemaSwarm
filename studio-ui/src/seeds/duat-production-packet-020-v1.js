@@ -121,3 +121,5 @@ export const DUAT_PRODUCTION_PACKET_020_V1 = {
     studioImport: "not-integrated"
   }
 };
+
+export const DUAT_PRODUCTION_PACKET_020_SOURCE = "# Through the Dust — Episode Production Packet 020\n\n## The Watchers Who Do Not Sleep\n\n**World:** world-through-the-dust-duat  \n**Episode:** S01E020 · 80–95 seconds  \n**Status:** First-pass draft; not approved.\n\nThe watchers, vessel, sealed doorway, exact encounter and dialogue are dramatic invention. No watcher is assigned to a named Amduat or Book of Gates figure. The two compositions remain distinct. The player observes visible orientation and context; uncertain roles remain unassigned. The mechanic is a modern game abstraction, not an ancient ritual or inscription test.\n\nFive storyboard references are textual shot plans, not illustrated boards. All character, environment and prop assets remain planned, not generated or approved. Audio cues are design only; no recording or mix exists.\n";
