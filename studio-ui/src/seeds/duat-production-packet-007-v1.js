@@ -152,7 +152,7 @@ export const DUAT_PRODUCTION_PACKET_007_V1 = {
       "personal name incomplete",
       "daughter voice-only; cannot answer living daughter",
       "Henu retains papyrus; ba/ka distinction and offerings persist",
-      "closed gate to ash road transition unexplained"
+      "closed gate remains closed; ash-road transition is not presented as gate opening or passage"
     ],
     "outgoing": [
       "first concrete possible provisioning injustice surfaces",
@@ -165,8 +165,8 @@ export const DUAT_PRODUCTION_PACKET_007_V1 = {
     "carryForwardLocks": [
       "provisioning mismatch returns during judgment",
       "distinguish order issued, report received, actual provision delivered",
-      "offscreen pole strike is sound hook only; source not identified",
-      "gate transition unresolved until later script or approved edit",
+      "offscreen pole strike is a sound hook; source is revealed as the EP008 ferryman's pole at the next opening",
+      "gate remains closed; ash-road transition is a fictional cut/threshold shift, not a gate opening or guardian-granted passage",
       "personal name remains incomplete"
     ],
     "localChecks": {
@@ -174,8 +174,8 @@ export const DUAT_PRODUCTION_PACKET_007_V1 = {
       "missingSignUnfilled": "PASS",
       "injusticeSurfacedNotJudged": "PASS",
       "evidenceVsInference": "PASS",
-      "ep006ToEp007": "UNMEASURED",
-      "ep007ToEp008": "UNMEASURED",
+      "ep006ToEp007": "PASS — sign handoff; gate remains closed and no crossing is implied",
+      "ep007ToEp008": "PASS — pole strike repeats and is revealed as EP008 ferryman's pole",
       "specialistReview": "UNMEASURED"
     }
   },
@@ -193,8 +193,8 @@ export const DUAT_PRODUCTION_PACKET_007_V1 = {
     "sourceAnnotation": "present-unreviewed",
     "gameMechanic": "draft-not-playtested",
     "visualDirection": "draft-not-art-approved",
-    "ep006ToEp007": "UNMEASURED",
-    "ep007ToEp008": "UNMEASURED",
+    "ep006ToEp007": "PASS — sign handoff; gate remains closed and no crossing is implied",
+    "ep007ToEp008": "PASS — pole strike repeats and is revealed as EP008 ferryman's pole",
     "scriptApproval": "not-approved",
     "generatedMedia": 0
   }
