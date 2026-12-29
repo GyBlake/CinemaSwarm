@@ -41,9 +41,9 @@ UCL's Book of the Dead chapter catalogue demonstrates the range of distinct prot
 | EP020 water/blade hook and EP022 ferryman hook | Structural continuity represented |
 | Screenplay metadata/word count | PASS, structural only |
 | Score/SFX cues | PASS, plan only |
-| Packet and Studio import | OPEN |
+| Packet and Studio import | IMPLEMENTED; CI pending |
 | Historical specialist review / playtest | NOT DONE |
 | Approved art / generated assets | NONE VERIFIED |
 | Recorded audio / rendered master / published episode | NONE VERIFIED |
 
-**Status:** EP021 script and cue repair complete; Studio packet integration and technical QA remain open.
+**Status:** EP021 screenplay, source boundary, mechanic, cue design, packet and Studio import/test are implemented. Technical acceptance is pending the current GitHub Actions run; creative, historical, art, audio and media gates remain open.
