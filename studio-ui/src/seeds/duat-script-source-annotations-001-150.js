@@ -353,23 +353,29 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "episodeId": "duat-s1-e013",
     "episodeNumber": 13,
     "title": "Twelve Divisions",
-    "learningClaim": "The Amduat has twelve hours/divisions, while the Book of Gates is a distinct composition with its own arrangement.",
-    "evidence": "PRIMARY/MATERIAL EVIDENCE — the Met's Amduat papyri document specific hours; the Global Egyptian Museum's Book of Gates entry provides a separate reference.",
+    "learningClaim": "The Amduat's twelve hours and the Book of Gates' twelve divisions belong to distinct compositions; their counts are not interchangeable.",
+    "evidence": "PRIMARY/MATERIAL EVIDENCE — the Royal Collection Trust's Amduat papyrus fragments describe specific nocturnal hours within the Amduat's twelve-hour journey. The Global Egyptian Museum describes the Book of Gates as a separate composition with twelve divisions/departments and gatekeeper structure. Shared numerical structure does not make the compositions identical; the scene's single shared clock is dramatic invention.",
     "sources": [
       {
         "label": "The Met, Amduat Papyrus of Djedmutesankh",
         "url": "https://www.metmuseum.org/art/collection/search/550898"
       },
       {
+        "label": "Royal Collection Trust, Amduat (the fifth hour)",
+        "url": "https://www.rct.uk/collection/1145262/amduat-the-fifth-hour"
+      },
+      {
         "label": "Global Egyptian Museum, Book of Gates",
         "url": "https://www.globalegyptianmuseum.org/glossary.aspx?id=373"
       }
     ],
-    "dramaticInvention": "The crew's exact order of passage and any single shared clock used by the story.",
+    "dramaticInvention": "The crew's exact order of passage and any single shared clock used by the story. The distant barque's route is a narrative composition, not a literal historical itinerary.",
     "openReview": "Keep the Amduat's hours and Book of Gates divisions separate in names, iconography and episode labels.",
     "status": "UNMEASURED · human/specialist review required",
     "sourcePath": "seeds/through-the-dust-duat/script-source-annotations-001-020.md",
-    "sourcePaths": []
+    "sourcePaths": [],
+    "repositoryRecordPath": "studio-ui/src/seeds/duat-script-source-annotations-001-150.js",
+    "sourceRecoveryStatus": "project source matrix and originating annotation Markdown not found at expected paths; repository record is present but specialist review remains open"
   },
   {
     "id": "duat-source-note-e014",
