@@ -499,8 +499,8 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "episodeId": "duat-s1-e018",
     "episodeNumber": 18,
     "title": "The First Gate",
-    "learningClaim": "Gatekeepers and guarded divisions occur in specific funerary compositions.",
-    "evidence": "PRIMARY/MATERIAL EVIDENCE — Book of Gates is a distinct composition; Amduat also contains its own guarded scenes. They must not be merged.",
+    "learningClaim": "The Book of Gates is a distinct funerary composition featuring guarded passages and named beings; the specific guardian in this scene remains unidentified.",
+    "evidence": "PRIMARY/MATERIAL EVIDENCE — the Global Egyptian Museum's Book of Gates overview documents a distinct composition with guarded passages and named beings. The Met's Henettawy Amduat papyrus is a separate manuscript witness from a different composition. This episode is Book of Gates-inspired but does not reproduce or identify a specific gatekeeper passage.",
     "sources": [
       {
         "label": "Global Egyptian Museum, Book of Gates",
@@ -511,11 +511,13 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
         "url": "https://www.metmuseum.org/art/collection/search/551100"
       }
     ],
-    "dramaticInvention": "This gate's exact design, gatekeeper identity and the Pharaoh's challenge unless a named textual witness is selected.",
-    "openReview": "Assign the gate to one named composition or label it a composite dramatic gate.",
+    "dramaticInvention": "This gate's exact design, guardian's appearance and the Pharaoh's challenge. No named gatekeeper or specific passage is selected.",
+    "openReview": "Keep this as a Book of Gates-inspired formal gate without assigning a named gatekeeper until a specific witness and passage are selected. Distinguish the earlier unnamed threshold from this formal sequence.",
     "status": "UNMEASURED · human/specialist review required",
     "sourcePath": "seeds/through-the-dust-duat/script-source-annotations-001-020.md",
-    "sourcePaths": []
+    "sourcePaths": [],
+    "repositoryRecordPath": "studio-ui/src/seeds/duat-script-source-annotations-001-150.js",
+    "sourceRecoveryStatus": "originating annotation Markdown not found at expected path; repository record is present but specialist review remains open"
   },
   {
     "id": "duat-source-note-e019",
