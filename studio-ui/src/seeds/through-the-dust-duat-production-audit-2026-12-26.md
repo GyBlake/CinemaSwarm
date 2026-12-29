@@ -117,6 +117,14 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Added [EP011 bounded audit](through-dust-ep011-bounded-source-audit-2026-12-28.md).
 - Source matrix and originating annotation Markdown remain BLOCKED; gameplay, specialist review, art and audio remain incomplete.
 
+## Validation repair — 2026-12-28
+
+- The first GitHub checks run exposed a duplicate comma in the EP008 SFX cue record; corrected in commit `b65e9f4e1c19ca136d58fc0e0ec6455771c6cb85`.
+- The next checks run parsed the code but exposed stale assertions in `studio-ui/src/world-source-import.test.js`: expected one final-image flag and zero source/mechanic/visual links, while the updated seed contains 12 final images (EP001–EP011 plus EP150), 11 source links, 11 mechanic links and 6 visual-direction links. It also expected EP008→EP009 to remain pending after that handoff had been audited and promoted to PASS.
+- Updated the test expectations and added packet-import tests for EP009, EP010 and EP011 in commit `7b913372d08f29afdcc879934f35e1d3cdee91b6`.
+- The latest Vercel build for the EP011 Studio integration commit `19360d4e4742361d4df5302c129bf2f8a324b03e` reached READY. The deployment for the later test-update commit is BUILDING at last check.
+- A clean GitHub test rerun for the updated assertions has not yet been observed. Do not mark technical QA PASS until it completes.
+
 ## Immediate next work unit
 
 Audit EP012's Amduat-specific chamber, verify the solar motif and twelve-light hook, identify exact hour/vignette witnesses before adapting any figures, and create/import its production packet. Keep the Pharaoh's personal passage distinct from Ra's solar cycle and carry the Henu identity hold forward.
