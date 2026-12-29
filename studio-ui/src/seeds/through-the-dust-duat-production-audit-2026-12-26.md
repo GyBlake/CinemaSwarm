@@ -68,7 +68,21 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Historical review remains UNMEASURED; REN-02 remains unplaytested; the source Markdown provenance path remains BLOCKED; no art, recorded audio, rendered master or published episode is claimed.
 - EP006 remains a first-pass, unapproved screenplay.
 
+## Latest bounded work unit — EP007 (2026-12-28)
+
+- Added final image and source/packet/MEMORY-02 links; reconciled screenplay word-count metadata.
+- Reaffirmed that ash road, footprint memories and village images are dramatic inventions, not a historical map or case record. Evidence fragments remain distinct; cause, identities and guilt remain unresolved.
+- Preserved the First Gate as closed and the personal name as incomplete; the sign/road transition remains an explicitly ambiguous fictional cut, not a gate opening.
+- Repaired EP007→EP008 pole-strike reveal across screenplay, storyboard, production packets and audio cue plan.
+- Removed EP008's contradictory claim that an EP005 crossing had already happened offscreen. EP005/EP006 do not depict a crossing.
+- Added [EP007 bounded audit](through-dust-ep007-bounded-source-audit-2026-12-28.md).
+- Historical review remains UNMEASURED; MEMORY-02 remains unplaytested; source Markdown provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
+
 ## Immediate next work unit
+
+Audit EP008's riverbank encounter, ferryman continuity, provision mechanic, source distinction between funerary boat models and solar-barque compositions, and EP008→EP009 music/visual handoff. Re-perform the incoming EP007 pole-strike reveal and verify that no earlier crossing is implied.
+
+
 
 Audit EP006's ren/cartouche puzzle, ensure it inherits EP005's unresolved boatman challenge without merging the boatman and guardian, verify the source note and REN-02 mechanic, then re-perform EP006→EP007. Continue sequentially.
 
