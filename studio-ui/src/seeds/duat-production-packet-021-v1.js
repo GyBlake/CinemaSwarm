@@ -119,3 +119,5 @@ export const DUAT_PRODUCTION_PACKET_021_V1 = {
     studioImport: "not-integrated"
   }
 };
+
+export const DUAT_PRODUCTION_PACKET_021_SOURCE = "# Through the Dust — Episode Production Packet 021\n\n## A Lake of Knives\n\n**World:** world-through-the-dust-duat  \n**Episode:** S01E021 · 80–95 seconds  \n**Status:** First-pass draft; not approved.\n\nThe black lake, blade-like forms, shoreline marks and ferryman recognition are dramatic invention. No named Amduat or Book of Gates scene has been selected. The marks are fictional graphic design, not hieroglyphs or translated ancient text. The modern game mechanic is Hazard Observation: observe current and blade movement, identify a recoverable safe interval, and do not force passage.\n\nFive storyboard references are textual shot plans, not illustrated boards. Assets remain planned; no generated media, recorded audio, rendered master or published episode is claimed.\n";
