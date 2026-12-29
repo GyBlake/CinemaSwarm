@@ -525,8 +525,8 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "episodeId": "duat-s1-e019",
     "episodeNumber": 19,
     "title": "Three Questions at the Threshold",
-    "learningClaim": "The threshold puzzle tests knowledge and invocation in the series' game grammar.",
-    "evidence": "DRAMATIC INVENTION — the three-question sequence is not assigned to an ancient source in the current matrix.",
+    "learningClaim": "The three-part puzzle is an original teaching device linking provision, identity and responsibility; it is not an ancient gate ritual.",
+    "evidence": "DRAMATIC INVENTION — the three-question sequence, boat/name-sign/hands marks, answer rules and gate consequence are not assigned to an ancient source. The puzzle links concepts introduced earlier in this series; it is not attributed to the Book of Gates or any historical ritual.",
     "sources": [
       {
         "label": "Project canon registry",
@@ -537,11 +537,13 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
         "url": "https://www.globalegyptianmuseum.org/glossary.aspx?id=373"
       }
     ],
-    "dramaticInvention": "The exact questions, answer rules and consequence.",
-    "openReview": "Do not attribute the puzzle to the Book of Gates unless a specific passage supports it.",
+    "dramaticInvention": "The exact questions, answer rules, mark arrangement and gate consequence. The loaf placement is a fictional teaching choice, not an attested offering requirement.",
+    "openReview": "Do not attribute the puzzle to the Book of Gates or any funerary composition. Verify that the remaining half-loaf is consistent with EP008's shared-provision state and preserve the farmer obligation as unresolved.",
     "status": "UNMEASURED · human/specialist review required",
     "sourcePath": "seeds/through-the-dust-duat/script-source-annotations-001-020.md",
-    "sourcePaths": []
+    "sourcePaths": [],
+    "repositoryRecordPath": "studio-ui/src/seeds/duat-script-source-annotations-001-150.js",
+    "sourceRecoveryStatus": "originating annotation Markdown not found at expected path; repository record is present but specialist review remains open"
   },
   {
     "id": "duat-source-note-e020",
