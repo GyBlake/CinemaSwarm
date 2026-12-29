@@ -190,7 +190,22 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Vercel deployments for older commits failed before the audio syntax repair. A fresh deployment request was rejected by Vercel with **402 payment_required**: more than 100 API deployments on the free daily allowance; retry window reported as 24 hours. No new deployment was created. Billing/plan changes were not attempted. This blocks a fresh live preview deployment, not repository work.
 - The current source branch has a passing CI build, but the latest changes are not yet deployed to Vercel. Do not claim a live preview or published episode.
 
+## Latest bounded work unit — EP017 (2026-12-29)
+
+- Added final image and source/packet/DUAT-GM-017 links; reconciled screenplay metadata.
+- Strengthened source distinction: selected Pyramid Texts and Book of the Dead compositions use recitations/utterances, but differ by corpus and context; this does not establish a universal sound-based trial.
+- Replaced Ritual Observation with Echo Navigation, a modern audio-observation mechanic that follows one returned note without inventing a name or ritual step.
+- Created and integrated EP017 production packet into Studio DB migration with five storyboard-panel checks.
+- Re-performed EP016→EP017 silent-wind and EP017→EP018 note-to-gate-tone handoffs.
+- Preserved daughter's name as remembered but unrevealed; biography remains unassigned.
+- Added [EP017 bounded audit](through-dust-ep017-bounded-source-audit-2026-12-28.md).
+- Gameplay and specialist review remain UNMEASURED; source provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
+
 ## Immediate next work unit
+
+Audit EP018's First Gate as a separately sourced Book of Gates-inspired sequence. Identify the exact gate/guardian witness before assigning a name or iconography, keep the earlier First Gate threshold distinct, verify the three-mark handoff into EP019, and create/import its production packet.
+
+
 
 Audit EP017's sound-swallowing sand as dramatic invention, verify the daughter's name is remembered without inventing biography, ensure the silence mechanic remains fair and recoverable, and re-perform EP016→EP017 and EP017→EP018 note/gate-tone handoffs. Create/import its production packet if eligible.
 
