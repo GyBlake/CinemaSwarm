@@ -540,7 +540,7 @@ export const DUAT_AUDIO_CUE_SEED_V1 = [
     "id": "duat-sfx-e014",
     "title": "Duat sound design plan · EP 014",
     "category": "SFX / Ambience",
-    "notes": "Keep the solar barque's sound distant and separate from Pharaoh's hull. Add one restrained wooden pole tap at the bow; it marks a boundary, not a completed crossing. End with three distinct crew rhythms as silhouettes turn, handing into EP015. Plan only; no recording exists.",,
+    "notes": "Keep the solar barque's sound distant and separate from Pharaoh's hull. Add one restrained wooden pole tap at the bow; it marks a boundary, not a completed crossing. End with three distinct crew rhythms as silhouettes turn, handing into EP015. Plan only; no recording exists.",
     "status": "Planned · not recorded",
     "sourcePath": "seeds/through-the-dust-duat/episode-sfx-ambience-cue-sheet-001-150.md",
     "timingSourcePath": "seeds/through-the-dust-duat/episode-audio-timing-map-001-150.md",
