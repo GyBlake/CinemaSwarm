@@ -235,9 +235,21 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - GitHub Actions run for commit `2c7a8562fbd8b2520f9422a414f54eb3a1138b8f` completed SUCCESS: `npm test`, `npm run build`, Python dependency installation, `compileall`, and `pytest` all passed.
 - Watcher identities remain unassigned pending a composition-specific witness. Gameplay playtest, specialist review, approved art, recorded audio, rendered master and published episode remain incomplete.
 
+## Latest bounded work unit — EP021 (2026-12-28)
+
+- Rewrote the lake hazard sequence so Pharaoh observes current/blade movement rather than decoding shoreline signs. The group has not crossed.
+- Changed `DUAT-GM-021` to Hazard Observation and made the recovery path repeatable and non-punitive.
+- Clarified the source annotation: shoreline marks are fictional abstract design, not hieroglyphs or translated ancient text. The lake remains unmatched to a named composition.
+- Added screenplay metadata and recalculated word-count metadata to 238 whitespace-delimited tokens; this is not a spoken-word/runtime measurement.
+- Completed EP021 score/SFX cue notes while preserving continuous evolving score and unresolved farmer-memory pulse.
+- Created EP021 production packet, source document, idempotent Studio DB import, and packet-import test.
+- Added [EP021 bounded audit](through-dust-ep021-bounded-source-audit-2026-12-28.md).
+- Current GitHub Actions runs for the EP021 changes are queued/in progress; technical QA is pending. EP020's full GitHub Actions suite passed on commit `2c7a8562fbd8b2520f9422a414f54eb3a1138b8f`.
+- No historical specialist approval, gameplay playtest, approved art, generated asset set, recorded audio, rendered master or published episode is claimed.
+
 ## Immediate next work unit
 
-EP020 repository and CI gate passed. Proceed to EP021's lake-of-blades/navigation sequence: preserve the source note's explicit dramatic-invention boundary, reconcile the visible shoreline marks with the mechanic, and keep the ferryman's recognition in EP022 fictional rather than historical.
+Complete EP021's GitHub Actions verification and repair failures. Then audit the EP021 packet import and EP020→EP021 / EP021→EP022 handoffs. Preserve the EP022 ferryman demand as fictional restitution drama, not an ancient toll rite, and continue into the Season 1 transition without collapsing source corpora.
 
 ## Ledger discipline
 
