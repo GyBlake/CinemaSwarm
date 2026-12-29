@@ -200,7 +200,7 @@ export const DUAT_CONTINUITY_STATE_SEED_V1 = [
     "nextHook": "twelve lights appear along the ceiling.",
     "runtimeTarget": "75–90 seconds",
     "sourcePath": "seeds/through-the-dust-duat/season-1-state-ledger.md",
-    "sourceAudit": "STRUCTURAL PASS / CANON REVIEW UNMEASURED",
+    "sourceAudit": "STRUCTURAL PASS / EP011→EP012 STAR-CHAMBER HANDOFF RE-PERFORMED / EP012→EP013 TWELVE-LIGHT HANDOFF RE-PERFORMED / HENU IDENTITY HOLD CARRIED / CANON REVIEW UNMEASURED",
     "status": "Imported draft continuity · unmeasured",
     "createdAt": "2026-12-20T00:00:00.000Z"
   },
