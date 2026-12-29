@@ -142,7 +142,21 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Vercel build for the EP011 Studio integration reached READY. The most recent EP012/test/ledger deployment has not yet been confirmed READY.
 - The earlier duplicate-comma syntax error in EP008 SFX was corrected. The prior failed assertions were updated to reflect the verified handoff and actual seed metadata counts.
 
+## Latest bounded work unit — EP013 (2026-12-28)
+
+- Clarified the Amduat's twelve hours versus the Book of Gates' twelve divisions; shared count does not make the compositions interchangeable.
+- Added Royal Collection Trust and Global Egyptian Museum source references; no specific hour/vignette is claimed for the didactic scrolls.
+- Added final image and source/packet/DUAT-GM-013 links; reconciled screenplay metadata.
+- Created and integrated EP013 production packet into Studio DB migration with five storyboard-panel checks.
+- Re-performed EP012→EP013 and EP013→EP014 handoffs; solar barque remains separate from Pharaoh's boat; Henu identity hold remains carried forward.
+- Added [EP013 bounded audit](through-dust-ep013-bounded-source-audit-2026-12-28.md).
+- Gameplay and specialist review remain UNMEASURED; source provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
+
 ## Immediate next work unit
+
+Audit EP014's distant solar barque and the Pharaoh's decision to follow at respectful distance. Verify the barque remains separate from Pharaoh's boat, the ferryman's pole/permission logic, the “first watch” as a narrative pacing device rather than universal Egyptian timekeeping, and EP014→EP015 handoff. Create/import its production packet if eligible.
+
+
 
 Audit EP013's twelve-hour framework and compare it with the Book of Gates' twelve divisions without conflating hour count with gate count. Re-perform EP012→EP013 and EP013→EP014 handoffs, identify exact textual witnesses for any adapted imagery, and create/import the next production packet.
 
