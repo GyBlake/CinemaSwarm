@@ -574,6 +574,23 @@ test("Through the Dust imports EP019 Three-Part Ledger packet and reconciles the
   assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-production-packet-019.md"));
 });
 
+test("Through the Dust imports EP020 Role Inference packet and preserves unnamed watcher status", async () => {
+  const first = await initializeDatabase();
+  const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
+  const ep020 = first.episodes.find((item) => item.id === "duat-s1-e020");
+  assert.equal(ep020.productionPacket.id, "duat-production-packet-e020-v1");
+  assert.equal(ep020.gameMechanic.id, "DUAT-GM-020");
+  assert.equal(ep020.gameMechanic.name, "Role Inference");
+  assert.equal(ep020.gameMechanic.status, "draft-not-playtested");
+  assert.equal(ep020.gameMechanic.isHistoricalClaim, false);
+  assert.equal(ep020.visualDirection.storyboardPanelIds.length, 5);
+  assert.equal(ep020.continuityAudit.incomingHandoffStatus, "PASS_EP019_TO_EP020");
+  assert.equal(ep020.continuityAudit.crossEpisodeStatus, "PASS_EP020_TO_EP021");
+  assert.equal(ep020.productionPacket.acceptance.generatedMedia, 0);
+  assert.ok(world.sourceDossier.documents.some((doc) => doc.path === "seeds/through-the-dust-duat/episode-production-packet-020.md"));
+});
+
+
 test("Through the Dust imports EP007 witness-trail packet and preserves unresolved injustice", async () => {
   const first = await initializeDatabase();
   const world = first.worlds.find((item) => item.id === "world-through-the-dust-duat");
