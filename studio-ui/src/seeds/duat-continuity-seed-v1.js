@@ -302,7 +302,7 @@ export const DUAT_CONTINUITY_STATE_SEED_V1 = [
     "nextHook": "three marks illuminate on the gate.",
     "runtimeTarget": "85–100 seconds",
     "sourcePath": "seeds/through-the-dust-duat/season-1-state-ledger.md",
-    "sourceAudit": "STRUCTURAL PASS / CANON REVIEW UNMEASURED",
+    "sourceAudit": "STRUCTURAL PASS / EP017→EP018 NOTE-TO-GATE-TONE HANDOFF RE-PERFORMED / EP018→EP019 THREE-MARK HANDOFF RE-PERFORMED / GUARDIAN NAME UNVERIFIED / CANON REVIEW UNMEASURED",
     "status": "Imported draft continuity · unmeasured",
     "createdAt": "2026-12-20T00:00:00.000Z"
   },
