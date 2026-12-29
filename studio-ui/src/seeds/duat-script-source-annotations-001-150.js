@@ -208,7 +208,7 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "episodeNumber": 8,
     "title": "The First Ferryman",
     "learningClaim": "Funerary provision and boat imagery have material and textual contexts.",
-    "evidence": "MATERIAL EVIDENCE — The Met's Middle Kingdom model sailing boat transporting a mummy (32.1.124a; ca. 1900–1885 BCE) documents a funerary bark model. Other funerary boat models are distinct from the solar barque compositions.",
+    "evidence": "MATERIAL EVIDENCE — The Met's Middle Kingdom model sailing boat transporting a mummy (32.1.124a; ca. 1900–1885 BCE) documents a specific funerary bark model from Djehuty's tomb at Lisht South. The separate Model Solar Boat of Imhotep (14.3.22; ca. 1859–1640 BCE) is a different object and must not be treated as the same craft type. Smarthistory's overview contextualizes offerings and grave goods within funerary practice. Neither object documents this fictional ferryman, bargain or route.",
     "sources": [
       {
         "label": "The Met, Model Sailing Boat Transporting a Mummy",
@@ -217,13 +217,19 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
       {
         "label": "The Met, Model Solar Boat of Imhotep",
         "url": "https://www.metmuseum.org/art/collection/search/544259"
+      },
+      {
+        "label": "Smarthistory, Ancient Egyptian mortuary texts",
+        "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts/"
       }
     ],
     "dramaticInvention": "The ferryman's exact bargain, the Pharaoh's payment and this boat's route.",
     "openReview": "Keep the material model evidence distinct from the Amduat's nocturnal solar barque. Source any named ferryman or spell separately.",
     "status": "UNMEASURED · human/specialist review required",
     "sourcePath": "seeds/through-the-dust-duat/script-source-annotations-001-020.md",
-    "sourcePaths": []
+    "sourcePaths": [],
+    "repositoryRecordPath": "studio-ui/src/seeds/duat-script-source-annotations-001-150.js",
+    "sourceRecoveryStatus": "originating Markdown annotation path not found; repository record is present but specialist review remains open"
   },
   {
     "id": "duat-source-note-e009",
