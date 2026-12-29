@@ -251,7 +251,7 @@ export const DUAT_CONTINUITY_STATE_SEED_V1 = [
     "nextHook": "an oar drifts into the Pharaoh's boat, carved with a familiar mark.",
     "runtimeTarget": "85–100 seconds",
     "sourcePath": "seeds/through-the-dust-duat/season-1-state-ledger.md",
-    "sourceAudit": "STRUCTURAL PASS / CANON REVIEW UNMEASURED",
+    "sourceAudit": "STRUCTURAL PASS / EP014→EP015 THREE-ATTENDANT HANDOFF RE-PERFORMED / EP015→EP016 OAR-MARK HANDOFF RE-PERFORMED / ATTENDANTS REMAIN UNNAMED / CANON REVIEW UNMEASURED",
     "status": "Imported draft continuity · unmeasured",
     "createdAt": "2026-12-20T00:00:00.000Z"
   },
