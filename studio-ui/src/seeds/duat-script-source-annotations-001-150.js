@@ -465,19 +465,33 @@ export const DUAT_SCRIPT_SOURCE_ANNOTATIONS_001_150 = [
     "episodeId": "duat-s1-e017",
     "episodeNumber": 17,
     "title": "The Sand That Eats Sound",
-    "learningClaim": "The sound-erasing sand is a dramatic obstacle.",
-    "evidence": "DRAMATIC INVENTION — the sound-consuming sand, its physical rules and its route are not attributed to an ancient text.",
+    "learningClaim": "Selected funerary texts use spoken recitations and utterance formulas; the sound-swallowing sand and echo path are fictional.",
+    "evidence": "SCHOLARLY CONTEXT — Pyramid Texts and Book of the Dead compositions include recitations and words intended to be spoken; the specific corpora, dates, purposes and manuscript selections differ. This does not establish a universal sound-based trial. The sound-consuming sand, its physical rules and the echo path are DRAMATIC INVENTION.",
     "sources": [
       {
-        "label": "Project cosmology/source matrix",
+        "label": "Smarthistory, Ancient Egyptian mortuary texts",
+        "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts/"
+      },
+      {
+        "label": "Yale Peabody Museum, Egyptian Book of the Dead",
+        "url": "https://echoesofegypt.peabody.yale.edu/hieroglyphs/egyptian-book-dead"
+      },
+      {
+        "label": "Global Egyptian Museum, Pyramid Texts",
+        "url": "https://www.globalegyptianmuseum.org/glossary.aspx?id=306"
+      },
+      {
+        "label": "Project cosmology/source matrix (path unverified)",
         "path": "cosmology-source-matrix.md"
       }
     ],
-    "dramaticInvention": "Entire hazard and its game rule.",
-    "openReview": "Keep this clearly labeled as invention; any future sound mechanic must be fair and established before use.",
+    "dramaticInvention": "The sound-swallowing sand, echo path, single returned note and exact sound rules. Henu's sand-written warning is fictional dialogue, not an ancient quotation.",
+    "openReview": "Keep the soundless dune and echo mechanic clearly labeled as invention. Do not claim the daughter's spoken name is a known historical formula or reveal her biography. The interactive echo rule must be fair, recoverable and playtested.",
     "status": "UNMEASURED · human/specialist review required",
     "sourcePath": "seeds/through-the-dust-duat/script-source-annotations-001-020.md",
-    "sourcePaths": []
+    "sourcePaths": [],
+    "repositoryRecordPath": "studio-ui/src/seeds/duat-script-source-annotations-001-150.js",
+    "sourceRecoveryStatus": "project cosmology-source-matrix.md and originating annotation Markdown not found at expected paths; repository record is present but specialist review remains open"
   },
   {
     "id": "duat-source-note-e018",
