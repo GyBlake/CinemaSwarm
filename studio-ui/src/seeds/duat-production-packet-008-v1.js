@@ -153,7 +153,7 @@ export const DUAT_PRODUCTION_PACKET_008_V1 = {
       "EP007 pole strike repeats at EP008 opening and is revealed when the ferryman's pole tip touches stone",
       "provisioning injustice remains unresolved; no verdict or restitution",
       "EP005 one-off boatman and EP008 ferryman distinct",
-      "EP005 crossing already occurred offscreen; EP008 later encounter",
+      "No EP005 or EP006 crossing is implied; EP008 is a later river encounter and passage is only permitted after shared provision in this scene",
       "personal name incomplete",
       "daughter voice-only; cannot answer"
     ],
