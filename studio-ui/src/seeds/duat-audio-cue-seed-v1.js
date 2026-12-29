@@ -306,7 +306,7 @@ export const DUAT_AUDIO_CUE_SEED_V1 = [
     "id": "duat-sfx-e008",
     "title": "Duat sound design plan · EP 008",
     "category": "SFX / Ambience",
-    "notes": "Repeat EP007's wooden pole strike at the riverbank and reveal its source when the ferryman's pole tip touches stone. Continue with narrow hull creak, water against wood, cloth around the loaf, jar handling and linen movement. Do not add a toll/payment sound or imply that the gold seal is accepted. End with the current moving against star reflections and hand the water texture into EP009. Plan only; no recording exists.",,
+    "notes": "Repeat EP007's wooden pole strike at the riverbank and reveal its source when the ferryman's pole tip touches stone. Continue with narrow hull creak, water against wood, cloth around the loaf, jar handling and linen movement. Do not add a toll/payment sound or imply that the gold seal is accepted. End with the current moving against star reflections and hand the water texture into EP009. Plan only; no recording exists.",
     "status": "Planned · not recorded",
     "sourcePath": "seeds/through-the-dust-duat/episode-sfx-ambience-cue-sheet-001-150.md",
     "timingSourcePath": "seeds/through-the-dust-duat/episode-audio-timing-map-001-150.md",
