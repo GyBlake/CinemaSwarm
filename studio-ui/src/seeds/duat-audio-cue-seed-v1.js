@@ -793,7 +793,7 @@ export const DUAT_AUDIO_CUE_SEED_V1 = [
     "id": "duat-score-e021",
     "title": "Duat continuous score plan · EP 021",
     "category": "Score",
-    "notes": "",
+    "notes": "Carry EP020’s distant water harmonic into a held low string and restrained metallic partials; no percussion during the observation choice; let the safe interval emerge in the harmonic motion; retain the unresolved farmer pulse and hand the ferryman cue into EP022. Cue plan only; no recording or mix.",
     "status": "Planned · not recorded",
     "musicPresenceTarget": 0.9,
     "sourcePath": "seeds/through-the-dust-duat/episode-audio-cue-sheet-001-150.md",
