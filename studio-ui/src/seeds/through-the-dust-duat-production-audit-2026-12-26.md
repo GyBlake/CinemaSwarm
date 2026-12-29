@@ -173,7 +173,21 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Added [EP015 bounded audit](through-dust-ep015-bounded-source-audit-2026-12-28.md).
 - Gameplay and specialist review remain UNMEASURED; source provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
 
+## Latest bounded work unit — EP016 (2026-12-28)
+
+- Added final image and source/packet/DUAT-GM-016 links; reconciled screenplay metadata.
+- Clarified that the Met's funerary bark model and separate solar boat model are not the fictional memory-bearing oar; the oar, its abstract mark and village-supply promise are dramatic invention.
+- Created and integrated EP016 production packet into Studio DB migration with five storyboard-panel checks.
+- Re-performed EP015→EP016 oar-mark and EP016→EP017 silent-wind handoffs.
+- Preserved the farmer/provisioning obligation as unresolved; no verdict or restitution.
+- Added [EP016 bounded audit](through-dust-ep016-bounded-source-audit-2026-12-28.md).
+- Gameplay and specialist review remain UNMEASURED; source provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
+
 ## Immediate next work unit
+
+Audit EP017's sound-swallowing sand as dramatic invention, verify the daughter's name is remembered without inventing biography, ensure the silence mechanic remains fair and recoverable, and re-perform EP016→EP017 and EP017→EP018 note/gate-tone handoffs. Create/import its production packet if eligible.
+
+
 
 Audit EP016's memory-bearing oar as dramatic invention, verify the farmer/provisioning obligation and the EP015 oar-mark handoff, distinguish material boat/oar evidence from the fictional speaking/memory mechanic, and create/import its production packet.
 
