@@ -38,6 +38,7 @@ import { DUAT_PRODUCTION_PACKET_015_V1, DUAT_PRODUCTION_PACKET_015_SOURCE } from
 import { DUAT_PRODUCTION_PACKET_016_V1, DUAT_PRODUCTION_PACKET_016_SOURCE } from "./seeds/duat-production-packet-016-v1.js";
 import { DUAT_PRODUCTION_PACKET_017_V1, DUAT_PRODUCTION_PACKET_017_SOURCE } from "./seeds/duat-production-packet-017-v1.js";
 import { DUAT_PRODUCTION_PACKET_018_V1, DUAT_PRODUCTION_PACKET_018_SOURCE } from "./seeds/duat-production-packet-018-v1.js";
+import { DUAT_PRODUCTION_PACKET_019_V1, DUAT_PRODUCTION_PACKET_019_SOURCE } from "./seeds/duat-production-packet-019-v1.js";
 
 const DB_NAME = "cinemaswarm-studio";
 const DB_VERSION = 5;
@@ -2781,6 +2782,75 @@ export async function initializeDatabase() {
       tx.oncomplete = resolve;
       tx.onerror = () => reject(tx.error || new Error("EP018 production packet import failed."));
       tx.onabort = () => reject(tx.error || new Error("EP018 production packet import interrupted."));
+    });
+  }
+
+
+  // Import EP019's original Three-Part Ledger teaching packet and preserve the remaining half-loaf inventory.
+  const duatEpisodePacket019Applied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("duat-production-packet-e019-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read EP019 packet metadata."));
+  });
+  if (!duatEpisodePacket019Applied) {
+    const [worlds, episodes, panels, assets] = await Promise.all([listRecords("worlds"), listRecords("episodes"), listRecords("panels"), listRecords("assets")]);
+    const world = worlds.find((item) => item.id === "world-through-the-dust-duat");
+    const ep018 = episodes.find((item) => item.id === "duat-s1-e018");
+    const ep019 = episodes.find((item) => item.id === "duat-s1-e019");
+    const planAsset = assets.find((item) => item.id === "duat-asset-plan-v1");
+    if (!world || !ep018 || !ep019 || !planAsset || ep019.scriptSourceAnnotation?.id !== DUAT_PRODUCTION_PACKET_019_V1.sourceAnnotationId) {
+      throw new Error("EP019 packet import requires the Duat world, adjacent episodes, source annotation and asset plan.");
+    }
+    const panelIds = new Set(panels.filter((item) => item.episodeId === ep019.id).map((item) => item.id));
+    if (DUAT_PRODUCTION_PACKET_019_V1.visualDirection.storyboardPanelIds.some((id) => !panelIds.has(id))) throw new Error("EP019 packet references missing storyboard panels.");
+    const now = new Date().toISOString();
+    const docs = new Map((world.sourceDossier?.documents || []).map((item) => [item.path, item]));
+    docs.set("seeds/through-the-dust-duat/episode-production-packet-019.md", {
+      path: "seeds/through-the-dust-duat/episode-production-packet-019.md",
+      category: "episode-production-packet",
+      sourceRepository: "GyBlake/CinemaSwarm",
+      sourceRef: "world/through-the-dust-duat-150ep-20261218",
+      content: DUAT_PRODUCTION_PACKET_019_SOURCE
+    });
+    const updatedPlan = { ...DUAT_ASSET_PLAN_V1, oneShotAssetCount: DUAT_ASSET_PLAN_V1.oneShotAssets.length };
+    const planBlob = new Blob([JSON.stringify(updatedPlan, null, 2)], { type: "application/json" });
+    const ep019Packet = ep019.productionPacket
+      ? { ...DUAT_PRODUCTION_PACKET_019_V1, ...ep019.productionPacket, id: DUAT_PRODUCTION_PACKET_019_V1.id }
+      : DUAT_PRODUCTION_PACKET_019_V1;
+    const tx = db.transaction(["worlds", "episodes", "assets", "meta"], "readwrite");
+    tx.objectStore("worlds").put({ ...world, assetPlan: updatedPlan, sourceDossier: { ...world.sourceDossier, documents: Array.from(docs.values()) }, updatedAt: now });
+    tx.objectStore("episodes").put({
+      ...ep018,
+      continuityAudit: { ...ep018.continuityAudit, crossEpisodeStatus: "PASS_EP018_TO_EP019" },
+      scriptAudit: { ...ep018.scriptAudit, crossEpisodeContinuityStatus: "PASS" },
+      updatedAt: now
+    });
+    tx.objectStore("episodes").put({
+      ...ep019,
+      productionPacket: ep019Packet,
+      gameMechanic: ep019.gameMechanic || DUAT_PRODUCTION_PACKET_019_V1.gameMechanic,
+      visualDirection: ep019.visualDirection || DUAT_PRODUCTION_PACKET_019_V1.visualDirection,
+      assetDependencies: ep019.assetDependencies || DUAT_PRODUCTION_PACKET_019_V1.assetDependencies,
+      continuityAudit: { ...(ep019.continuityAudit || DUAT_PRODUCTION_PACKET_019_V1.continuity), incomingHandoffStatus: "PASS_EP018_TO_EP019", crossEpisodeStatus: "PASS_EP019_TO_EP020" },
+      scriptAudit: { ...ep019.scriptAudit, productionPacketStatus: "draft", gameMechanicPacketStatus: "draft-not-playtested", visualDirectionPacketStatus: "draft-not-art-approved", incomingHandoffStatus: "PASS_EP018_TO_EP019", crossEpisodeContinuityStatus: "PASS_EP019_TO_EP020" },
+      updatedAt: now
+    });
+    tx.objectStore("assets").put({ ...planAsset, blob: planBlob, size: planBlob.size, updatedAt: now });
+    tx.objectStore("meta").put({
+      id: "duat-production-packet-e019-v1",
+      version: 1,
+      worldId: "world-through-the-dust-duat",
+      episodeId: ep019.id,
+      storyboardPanels: 5,
+      oneShotAssets: updatedPlan.oneShotAssetCount,
+      generatedMedia: 0,
+      importedAt: now,
+      status: "packet-draft-not-approved"
+    });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("EP019 production packet import failed."));
+      tx.onabort = () => reject(tx.error || new Error("EP019 production packet import interrupted."));
     });
   }
 
