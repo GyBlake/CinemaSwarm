@@ -78,7 +78,21 @@ The Studio migration imports the 150 episode architecture records, 150 first-pas
 - Added [EP007 bounded audit](through-dust-ep007-bounded-source-audit-2026-12-28.md).
 - Historical review remains UNMEASURED; MEMORY-02 remains unplaytested; source Markdown provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
 
+## Latest bounded work unit — EP008 (2026-12-28)
+
+- Added final image and source/packet/PROVISION-01 links; reconciled screenplay word-count metadata.
+- Repaired EP007 pole-strike reveal at EP008 opening and removed the false claim that an EP005 crossing happened offscreen.
+- Preserved distinct EP005 boatman and EP008 ferryman; gold remains unaccepted; bread/water/linen are provision, not currency; sharing does not resolve the farmer injustice.
+- Strengthened source distinctions between the Met's Middle Kingdom funerary bark model and the separate Model Solar Boat of Imhotep; neither is a literal template for the fictional craft.
+- Added continuous score/SFX plan into EP009; no recording or mix exists.
+- Added [EP008 bounded audit](through-dust-ep008-bounded-source-audit-2026-12-28.md).
+- Historical review remains UNMEASURED; PROVISION-01 remains unplaytested; source Markdown provenance remains BLOCKED; no approved art, recorded audio, rendered master or published episode is claimed.
+
 ## Immediate next work unit
+
+Audit EP009's river/current composite, source attribution to specific Amduat papyrus witnesses, distinguish the solar nocturnal journey from the Pharaoh's fictional personal route, verify the current-reading mechanic, and re-perform EP008→EP009 and EP009→EP010 handoffs.
+
+
 
 Audit EP008's riverbank encounter, ferryman continuity, provision mechanic, source distinction between funerary boat models and solar-barque compositions, and EP008→EP009 music/visual handoff. Re-perform the incoming EP007 pole-strike reveal and verify that no earlier crossing is implied.
 
