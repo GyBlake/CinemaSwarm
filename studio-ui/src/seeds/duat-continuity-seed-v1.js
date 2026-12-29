@@ -115,7 +115,7 @@ export const DUAT_CONTINUITY_STATE_SEED_V1 = [
     "nextHook": "a pole strikes stone somewhere beyond the dunes.",
     "runtimeTarget": "80–95 seconds",
     "sourcePath": "seeds/through-the-dust-duat/season-1-state-ledger.md",
-    "sourceAudit": "STRUCTURAL PASS / CANON REVIEW UNMEASURED",
+    "sourceAudit": "STRUCTURAL PASS / EP006→EP007 RE-PERFORMED 2026-12-28 / EP007→EP008 POLE-STRIKE REVEAL ALIGNED / CANON REVIEW UNMEASURED",
     "status": "Imported draft continuity · unmeasured",
     "createdAt": "2026-12-20T00:00:00.000Z"
   },
