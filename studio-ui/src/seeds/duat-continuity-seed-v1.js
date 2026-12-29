@@ -183,7 +183,7 @@ export const DUAT_CONTINUITY_STATE_SEED_V1 = [
     "nextHook": "the wall opens into a chamber whose ceiling is filled with stars.",
     "runtimeTarget": "80–95 seconds",
     "sourcePath": "seeds/through-the-dust-duat/season-1-state-ledger.md",
-    "sourceAudit": "STRUCTURAL PASS / CANON REVIEW UNMEASURED",
+    "sourceAudit": "STRUCTURAL PASS / EP010 REMEMBER HANDOFF REPAIRED / EP011→EP012 STAR-CHAMBER HANDOFF RE-PERFORMED / HENU IDENTITY HOLD CARRIED FORWARD / CANON REVIEW UNMEASURED",
     "status": "Imported draft continuity · unmeasured",
     "createdAt": "2026-12-20T00:00:00.000Z"
   },
