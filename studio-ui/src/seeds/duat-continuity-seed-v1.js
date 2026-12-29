@@ -234,7 +234,7 @@ export const DUAT_CONTINUITY_STATE_SEED_V1 = [
     "nextHook": "silhouettes aboard the distant barque turn toward the Pharaoh.",
     "runtimeTarget": "75–90 seconds",
     "sourcePath": "seeds/through-the-dust-duat/season-1-state-ledger.md",
-    "sourceAudit": "STRUCTURAL PASS / CANON REVIEW UNMEASURED",
+    "sourceAudit": "STRUCTURAL PASS / EP013→EP014 DISTANT-BARQUE HANDOFF RE-PERFORMED / EP014→EP015 SILHOUETTE HANDOFF RE-PERFORMED / EP008 FERRYMAN IDENTITY UNMEASURED / CANON REVIEW UNMEASURED",
     "status": "Imported draft continuity · unmeasured",
     "createdAt": "2026-12-20T00:00:00.000Z"
   },
