@@ -276,3 +276,14 @@ A gate advances only on inspectable artifacts and recorded checks. Repository do
 - GitHub Actions lookup for the latest commit returned no associated push or pull-request runs, and combined status returned no checks. CI is therefore **UNMEASURED**, not passed.
 
 **EP023 gate:** repository packet and Studio import path implemented; structural continuity represented. Specialist historical review, playtesting, approved/generated assets, recorded audio, render and publication remain open.
+
+
+## Latest bounded work unit — EP024 (2026-12-29)
+
+- **EP024 · The Solar Boat:** added a final-image beat and linked the screenplay to its existing source annotation, Collective Rhythm mechanic and new production packet. Pharaoh's boat follows the solar barque but does not join its crew. See [EP024 bounded audit](through-dust-ep024-bounded-source-audit-2026-12-29.md).
+- Added `duat-production-packet-024-v1.js` and integrated it into the Studio database import with five-panel reference checks and EP023→EP024→EP025 handoff metadata.
+- Completed EP024 score/SFX cue plans. Solar motif expands over the unresolved farmer-memory pulse; restrained boat percussion supports the shared-rhythm mechanic; the coil disturbance hands into EP025. No audio was recorded.
+- Post-write fetch confirmed the updated screenplay, packet, audio cue seed and database module. Final-image line breaks were normalized.
+- The GitHub Actions run for the previous ledger commit was queued; the latest EP024 commits have not yet been associated with a completed CI result. Technical acceptance remains **UNMEASURED**.
+
+**EP024 gate:** repository packet and Studio import path implemented; structural continuity represented. Historical witness/hour selection, specialist review, playtesting, approved/generated assets, recorded audio, render and publication remain open.
