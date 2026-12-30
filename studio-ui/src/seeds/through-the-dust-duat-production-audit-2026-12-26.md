@@ -265,3 +265,14 @@ A gate advances only on inspectable artifacts and recorded checks. Repository do
 - Technical CI for the latest commits was not returned by the workflow lookup; do not mark the full test suite passed on this evidence.
 
 **EP022 gate:** repository packet and Studio import path implemented; structural continuity represented. Specialist historical review, playtesting, approved/generated assets, recorded audio, render and publication remain open.
+
+
+## Latest bounded work unit — EP023 (2026-12-29)
+
+- **EP023 · A Field Without Dawn:** added a final-image beat and linked the screenplay to its existing source annotation, Field Stewardship mechanic and new production packet. The field remains a vision; Pharaoh has not arrived and the lake crossing remains ahead. See [EP023 bounded audit](through-dust-ep023-bounded-source-audit-2026-12-29.md).
+- Added `duat-production-packet-023-v1.js` and integrated it into the Studio database import with five-panel reference checks and EP022→EP023→EP024 handoff metadata.
+- Completed the EP023 score/SFX cue plans. The unresolved farmer-memory pulse continues, the reed motif withdraws with the vision, and a vessel-shadow tone hands into EP024. No audio was recorded.
+- Post-write fetch confirmed the updated screenplay, packet, audio cue seed and database module. The final-image line breaks were normalized.
+- GitHub Actions lookup for the latest commit returned no associated push or pull-request runs, and combined status returned no checks. CI is therefore **UNMEASURED**, not passed.
+
+**EP023 gate:** repository packet and Studio import path implemented; structural continuity represented. Specialist historical review, playtesting, approved/generated assets, recorded audio, render and publication remain open.
