@@ -254,3 +254,14 @@ Complete EP021's GitHub Actions verification and repair failures. Then audit the
 ## Ledger discipline
 
 A gate advances only on inspectable artifacts and recorded checks. Repository documentation, generated assets, playable rendered masters, and published episodes are counted separately. Any missing or unmeasured field remains explicitly UNMEASURED, not PASS.
+
+
+## Latest bounded work unit — EP022 (2026-12-29)
+
+- **EP022 · The Ferryman's Price:** added a final-image beat and linked the screenplay to its existing source annotation, Truthful Testimony mechanic and new production packet. The gold seal remains a record token; confession names harm but does not resolve restitution; the group remains on the near shore. See [EP022 bounded audit](through-dust-ep022-bounded-source-audit-2026-12-29.md).
+- Added `duat-production-packet-022-v1.js` and integrated it into the Studio database import with five-panel reference checks and EP021→EP022→EP023 handoff metadata.
+- Completed the EP022 score and SFX cue plans. The farmer-memory pulse continues unresolved into the distant reed motif; no audio was recorded.
+- Post-write fetch confirmed the screenplay, packet, audio cue seed and database migration contents. The initial escaped-newline issue in the final-image line was repaired and re-fetched.
+- Technical CI for the latest commits was not returned by the workflow lookup; do not mark the full test suite passed on this evidence.
+
+**EP022 gate:** repository packet and Studio import path implemented; structural continuity represented. Specialist historical review, playtesting, approved/generated assets, recorded audio, render and publication remain open.
