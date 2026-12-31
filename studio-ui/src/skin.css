@@ -930,3 +930,18 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="button"]:fo
   .world-cover-art { height: 160px; }
   .nav-item { min-height: 40px; font-size: 10px; }
 }
+
+/* Keep all four canonical story cards in the same desktop row, with detail
+   sections closed until the creator opens them. Tablet/mobile retain larger
+   touch targets rather than forcing a four-column layout. */
+@media (min-width: 1280px) {
+  .world-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 236px), 1fr)); gap: 14px; align-items: start; }
+  .world-card-accordion { padding: 13px 13px 14px !important; }
+  .world-cover-art { height: 142px; margin: -13px -13px 12px; }
+  .world-card-accordion h2 { font-size: 19px !important; }
+  .world-card-accordion .world-logline { min-height: 44px; }
+  .world-card-stats span { padding: 4px 6px; }
+  .world-info-dropdown > summary { padding: 8px !important; }
+  .world-card-accordion .card-actions { flex-wrap: wrap; }
+  .world-card-accordion .card-actions .button-primary { flex: 1 1 100%; }
+}

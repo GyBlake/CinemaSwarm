@@ -39,3 +39,31 @@ test("a later workspace edit invalidates an older archive receipt", () => {
   }, { stageStates: { archive: { completedAt: "2026-12-20T11:00:00.000Z", location: "backup.zip" } } });
   assert.notEqual(result.at(-1).status, "complete");
 });
+
+test("missing identity and screenplay prevent later evidence from advancing gates", () => {
+  const workspace = { worlds: [world], characters: [{id: "c1", worldId: "w1", referenceAssetIds: ["a1"]}], episodes: [episode], panels: [panel], assets: [], cues: [], reviews: [] };
+  let result = evaluateProductionRun("w1", workspace);
+  assert.equal(result.find(s => s.id === "episodes").status, "blocked");
+  assert.equal(result.find(s => s.id === "scenes").status, "blocked");
+  workspace.assets.push({id: "a1", kind: "Image", characterId: "c1", assetRole: "Character reference", imageApprovalStatus: "Approved"});
+  result = evaluateProductionRun("w1", workspace);
+  assert.equal(result.find(s => s.id === "cast").status, "complete");
+  assert.equal(result.find(s => s.id === "scripts").status, "ready");
+  assert.equal(result.find(s => s.id === "scenes").status, "blocked");
+  workspace.episodes[0] = {...episode, canonicalScriptDraft: "First-pass screenplay text"};
+  result = evaluateProductionRun("w1", workspace);
+  assert.equal(result.find(s => s.id === "scripts").status, "complete");
+  assert.equal(result.find(s => s.id === "scenes").status, "complete");
+  assert.match(result.find(s => s.id === "scripts").detail, /approval is not inferred/);
+});
+
+test("the world target and per-episode panel coverage prevent premature completion", () => {
+  const workspace = { worlds: [{...world, episodeTarget: 2}], characters: [{id:"c1",worldId:"w1",avatarAssetId:"a1"}], episodes:[{...episode, scriptDraft:"Draft one"}], panels:[panel], assets:[{id:"a1",kind:"Image",imageApprovalStatus:"Approved"}], cues:[], reviews:[] };
+  let result=evaluateProductionRun("w1",workspace);
+  assert.equal(result.find(s=>s.id==="episodes").status,"ready");
+  workspace.episodes.push({id:"e2",worldId:"w1",number:2,scriptDraft:"Draft two"});
+  result=evaluateProductionRun("w1",workspace);
+  assert.equal(result.find(s=>s.id==="episodes").status,"complete");
+  assert.equal(result.find(s=>s.id==="scripts").status,"complete");
+  assert.equal(result.find(s=>s.id==="scenes").status,"ready");
+});

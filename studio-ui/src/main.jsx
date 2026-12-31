@@ -1063,7 +1063,9 @@ function Worlds({ data, urls, activeWorldId, onCreate, onOpenEstate, onSave, onD
       const episodes = data.episodes.filter((item) => item.worldId === world.id).sort((a, b) => (a.number || 0) - (b.number || 0));
       const panels = data.panels.filter((panel) => episodes.some((episode) => episode.id === panel.episodeId));
       const sourceCount = world.sourceDossier?.documents?.length || 0;
-      const avatarCount = characters.filter((character) => character.avatarAssetId && urls?.[character.avatarAssetId]).length;
+      const avatarCount = characters.filter((character) => data.assets.some((asset) => asset.kind === "Image" && urls?.[asset.id] &&
+        (asset.id === character.avatarAssetId || ((character.referenceAssetIds || []).includes(asset.id) && asset.characterId === character.id &&
+          ["Character reference", "Character avatar"].includes(asset.assetRole))))).length;
       const videoBriefCount = panels.filter((panel) => String(panel.videoPrompt || "").trim().length > 80).length;
       const episodeIds = new Set(episodes.map((episode) => episode.id));
       const coverAsset = data.assets.find((asset) => asset.kind === "Image" && urls[asset.id] && (asset.worldId === world.id || episodeIds.has(asset.episodeId) || panels.some((panel) => panel.id === asset.panelId)));
@@ -1077,7 +1079,7 @@ function Worlds({ data, urls, activeWorldId, onCreate, onOpenEstate, onSave, onD
         <div className="eyebrow">WORLD SEED / {world.genre || "Genre not yet specified"}</div>
         <h2>{world.displayTitle || world.name}</h2>
         <p className="world-logline">{world.logline || "No world logline has been added yet."}</p>
-        <div className="world-card-stats"><span>{characters.length} cast records</span><span>{avatarCount}/{characters.length} avatars</span><span>{episodes.length} episodes</span><span>{videoBriefCount}/{panels.length} video briefs</span><span>{sourceCount} source documents</span><span>{world.contextIndex?.entryCount || 0} indexed context records</span></div>
+        <div className="world-card-stats"><span>{characters.length} cast records</span><span>{avatarCount}/{characters.length} identity images</span><span>{episodes.length} episodes</span><span>{videoBriefCount}/{panels.length} video briefs</span><span>{sourceCount} source documents</span><span>{world.contextIndex?.entryCount || 0} indexed context records</span></div>
         <div className="world-card-sections">
           <details className="world-info-dropdown">
             <summary><span>World overview</span><small>Premise, genre, status and identity</small></summary>
@@ -1104,7 +1106,7 @@ function Worlds({ data, urls, activeWorldId, onCreate, onOpenEstate, onSave, onD
               <h4>Factions</h4>{(world.factions || []).map((faction) => <article className="world-scene-row" key={faction.id}><b>{faction.name}</b><p>{faction.purpose}</p></article>)}
             </div>
           </details> : null}
-          {world.visualDirection && <details className="world-info-dropdown visual-direction-dropdown" open>
+          {world.visualDirection && <details className="world-info-dropdown visual-direction-dropdown">
             <summary><span>Visual direction · {world.visualDirection.title}</span><small>{world.visualDirection.status}</small></summary>
             <div className="world-info-content">
               <p><b>Creator-approved cultural direction</b><br />Ta-Merry Kemet · Afrocentric Nile Valley. The Pharaoh is an original fictional African Nile Valley ruler. Historical portrait references remain separate dossiers, not a blended identity.</p>
@@ -1480,7 +1482,7 @@ function Episodes({ data, activeWorld, onCreate, onSave, onDelete }) {
       const cues = data.cues.filter((item) => item.episodeId === episode.id);
       return <article className="episode-row" key={episode.id}>
         <div className="episode-badge">E{String(episode.number).padStart(2, "0")}</div>
-        <div className="episode-row-main"><div className="card-kicker">{world?.name || "Unassigned world"} / SEASON 01</div><h3>{episode.title}</h3><p>{episode.synopsis}</p><div className="episode-meta"><span>{panels.length} panels</span><span>{cues.length} sound cues</span><span>{episode.targetRuntime || "Runtime unset"}</span></div></div>
+        <div className="episode-row-main"><div className="card-kicker">{world?.name || "Unassigned world"} / SEASON {String(episode.season || episode.seasonNumber || 1).padStart(2, "0")}</div><h3>{episode.title}</h3><p>{episode.synopsis}</p><div className="episode-meta"><span>{panels.length} panels</span><span>{cues.length} sound cues</span><span>{episode.targetRuntime || "Runtime unset"}</span></div></div>
         <div className="episode-row-status"><span className="status-label">{episode.status}</span><button className="button-secondary" onClick={() => onCreate("episode", episode)}>Edit</button><button className="subtle-danger" onClick={() => onDelete("episodes", episode.id)}>Delete</button></div>
       </article>;
     })}</div> : <EmptyState title="No episodes in this view" body="Create an episode and connect it to a world." action="Create episode" onClick={() => onCreate("episode")} />}
@@ -1488,39 +1490,82 @@ function Episodes({ data, activeWorld, onCreate, onSave, onDelete }) {
 }
 
 function Screenplay({ data, onSave, activeWorld }) {
-  const episode = data.episodes.find((item) => item.screenplay);
+  const episodes = [...data.episodes].sort((a, b) => (a.season || a.seasonNumber || 1) - (b.season || b.seasonNumber || 1) || a.number - b.number);
+  const [episodeId, setEpisodeId] = useState(() => episodes.find((item) => item.screenplay || item.scriptDraft || item.canonicalScriptDraft)?.id || episodes[0]?.id || "");
+  const episode = episodes.find((item) => item.id === episodeId) || episodes.find((item) => item.screenplay || item.scriptDraft || item.canonicalScriptDraft) || episodes[0];
+  useEffect(() => { if (episode?.id !== episodeId) setEpisodeId(episode?.id || ""); }, [episode?.id, episodeId]);
   const screenplay = episode?.screenplay;
   const scenes = screenplay?.scenes || [];
+  const sourceDraft = episode?.scriptDraft || episode?.canonicalScriptDraft || "";
+  const episodePanels = data.panels.filter((item) => item.episodeId === episode?.id).sort((a,b) => a.number-b.number);
   const exportScript = () => {
-    if (!episode || !screenplay) return;
+    if (!episode) return;
+    const filename = (episode.id + "-screenplay").replace(/[^a-z0-9_-]/gi, "-") + ".txt";
+    if (!screenplay) {
+      if (sourceDraft) downloadText(sourceDraft, filename, "text/plain");
+      return;
+    }
     const lines = [episode.title.toUpperCase(), screenplay.status, screenplay.editorialNote, ""];
     for (const scene of scenes) {
       lines.push("SCENE " + String(scene.number).padStart(2, "0") + " — " + scene.title.toUpperCase());
       lines.push(scene.slugline, "", scene.action, "");
       for (const line of scene.dialogue || []) lines.push(line.speaker + "\n" + line.line, "");
-      if (scene.internalThought) lines.push("JELANI (THOUGHT)", scene.internalThought, "");
+      if (scene.internalThought) lines.push("INTERNAL THOUGHT", scene.internalThought, "");
       lines.push("PERFORMANCE", scene.performance || "", "CAMERA", scene.camera?.sourceDirection || "");
       for (const key of ["framing", "lens", "movement", "composition", "focus", "lighting"]) {
         if (scene.camera?.[key]) lines.push(key.toUpperCase() + ": " + scene.camera[key]);
       }
       lines.push("SOUND", scene.sound || "", "CONTINUITY", scene.continuity || "", "", "");
     }
-    downloadText(lines.join("\n"), "Jelani_E01_The_Unclassified_Screenplay.txt", "text/plain");
+    downloadText(lines.join("\n"), filename, "text/plain");
   };
   return <>
-    <PageHeader eyebrow={"WORLD / " + (activeWorld?.displayTitle || activeWorld?.name || "STORY ESTATE") + " / WRITING ROOM"} title="Screenplay" description="The selected world’s scene-by-scene script, linked to its storyboard panels and production camera plans." actions={<button className="button-primary" onClick={exportScript} disabled={!screenplay}>⇩ Export screenplay</button>} />
+    <PageHeader eyebrow={"WORLD / " + (activeWorld?.displayTitle || activeWorld?.name || "STORY ESTATE") + " / WRITING ROOM"} title="Screenplay" description="Select an episode in this world to read or edit its screenplay and review the linked storyboard." actions={<button className="button-primary" onClick={exportScript} disabled={!screenplay && !sourceDraft}>⇩ Export screenplay</button>} />
+    {episodes.length > 0 && <div className="board-toolbar"><div><label className="toolbar-label" htmlFor="screenplay-episode">EPISODE</label><select id="screenplay-episode" className="select-control" value={episode?.id || ""} onChange={(event) => setEpisodeId(event.target.value)}>{episodes.map((item) => <option key={item.id} value={item.id}>S{String(item.season || item.seasonNumber || 1).padStart(2,"0")} · E{String(item.number).padStart(3,"0")} · {item.title}</option>)}</select></div><span className="status-label">{episodes.length} EPISODES IN THIS ESTATE</span></div>}
     {screenplay ? <>
       <section className="screenplay-manifest">
-        <div><span className="eyebrow">ACTIVE SCRIPT · {screenplay.revision}</span><h2>{episode.title}</h2><p>{screenplay.editorialNote}</p></div>
-        <div className="screenplay-stats"><b>{scenes.length}</b><span>SCENES</span><b>{screenplay.runtimeSeconds ? Math.floor(screenplay.runtimeSeconds / 60) + ":" + String(screenplay.runtimeSeconds % 60).padStart(2, "0") : "—"}</b><span>RUNTIME NOT SET</span><em>{screenplay.status}</em></div>
+        <div><span className="eyebrow">ACTIVE SCRIPT · {screenplay.revision || "Draft"}</span><h2>{episode.title}</h2><p>{screenplay.editorialNote}</p></div>
+        <div className="screenplay-stats"><b>{scenes.length}</b><span>SCENES</span><b>{screenplay.runtimeSeconds ? Math.floor(screenplay.runtimeSeconds / 60) + ":" + String(screenplay.runtimeSeconds % 60).padStart(2, "0") : "—"}</b><span>{screenplay.runtimeSeconds ? "RUNTIME" : "RUNTIME NOT SET"}</span><em>{screenplay.status}</em></div>
       </section>
-      <div className="screenplay-source-boundary"><b>Source / approval boundary</b><span>Scene story events and the supplied dialogue come from World Seed 001. Lens, focus, lighting and coverage expansions are proposed DOP instructions. They remain editable and are not approved final shots.</span></div>
+      <div className="screenplay-source-boundary"><b>Source / approval boundary</b><span>Preserve supplied story events and dialogue. Camera, focus, lighting and coverage expansions remain editable and require review before final shots.</span></div>
       <div className="screenplay-scene-list">{scenes.map((scene) => {
-        const panelId = "jelani-s01-e01-p" + String(scene.number).padStart(3, "0");
-        const panel = data.panels.find((item) => item.id === panelId);
-        return <ScriptSceneCard key={scene.id} scene={scene} episode={episode} panel={panel} onSave={onSave} />;
+        const panel = episodePanels.find((item) => item.id === scene.panelId || item.sourceSceneId === scene.id) || episodePanels.find((item) => item.number === scene.number);
+        return <ScriptSceneCard key={episode.id + ":" + scene.id} scene={scene} episode={episode} panel={panel} onSave={onSave} />;
       })}</div>
-    </> : <EmptyState title="No screenplay has been seeded" body="Import a screenplay or create scene records for this episode. The World Seed 001 screenplay migration has not been applied to this browser workspace yet." />}
+    </> : episode ? <EpisodeDraftEditor key={episode.id} episode={episode} panels={episodePanels} onSave={onSave} /> : <EmptyState title="No episodes in this estate" body="Create an episode before authoring its screenplay." />}
+  </>;
+}
+
+function EpisodeDraftEditor({ episode, panels, onSave }) {
+  const sourceDraft = episode.scriptDraft || episode.canonicalScriptDraft || "";
+  const [draft, setDraft] = useState(sourceDraft);
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState("");
+  useEffect(() => { setDraft(sourceDraft); }, [sourceDraft]);
+  async function saveDraft() {
+    if (!draft.trim()) return;
+    setSaving(true);
+    setNotice("");
+    // Keep the imported canonical source and original evidence intact. An edit is a
+    // separate working draft and requires new review before any downstream approval.
+    const saved = await onSave("episodes", {
+      ...episode, scriptDraft: draft, scriptDraftReviewStatus: "edited-pending-review",
+      scriptDraftUpdatedAt: stamp(), updatedAt: stamp()
+    }, "Working screenplay draft saved · review required");
+    setNotice(saved ? "Draft saved · canon and storyboard review required" : "Draft could not be saved");
+    setSaving(false);
+  }
+  return <>
+    <section className="screenplay-manifest">
+      <div><span className="eyebrow">{sourceDraft ? "WORKING SCREENPLAY DRAFT" : "SCREENPLAY NOT YET AUTHORED"}</span><h2>{episode.title}</h2><p>{episode.synopsis}</p></div>
+      <div className="screenplay-stats"><b>{panels.length}</b><span>LINKED PANELS</span><em>{episode.scriptDraftReviewStatus || episode.scriptStatus || "Draft · approval pending"}</em></div>
+    </section>
+    <div className="screenplay-source-boundary"><b>Source / approval boundary</b><span>{episode.scriptSourcePath ? "Imported draft source: " + episode.scriptSourcePath + ". " : ""}Changes are working drafts, not canon approvals. Existing storyboard evidence remains separate until reviewed.</span></div>
+    <article className="script-scene-card">
+      <label className="script-field"><span>WORKING SCREENPLAY / DRAFT TEXT</span><textarea aria-label="Working screenplay draft" rows="22" value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Write the episode screenplay here after reviewing source material." /></label>
+      <div className="script-save-row"><span>{notice || (sourceDraft ? "Editable draft · approval pending" : "No screenplay source has been authored for this episode yet")}</span><button className="button-primary" disabled={saving || !draft.trim() || draft === sourceDraft} onClick={saveDraft}>{saving ? "Saving…" : "Save working draft"}</button></div>
+    </article>
+    {panels.length > 0 && <section className="screenplay-scene-list"><h3>Linked storyboard source</h3>{panels.map((panel) => <article className="script-scene-card" key={panel.id}><span className="eyebrow">PANEL {String(panel.number).padStart(3,"0")} · {panel.status || "Draft"}</span><h3>{panel.title}</h3><p>{panel.beat}</p></article>)}</section>}
   </>;
 }
 
@@ -1544,12 +1589,14 @@ function ScriptSceneCard({ scene, episode, panel, onSave }) {
   const setCamera = (key, value) => setDraft((current) => ({ ...current, camera: { ...current.camera, [key]: value } }));
   const parseDialogue = (value) => value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
     const split = line.indexOf(":");
-    return split > 0 ? { speaker: line.slice(0, split).trim(), line: line.slice(split + 1).trim() } : { speaker: "JELANI", line };
+    if (split <= 0 || !line.slice(0, split).trim()) throw new Error("Use SPEAKER: Dialogue on each line.");
+    return { speaker: line.slice(0, split).trim(), line: line.slice(split + 1).trim() };
   });
   async function saveScene() {
     setSaving(true);
     setNotice("");
-    const dialogue = parseDialogue(draft.dialogue);
+    let dialogue;
+    try { dialogue = parseDialogue(draft.dialogue); } catch (err) { setNotice(err.message); setSaving(false); return; }
     const updatedScene = {
       ...scene,
       action: draft.action,
