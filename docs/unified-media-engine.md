@@ -83,3 +83,48 @@ Generation Desk now supports a local, optional comparison before any provider ex
 5. Review regressions and promote only after an equivalent benchmark, human approval, and integration tests pass.
 
 Tests: `node --test studio-ui/src/media-engine.test.js studio-ui/src/provider-routing.test.js` exercises the local decision engine using synthetic evidence only.
+
+### Executable benchmark lab (video v1)
+
+`benchmarks/video-v1.json` defines an original, non-sensitive fixed prompt and exact output contract (5 seconds, 9:16, 720 × 1280, no audio stream). `benchmark_engine.py` generates a request fingerprint and unique attempt identifiers, compiles quote-only connector handoffs for Higgsfield and OpenArt, and verifies locally imported media with FFprobe and SHA-256. This is not a live API client: execution still occurs in an authorized provider workspace using the current provider quote and explicit budget approval. Never add provider tokens, signed URLs, quote handles, account balances, or private receipts to Git.
+
+1. Create a private experiment plan using the exact model ID discovered from the current provider catalog. Keep all experiment files outside the public repository:
+   ```bash
+   mkdir -p /tmp/cinemaswarm-lab
+   python benchmark_engine.py plan --provider Higgsfield --model MODEL_ID --run-id lab-001 --samples 3 > /tmp/cinemaswarm-lab/plan.json
+   python benchmark_engine.py handoff --plan /tmp/cinemaswarm-lab/plan.json
+   ```
+   The handoff is quote-only, never an authorization. Verify returned settings and availability; if the quote changes the contract, reject it rather than silently weakening the benchmark. Keep provider credit units separate. Do not start a trial or upgrade accounts to bypass insufficient balance.
+2. Obtain explicit approval for each exact quote or bounded batch; submit through an authorized connector. Capture the provider's actual job ID, actual accept/terminal UTC times and billing evidence. A quote is not a bill and a queued job is not completed media. If submission outcome is ambiguous, reconcile provider history instead of starting a duplicate.
+3. After terminal results, import the actual artifact locally, complete blind manual review using the fixed rubric, and prepare one private JSON receipt per attempt with the fields below. A failed job uses `status: "failed"`, `accepted: false`, and no media. Preserve technically rejected outputs as rejected receipts rather than hiding them.
+   ```json
+   {
+     "attemptId": "exact attemptId from plan",
+     "requestSha256": "exact requestSha256 from plan",
+     "provider": "Higgsfield",
+     "model": "MODEL_ID",
+     "jobId": "actual provider job identifier",
+     "acceptedAt": "2026-12-31T20:00:00Z",
+     "terminalAt": "2026-12-31T20:00:10Z",
+     "status": "completed",
+     "accepted": false,
+     "rubric": {"taskFidelity": 0, "continuity": 0, "technicalQuality": 0, "usability": 0},
+     "billed": null
+   }
+   ```
+   The example is a placeholder, not measured results. Set `billed` only when there is evidence of actual billing: `{"unit":"Higgsfield credits","amount":5,"source":"actual receipt reference"}`. Keep this evidence local.
+   ```bash
+   python benchmark_engine.py record --plan /tmp/cinemaswarm-lab/plan.json --receipt /tmp/cinemaswarm-lab/raw-1.json --media /tmp/cinemaswarm-lab/take-1.mp4 > /tmp/cinemaswarm-lab/receipt-1.json
+   # Collect the validated receipts into one JSON array (receipts.json).
+   python benchmark_engine.py summarize --plan /tmp/cinemaswarm-lab/plan.json --receipts /tmp/cinemaswarm-lab/receipts.json
+   ```
+4. A report with fewer than three independent attempts, unrecorded attempts, provider failures or technically rejected artifacts has no comparable benchmark output. Completed output quality is human-rated, technical metadata is locally probed, and provider job/cost information is operator-supplied; the program cannot independently authenticate provider receipts. Actual costs are aggregated only with complete same-unit billing evidence, never inferred from a quote.
+5. Copy a comparable report's `benchmark` object into the Generation Desk candidate evidence template, supply current capability evidence and a valid independently sourced total-job USD quote, and recompile. The benchmark now carries its own request settings; the route evaluator rejects a benchmark measured on incompatible duration, resolution, aspect ratio, reference counts or output type. Previously entered evidence lacking this nested request must be recompiled with the current template. The fixed 5-second no-reference video case does not certify different formats or character-reference continuity jobs.
+
+Reproduce local verification:
+```bash
+python -m unittest discover -s tests -p test_benchmark_engine.py -v
+node --test studio-ui/src/provider-routing.test.js studio-ui/src/media-engine.test.js
+```
+
+The tests create synthetic color clips using FFmpeg to verify dimensions, duration, audio absence, artifact hashing, and rejection cases. They are intentionally not labeled as generated-provider quality results.

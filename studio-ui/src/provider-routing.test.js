@@ -10,7 +10,7 @@ function row(provider, qualityScore, totalUsdCents, p50LatencyMs) {
   return { provider, model:"fixture-model-v1", request:routeRequest(brief),
     capability:{ supported:true, source:"synthetic fixture", checkedAt },
     quote:{ totalUsdCents, source:"synthetic fixture", observedAt:checkedAt, expiresAt },
-    benchmark:{ suite:"cinemaswarm-video-v1", source:"synthetic fixture", measuredAt:checkedAt, samples:5, qualityScore, p50LatencyMs } };
+    benchmark:{ suite:"cinemaswarm-video-v1", request:routeRequest(brief), source:"synthetic fixture", measuredAt:checkedAt, samples:5, qualityScore, p50LatencyMs } };
 }
 const evaluate = (candidates, priority="quality", testBrief=brief) => evaluateProviderRoutes(testBrief,candidates,{now,priority});
 test("no evidence fails closed without altering the current handoff", () => {
@@ -46,7 +46,7 @@ test("prevents duplicate claims, future evidence and approval-bypassing referenc
   a.benchmark.measuredAt="2027-01-02T00:00:00Z";
   assert.equal(evaluate([a]).recommendation,null);
   const modified={...brief,references:[{kind:"Image",approval:"Pending review"}]};
-  const c=row("C",90,50,100); c.request=routeRequest(modified);
+  const c=row("C",90,50,100); c.request=routeRequest(modified); c.benchmark.request=routeRequest(modified);
   const result=evaluate([c],"quality",modified);
   assert.equal(result.status,"blocked"); assert.equal(result.recommendation,null);
 });
@@ -67,4 +67,14 @@ test("does not mutate brief or candidate data and strips arbitrary fields",()=>{
   assert.deepEqual(a,before); assert.deepEqual(brief,previous);
   assert.equal(result.candidates[0].extra,undefined);
   assert.equal(result.evidenceOrigin,"operator-supplied; not independently verified by Studio");
+});
+
+test("does not promote a benchmark measured on different production settings",()=>{
+  const a=row("A",95,40,100);
+  a.benchmark.request.durationSeconds=5;
+  assert.equal(evaluate([a]).recommendation,null);
+  a.benchmark.request=routeRequest(brief);
+  assert.equal(evaluate([a]).recommendation.provider,"A");
+  delete a.benchmark.request;
+  assert.equal(evaluate([a]).recommendation,null);
 });

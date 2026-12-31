@@ -1,0 +1,14 @@
+{
+  "schema": "cinemaswarm-video-benchmark-v1",
+  "suite": "cinemaswarm-video-v1",
+  "caseId": "brass-sphere-cobalt-cube",
+  "prompt": "A single continuous five-second locked-off cinematic shot: a polished brass sphere rolls slowly from left to right across a dark matte stone surface, passes through a narrow vertical beam of warm amber light, and stops beside a small cobalt-blue cube. Stable geometry, consistent reflections, no camera cuts, no text, no audio.",
+  "settings": {"durationSeconds": 5, "aspectRatio": "9:16", "resolution": "720p", "width": 720, "height": 1280, "generateAudio": false},
+  "minimumSamples": 3,
+  "rubric": {
+    "taskFidelity": "Requested scene, object action, direction and ending; 0-25.",
+    "continuity": "Stable geometry, object identity, reflections and temporal coherence; 0-25.",
+    "technicalQuality": "Framing, focus, exposure, motion, absence of material artifacts; 0-25.",
+    "usability": "Usable without repair or unintended cuts/text; 0-25."
+  }
+}

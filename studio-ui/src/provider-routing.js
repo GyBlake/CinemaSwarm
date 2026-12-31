@@ -15,7 +15,7 @@ const source = (v) => clean(v).length >= 8 && clean(v).length <= 1000;
 const nonnegativeInt = (v) => Number.isSafeInteger(v) && v >= 0;
 
 export function routeRequest(brief) {
-  const referenceKinds = {};
+  const referenceKinds = Object.create(null);
   for (const item of brief.references || []) {
     const kind = clean(item.kind).toLowerCase() || "unknown";
     referenceKinds[kind] = (referenceKinds[kind] || 0) + 1;
@@ -54,7 +54,7 @@ export function evidenceTemplate(brief) {
     request: routeRequest(brief),
     capability: { supported: false, source: "", checkedAt: "" },
     quote: { totalUsdCents: null, source: "", observedAt: "", expiresAt: "" },
-    benchmark: { suite: "cinemaswarm-" + brief.task + "-v1", source: "", measuredAt: "",
+    benchmark: { suite: "cinemaswarm-" + brief.task + "-v1", request: routeRequest(brief), source: "", measuredAt: "",
       samples: null, qualityScore: null, p50LatencyMs: null }
   }];
 }
@@ -92,17 +92,17 @@ export function evaluateProviderRoutes(brief, candidates = [], { priority = "qua
         !fresh(quote?.observedAt, now) || !(date(quote?.expiresAt) > now) ||
         date(quote?.expiresAt) <= date(quote?.observedAt))
       reasons.push("A current comparable total-job USD quote is missing or expired.");
-    if (benchmark?.suite !== benchmarkSuite || !source(benchmark?.source) || !fresh(benchmark?.measuredAt, now) ||
+    if (benchmark?.suite !== benchmarkSuite || !exactRequest(benchmark?.request, request) || !source(benchmark?.source) || !fresh(benchmark?.measuredAt, now) ||
         !Number.isSafeInteger(benchmark?.samples) || benchmark.samples < MIN_BENCHMARK_SAMPLES ||
         !finite(benchmark?.qualityScore) || benchmark.qualityScore < 0 || benchmark.qualityScore > 100 ||
         !finite(benchmark?.p50LatencyMs) || benchmark.p50LatencyMs <= 0)
-      reasons.push("A current comparable benchmark (same suite, at least 3 samples, quality and latency) is missing.");
+      reasons.push("A current comparable benchmark (same suite and request, at least 3 samples, quality and latency) is missing.");
     // Only retain decision metadata; do not carry credentials or arbitrary imported fields.
     return {
       provider, model, eligible: reasons.length === 0, reasons,
       capability: { supported: capability?.supported === true, source: clean(capability?.source).slice(0,1000), checkedAt: clean(capability?.checkedAt) },
       quote: { totalUsdCents: nonnegativeInt(quote?.totalUsdCents) ? quote.totalUsdCents : null, source: clean(quote?.source).slice(0,1000), observedAt: clean(quote?.observedAt), expiresAt: clean(quote?.expiresAt) },
-      benchmark: { suite: clean(benchmark?.suite), source: clean(benchmark?.source).slice(0,1000), measuredAt: clean(benchmark?.measuredAt), samples: nonnegativeInt(benchmark?.samples) ? benchmark.samples : null, qualityScore: finite(benchmark?.qualityScore) ? benchmark.qualityScore : null, p50LatencyMs: finite(benchmark?.p50LatencyMs) ? benchmark.p50LatencyMs : null }
+      benchmark: { suite: clean(benchmark?.suite), request: exactRequest(benchmark?.request, request) ? request : null, source: clean(benchmark?.source).slice(0,1000), measuredAt: clean(benchmark?.measuredAt), samples: nonnegativeInt(benchmark?.samples) ? benchmark.samples : null, qualityScore: finite(benchmark?.qualityScore) ? benchmark.qualityScore : null, p50LatencyMs: finite(benchmark?.p50LatencyMs) ? benchmark.p50LatencyMs : null }
     };
   });
   const metrics = {
