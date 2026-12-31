@@ -1,0 +1,62 @@
+{
+  "nodeId": "world-through-the-dust-duat/duat-s1-e001/storyboard",
+  "inputHash": "33a701eb7ee98820599ddc98ce0dc9567328ee1ef71e20b4c3e3eb664057d88b",
+  "kind": "textual-storyboard",
+  "status": "draft-evidence-only",
+  "input": [
+    {
+      "id": "duat-s1-e001-p001",
+      "number": 1,
+      "timeRange": "0–8s",
+      "shot": "Extreme close-up, low angle on cup rolling across polished stone",
+      "beat": "Cup circles twice and falls still; no score at first",
+      "audio": "Ceramic roll, final clink; hard cut to stillness",
+      "status": "Storyboard · textual draft"
+    },
+    {
+      "id": "duat-s1-e001-p002",
+      "number": 2,
+      "timeRange": "8–18s",
+      "shot": "Wide, symmetrical royal chamber; locked camera",
+      "beat": "Body beneath linen; physician checks breath; attendants freeze",
+      "audio": "Room tone drains; physician line lands dry",
+      "status": "Storyboard · textual draft"
+    },
+    {
+      "id": "duat-s1-e001-p003",
+      "number": 3,
+      "timeRange": "18–30s",
+      "shot": "Medium close-up on Pharaoh's face, then reverse to empty room",
+      "beat": "Pharaoh opens eyes and speaks; no living person reacts",
+      "audio": "Voice intimate and slightly detached; no echo effect",
+      "status": "Storyboard · textual draft"
+    },
+    {
+      "id": "duat-s1-e001-p004",
+      "number": 4,
+      "timeRange": "30–44s",
+      "shot": "Slow tilt from wrapped body to luminous bird-form",
+      "beat": "Ba rises, circles once; keep silhouette readable and restrained",
+      "audio": "One breath-like upper-register note; avoid generic ghost shimmer",
+      "status": "Storyboard · textual draft"
+    },
+    {
+      "id": "duat-s1-e001-p005",
+      "number": 5,
+      "timeRange": "44–62s",
+      "shot": "Two-shot composition: Pharaoh foreground, Henu at distant doorway",
+      "beat": "Henu enters frame; dialogue establishes passage, not erasure",
+      "audio": "Low water motif begins; subtle cloth movement",
+      "status": "Storyboard · textual draft"
+    },
+    {
+      "id": "duat-s1-e001-p006",
+      "number": 6,
+      "timeRange": "62–85s",
+      "shot": "Overhead on body and ba; slow pullback to doorway",
+      "beat": "Pharaoh reaches; hand passes through light; doorway appears",
+      "audio": "Linen, one low pulse, unresolved tail into EP002",
+      "status": "Storyboard · textual draft"
+    }
+  ]
+}

@@ -1701,3 +1701,10 @@
 - Updated annotation, storyboard, Season II state and continuity JSON v3.8.0. The shifting water reflection remains explicitly fictional.
 - Inventory: 58 standalone screenplay first drafts and 58 production packets; all unapproved. No generated media, recorded audio, playable render or published episode.
 - Next: inspect EP059 source mapping; no lamp-bearer identity or iconography until an exact composition/register is selected.
+
+### 2026-12-31 — Workflow restructuring / EP001 vertical proof
+- Paused repetitive native packet migrations at EP024; source inventory identifies 58 standalone packet and screenplay documents (not native approvals).
+- Added generated registry, scoped manifests, dependency graph, evidence-gated bounded dispatcher, and checkpointed proof runner. Fresh seed coverage remains 150 episodes (3×50), 760 textual panels, 150 source notes/continuity records, and 300 cue plans.
+- Produced and decoded an 85-second 1280×720, six-shot silent textual timing preview from the native Studio draft. Seven draft/preview stages have local receipts; canon approval is blocked; nine downstream stages wait.
+- EP001 alternate source branch differs from native opening. Preserve both; no canon selection or historical approval implied by preview. No paid generation, dialogue, score, final master, game build, or publication performed.
+- See `docs/gestation-engine.md` and `production/through-the-dust/ep001/status.json` for reproducibility and stage evidence.

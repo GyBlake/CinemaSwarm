@@ -1,0 +1,12 @@
+{
+  "nodeId": "world-through-the-dust-duat/duat-s1-e001/world",
+  "inputHash": "70c107167f7d6da2421bc0a3fdbe073d3066232ccec37461ab3732568ce2a198",
+  "kind": "world-contract",
+  "status": "draft-evidence-only",
+  "input": {
+    "id": "world-through-the-dust-duat",
+    "name": "Through the Dust: Duat",
+    "canon": "The canonical production source is the Through the Dust world package on the CinemaSwarm production branch. Preserve its world bible, character bible, cosmology source matrix, season architecture, episode dependency map, state ledgers, visual direction, audio plans, continuity ledger and production register as one world-bound dossier. Do not represent written shot plans or cue sheets as rendered media.",
+    "canonRules": "Keep all 150 episodes in three seasons of 50. Preserve the source package's documented cosmology and provenance. Distinguish scripts, textual shot plans, generated assets, rendered media and verified continuity as separate production states."
+  }
+}

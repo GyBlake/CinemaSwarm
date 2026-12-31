@@ -1,0 +1,19 @@
+{
+  "nodeId": "world-through-the-dust-duat/duat-s1-e001/source",
+  "inputHash": "a4dcfb8afcbfe7307cc7eab9045399dd8f17368d394942d7940b36e8fa5d2ae4",
+  "kind": "source-inventory",
+  "status": "draft-evidence-only",
+  "input": {
+    "episodeId": "duat-s1-e001",
+    "consolidatedScript": "seeds/through-the-dust-duat/opening-five-scripts.md",
+    "consolidatedSha256": "c3e11d942329aef4d9fea36b402f8ab76dfc27c38347c7093ffc5458f6dd47dd",
+    "alternateScript": {
+      "path": "seeds/through-the-dust-duat/scripts/season-1/EP001-the-last-breath.md",
+      "sha256": "ce00a04596c4fea2a0fc5bea8b12f62fdd4be578761feba46b234141e7119f9b"
+    },
+    "packetDocument": {
+      "path": "seeds/through-the-dust-duat/episode-production-packet-001.md",
+      "sha256": "90fdad4651e7edaaa01ea654d7479e765875b24e4636bcd459d360969183b815"
+    }
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "nodeId": "world-through-the-dust-duat/duat-s1-e001/packet",
+  "inputHash": "cbc61fea1a9265a07c741704d7fefb9f00820bfe91a114ac4c09b421a5c45945",
+  "kind": "production-packet",
+  "status": "draft-evidence-only",
+  "input": {
+    "packet": {
+      "id": "duat-production-packet-e001-v1",
+      "version": "0.1.0",
+      "worldId": "world-through-the-dust-duat",
+      "episodeId": "duat-s1-e001",
+      "title": "The Last Breath",
+      "runtimeTarget": "75–90 seconds",
+      "scriptStatus": "first-pass-draft-unapproved",
+      "evidenceStatus": "source-annotation-present-unmeasured",
+      "artStatus": "directional-draft-no-approved-or-generated-media",
+      "sourceAnnotationId": "duat-source-note-e001",
+      "sourceAnnotationStatus": "present-unreviewed",
+      "gameMechanic": {
+        "id": "BA-01",
+        "name": "Recognition and Return",
+        "type": "companion-observation / knowledge-unlock",
+        "status": "draft-not-playtested",
+        "playerExperience": [
+          "ba-visible-after-death",
+          "follow-one-orbit-around-bier",
+          "recognize-ba-as-an-aspect-of-the-same-person",
+          "threshold-becomes-perceptible-but-remains-closed"
+        ],
+        "rules": [
+          "ba-is-not-a-pet-or-weapon",
+          "ba-may-move-away-and-return",
+          "ba-cannot-carry-inventory-or-bypass-gates",
+          "pharaoh-remains-decision-maker",
+          "ignoring-ba-does-not-create-punitive-failure",
+          "modern-game-abstraction-not-ancient-ritual-claim"
+        ],
+        "stateFlags": {
+          "ba_visible": true,
+          "ba_recognized": true,
+          "threshold_sensed": true,
+          "threshold_open": false
+        },
+        "narrativePayoff": "Recognition supplies knowledge, not access."
+      },
+      "visualDirection": {
+        "status": "draft-not-art-approved",
+        "thesis": "Move from rigid royal order into uncertain perception without generic ghost fantasy.",
+        "keyBeats": [
+          "axial-symmetry-royal-chamber",
+          "still-camera-death-beat",
+          "shallow-focus-pharaoh-perception",
+          "restrained-ba-bird-silhouette-orbit",
+          "distant-henu-introduction",
+          "threshold-revealed-through-negative-space"
+        ],
+        "cameraGrammar": [
+          "low-close-up-cup",
+          "locked-symmetrical-wide-body",
+          "intimate-pharaoh-close-up",
+          "slow-ba-tilt",
+          "distant-henu-two-shot",
+          "overhead-pullback"
+        ],
+        "palette": [
+          "limestone",
+          "dark-wood",
+          "linen",
+          "muted-mineral-pigments",
+          "restrained-gold"
+        ],
+        "guardrails": [
+          "no-neon-portal",
+          "no-fabricated-hieroglyphs",
+          "no-generic-fantasy-armour",
+          "no-final-henu-face-or-costume-lock"
+        ],
+        "referenceIds": [
+          "REF-BA-001"
+        ],
+        "storyboardPanelIds": [
+          "duat-s1-e001-p001",
+          "duat-s1-e001-p002",
+          "duat-s1-e001-p003",
+          "duat-s1-e001-p004",
+          "duat-s1-e001-p005",
+          "duat-s1-e001-p006"
+        ]
+      },
+      "assetDependencies": [
+        {
+          "id": "ENV-001",
+          "name": "Royal Chamber",
+          "status": "planned-not-generated-not-approved"
+        },
+        {
+          "id": "CHR-001",
+          "name": "The Pharaoh",
+          "status": "planned-not-generated-not-approved"
+        },
+        {
+          "id": "CHR-002",
+          "name": "Henu",
+          "status": "planned-not-generated-not-approved"
+        },
+        {
+          "id": "CHR-003",
+          "name": "The ba",
+          "status": "planned-not-generated-not-approved"
+        },
+        {
+          "id": "PRP-002",
+          "name": "Henu's papyrus",
+          "status": "planned-not-generated-not-approved"
+        },
+        {
+          "id": "ONE-SHOT-CUP-001",
+          "name": "Cold-open cup",
+          "status": "planned-not-generated-not-approved"
+        }
+      ],
+      "continuity": {
+        "incoming": [
+          "Pharaoh has died; body remains in royal chamber",
+          "physician and attendants remain in living-world scene",
+          "personal name and historical identity unassigned",
+          "Henu not yet introduced"
+        ],
+        "outgoing": [
+          "Pharaoh perceives beyond body but remains connected to it",
+          "ba visible and makes one orbit; recognized as aspect of Pharaoh",
+          "Henu enters as fictional deceased lector-priest with rolled papyrus",
+          "first threshold visible but not opened or crossed",
+          "Pharaoh still asks to return to throne"
+        ],
+        "carryForwardLocks": [
+          "body remains in royal chamber unless transition accounts for it",
+          "carry Henu and papyrus forward",
+          "EP002 opens inside Threshold Hall reached through the EP001 entrance; its black-stone door is a separate inner gate",
+          "do not infer personal name, dynasty or reign",
+          "ba is not a combat companion or independent solver"
+        ],
+        "localChecks": {
+          "bodyBaDistinction": "PASS",
+          "henuFictionalStatus": "PASS",
+          "thresholdNotCrossed": "PASS",
+          "identityAndPeriodUnassigned": "PASS"
+        },
+        "localStatus": "PASS",
+        "crossEpisodeStatus": "PASS_EP001_TO_EP002"
+      },
+      "acceptance": {
+        "sourceAnnotation": "PRESENT_UNREVIEWED",
+        "gameMechanic": "DRAFT_NOT_PLAYTESTED",
+        "visualDirection": "DRAFT_NOT_ART_APPROVED",
+        "localContinuity": "PASS",
+        "crossEpisodeContinuity": "PASS",
+        "scriptApproval": "NOT_APPROVED",
+        "generatedMedia": 0,
+        "renderedMedia": 0
+      }
+    },
+    "continuity": [
+      {
+        "id": "duat-state-e001",
+        "worldId": "world-through-the-dust-duat",
+        "episodeId": "duat-s1-e001",
+        "characterId": "duat-character-pharaoh",
+        "stateScope": "character-and-world-delta",
+        "title": "EP 001 · The Last Breath",
+        "learningBeat": "Death as the beginning of a ritual passage; the ba is introduced as a mobile aspect, not a generic ghost.",
+        "changeNotes": "Pharaoh begins disoriented; ba is visible; Henu enters.",
+        "soundHandoff": "cup roll, room tone drains away, one low breath-like reed tone begins.",
+        "nextHook": "the first doorway appears.",
+        "runtimeTarget": "75–90 seconds",
+        "sourcePath": "seeds/through-the-dust-duat/season-1-state-ledger.md",
+        "sourceAudit": "STRUCTURAL PASS / EP001→EP002 HANDOFF RE-PERFORMED 2026-12-27 / CANON REVIEW UNMEASURED",
+        "status": "Imported draft continuity · unmeasured",
+        "createdAt": "2026-12-20T00:00:00.000Z"
+      }
+    ],
+    "source": {
+      "id": "duat-source-note-e001",
+      "worldId": "world-through-the-dust-duat",
+      "episodeId": "duat-s1-e001",
+      "episodeNumber": 1,
+      "title": "The Last Breath",
+      "learningClaim": "The ba is one aspect of personhood and is not a generic ghost or the whole person.",
+      "evidence": "MATERIAL EVIDENCE — British Museum EA61884, a wooden human-headed ba-bird figure dated 747–30 BCE. This is a later-period example, not a universal image. SCHOLARLY INTERPRETATION — the project source matrix distinguishes ba from ka, ren, shadow, heart and akh.",
+      "sources": [
+        {
+          "label": "British Museum guide, EA61884",
+          "url": "https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum_2.pdf#page=118"
+        },
+        {
+          "label": "Smarthistory, Ancient Egyptian mortuary texts",
+          "url": "https://smarthistory.org/ancient-egyptian-mortuary-texts-an-introduction/"
+        }
+      ],
+      "dramaticInvention": "The luminous ba rising as a visible duplicate, the physician's dialogue and the first threshold appearing are story devices.",
+      "openReview": "Select a period-specific ba witness if the final material-culture frame is not Late Period/Ptolemaic. Confirm the wording of the ba explanation against a primary text.",
+      "status": "UNMEASURED · human/specialist review required",
+      "sourcePath": "seeds/through-the-dust-duat/script-source-annotations-001-020.md",
+      "sourcePaths": []
+    },
+    "cues": [
+      {
+        "episodeId": "duat-s1-e001",
+        "worldId": "world-through-the-dust-duat",
+        "startSeconds": 0,
+        "durationSeconds": null,
+        "assetId": null,
+        "loop": true,
+        "duckUnderDialogue": true,
+        "approvalStatus": "Not recorded",
+        "sourceStatus": "plan-only",
+        "id": "duat-score-e001",
+        "title": "Duat continuous score plan · EP 001",
+        "category": "Score",
+        "notes": "",
+        "status": "Planned · not recorded",
+        "musicPresenceTarget": 0.9,
+        "sourcePath": "seeds/through-the-dust-duat/episode-audio-cue-sheet-001-150.md",
+        "timingSourcePath": "seeds/through-the-dust-duat/episode-audio-timing-map-001-150.md",
+        "motifContinuity": "Series-wide evolving score; episode handoff required"
+      },
+      {
+        "episodeId": "duat-s1-e001",
+        "worldId": "world-through-the-dust-duat",
+        "startSeconds": 0,
+        "durationSeconds": null,
+        "assetId": null,
+        "loop": true,
+        "duckUnderDialogue": true,
+        "approvalStatus": "Not recorded",
+        "sourceStatus": "plan-only",
+        "id": "duat-sfx-e001",
+        "title": "Duat sound design plan · EP 001",
+        "category": "SFX / Ambience",
+        "notes": "Runtime: ",
+        "status": "Planned · not recorded",
+        "sourcePath": "seeds/through-the-dust-duat/episode-sfx-ambience-cue-sheet-001-150.md",
+        "timingSourcePath": "seeds/through-the-dust-duat/episode-audio-timing-map-001-150.md",
+        "recordingStatus": "not-recorded"
+      }
+    ],
+    "assets": [
+      {
+        "id": "ENV-001",
+        "name": "Royal Chamber",
+        "status": "planned-not-generated-not-approved"
+      },
+      {
+        "id": "CHR-001",
+        "name": "The Pharaoh",
+        "status": "planned-not-generated-not-approved"
+      },
+      {
+        "id": "CHR-002",
+        "name": "Henu",
+        "status": "planned-not-generated-not-approved"
+      },
+      {
+        "id": "CHR-003",
+        "name": "The ba",
+        "status": "planned-not-generated-not-approved"
+      },
+      {
+        "id": "PRP-002",
+        "name": "Henu's papyrus",
+        "status": "planned-not-generated-not-approved"
+      },
+      {
+        "id": "ONE-SHOT-CUP-001",
+        "name": "Cold-open cup",
+        "status": "planned-not-generated-not-approved"
+      }
+    ]
+  }
+}

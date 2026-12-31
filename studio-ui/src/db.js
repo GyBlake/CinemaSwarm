@@ -45,6 +45,9 @@ import { DUAT_PRODUCTION_PACKET_022_V1, DUAT_PRODUCTION_PACKET_022_SOURCE } from
 import { DUAT_PRODUCTION_PACKET_023_V1, DUAT_PRODUCTION_PACKET_023_SOURCE } from "./seeds/duat-production-packet-023-v1.js";
 import { DUAT_PRODUCTION_PACKET_024_V1, DUAT_PRODUCTION_PACKET_024_SOURCE } from "./seeds/duat-production-packet-024-v1.js";
 
+import { DUAT_PACKET_MODULES } from "./seeds/duat-production-registry.generated.js";
+import { attachDraftPacket } from "./production-engine.js";
+
 const DB_NAME = "cinemaswarm-studio";
 const DB_VERSION = 5;
 const STORES = ["worlds", "characters", "episodes", "panels", "characterStates", "assets", "cues", "reviews", "agents"];
@@ -3204,6 +3207,32 @@ export async function initializeDatabase() {
       tx.onerror = () => reject(tx.error || new Error("EP024 production packet import failed."));
       tx.onabort = () => reject(tx.error || new Error("EP024 production packet import interrupted."));
     });
+  }
+
+  // Generic packet discovery for future episodes. Legacy migrations above
+  // preserve their specialized handoff semantics; new modules need no migration.
+  {
+    const [episodes, panels] = await Promise.all([listRecords("episodes"), listRecords("panels")]);
+    const episodeById = new Map(episodes.map(e => [e.id, e]));
+    const missing = [];
+    for (const packet of DUAT_PACKET_MODULES) {
+      const episode = episodeById.get(packet.episodeId);
+      // A restored backup may intentionally omit some or all seed episodes.
+      if (!episode) continue;
+      if (episode.worldId !== packet.worldId) throw new Error("Production packet refers to foreign episode: " + packet.id);
+      if (episode.productionPacket) continue;
+      const panelIds = new Set(panels.filter(p => p.episodeId === episode.id).map(p => p.id));
+      missing.push(attachDraftPacket(episode, packet, panelIds));
+    }
+    if (missing.length) {
+      const tx = db.transaction("episodes", "readwrite");
+      for (const episode of missing) tx.objectStore("episodes").put(episode);
+      await new Promise((resolve, reject) => {
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error || new Error("Generic packet import interrupted."));
+      });
+    }
   }
 
   // Import the generated First Threshold preview into the native Asset Library as pending review.

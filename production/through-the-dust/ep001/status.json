@@ -1,0 +1,179 @@
+{
+  "coverage": {
+    "episodes": 150,
+    "scripts": 150,
+    "textualPanels": 760,
+    "sourceAnnotations": 150,
+    "continuityRecords": 150,
+    "cuePlans": 300,
+    "structuredPackets": 24,
+    "sourcePacketDocuments": 58,
+    "verifiedPlayableMasters": 0,
+    "verifiedPublishedEpisodes": 0
+  },
+  "episode": "duat-s1-e001",
+  "issues": [
+    "alternate-script-requires-reconciliation"
+  ],
+  "scriptVariants": {
+    "studio": "duat-script-seed-v1.js#EP001",
+    "alternate": "seeds/through-the-dust-duat/scripts/season-1/EP001-the-last-breath.md"
+  },
+  "note": "Draft coverage only; no final media.",
+  "gateState": [
+    {
+      "id": "world-through-the-dust-duat/duat-s1-e001/source",
+      "stage": "source",
+      "kind": "source-inventory",
+      "status": "verified",
+      "reason": null,
+      "inputHash": "a4dcfb8afcbfe7307cc7eab9045399dd8f17368d394942d7940b36e8fa5d2ae4",
+      "receiptHash": "5f1c0c0ef4a3b47cfa94ef25a38f01ad26c09f05931b7645f49944bc04b1a60e"
+    },
+    {
+      "id": "world-through-the-dust-duat/duat-s1-e001/world",
+      "stage": "world",
+      "kind": "world-contract",
+      "status": "verified",
+      "reason": null,
+      "inputHash": "70c107167f7d6da2421bc0a3fdbe073d3066232ccec37461ab3732568ce2a198",
+      "receiptHash": "0135d509509a3be1e05ff82042365a1d8978e04cbdfd61878aa5c319400d995d"
+    },
+    {
+      "id": "world-through-the-dust-duat/duat-s1-e001/season",
+      "stage": "season",
+      "kind": "season-contract",
+      "status": "verified",
+      "reason": null,
+      "inputHash": "dfeebd6d93229cc03a565dc2d7aa19b88718e342c3a472eb70a3bc27719dd71e",
+      "receiptHash": "d51a95fe58ad404ddc40e4f3e61a9e1b3f55d17eb4df5a0898eda240bbda17f1"
+    },
+    {
+      "id": "world-through-the-dust-duat/duat-s1-e001/script",
+      "stage": "script",
+      "kind": "script-draft",
+      "status": "verified",
+      "reason": null,
+      "inputHash": "246a933a140dd0c972ab166e87618bec2e1698cd6f474812e0c9c190f7fee178",
+      "receiptHash": "93707f2adabcd3797e3cfc1f0f6dd9bf63910b0b14ce62013b8b2bfb21959e03"
+    },
+    {
+      "id": "world-through-the-dust-duat/duat-s1-e001/storyboard",
+      "stage": "storyboard",
+      "kind": "textual-storyboard",
+      "status": "verified",
+      "reason": null,
+      "inputHash": "33a701eb7ee98820599ddc98ce0dc9567328ee1ef71e20b4c3e3eb664057d88b",
+      "receiptHash": "9609921df336fd18a6e9a6e63cb67567993881984c3265d4c39ccc480d550e98"
+    },
+    {
+      "id": "world-through-the-dust-duat/duat-s1-e001/packet",
+      "stage": "packet",
+      "kind": "production-packet",
+      "status": "verified",
+      "reason": null,
+      "inputHash": "cbc61fea1a9265a07c741704d7fefb9f00820bfe91a114ac4c09b421a5c45945",
+      "receiptHash": "2278dae2eb488284aaab06c220c345514e44afe54d2be462224e9f6811d8890f"
+    },
+    {
+      "id": "world-through-the-dust-duat/duat-s1-e001/timing-preview",
+      "stage": "timing-preview",
+      "kind": "draft-preview",
+      "status": "verified",
+      "reason": null,
+      "inputHash": "caef416ab9dfed7d9bc8cf5b7b9e5dd76648096cbfaa938b249904aac528307c",
+      "receiptHash": "fac6f04867dcb52567bbd5f12bc234c43b65f35d0f1269092698536f8d0e714d"
+    },
+    {
+      "id": "world-through-the-dust-duat/duat-s1-e001/canon-approval",
+      "stage": "canon-approval",
+      "kind": "human-approval",
+      "status": "blocked",
+      "reason": "Reconcile alternate screenplay with Studio draft before canon lock",
+      "inputHash": "9931573aa0cb7ed3e530465bda84641a7efe765851763a6f23a4b8270312ce82",
+      "receiptHash": null
+    },
+    {
+      "id": "world-through-the-dust-duat/duat-s1-e001/historical-qa",
+      "stage": "historical-qa",
+      "kind": "specialist-approval",
+      "status": "waiting",
+      "reason": "Dependency not verified",
+      "inputHash": "de7a028c08b8648c9b547ae4c7a0d5ae35cd193a072b9bf349aa71bf9e7f9ece",
+      "receiptHash": null
+    },
+    {
+      "id": "world-through-the-dust-duat/duat-s1-e001/asset-generation",
+      "stage": "asset-generation",
+      "kind": "approved-visual-assets",
+      "status": "waiting",
+      "reason": "Dependency not verified",
+      "inputHash": "8b181abc9130a4b470f891f2d641b4a56cd1f7bd5d1c3f9f226e20068520d669",
+      "receiptHash": null
+    },
+    {
+      "id": "world-through-the-dust-duat/duat-s1-e001/audio-generation",
+      "stage": "audio-generation",
+      "kind": "approved-audio-stems",
+      "status": "waiting",
+      "reason": "Dependency not verified",
+      "inputHash": "c4c5d1c76d308141bd92f310183441b5e18b38f93f3c4e236f9c182263c2c26a",
+      "receiptHash": null
+    },
+    {
+      "id": "world-through-the-dust-duat/duat-s1-e001/shot-rendering",
+      "stage": "shot-rendering",
+      "kind": "rendered-shots",
+      "status": "waiting",
+      "reason": "Dependency not verified",
+      "inputHash": "07fd4a6a98c9cdc12093ec9f6d6a21216d44b8be6d5ebe413b8e11c618361c55",
+      "receiptHash": null
+    },
+    {
+      "id": "world-through-the-dust-duat/duat-s1-e001/assembly",
+      "stage": "assembly",
+      "kind": "episode-master",
+      "status": "waiting",
+      "reason": "Dependency not verified",
+      "inputHash": "ad8e03788fb60255d28f9e444d1a923b939c6762d90b33bd9a6805304e45ad1b",
+      "receiptHash": null
+    },
+    {
+      "id": "world-through-the-dust-duat/duat-s1-e001/master-qa",
+      "stage": "master-qa",
+      "kind": "master-qa",
+      "status": "waiting",
+      "reason": "Dependency not verified",
+      "inputHash": "8d666fd0aae72ba31a4be2eb9f8da290f5319840952c7a6689c6de36f365c96e",
+      "receiptHash": null
+    },
+    {
+      "id": "world-through-the-dust-duat/duat-s1-e001/archive",
+      "stage": "archive",
+      "kind": "archive-manifest",
+      "status": "waiting",
+      "reason": "Dependency not verified",
+      "inputHash": "997d969d9aed47e8ddfbc05152ab329ce8108e30137d6563a4da8571e95f9835",
+      "receiptHash": null
+    },
+    {
+      "id": "world-through-the-dust-duat/duat-s1-e001/delivery",
+      "stage": "delivery",
+      "kind": "publication-receipt",
+      "status": "waiting",
+      "reason": "Dependency not verified",
+      "inputHash": "ad16846af783a0cf9366ef32cc8aa0506b03814d1b37ccd626585d6ede66b4b0",
+      "receiptHash": null
+    },
+    {
+      "id": "world-through-the-dust-duat/duat-s1-e001/game-adaptation",
+      "stage": "game-adaptation",
+      "kind": "interactive-build",
+      "status": "waiting",
+      "reason": "Dependency not verified",
+      "inputHash": "b0dc1d17cef4f5b256efc53ff0a695289a8b848827360e2b8c712a63f4de0064",
+      "receiptHash": null
+    }
+  ],
+  "failures": []
+}

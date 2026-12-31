@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import "fake-indexeddb/auto";
+import { DUAT_SCRIPT_SEED_V1 } from "./seeds/duat-script-seed-v1.js";
+import { DUAT_PACKET_MODULES, DUAT_SOURCE_INVENTORY } from "./seeds/duat-production-registry.generated.js";
+import { compileEstate } from "./production-engine.js";
 import { initializeDatabase, listRecords, rebuildWorldContextIndexes, saveRecord } from "./db.js";
 
 test("full source import registers three isolated worlds and is idempotent", async () => {
@@ -206,10 +209,32 @@ test("Through the Dust imports 150 first-pass scripts and links every storyboard
   assert.ok(episodes.every((item) => item.canonicalScriptDraft && item.scriptWordCount > 0 && item.scriptStatus === "draft-incomplete-gate"));
   assert.ok(episodes.every((item) => item.scriptAudit.hasDialogue && item.scriptAudit.hasLearningFocus && item.scriptAudit.hasContinuityDelta && item.scriptAudit.hasSoundDirection));
   assert.equal(episodes.filter((item) => item.scriptAudit.hasEndHook).length, 149);
-  assert.equal(episodes.filter((item) => item.scriptAudit.hasFinalImage).length, 22);
-  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitSourceNote).length, 21);
-  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitGameMechanic).length, 21);
-  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitVisualDirection).length, 16);
+  // No mutable cumulative counters. Verify exact IDs, actual final-image text,
+  // and the source/packet/mechanic relations rather than just matching a count.
+  const seedById = new Map(DUAT_SCRIPT_SEED_V1.map(row => [row.id, row]));
+  for (const episode of episodes) {
+    const row = seedById.get(episode.id);
+    assert.equal(episode.canonicalScriptDraft, row.scriptText);
+    assert.equal(episode.scriptAudit.hasFinalImage, row.hasFinalImage, episode.id);
+    if (row.hasFinalImage) assert.ok(row.finalImage?.trim() || /\*\*final image:\*\*/i.test(row.scriptText), episode.id);
+    for (const flag of ["hasExplicitSourceNote", "hasExplicitGameMechanic", "hasExplicitVisualDirection"]) {
+      assert.equal(episode.scriptAudit[flag], row[flag], episode.id + ":" + flag);
+    }
+    if (row.hasExplicitSourceNote) assert.equal(row.sourceAnnotationId, episode.scriptSourceAnnotation.id);
+    if (row.hasExplicitGameMechanic) assert.equal(row.gameMechanicId, episode.gameMechanic.id);
+    if (row.productionPacketId) assert.equal(row.productionPacketId, episode.productionPacket.id);
+  }
+  for (const packet of DUAT_PACKET_MODULES) {
+    const e = episodes.find(e=>e.id===packet.episodeId);
+    assert.ok(e && e.productionPacket.id===packet.id);
+    assert.ok(packet.visualDirection.storyboardPanelIds.every(id=>e.storyboardPanelIds.includes(id)));
+  }
+  const compiled = compileEstate(first, world.id, {sourceInventory:DUAT_SOURCE_INVENTORY,packetModules:DUAT_PACKET_MODULES});
+  assert.equal(compiled.coverage.episodes, 150);
+  assert.equal(compiled.coverage.structuredPackets, DUAT_PACKET_MODULES.length);
+  assert.equal(compiled.coverage.sourcePacketDocuments, DUAT_SOURCE_INVENTORY.filter(s=>s.packetDocument).length);
+  assert.ok(compiled.manifests.every(m=>m.worldId===world.id && m.status==="planning-only-not-approved"));
+  assert.equal(compiled.coverage.verifiedPlayableMasters,0);
   assert.equal(episodes.filter((item) => item.scriptAudit.hasSceneHeading).length, 141);
   assert.equal(episodes.reduce((sum,item)=>sum+item.storyboardPanelCount,0), 760);
   assert.ok(episodes.every((item) => item.storyboardPanelIds.length === item.storyboardPanelCount));

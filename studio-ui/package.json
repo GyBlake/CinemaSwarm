@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test"
+    "test": "node scripts/generate-production-registry.mjs --check && node --test",
+    "production:registry": "node scripts/generate-production-registry.mjs",
+    "production:slice": "node scripts/production-slice.mjs",
+    "production:inspect": "node scripts/production-slice.mjs --inspect"
   },
   "dependencies": {
     "react": "^19.0.0",

@@ -4,6 +4,8 @@ import { getWorkspacePreference, initializeDatabase, readWorkspace, rebuildWorld
 import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
 import { unpackStudioAssetPack } from "./asset-pack.js";
 import { scopeWorkspaceToWorld } from "./world-scope.js";
+import { compileEstate, buildProductionGraph } from "./production-engine.js";
+import { DUAT_SOURCE_INVENTORY, DUAT_PACKET_MODULES } from "./seeds/duat-production-registry.generated.js";
 import { MEDIA_TASKS, buildMediaBrief, formatHiggsfieldHandoff } from "./media-engine.js";
 import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, PRODUCTION_MAP_DEPENDENCIES, PRODUCTION_MAP_NODES, PRODUCTION_MAP_STAGES, CINEMASWARM_CANONICAL_WORLDS, ROUTES, pageFromPath, pathForPage } from "./navigation.js";
 import { AGENT_GOVERNANCE_V1 } from "./seeds/agent-governance-v1.js";
@@ -1253,10 +1255,33 @@ function CloudWorkspace({
   </>;
 }
 
+function ProductionPlanning({ data, activeWorld }) {
+  const [selected, setSelected] = useState("");
+  if (activeWorld?.id !== "world-through-the-dust-duat") return null;
+  const estate = compileEstate(data, activeWorld.id, { sourceInventory:DUAT_SOURCE_INVENTORY, packetModules:DUAT_PACKET_MODULES });
+  if (!estate.manifests.length) return null;
+  const m = estate.manifests.find(x=>x.episodeId===selected) || estate.manifests[0];
+  const c = estate.coverage;
+  return <section className="production-map-shell" aria-label="Production evidence">
+    <div className="production-map-toolbar"><div className="production-map-title"><h2>Source-to-delivery planning</h2><p>Draft coverage and unresolved dependencies; no media or approval is inferred.</p></div>
+    <button className="button-secondary" onClick={()=>downloadText(JSON.stringify({manifest:m,graph:buildProductionGraph(m)},null,2),m.episodeId+"-production-manifest.json","application/json")}>Export episode manifest</button></div>
+    <div className="production-map-summary">
+      <div><b>{c.scripts}/{c.episodes}</b><span>script drafts</span></div>
+      <div><b>{c.structuredPackets}/{c.episodes}</b><span>structured packets</span></div>
+      <div><b>{c.sourcePacketDocuments}</b><span>source packet documents</span></div>
+      <div><b>{c.textualPanels}</b><span>textual panels</span></div>
+    </div>
+    <label>Episode <select value={m.episodeId} onChange={e=>setSelected(e.target.value)}>{estate.manifests.map(x=><option key={x.episodeId} value={x.episodeId}>EP{String(x.number).padStart(3,"0")} · {x.title}</option>)}</select></label>
+    <p>{m.issues.length ? m.issues.join(" · ") : "No structural planning gaps identified. Approval and media gates remain separate."}</p>
+    {m.number === 1 && <p><a href="/production/through-the-dust/ep001-timing-preview.mp4" target="_blank" rel="noreferrer">Watch EP001 silent textual timing preview (85 seconds)</a> · Draft, not final cinematic media.</p>}
+  </section>;
+}
+
 function Episodes({ data, activeWorld, onCreate, onSave, onDelete }) {
   const episodes = data.episodes.slice().sort((a, b) => a.number - b.number);
   return <>
     <PageHeader eyebrow={"WORLD / " + (activeWorld?.displayTitle || activeWorld?.name || "STORY ESTATE") + " / PRODUCTION"} title="Episodes" description="Track this world’s episodes from premise through storyboard, sound, review, and assembly." actions={<button className="button-primary" onClick={() => onCreate("episode")}>＋ New episode</button>} />
+    <ProductionPlanning data={data} activeWorld={activeWorld} />
     <div className="toolbar-row"><span className="toolbar-label">{episodes.length} EPISODES IN THIS ESTATE</span><span className="status-label">{activeWorld?.name || "No world selected"}</span></div>
     {episodes.length ? <div className="episode-list">{episodes.map((episode) => {
       const world = data.worlds.find((item) => item.id === episode.worldId);
@@ -1264,7 +1289,7 @@ function Episodes({ data, activeWorld, onCreate, onSave, onDelete }) {
       const cues = data.cues.filter((item) => item.episodeId === episode.id);
       return <article className="episode-row" key={episode.id}>
         <div className="episode-badge">E{String(episode.number).padStart(2, "0")}</div>
-        <div className="episode-row-main"><div className="card-kicker">{world?.name || "Unassigned world"} / SEASON 01</div><h3>{episode.title}</h3><p>{episode.synopsis}</p><div className="episode-meta"><span>{panels.length} panels</span><span>{cues.length} sound cues</span><span>{episode.targetRuntime || "Runtime unset"}</span></div></div>
+        <div className="episode-row-main"><div className="card-kicker">{world?.name || "Unassigned world"} / SEASON {String(episode.season || 1).padStart(2, "0")}</div><h3>{episode.title}</h3><p>{episode.synopsis}</p><div className="episode-meta"><span>{panels.length} panels</span><span>{cues.length} sound cues</span><span>{episode.targetRuntime || "Runtime unset"}</span></div></div>
         <div className="episode-row-status"><span className="status-label">{episode.status}</span><button className="button-secondary" onClick={() => onCreate("episode", episode)}>Edit</button><button className="subtle-danger" onClick={() => onDelete("episodes", episode.id)}>Delete</button></div>
       </article>;
     })}</div> : <EmptyState title="No episodes in this view" body="Create an episode and connect it to a world." action="Create episode" onClick={() => onCreate("episode")} />}

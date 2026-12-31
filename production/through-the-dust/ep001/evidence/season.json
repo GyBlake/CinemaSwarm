@@ -1,0 +1,258 @@
+{
+  "nodeId": "world-through-the-dust-duat/duat-s1-e001/season",
+  "inputHash": "dfeebd6d93229cc03a565dc2d7aa19b88718e342c3a472eb70a3bc27719dd71e",
+  "kind": "season-contract",
+  "status": "draft-evidence-only",
+  "input": [
+    {
+      "id": "duat-s1-e001",
+      "number": 1,
+      "title": "The Last Breath"
+    },
+    {
+      "id": "duat-s1-e002",
+      "number": 2,
+      "title": "Who Is Still Here?"
+    },
+    {
+      "id": "duat-s1-e003",
+      "number": 3,
+      "title": "The House of the Body"
+    },
+    {
+      "id": "duat-s1-e004",
+      "number": 4,
+      "title": "The Mouth Opens"
+    },
+    {
+      "id": "duat-s1-e005",
+      "number": 5,
+      "title": "The Two Companions"
+    },
+    {
+      "id": "duat-s1-e006",
+      "number": 6,
+      "title": "A Name Is a Door"
+    },
+    {
+      "id": "duat-s1-e007",
+      "number": 7,
+      "title": "The Dust Road"
+    },
+    {
+      "id": "duat-s1-e008",
+      "number": 8,
+      "title": "The First Ferryman"
+    },
+    {
+      "id": "duat-s1-e009",
+      "number": 9,
+      "title": "The River Beneath the River"
+    },
+    {
+      "id": "duat-s1-e010",
+      "number": 10,
+      "title": "Henu the Scribe"
+    },
+    {
+      "id": "duat-s1-e011",
+      "number": 11,
+      "title": "Not One Underworld"
+    },
+    {
+      "id": "duat-s1-e012",
+      "number": 12,
+      "title": "The Hidden Chamber"
+    },
+    {
+      "id": "duat-s1-e013",
+      "number": 13,
+      "title": "Twelve Divisions"
+    },
+    {
+      "id": "duat-s1-e014",
+      "number": 14,
+      "title": "The First Watch"
+    },
+    {
+      "id": "duat-s1-e015",
+      "number": 15,
+      "title": "Names of the Crew"
+    },
+    {
+      "id": "duat-s1-e016",
+      "number": 16,
+      "title": "The Oar That Remembers"
+    },
+    {
+      "id": "duat-s1-e017",
+      "number": 17,
+      "title": "The Sand That Eats Sound"
+    },
+    {
+      "id": "duat-s1-e018",
+      "number": 18,
+      "title": "The First Gate"
+    },
+    {
+      "id": "duat-s1-e019",
+      "number": 19,
+      "title": "Three Questions at the Threshold"
+    },
+    {
+      "id": "duat-s1-e020",
+      "number": 20,
+      "title": "The Watchers Who Do Not Sleep"
+    },
+    {
+      "id": "duat-s1-e021",
+      "number": 21,
+      "title": "A Lake of Knives"
+    },
+    {
+      "id": "duat-s1-e022",
+      "number": 22,
+      "title": "The Ferryman's Price"
+    },
+    {
+      "id": "duat-s1-e023",
+      "number": 23,
+      "title": "A Field Without Dawn"
+    },
+    {
+      "id": "duat-s1-e024",
+      "number": 24,
+      "title": "The Solar Boat"
+    },
+    {
+      "id": "duat-s1-e025",
+      "number": 25,
+      "title": "The Enemy in the Coil"
+    },
+    {
+      "id": "duat-s1-e026",
+      "number": 26,
+      "title": "No Blade Can Kill Chaos"
+    },
+    {
+      "id": "duat-s1-e027",
+      "number": 27,
+      "title": "The Ropes of Many Hands"
+    },
+    {
+      "id": "duat-s1-e028",
+      "number": 28,
+      "title": "The Second Hour"
+    },
+    {
+      "id": "duat-s1-e029",
+      "number": 29,
+      "title": "The Names Beneath the Sand"
+    },
+    {
+      "id": "duat-s1-e030",
+      "number": 30,
+      "title": "The Cartouche Cracked"
+    },
+    {
+      "id": "duat-s1-e031",
+      "number": 31,
+      "title": "The Third Hour"
+    },
+    {
+      "id": "duat-s1-e032",
+      "number": 32,
+      "title": "The Lake of Fire"
+    },
+    {
+      "id": "duat-s1-e033",
+      "number": 33,
+      "title": "The Ones Who Guard the Flame"
+    },
+    {
+      "id": "duat-s1-e034",
+      "number": 34,
+      "title": "A Voice from the Tomb"
+    },
+    {
+      "id": "duat-s1-e035",
+      "number": 35,
+      "title": "Bread for the Unseen"
+    },
+    {
+      "id": "duat-s1-e036",
+      "number": 36,
+      "title": "The Fourth Hour"
+    },
+    {
+      "id": "duat-s1-e037",
+      "number": 37,
+      "title": "The Sandbank of Sokar"
+    },
+    {
+      "id": "duat-s1-e038",
+      "number": 38,
+      "title": "The Serpent with No Face"
+    },
+    {
+      "id": "duat-s1-e039",
+      "number": 39,
+      "title": "The Weight of a Crown"
+    },
+    {
+      "id": "duat-s1-e040",
+      "number": 40,
+      "title": "The Fifth Hour"
+    },
+    {
+      "id": "duat-s1-e041",
+      "number": 41,
+      "title": "The Hall Before the Hall"
+    },
+    {
+      "id": "duat-s1-e042",
+      "number": 42,
+      "title": "The Witness of Thoth"
+    },
+    {
+      "id": "duat-s1-e043",
+      "number": 43,
+      "title": "A Feather in the Dark"
+    },
+    {
+      "id": "duat-s1-e044",
+      "number": 44,
+      "title": "The Sixth Hour"
+    },
+    {
+      "id": "duat-s1-e045",
+      "number": 45,
+      "title": "The Mummy in the Sun"
+    },
+    {
+      "id": "duat-s1-e046",
+      "number": 46,
+      "title": "The Hidden Renewal"
+    },
+    {
+      "id": "duat-s1-e047",
+      "number": 47,
+      "title": "A Name Returned"
+    },
+    {
+      "id": "duat-s1-e048",
+      "number": 48,
+      "title": "The Seventh Hour"
+    },
+    {
+      "id": "duat-s1-e049",
+      "number": 49,
+      "title": "The Night Is Not Empty"
+    },
+    {
+      "id": "duat-s1-e050",
+      "number": 50,
+      "title": "The First Half of the Night"
+    }
+  ]
+}

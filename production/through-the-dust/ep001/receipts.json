@@ -1,0 +1,65 @@
+[
+  {
+    "nodeId": "world-through-the-dust-duat/duat-s1-e001/source",
+    "inputHash": "a4dcfb8afcbfe7307cc7eab9045399dd8f17368d394942d7940b36e8fa5d2ae4",
+    "kind": "source-inventory",
+    "status": "verified",
+    "artifact": "production/through-the-dust/ep001/evidence/source.json",
+    "sha256": "45a020f8746a8455477f002b20ab7892e31fa47ef5701467a85706361606feca",
+    "verifier": "local-production-slice-v1"
+  },
+  {
+    "nodeId": "world-through-the-dust-duat/duat-s1-e001/world",
+    "inputHash": "70c107167f7d6da2421bc0a3fdbe073d3066232ccec37461ab3732568ce2a198",
+    "kind": "world-contract",
+    "status": "verified",
+    "artifact": "production/through-the-dust/ep001/evidence/world.json",
+    "sha256": "627d389baac868a11947513c3118b34a5c9fd4b1c1d9a90fb8d4b0f86ea02645",
+    "verifier": "local-production-slice-v1"
+  },
+  {
+    "nodeId": "world-through-the-dust-duat/duat-s1-e001/season",
+    "inputHash": "dfeebd6d93229cc03a565dc2d7aa19b88718e342c3a472eb70a3bc27719dd71e",
+    "kind": "season-contract",
+    "status": "verified",
+    "artifact": "production/through-the-dust/ep001/evidence/season.json",
+    "sha256": "1fd82a79ae6a04deff5267fb9f241e5f58d37a63c9d324e93d784f077f0ee422",
+    "verifier": "local-production-slice-v1"
+  },
+  {
+    "nodeId": "world-through-the-dust-duat/duat-s1-e001/script",
+    "inputHash": "246a933a140dd0c972ab166e87618bec2e1698cd6f474812e0c9c190f7fee178",
+    "kind": "script-draft",
+    "status": "verified",
+    "artifact": "production/through-the-dust/ep001/evidence/script.json",
+    "sha256": "8602e8e88ee0a13ad78077727d58c7416b05f2d52ef6e5e59cd681e6d45b9353",
+    "verifier": "local-production-slice-v1"
+  },
+  {
+    "nodeId": "world-through-the-dust-duat/duat-s1-e001/storyboard",
+    "inputHash": "33a701eb7ee98820599ddc98ce0dc9567328ee1ef71e20b4c3e3eb664057d88b",
+    "kind": "textual-storyboard",
+    "status": "verified",
+    "artifact": "production/through-the-dust/ep001/evidence/storyboard.json",
+    "sha256": "c1d32a25e345fb8d4a8003c0011c525db5cd70c299a96bb5154933bd4f79380a",
+    "verifier": "local-production-slice-v1"
+  },
+  {
+    "nodeId": "world-through-the-dust-duat/duat-s1-e001/packet",
+    "inputHash": "cbc61fea1a9265a07c741704d7fefb9f00820bfe91a114ac4c09b421a5c45945",
+    "kind": "production-packet",
+    "status": "verified",
+    "artifact": "production/through-the-dust/ep001/evidence/packet.json",
+    "sha256": "e386d461e0f4eb089e9156e44de54664f12eee77ccd063ba22eb57e4c7ccd268",
+    "verifier": "local-production-slice-v1"
+  },
+  {
+    "nodeId": "world-through-the-dust-duat/duat-s1-e001/timing-preview",
+    "inputHash": "caef416ab9dfed7d9bc8cf5b7b9e5dd76648096cbfaa938b249904aac528307c",
+    "kind": "draft-preview",
+    "status": "verified",
+    "artifact": "studio-ui/public/production/through-the-dust/ep001-timing-preview.mp4",
+    "sha256": "2259ad2dea927582b98dd8e423858c7e9185383e567b84c96ec73896ba531999",
+    "verifier": "local-production-slice-v1"
+  }
+]
