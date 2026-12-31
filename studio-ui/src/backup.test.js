@@ -87,7 +87,8 @@ test("backup archive contains every workspace registry and original media bytes"
     ...emptyWorkspace,
     worlds: [{ id: "world-1", name: "Test world" }],
     assets: [{ id: "asset-1", name: "seed.png", mime: "image/png", size: original.size, blob: original }],
-    agents: [AGENT_GOVERNANCE_V1.agents[0]]
+    agents: [AGENT_GOVERNANCE_V1.agents[0]],
+    productionRuns: [{ id: "run-1", worldId: "world-1", stageStates: {} }]
   };
   const bytes = await createWorkspaceBackup(workspace);
   const archive = unzipSync(bytes);
@@ -97,6 +98,7 @@ test("backup archive contains every workspace registry and original media bytes"
   assert.equal(manifest.version, 2);
   assert.equal(manifest.workspace.worlds[0].name, "Test world");
   assert.equal(manifest.workspace.agents[0].id, "agent-siren");
+  assert.equal(manifest.workspace.productionRuns[0].worldId, "world-1");
   assert.deepEqual(manifest.workspace.agents[0].jurisdiction.allowedDomains, ["companion", "assistant"]);
   assert.equal(manifest.mediaCount, 1);
   const mediaPath = manifest.workspace.assets[0].blobPath;
@@ -170,10 +172,12 @@ test("version 1 backup migrates forward with empty character registries", async 
   assert.equal(result.characters, 0);
   assert.equal(result.characterStates, 0);
   assert.equal(result.agents, 0);
+  assert.equal(result.productionRuns, 0);
   const restored = await readWorkspace();
   assert.deepEqual(restored.characters, []);
   assert.deepEqual(restored.characterStates, []);
   assert.deepEqual(restored.agents, []);
+  assert.deepEqual(restored.productionRuns, []);
 });
 
 

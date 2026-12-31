@@ -46,8 +46,8 @@ import { DUAT_PRODUCTION_PACKET_023_V1, DUAT_PRODUCTION_PACKET_023_SOURCE } from
 import { DUAT_PRODUCTION_PACKET_024_V1, DUAT_PRODUCTION_PACKET_024_SOURCE } from "./seeds/duat-production-packet-024-v1.js";
 
 const DB_NAME = "cinemaswarm-studio";
-const DB_VERSION = 5;
-const STORES = ["worlds", "characters", "episodes", "panels", "characterStates", "assets", "cues", "reviews", "agents"];
+const DB_VERSION = 6;
+const STORES = ["worlds", "characters", "episodes", "panels", "characterStates", "assets", "cues", "reviews", "agents", "productionRuns"];
 
 const seed = {
   worlds: [{
@@ -146,6 +146,22 @@ export async function saveRecord(storeName, record) {
     tx.oncomplete = () => resolve(record);
     tx.onerror = () => reject(tx.error || new Error("Could not save record."));
     tx.onabort = () => reject(tx.error || new Error("Save was interrupted."));
+  });
+}
+
+export async function saveWorkspaceBundle(bundle) {
+  const allowed = STORES.filter((name) => Array.isArray(bundle?.[name]) && bundle[name].length);
+  if (!allowed.length) throw new Error("The generated world package contains no records to save.");
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(allowed, "readwrite");
+    for (const storeName of allowed) {
+      const store = tx.objectStore(storeName);
+      for (const record of bundle[storeName]) store.put(record);
+    }
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error || new Error("The complete world could not be saved."));
+    tx.onabort = () => reject(tx.error || new Error("World save was interrupted; no partial bundle was committed."));
   });
 }
 

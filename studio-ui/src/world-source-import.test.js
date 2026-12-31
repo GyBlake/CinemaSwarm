@@ -206,10 +206,10 @@ test("Through the Dust imports 150 first-pass scripts and links every storyboard
   assert.ok(episodes.every((item) => item.canonicalScriptDraft && item.scriptWordCount > 0 && item.scriptStatus === "draft-incomplete-gate"));
   assert.ok(episodes.every((item) => item.scriptAudit.hasDialogue && item.scriptAudit.hasLearningFocus && item.scriptAudit.hasContinuityDelta && item.scriptAudit.hasSoundDirection));
   assert.equal(episodes.filter((item) => item.scriptAudit.hasEndHook).length, 149);
-  assert.equal(episodes.filter((item) => item.scriptAudit.hasFinalImage).length, 22);
-  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitSourceNote).length, 21);
-  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitGameMechanic).length, 21);
-  assert.equal(episodes.filter((item) => item.scriptAudit.hasExplicitVisualDirection).length, 16);
+  assert.deepEqual(episodes.filter((item) => item.scriptAudit.hasFinalImage).map(item => item.number), [...Array.from({length:24}, (_, i) => i + 1), 150]);
+  assert.deepEqual(episodes.filter((item) => item.scriptAudit.hasExplicitSourceNote).map(item => item.number), Array.from({length:24}, (_, i) => i + 1));
+  assert.deepEqual(episodes.filter((item) => item.scriptAudit.hasExplicitGameMechanic).map(item => item.number), Array.from({length:24}, (_, i) => i + 1));
+  assert.deepEqual(episodes.filter((item) => item.scriptAudit.hasExplicitVisualDirection).map(item => item.number), Array.from({length:19}, (_, i) => i + 6));
   assert.equal(episodes.filter((item) => item.scriptAudit.hasSceneHeading).length, 141);
   assert.equal(episodes.reduce((sum,item)=>sum+item.storyboardPanelCount,0), 760);
   assert.ok(episodes.every((item) => item.storyboardPanelIds.length === item.storyboardPanelCount));

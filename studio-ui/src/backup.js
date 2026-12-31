@@ -64,6 +64,7 @@ export async function restoreWorkspaceBackup(file) {
     if (!Array.isArray(sourceWorkspace.characterStates)) sourceWorkspace.characterStates = [];
   }
   if (!Array.isArray(sourceWorkspace.agents)) sourceWorkspace.agents = [];
+  if (!Array.isArray(sourceWorkspace.productionRuns)) sourceWorkspace.productionRuns = [];
   for (const store of STORE_NAMES) {
     const records = sourceWorkspace[store];
     if (!Array.isArray(records)) throw new Error("Backup is missing the " + store + " registry.");
@@ -87,6 +88,7 @@ export async function restoreWorkspaceBackup(file) {
     assets: restored.assets.length,
     cues: restored.cues.length,
     reviews: restored.reviews.length,
-    agents: restored.agents.length
+    agents: restored.agents.length,
+    productionRuns: restored.productionRuns.length
   };
 }

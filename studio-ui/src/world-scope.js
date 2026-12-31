@@ -27,5 +27,6 @@ export function scopeWorkspaceToWorld(workspace, worldId) {
     characterIds.has(item.characterId) || episodeIds.has(item.episodeId) || panelIds.has(item.panelId)
   );
   const agents = (workspace.agents || []).filter((item) => !item.worldId || item.worldId === worldId);
-  return { ...workspace, characters, episodes, panels, characterStates, assets, cues, reviews, agents };
+  const productionRuns = (workspace.productionRuns || []).filter((item) => item.worldId === worldId);
+  return { ...workspace, characters, episodes, panels, characterStates, assets, cues, reviews, agents, productionRuns };
 }
