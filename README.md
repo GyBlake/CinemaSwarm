@@ -165,3 +165,6 @@ This project is distributed under the **Eclipse Public License 2.0**. See [LICEN
 ## Canonical Studio integration candidate (2026-12-31)
 
 See [integration reconciliation](docs/canonical-studio-reconciliation-20261231.md) for pinned inputs, preserved world estates and verification boundaries. Nexus JSON intake via `python cinema_swarm.py --world-seed seed.json --dry-run` validates the envelope and previews the production request offline; register the seed as an isolated world package before live production. This does not assert imports of linked 3D assets or a finished playable master.
+
+### Mandatory world genesis gates
+Use `python cinema_swarm.py --audit-world --world seeds/<world>` to inspect all 15 domains. Live CLI production is blocked until Creator-approved readiness passes. Initialize a resumable evidence ledger via `--init-production --world seeds/<world>`. For Through the Dust, the target is automatically 150 episodes, across three seasons of 50. See [governance](docs/PRODUCTION_GOVERNANCE.md).

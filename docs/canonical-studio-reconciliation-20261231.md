@@ -20,3 +20,6 @@
 
 ## Verification and boundaries
 Run root npm test, npm run build, and Python pytest. Run browser smoke checks of each world card, episode directory, script, panel board, production run, backup/restore and Nexus query. Verify deployment ownership/config separately. No live paid generation, release render, site deployment, branch deletion or main merge was authorized by this candidate. Earlier November narrative kernel and MCP panel/provider-adapter branches diverged from the modern CLI; they are retained as separate review work, not implicitly merged or silently deleted. The branch is a reviewable integration candidate, not proof of a fully autonomous end-to-end film studio.
+
+## Mandatory governance reconciliation
+Recovered the independent CLI governance branch, including the fifteen-domain audit, receipt sequence, source maps, canonical indexes and workflow specs. Through the Dust retains its explicit 150-episode contract; no draft domain is promoted to approved. CLI governance is not yet a direct browser-to-render execution bridge.

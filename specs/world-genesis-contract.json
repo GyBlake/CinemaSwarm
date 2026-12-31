@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "approval_rule": "Each domain requires substantive content, source provenance, status=approved, and approval=creator before the world can pass genesis.",
+  "domains": {
+    "cosmology": {
+      "type": "text",
+      "minimum_characters": 240
+    },
+    "geography": {
+      "type": "list",
+      "minimum_entries": 3,
+      "minimum_characters_per_entry": 35
+    },
+    "history": {
+      "type": "list",
+      "minimum_entries": 5,
+      "minimum_characters_per_entry": 35
+    },
+    "ecology": {
+      "type": "list",
+      "minimum_entries": 3,
+      "minimum_characters_per_entry": 35
+    },
+    "peoples": {
+      "type": "list",
+      "minimum_entries": 3,
+      "minimum_characters_per_entry": 35
+    },
+    "culture": {
+      "type": "list",
+      "minimum_entries": 3,
+      "minimum_characters_per_entry": 35
+    },
+    "language": {
+      "type": "list",
+      "minimum_entries": 3,
+      "minimum_characters_per_entry": 35
+    },
+    "politics": {
+      "type": "list",
+      "minimum_entries": 3,
+      "minimum_characters_per_entry": 35
+    },
+    "economy": {
+      "type": "list",
+      "minimum_entries": 3,
+      "minimum_characters_per_entry": 35
+    },
+    "technology_or_magic": {
+      "type": "list",
+      "minimum_entries": 3,
+      "minimum_characters_per_entry": 35
+    },
+    "spirituality": {
+      "type": "list",
+      "minimum_entries": 3,
+      "minimum_characters_per_entry": 35
+    },
+    "conflict_system": {
+      "type": "list",
+      "minimum_entries": 3,
+      "minimum_characters_per_entry": 35
+    },
+    "narrative_engine": {
+      "type": "text",
+      "minimum_characters": 300
+    },
+    "visual_identity": {
+      "type": "text",
+      "minimum_characters": 240
+    },
+    "audio_identity": {
+      "type": "text",
+      "minimum_characters": 200
+    }
+  },
+  "note": "These are minimum structural thresholds, not a substitute for qualitative review. Domain content must be specific to the world, causally coherent, sourced, and canon-safe."
+}
