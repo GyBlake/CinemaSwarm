@@ -8,6 +8,7 @@ import { buildNexusSeedImport } from "./nexus-seed-import.js";
 import { buildCompleteWorldImport, validateCompleteWorldSeed } from "./world-generation.js";
 import { evaluateProductionRun } from "./production-orchestrator.js";
 import { MEDIA_TASKS, buildMediaBrief, formatHiggsfieldHandoff } from "./media-engine.js";
+import { evaluateProviderRoutes, parseCandidateEvidence, evidenceTemplate } from "./provider-routing.js";
 import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, PRODUCTION_MAP_DEPENDENCIES, PRODUCTION_MAP_NODES, PRODUCTION_MAP_STAGES, CINEMASWARM_CANONICAL_WORLDS, ROUTES, pageFromPath, pathForPage } from "./navigation.js";
 import { AGENT_GOVERNANCE_V1 } from "./seeds/agent-governance-v1.js";
 import { canTransitionAgentLifecycle, validateAgentProfile } from "./agent-governance.js";
@@ -1674,6 +1675,8 @@ function GenerationDesk({ data, onSave, activeWorld }) {
   const [durationSeconds, setDurationSeconds] = useState("8");
   const [resolution, setResolution] = useState("Provider default; choose from the live model catalog.");
   const [project, setProject] = useState("CinemaSwarm");
+  const [routePriority, setRoutePriority] = useState("quality");
+  const [candidateEvidence, setCandidateEvidence] = useState("");
   const [brief, setBrief] = useState(null);
   const [notice, setNotice] = useState("");
   const panels = data.panels.filter((panel) => !episodeId || panel.episodeId === episodeId);
@@ -1684,6 +1687,8 @@ function GenerationDesk({ data, onSave, activeWorld }) {
   useEffect(() => {
     if (!panels.some((panel) => panel.id === panelId)) setPanelId("");
   }, [episodeId, data.panels]);
+  // A previous review must not be mistaken for approval of edited inputs.
+  useEffect(() => { setBrief(null); }, [task, episodeId, panelId, characterIds, referenceAssetIds, prompt, continuity, negative, aspectRatio, durationSeconds, resolution, project, routePriority, candidateEvidence, activeWorld?.id]);
 
   async function compile() {
     try {
@@ -1691,6 +1696,7 @@ function GenerationDesk({ data, onSave, activeWorld }) {
         task, episodeId, panelId, characterIds, referenceAssetIds, prompt,
         continuity, negative, aspectRatio, durationSeconds, resolution, project
       }, data);
+      next.routeReview = evaluateProviderRoutes(next, parseCandidateEvidence(candidateEvidence), { priority: routePriority });
       setBrief(next);
       setNotice("Brief compiled. No provider job has been submitted.");
       const blob = new Blob([JSON.stringify(next, null, 2)], { type: "application/json" });
@@ -1713,6 +1719,7 @@ function GenerationDesk({ data, onSave, activeWorld }) {
   }
   function copyHandoff() {
     if (!brief) return;
+    if (brief.routeReview?.blockers.length) { setNotice("Resolve reference and request blockers before copying an execution handoff."); return; }
     navigator.clipboard?.writeText(formatHiggsfieldHandoff(brief))
       .then(() => setNotice("Provider handoff copied. Add the source files in Higgsfield before generating."))
       .catch(() => setNotice("Clipboard access is unavailable. Download the JSON brief instead."));
@@ -1721,7 +1728,7 @@ function GenerationDesk({ data, onSave, activeWorld }) {
   return <>
     <PageHeader eyebrow={"WORLD / " + (activeWorld?.displayTitle || activeWorld?.name || "STORY ESTATE") + " / MEDIA GENERATION"} title="Generation desk" description="Compile image, video, music, voice, sound, 3D and finishing briefs from this world’s cast, shots and assets." actions={<span className="provider-lockup">✧ HIGGSFIELD · PRIMARY MEDIA ENGINE</span>} />
     <div className="engine-banner">
-      <div><span className="eyebrow">ONE MEDIA WORKSPACE</span><h2>One creative control plane. One generation platform.</h2><p>CinemaSwarm owns story, canon, continuity and approvals. Higgsfield executes the media jobs. Finished outputs return to the Asset Library for review.</p></div>
+      <div><span className="eyebrow">MEDIA CONTROL PLANE</span><h2>One creative control plane. Evidence-gated model selection.</h2><p>Higgsfield remains the default execution workspace. Review comparable alternatives without abandoning canon, approvals or the current handoff.</p></div>
       <div className="engine-capabilities"><span>IMAGE</span><span>VIDEO</span><span>MUSIC</span><span>VOICE</span><span>SFX</span><span>3D</span><span>EDIT</span></div>
     </div>
     <div className="engine-layout">
@@ -1743,14 +1750,26 @@ function GenerationDesk({ data, onSave, activeWorld }) {
         <Field label="Creative / production prompt" value={prompt} onChange={setPrompt} textarea rows={6} placeholder={"Describe the image, shot, composition, camera movement, acting, score, voice performance, soundscape or 3D asset…"} required />
         <Field label="Continuity contract" value={continuity} onChange={setContinuity} textarea rows={3} />
         <Field label="Negative constraints" value={negative} onChange={setNegative} textarea rows={2} placeholder="What must not change or appear?" />
-        <div className="engine-actions"><button className="button-primary" onClick={compile}>✧ Compile Higgsfield brief</button><span>Compilation is local and does not spend credits.</span></div>
+        <div className="section-heading"><div><h2>Provider evaluation</h2></div></div>
+        <Field label="Selection priority" value={routePriority} onChange={setRoutePriority} select options={[{value:"quality",label:"Highest measured quality"},{value:"cost",label:"Lowest total USD quote"},{value:"latency",label:"Lowest measured latency"}]} />
+        <Field label="Comparable candidate evidence (optional JSON)" value={candidateEvidence} onChange={setCandidateEvidence} textarea rows={7} placeholder="Compile once to obtain the request-bound evidence template." />
+        <p>Supply current model capabilities, normalized USD quotes and comparable benchmark results. Do not enter credentials or private signed links. Empty evidence produces no recommendation.</p>
+        <div className="engine-actions"><button className="button-primary" onClick={compile}>✧ Compile brief and review</button><span>Local compilation only; does not spend credits.</span></div>
         {notice && <div className="inline-notice" role="status">{notice}</div>}
       </section>
       <aside className="engine-side">
         <div className="section-heading"><div><span className="eyebrow">02 / EXECUTION ROUTE</span><h2>Handoff protocol</h2></div></div>
         <ol className="engine-steps"><li><b>Compile here</b><span>Package story, cast, panel, references and continuity.</span></li><li><b>Open Higgsfield</b><span>Use the connected Higgsfield workspace in ChatGPT and select the live model for this task.</span></li><li><b>Upload references</b><span>Upload the chosen source files and bind provider media IDs. Local IDs do not transfer automatically.</span></li><li><b>Review the quote</b><span>Confirm model, settings and credit cost before submitting any paid job.</span></li><li><b>Import the result</b><span>Bring completed media back into this Studio's Asset Library, link it to the episode/panel and run review gates.</span></li></ol>
         <div className="engine-boundary"><b>Connection boundary</b><p>The ChatGPT Higgsfield connector is available here, but a private connector cannot be called directly by this browser app. This desk creates an auditable provider handoff rather than pretending to run a render from the Studio.</p></div>
-        {brief && <div className="engine-compiled"><span className="eyebrow">03 / COMPILED</span><b>{selectedTask?.label} · {brief.outputType.toUpperCase()}</b><p>{brief.episode?.title || "Unassigned episode"}{brief.panel ? " · "+brief.panel.title : ""}</p><div className="engine-compiled-meta"><span>{brief.characters.length} cast</span><span>{brief.references.length} refs</span><span>{brief.constraints.aspectRatio}</span></div><div className="engine-actions vertical"><button className="button-primary" onClick={copyHandoff}>Copy provider handoff</button><button className="button-secondary" onClick={downloadBrief}>Download JSON brief</button></div></div>}
+        {brief?.routeReview && <div className="engine-compiled">
+          <h3>Provider review</h3>
+          <b>{brief.routeReview.recommendation ? brief.routeReview.recommendation.provider + " · " + brief.routeReview.recommendation.model : brief.routeReview.status === "blocked" ? "Review blocked" : "Awaiting comparable evidence"}</b>
+          <p>Recommendation only. Operator-provided evidence is not independently verified. Higgsfield remains the current handoff; no provider switch or render is authorized.</p>
+          {brief.routeReview.blockers.map(reason => <p key={reason}>{reason}</p>)}
+          {brief.routeReview.candidates.map((candidate,i) => <div key={i}><b>{candidate.provider || "Unnamed provider"} · {candidate.model || "Unspecified model"}</b><p>{candidate.eligible ? "Comparable · $" + (candidate.quote.totalUsdCents / 100).toFixed(2) + " · Quality " + candidate.benchmark.qualityScore + "/100 · " + candidate.benchmark.p50LatencyMs + " ms p50" : candidate.reasons.join(" ")}</p></div>)}
+          <button className="button-secondary" onClick={() => downloadText(JSON.stringify(evidenceTemplate(brief),null,2), "cinemaswarm-provider-evidence-template.json", "application/json")}>Download evidence template</button>
+        </div>}
+        {brief && <div className="engine-compiled"><span className="eyebrow">03 / COMPILED</span><b>{selectedTask?.label} · {brief.outputType.toUpperCase()}</b><p>{brief.episode?.title || "Unassigned episode"}{brief.panel ? " · "+brief.panel.title : ""}</p><div className="engine-compiled-meta"><span>{brief.characters.length} cast</span><span>{brief.references.length} refs</span><span>{brief.constraints.aspectRatio}</span></div><div className="engine-actions vertical"><button className="button-primary" disabled={Boolean(brief.routeReview?.blockers.length)} onClick={copyHandoff}>Copy Higgsfield handoff</button><button className="button-secondary" onClick={downloadBrief}>Download JSON brief</button></div></div>}
       </aside>
     </div>
   </>;
