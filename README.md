@@ -4,6 +4,15 @@
 
 **What it produces:** a text-based, five-clip production packet with a connected storyline and scene-level production prompts. It **does not render video** or verify final visual identity consistency.
 
+## Repository applications
+
+This repository contains two separately runnable applications:
+
+- **CinemaSwarm CLI:** the original Python production-planning tool at the repository root.
+- **CinemaSwarm Studio 2.0:** the React/Vite production workspace in `studio-ui/`.
+
+For a separate Vercel Studio deployment, set the Vercel project's Root Directory to `studio-ui`. Do not use the repository root as the Studio app root: the Python requirements at the top level belong to the CLI, not the Vite frontend. The Studio's Vercel configuration is in `studio-ui/vercel.json`.
+
 ## Features
 
 - Modular agent tools for nine creative-production disciplines

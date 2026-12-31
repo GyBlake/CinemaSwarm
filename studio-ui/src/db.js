@@ -1,0 +1,538 @@
+import { JELANI_WORLD_SEED_001 } from "./seeds/jelani-world-seed-001.js";
+import { JELANI_CASTING_REFERENCE, JELANI_E01_SCREENPLAY } from "./seeds/jelani-production-v2.js";
+
+const DB_NAME = "cinemaswarm-studio";
+const DB_VERSION = 4;
+const STORES = ["worlds", "characters", "episodes", "panels", "characterStates", "assets", "cues", "reviews"];
+
+const seed = {
+  worlds: [{
+    id: "world-jelani",
+    name: "Jelani",
+    genre: "Afro-Caribbean mythic sci-fi fantasy",
+    logline: "A Maroon sea captain navigates a world where maritime power, cultivation, and the stars shape the high seas.",
+    canon: "Jelani is a locally prominent sovereign, unlicensed Maroon sea captain. His ambition is to dominate high-seas trade, not to rule territory or restore a flag. The Crown brands him a pirate; he initially rejects the label and later reclaims it as freedom rather than lawlessness. His innate astral maritime navigation develops through water, land, sky, celestial, dimensional, and destiny navigation. The Nexus System is private to Jelani and activates only at the established abyssal crossing. No other character knows about it.",
+    canonRules: "Jelani seeks dominance in high-seas trade, not flags, territory, or rulership.\nHe does not initially identify as a pirate; he later reclaims the label as freedom rather than lawlessness.\nAstral navigation progression is water → land → sky → celestial → dimensional → destiny.\nThe private Nexus System activates only at the established abyssal crossing.\nNo NPC or other character knows about Jelani’s System or transmigration.",
+    status: "Active",
+    createdAt: "2026-12-01T00:00:00.000Z"
+  }],
+  characters: [{
+    id: "character-jelani",
+    name: "Jelani",
+    role: "Maroon sea captain",
+    identity: "A locally prominent sovereign, unlicensed Maroon sea captain. His ambition is to dominate high-seas trade, not flags, territory, or rulership. The Crown brands him a pirate; he initially rejects the label and later reclaims it as freedom rather than lawlessness.",
+    canonicalAppearance: "Not established in this seed. Attach an approved canonical reference before locking appearance details. Do not invent facial, body, wardrobe, or equipment specifics.",
+    voice: "Not yet canonized. Link an approved voice reference when one is selected.",
+    abilities: "Astral maritime navigation progresses through water, land, sky, celestial, dimensional, and destiny navigation.",
+    relationships: "Record only explicitly established relationships and their current state. No relationship details are inferred by this seed.",
+    baselineWardrobe: "Not established in this seed.",
+    baselineEquipment: "Not established in this seed.",
+    notes: "The Nexus System is private to Jelani and activates only at the established abyssal crossing. No other character knows about Jelani's System or transmigration.",
+    status: "Active",
+    createdAt: "2026-12-01T00:00:00.000Z"
+  }],
+  episodes: [{
+    id: "jelani-s01-e05",
+    worldId: "world-jelani",
+    number: 5,
+    title: "Episode 05 · Working title",
+    synopsis: "Current production records cover the Breakwater auction, the registry loft, and the auction-platform bidding sequence.",
+    status: "In production",
+    targetRuntime: "6–8 min",
+    createdAt: "2026-12-01T00:00:00.000Z"
+  }],
+  characterStates: [],
+  panels: [
+    { id: "jelani-s01-e05-p001", episodeId: "jelani-s01-e05", number: 1, title: "What His Family Sold", beat: "Breakwater auction. The cost of the family's choice becomes visible.", shot: "Wide establishing frame, then a slow push toward the object on the block.", audio: "Low harbor wind, rope strain, distant auction murmur; score held beneath dialogue.", status: "In progress", createdAt: "2026-12-01T00:00:00.000Z" },
+    { id: "jelani-s01-e05-p002", episodeId: "jelani-s01-e05", number: 2, title: "The Smudge in the Deed", beat: "Registry loft. A small irregularity changes the meaning of the document.", shot: "Insert on the smudge, rack focus to the observer.", audio: "Paper friction, timber creak, restrained pulse in the low strings.", status: "In progress", createdAt: "2026-12-01T00:00:00.000Z" },
+    { id: "jelani-s01-e05-p003", episodeId: "jelani-s01-e05", number: 3, title: "Two Paddles, One Bid", beat: "Auction platform. Two bids converge and force a public choice.", shot: "Alternating medium close-ups; hold the final reaction before cutting.", audio: "Auction calls, crowd texture, score rises then drops at the choice.", status: "Planned", createdAt: "2026-12-01T00:00:00.000Z" }
+  ],
+  assets: [],
+  cues: [
+    { id: "cue-harbor-bed", title: "Breakwater harbor bed", category: "Ambience", episodeId: "jelani-s01-e05", panelId: "jelani-s01-e05-p001", notes: "Continuous harbor air, distant rigging, crowd wash. Duck under dialogue.", startSeconds: 0, durationSeconds: 480, gainDb: -24, fadeInSeconds: 4, fadeOutSeconds: 6, loop: true, duckUnderDialogue: true, assetId: null, status: "Briefed", createdAt: "2026-12-01T00:00:00.000Z" },
+    { id: "cue-auction-pulse", title: "Auction tension pulse", category: "Score", episodeId: "jelani-s01-e05", panelId: "jelani-s01-e05-p003", notes: "A restrained rhythmic pulse that rises with the bidding and leaves space for the reaction.", startSeconds: 25, durationSeconds: 105, gainDb: -16, fadeInSeconds: 8, fadeOutSeconds: 9, loop: false, duckUnderDialogue: true, assetId: null, status: "Briefed", createdAt: "2026-12-01T00:00:00.000Z" },
+    { id: "cue-breakwater-score-bed", title: "Breakwater score bed", category: "Score", episodeId: "jelani-s01-e05", panelId: "", notes: "Continuous restrained musical bed across the episode sequence. Let dialogue remain forward; shape the bed around transitions and emotional turns.", startSeconds: 0, durationSeconds: 480, gainDb: -20, fadeInSeconds: 12, fadeOutSeconds: 10, loop: true, duckUnderDialogue: true, assetId: null, status: "Briefed", createdAt: "2026-12-01T00:00:00.000Z" }
+  ],
+  reviews: [
+    { id: "review-p001-narrative", panelId: "jelani-s01-e05-p001", discipline: "Narrative", reviewer: "Narrative review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p001-visual", panelId: "jelani-s01-e05-p001", discipline: "Visual continuity", reviewer: "Visual continuity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p001-canon", panelId: "jelani-s01-e05-p001", discipline: "Canon integrity", reviewer: "Canon integrity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p002-narrative", panelId: "jelani-s01-e05-p002", discipline: "Narrative", reviewer: "Narrative review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p002-visual", panelId: "jelani-s01-e05-p002", discipline: "Visual continuity", reviewer: "Visual continuity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p002-canon", panelId: "jelani-s01-e05-p002", discipline: "Canon integrity", reviewer: "Canon integrity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p003-narrative", panelId: "jelani-s01-e05-p003", discipline: "Narrative", reviewer: "Narrative review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p003-visual", panelId: "jelani-s01-e05-p003", discipline: "Visual continuity", reviewer: "Visual continuity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" },
+    { id: "review-p003-canon", panelId: "jelani-s01-e05-p003", discipline: "Canon integrity", reviewer: "Canon integrity review", status: "Not reviewed", notes: "", updatedAt: "2026-12-01T00:00:00.000Z" }
+  ]
+};
+
+let dbPromise;
+function openDatabase() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      for (const name of STORES) {
+        if (!db.objectStoreNames.contains(name)) db.createObjectStore(name, { keyPath: "id" });
+      }
+      if (!db.objectStoreNames.contains("meta")) db.createObjectStore("meta", { keyPath: "id" });
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error("Could not open the Studio database."));
+  });
+  return dbPromise;
+}
+
+export async function listRecords(storeName) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const request = db.transaction(storeName, "readonly").objectStore(storeName).getAll();
+    request.onsuccess = () => resolve(request.result || []);
+    request.onerror = () => reject(request.error || new Error("Could not read " + storeName + "."));
+  });
+}
+
+export async function saveRecord(storeName, record) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, "readwrite");
+    tx.objectStore(storeName).put(record);
+    tx.oncomplete = () => resolve(record);
+    tx.onerror = () => reject(tx.error || new Error("Could not save record."));
+    tx.onabort = () => reject(tx.error || new Error("Save was interrupted."));
+  });
+}
+
+export async function removeRecord(storeName, id) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, "readwrite");
+    tx.objectStore(storeName).delete(id);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error || new Error("Could not delete record."));
+  });
+}
+
+export async function initializeDatabase() {
+  const db = await openDatabase();
+  const initialized = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("workspace-seeded-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read workspace metadata."));
+  });
+  if (!initialized) {
+    const tx = db.transaction([...STORES, "meta"], "readwrite");
+    for (const storeName of STORES) {
+      for (const item of seed[storeName] || []) tx.objectStore(storeName).put(item);
+    }
+    tx.objectStore("meta").put({ id: "workspace-seeded-v1", initializedAt: new Date().toISOString() });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error("Seed initialization interrupted."));
+    });
+  }
+  const panels = await listRecords("panels");
+  const reviews = await listRecords("reviews");
+  const missingCanonReviews = panels.filter((panel) => !reviews.some((review) => review.panelId === panel.id && review.discipline === "Canon integrity"));
+  if (missingCanonReviews.length) {
+    const tx = db.transaction("reviews", "readwrite");
+    for (const panel of missingCanonReviews) {
+      tx.objectStore("reviews").put({
+        id: "review-" + panel.id + "-canon",
+        panelId: panel.id,
+        discipline: "Canon integrity",
+        reviewer: "Canon integrity review",
+        status: "Not reviewed",
+        notes: "",
+        updatedAt: new Date().toISOString()
+      });
+    }
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error("Canon review migration interrupted."));
+    });
+  }
+  const charactersSeeded = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("character-seed-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read character seed metadata."));
+  });
+  if (!charactersSeeded) {
+    const existing = await listRecords("characters");
+    const tx = db.transaction(["characters", "meta"], "readwrite");
+    if (!existing.some((character) => character.id === "character-jelani")) {
+      tx.objectStore("characters").put(seed.characters[0]);
+    }
+    tx.objectStore("meta").put({ id: "character-seed-v1", initializedAt: new Date().toISOString() });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error("Character seed migration interrupted."));
+    });
+  }
+  const worldSeedApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("world-seed-001-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read world seed import metadata."));
+  });
+  if (!worldSeedApplied) {
+    const [worlds, characters, episodes, panels, reviews, characterStates] = await Promise.all([
+      listRecords("worlds"), listRecords("characters"), listRecords("episodes"),
+      listRecords("panels"), listRecords("reviews"), listRecords("characterStates")
+    ]);
+    const now = new Date().toISOString();
+    const oldWorld = worlds.find((item) => item.id === JELANI_WORLD_SEED_001.world.id);
+    const oldLegacyCanon = oldWorld?.canon && !oldWorld.canon.includes(JELANI_WORLD_SEED_001.world.canon)
+      ? oldWorld.canon : "";
+    const mergedRules = Array.from(new Set([
+      ...(oldWorld?.canonRules || "").split(/\r?\n/).filter(Boolean),
+      ...JELANI_WORLD_SEED_001.world.canonRules
+    ]));
+    const worldRecord = {
+      ...(oldWorld || {}),
+      ...JELANI_WORLD_SEED_001.world,
+      id: oldWorld?.id || JELANI_WORLD_SEED_001.world.id,
+      name: oldWorld?.name && oldWorld.name !== "Jelani" ? oldWorld.name : JELANI_WORLD_SEED_001.world.name,
+      displayTitle: JELANI_WORLD_SEED_001.world.displayTitle,
+      canon: [oldLegacyCanon, JELANI_WORLD_SEED_001.world.canon].filter(Boolean).join("\n\n"),
+      canonRules: mergedRules.join("\n"),
+      seedData: JELANI_WORLD_SEED_001.world.seedData,
+      seedVersion: JELANI_WORLD_SEED_001.version,
+      createdAt: oldWorld?.createdAt || now,
+      updatedAt: now
+    };
+
+    const characterMap = new Map(characters.map((item) => [item.id, item]));
+    const tx = db.transaction([...STORES, "meta"], "readwrite");
+    tx.objectStore("worlds").put(worldRecord);
+    for (const profile of JELANI_WORLD_SEED_001.characters) {
+      const existing = characterMap.get(profile.id);
+      const merged = existing ? {
+        ...existing,
+        ...profile,
+        id: profile.id,
+        createdAt: existing.createdAt || now,
+        updatedAt: now,
+        referenceAssetIds: existing.referenceAssetIds || [],
+        canonicalAppearance: existing.canonicalAppearance && !existing.canonicalAppearance.startsWith("Not established in this seed")
+          ? existing.canonicalAppearance : profile.canonicalAppearance,
+        voice: existing.voice && !existing.voice.startsWith("Not yet canonized")
+          ? existing.voice : profile.voice,
+        baselineWardrobe: existing.baselineWardrobe && !existing.baselineWardrobe.startsWith("Not established")
+          ? existing.baselineWardrobe : profile.baselineWardrobe,
+        baselineEquipment: existing.baselineEquipment && !existing.baselineEquipment.startsWith("Not established")
+          ? existing.baselineEquipment : profile.baselineEquipment
+      } : { ...profile, createdAt: now, updatedAt: now, referenceAssetIds: [] };
+      tx.objectStore("characters").put(merged);
+    }
+    const episodeMap = new Map(episodes.map((item) => [item.id, item]));
+    if (!episodeMap.has(JELANI_WORLD_SEED_001.episode.id)) {
+      tx.objectStore("episodes").put({ ...JELANI_WORLD_SEED_001.episode, createdAt: now, updatedAt: now });
+    }
+    const panelMap = new Map(panels.map((item) => [item.id, item]));
+    const reviewMap = new Map(reviews.map((item) => [item.id, item]));
+    for (const panel of JELANI_WORLD_SEED_001.panels) {
+      if (!panelMap.has(panel.id)) {
+        tx.objectStore("panels").put({ ...panel, createdAt: now, updatedAt: now });
+      }
+      for (const discipline of ["Narrative", "Canon integrity", "Visual continuity"]) {
+        const reviewId = "review-" + panel.id + "-" + discipline.toLowerCase().replaceAll(" ", "-");
+        if (!reviewMap.has(reviewId)) {
+          tx.objectStore("reviews").put({
+            id: reviewId, panelId: panel.id, discipline,
+            reviewer: discipline + " review", status: "Not reviewed",
+            notes: "Seed record created; no review has been performed.", updatedAt: now
+          });
+        }
+      }
+    }
+    if (!characterStates.some((item) => item.id === JELANI_WORLD_SEED_001.initialCharacterState.id)) {
+      tx.objectStore("characterStates").put({
+        ...JELANI_WORLD_SEED_001.initialCharacterState,
+        createdAt: now, updatedAt: now, assetIds: []
+      });
+    }
+    tx.objectStore("meta").put({
+      id: "world-seed-001-v1",
+      version: JELANI_WORLD_SEED_001.version,
+      sourceTitle: JELANI_WORLD_SEED_001.sourceTitle,
+      importedAt: now
+    });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("World Seed 001 import failed."));
+      tx.onabort = () => reject(tx.error || new Error("World Seed 001 import was interrupted."));
+    });
+  }
+
+  const productionSeedApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("jelani-production-v2");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read Jelani production seed metadata."));
+  });
+  if (!productionSeedApplied) {
+    const [worlds, characters, episodes, panels, assets, reviews, characterStates] = await Promise.all([
+      listRecords("worlds"), listRecords("characters"), listRecords("episodes"),
+      listRecords("panels"), listRecords("assets"), listRecords("reviews"), listRecords("characterStates")
+    ]);
+    const now = new Date().toISOString();
+    let castingAsset = assets.find((item) => item.id === JELANI_CASTING_REFERENCE.assetId);
+    if (!castingAsset || !(castingAsset.blob instanceof Blob)) {
+      const imageResponse = await fetch(JELANI_CASTING_REFERENCE.dataUri);
+      if (!imageResponse.ok) throw new Error("The approved Jelani casting reference preview could not be decoded.");
+      const blob = await imageResponse.blob();
+      castingAsset = {
+        ...(castingAsset || {}),
+        id: JELANI_CASTING_REFERENCE.assetId,
+        name: JELANI_CASTING_REFERENCE.name,
+        kind: JELANI_CASTING_REFERENCE.kind,
+        mime: JELANI_CASTING_REFERENCE.mime,
+        size: blob.size,
+        blob,
+        episodeId: castingAsset?.episodeId || "",
+        panelId: castingAsset?.panelId || "",
+        tags: ["Jelani", "character-reference", "approved-casting", "identity-anchor"],
+        source: JELANI_CASTING_REFERENCE.sourceManifest,
+        status: "Approved casting identity · display preview",
+        approvalStatus: JELANI_CASTING_REFERENCE.approvalStatus,
+        originalFile: JELANI_CASTING_REFERENCE.originalFile,
+        originalSha256: JELANI_CASTING_REFERENCE.originalSha256,
+        previewOnly: true,
+        wardrobeScope: "Royal-vision wardrobe only; not an opening-scene costume reference.",
+        createdAt: castingAsset?.createdAt || now,
+        updatedAt: now
+      };
+    }
+
+    const currentWorld = worlds.find((item) => item.id === JELANI_WORLD_SEED_001.world.id) || worlds[0];
+    const worldRecord = currentWorld ? {
+      ...JELANI_WORLD_SEED_001.world,
+      ...currentWorld,
+      seedData: currentWorld.seedData || JELANI_WORLD_SEED_001.world.seedData,
+      displayTitle: currentWorld.displayTitle || JELANI_WORLD_SEED_001.world.displayTitle,
+      canonRules: currentWorld.canonRules || JELANI_WORLD_SEED_001.world.canonRules,
+      updatedAt: currentWorld.updatedAt || now
+    } : { ...JELANI_WORLD_SEED_001.world, createdAt: now, updatedAt: now };
+
+    const characterMap = new Map(characters.map((item) => [item.id, item]));
+    const sourceJelani = characterMap.get("character-jelani")
+      || JELANI_WORLD_SEED_001.characters.find((item) => item.id === "character-jelani");
+    if (!sourceJelani) throw new Error("Jelani's character profile is missing; production seed cannot attach the approved reference.");
+    const referenceAssetIds = Array.from(new Set([...(sourceJelani.referenceAssetIds || []), JELANI_CASTING_REFERENCE.assetId]));
+    const jelaniRecord = {
+      ...sourceJelani,
+      referenceAssetIds,
+      visualIdentityLock: {
+        status: "APPROVED PRIMARY CASTING IDENTITY",
+        referenceAssetId: JELANI_CASTING_REFERENCE.assetId,
+        originalFile: JELANI_CASTING_REFERENCE.originalFile,
+        originalSha256: JELANI_CASTING_REFERENCE.originalSha256,
+        sourceManifest: JELANI_CASTING_REFERENCE.sourceManifest,
+        scope: "Preserve the recognizable face and actor identity. The approved image's royal-vision wardrobe is not the fisherman-era costume.",
+        unapproved: ["opening fisherman wardrobe", "voice identity", "supporting-cast reference images", "individual turnaround approvals"]
+      },
+      updatedAt: now
+    };
+
+    const seededEpisode = episodes.find((item) => item.id === JELANI_WORLD_SEED_001.episode.id)
+      || JELANI_WORLD_SEED_001.episode;
+    const episodeRecord = {
+      ...seededEpisode,
+      screenplay: seededEpisode.screenplay || JELANI_E01_SCREENPLAY,
+      screenplayStatus: seededEpisode.screenplayStatus || JELANI_E01_SCREENPLAY.status,
+      updatedAt: now
+    };
+    const screenplay = episodeRecord.screenplay;
+    const episodeScenes = screenplay?.scenes || JELANI_E01_SCREENPLAY.scenes;
+
+    const panelMap = new Map(panels.map((item) => [item.id, item]));
+    const reviewIds = new Set(reviews.map((item) => item.id));
+    const tx = db.transaction(["worlds", "characters", "episodes", "panels", "assets", "reviews", "characterStates", "meta"], "readwrite");
+    tx.objectStore("worlds").put(worldRecord);
+    for (const profile of JELANI_WORLD_SEED_001.characters) {
+      if (!characterMap.has(profile.id)) {
+        tx.objectStore("characters").put({ ...profile, createdAt: now, updatedAt: now, referenceAssetIds: [] });
+      }
+    }
+    tx.objectStore("characters").put(jelaniRecord);
+    tx.objectStore("episodes").put(episodeRecord);
+    tx.objectStore("assets").put(castingAsset);
+
+    for (const scene of episodeScenes) {
+      const panelId = "jelani-s01-e01-p" + String(scene.number).padStart(3, "0");
+      const existingPanel = panelMap.get(panelId)
+        || JELANI_WORLD_SEED_001.panels.find((item) => item.id === panelId);
+      if (!existingPanel) continue;
+      tx.objectStore("panels").put({
+        ...existingPanel,
+        scriptSceneId: scene.id,
+        cameraPlan: existingPanel.cameraPlan || scene.camera,
+        screenplayRevision: screenplay.revision || JELANI_E01_SCREENPLAY.revision,
+        createdAt: existingPanel.createdAt || now,
+        updatedAt: now
+      });
+      for (const discipline of ["Narrative", "Canon integrity", "Visual continuity"]) {
+        const reviewId = "review-" + panelId + "-" + discipline.toLowerCase().replaceAll(" ", "-");
+        if (!reviewIds.has(reviewId)) {
+          tx.objectStore("reviews").put({
+            id: reviewId,
+            panelId,
+            discipline,
+            reviewer: discipline + " review",
+            status: "Not reviewed",
+            notes: "Production seed repair added this missing review gate; no review has been performed.",
+            createdAt: now,
+            updatedAt: now
+          });
+          reviewIds.add(reviewId);
+        }
+      }
+    }
+    if (!characterStates.some((item) => item.id === JELANI_WORLD_SEED_001.initialCharacterState.id)) {
+      tx.objectStore("characterStates").put({
+        ...JELANI_WORLD_SEED_001.initialCharacterState,
+        createdAt: now,
+        updatedAt: now,
+        assetIds: []
+      });
+    }
+    tx.objectStore("meta").put({
+      id: "jelani-production-v2",
+      version: 2,
+      screenplayId: JELANI_E01_SCREENPLAY.id,
+      castingAssetId: JELANI_CASTING_REFERENCE.assetId,
+      castingOriginalSha256: JELANI_CASTING_REFERENCE.originalSha256,
+      importedAt: now
+    });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("Jelani production seed import failed."));
+      tx.onabort = () => reject(tx.error || new Error("Jelani production seed import was interrupted."));
+    });
+  }
+
+  const imageApprovalSeedApplied = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("image-approval-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read image approval migration metadata."));
+  });
+  if (!imageApprovalSeedApplied) {
+    const assets = await listRecords("assets");
+    const now = new Date().toISOString();
+    const tx = db.transaction(["assets", "meta"], "readwrite");
+    for (const asset of assets) {
+      if (asset.kind !== "Image") continue;
+      const isApprovedCasting = asset.id === JELANI_CASTING_REFERENCE.assetId
+        || asset.approvalStatus === "APPROVED PRIMARY CASTING IDENTITY";
+      const imageApprovalStatus = asset.imageApprovalStatus
+        || (isApprovedCasting ? "Approved" : "Pending review");
+      const history = [...(asset.imageApprovalHistory || [])];
+      if (isApprovedCasting && history.length === 0) {
+        history.push({
+          id: "image-approval-casting-manifest-v1",
+          from: "Recovered",
+          to: "Approved",
+          at: asset.approvedAt || now,
+          reviewer: "Recovered approval manifest",
+          notes: "Primary casting identity approval recovered from " + JELANI_CASTING_REFERENCE.sourceManifest
+            + ". Original master SHA-256: " + JELANI_CASTING_REFERENCE.originalSha256
+            + ". This local asset is a display-sized preview derivative, not the full-resolution master."
+        });
+      }
+      tx.objectStore("assets").put({
+        ...asset,
+        imageApprovalStatus,
+        imageApprovalHistory: history,
+        imageApprovalUpdatedAt: asset.imageApprovalUpdatedAt || (history.length ? history[history.length - 1].at : ""),
+        approvedAt: imageApprovalStatus === "Approved" ? (asset.approvedAt || history[history.length - 1]?.at || now) : null,
+        ...(isApprovedCasting ? {
+          assetRole: asset.assetRole || "Character reference",
+          characterId: asset.characterId || "character-jelani"
+        } : {})
+      });
+    }
+    tx.objectStore("meta").put({ id: "image-approval-v1", version: 1, migratedAt: now });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("Image approval migration failed."));
+      tx.onabort = () => reject(tx.error || new Error("Image approval migration was interrupted."));
+    });
+  }
+
+  const scoreSeeded = await new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("score-bed-seed-v1");
+    request.onsuccess = () => resolve(Boolean(request.result));
+    request.onerror = () => reject(request.error || new Error("Could not read soundtrack seed metadata."));
+  });
+  if (!scoreSeeded) {
+    const tx = db.transaction(["cues", "meta"], "readwrite");
+    tx.objectStore("cues").put(seed.cues.find((cue) => cue.id === "cue-breakwater-score-bed"));
+    tx.objectStore("meta").put({ id: "score-bed-seed-v1", initializedAt: new Date().toISOString() });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error("Soundtrack seed migration interrupted."));
+    });
+  }
+  return Object.fromEntries(await Promise.all(STORES.map(async name => [name, await listRecords(name)])));
+}
+
+export async function readWorkspace() {
+  return Object.fromEntries(await Promise.all(STORES.map(async name => [name, await listRecords(name)])));
+}
+
+export const STORE_NAMES = STORES;
+
+export async function replaceWorkspace(workspace) {
+  for (const storeName of STORES) {
+    if (!Array.isArray(workspace?.[storeName])) {
+      throw new Error("Workspace backup is missing the " + storeName + " registry.");
+    }
+    const ids = new Set();
+    for (const record of workspace[storeName]) {
+      if (!record || typeof record.id !== "string" || !record.id.trim()) {
+        throw new Error("Invalid record in " + storeName + ".");
+      }
+      if (ids.has(record.id)) throw new Error("Duplicate record ID in " + storeName + ": " + record.id);
+      ids.add(record.id);
+    }
+  }
+  const db = await openDatabase();
+  const tx = db.transaction([...STORES, "meta"], "readwrite");
+  for (const storeName of STORES) {
+    const objectStore = tx.objectStore(storeName);
+    objectStore.clear();
+    for (const record of workspace[storeName]) objectStore.put(record);
+  }
+  tx.objectStore("meta").put({ id: "workspace-seeded-v1", initializedAt: new Date().toISOString(), restoredAt: new Date().toISOString() });
+  tx.objectStore("meta").put({ id: "score-bed-seed-v1", initializedAt: new Date().toISOString(), restoredAt: new Date().toISOString() });
+  tx.objectStore("meta").put({ id: "character-seed-v1", initializedAt: new Date().toISOString(), restoredAt: new Date().toISOString() });
+  await new Promise((resolve, reject) => {
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error || new Error("Workspace restore failed."));
+    tx.onabort = () => reject(tx.error || new Error("Workspace restore was interrupted."));
+  });
+}
+
+export async function getWorkspacePreference(key) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const request = db.transaction("meta", "readonly").objectStore("meta").get("preference:" + key);
+    request.onsuccess = () => resolve(request.result?.value ?? null);
+    request.onerror = () => reject(request.error || new Error("Could not read workspace preference."));
+  });
+}
+
+export async function setWorkspacePreference(key, value) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("meta", "readwrite");
+    tx.objectStore("meta").put({ id: "preference:" + key, value, updatedAt: new Date().toISOString() });
+    tx.oncomplete = () => resolve(value);
+    tx.onerror = () => reject(tx.error || new Error("Could not save workspace preference."));
+    tx.onabort = () => reject(tx.error || new Error("Preference update was interrupted."));
+  });
+}
