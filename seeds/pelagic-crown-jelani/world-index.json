@@ -1,0 +1,122 @@
+{
+  "world_id": "world-pelagic-crown-jelani",
+  "title": "The Pelagic Crown: Jelani's Unwritten Rank",
+  "multiverse_role": "member_world",
+  "isolation": {
+    "namespace": "world-pelagic-crown-jelani",
+    "shares_only": "CinemaSwarm production infrastructure and multiverse orchestration interfaces",
+    "forbidden_world_ids": [
+      "world-nexus-genesis",
+      "world-transmigration-phantom-kernel"
+    ],
+    "never_import": [
+      "D-7",
+      "Phantom Kernel",
+      "Valley of Sovereigns",
+      "Cydonia",
+      "MNPP",
+      "Synchron"
+    ],
+    "never_export_to_other_worlds": [
+      "Jelani",
+      "Amina",
+      "The Crown",
+      "Pelagic Crown archipelago",
+      "Jelani-specific system mechanics"
+    ]
+  },
+  "premise": "The Creator-authored world seed and Jelani canon are recorded in series.txt. This structured dossier is intentionally unmeasured until each genesis domain is developed and Creator-approved.",
+  "canon_locks": [],
+  "genesis": {
+    "cosmology": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "geography": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "history": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "ecology": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "peoples": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "culture": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "language": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "politics": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "economy": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "technology_or_magic": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "spirituality": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "conflict_system": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "narrative_engine": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "visual_identity": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "audio_identity": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    }
+  }
+}

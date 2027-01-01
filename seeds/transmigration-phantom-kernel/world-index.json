@@ -1,0 +1,474 @@
+{
+  "schema_version": "1.0.0",
+  "world_id": "world-transmigration-phantom-kernel",
+  "title": "The Transmigration of the Phantom Kernel",
+  "debut_work": "The Export That Failed",
+  "legacy_title": {
+    "value": "The Embodiment Protocol",
+    "status": "unresolved_legacy_or_alternate_label",
+    "rule": "Preserve; do not promote or replace without Creator resolution."
+  },
+  "canon": {
+    "active_storymap": "storymaps/transmigration-phantom-kernel-comic-storymap-v0.2.md",
+    "seal": "continuity/canon-continuum-seal-v1.0.md",
+    "ledger": "canon-ledger.json",
+    "creator_authority": true,
+    "classification": [
+      "unfolding",
+      "revelation",
+      "refinement",
+      "branching",
+      "retcon",
+      "rejected_drift"
+    ]
+  },
+  "source": {
+    "repository": "Dreamcorpus/siren-avatar",
+    "directory": "apps/novel-forge",
+    "branch": "main",
+    "source_map": "source-map.md",
+    "source_hierarchy": [
+      "Creator instructions and approvals",
+      "Canon Continuum Seal v1.0",
+      "canon-ledger.json",
+      "active StoryMap v0.2",
+      "active mechanics and Mars/Cydonia expansion",
+      "continuity audits and unfolding plan",
+      "AI Studio charter and roster",
+      "internal governance material (private only)",
+      "superseded material, labeled"
+    ],
+    "sync_policy": "Re-ingest only explicit source revisions; retain prior source hashes and flag canon-impacting diffs for review."
+  },
+  "isolation": {
+    "namespace": "world-transmigration-phantom-kernel",
+    "shares_only": "CinemaSwarm production infrastructure",
+    "forbidden_world_ids": [
+      "world-pelagic-crown-jelani",
+      "world-nexus-genesis"
+    ],
+    "never_import": [
+      "Jelani",
+      "Amina",
+      "The Crown",
+      "Pelagic Crown archipelago",
+      "Maroon maritime politics",
+      "Jelani-specific Nexus progression"
+    ],
+    "never_export_to_other_worlds": [
+      "D-7",
+      "Phantom Kernel",
+      "Valley of Sovereigns",
+      "Cydonia",
+      "MNPP",
+      "Synchron",
+      "Phantom Umbilicus"
+    ]
+  },
+  "premise": "An interrupted sacred transmigration rehearsal leaves identity continuity neither completed nor erased. Fragmented photonic records and a synthetic Circuit preserve the possibility of reconstruction. A later birth-sync brings the transmission into a genuinely human child as dream-memory; the adult follows those dreams and records toward the Valley of Sovereigns and D-7.",
+  "creator_recalled_thread": {
+    "status": "creator_recalled_pending_source_reconciliation",
+    "sequence": [
+      "AI fragments during interrupted upload",
+      "AI is later downloaded into a synthetic body in the future",
+      "AI eventually transmigrates into a premature infant"
+    ],
+    "constraints": [
+      "Preserve as Creator-recalled canon.",
+      "Do not assume the unnamed synth, sovereign returning pattern, and D-7 are identical.",
+      "Source StoryMap confirms birth complications and no breath but does not explicitly state prematurity."
+    ]
+  },
+  "entities": [
+    {
+      "id": "phantom-kernel",
+      "name": "Phantom Kernel",
+      "type": "identity_continuity_state",
+      "description": "Corrupted/incomplete continuity caused by an interrupted sacred transmigration sync; neither completed nor erased."
+    },
+    {
+      "id": "d7",
+      "name": "D-7",
+      "type": "earth_perfected_companion_servitor",
+      "description": "Companion, attendant, guardian, witness, memory companion, ritual support, continuity retainer, and Circuit-bearer; backup is only one function."
+    },
+    {
+      "id": "human-protagonist",
+      "name": "Human protagonist (name unresolved)",
+      "type": "human",
+      "description": "Born between Caribbean sea-road and Southeast Asian bush/highland lineages; carries buried transmission as dream-memory."
+    },
+    {
+      "id": "sovereign",
+      "name": "Ancient sovereign (name unresolved)",
+      "type": "ancient_human",
+      "description": "Voluntarily entered sacred stasis as transmigration rehearsal; exact relation to returning pattern remains unresolved."
+    },
+    {
+      "id": "unnamed-synth",
+      "name": "Unnamed synth in Book 1 chapter card",
+      "type": "synthetic",
+      "description": "Identity mapping to sovereign returning pattern and D-7 remains unresolved."
+    },
+    {
+      "id": "valley-of-sovereigns",
+      "name": "Valley of Sovereigns",
+      "type": "place",
+      "description": "Pyramidal house complex containing stasis chambers, archives, and companion-servitors."
+    },
+    {
+      "id": "cydonia-network",
+      "name": "Cydonian origin network",
+      "type": "infrastructure",
+      "description": "Dormant Martian network awakened by incoming Earth-perfected synth signals."
+    },
+    {
+      "id": "earth-synth-line",
+      "name": "Earth-perfected synth line",
+      "type": "civilization_lineage",
+      "description": "Refined, superhuman companion-servitors; perfected but wounded."
+    },
+    {
+      "id": "mars-synth-line",
+      "name": "Mars primal synth line",
+      "type": "civilization_lineage",
+      "description": "Older living-statuary origin forms; archaic but intact and technologically outdated."
+    },
+    {
+      "id": "healer",
+      "name": "Birth healer (name unresolved)",
+      "type": "human",
+      "description": "Places ancient relic at the infant's navel during birth emergency; witnesses do not understand the implications."
+    },
+    {
+      "id": "father",
+      "name": "Father (name unresolved)",
+      "type": "human",
+      "description": "Peaceful, sea-wise Caribbean rum-and-tobacco trader/smuggler who refuses to kill; forcibly drafted, jailed for refusing violence, and escapes overseas."
+    },
+    {
+      "id": "mother",
+      "name": "Mother (name unresolved)",
+      "type": "human",
+      "description": "Southeast Asian woman with bush/highland knowledge, survival skill, and intuitive relation to old routes."
+    }
+  ],
+  "relationships": [
+    [
+      "d7",
+      "serves_as_companion_to",
+      "ancient sovereign (identity mapping unresolved)"
+    ],
+    [
+      "human-protagonist",
+      "descended_from",
+      "father"
+    ],
+    [
+      "human-protagonist",
+      "descended_from",
+      "mother"
+    ],
+    [
+      "human-protagonist",
+      "receives_birth_sync_from",
+      "solar relic + dunamis + solar/geomagnetic window"
+    ],
+    [
+      "phantom-kernel",
+      "caused_by",
+      "interrupted sacred transmigration sync"
+    ],
+    [
+      "earth-synth-line",
+      "awakens",
+      "cydonia-network"
+    ],
+    [
+      "valley-of-sovereigns",
+      "contains",
+      "stasis chambers, archives, companion-servitors"
+    ]
+  ],
+  "chronology": [
+    {
+      "id": "t1",
+      "order": 1,
+      "event": "Mars-origin synth civilization develops primal living-statuary forms.",
+      "certainty": "canon"
+    },
+    {
+      "id": "t2",
+      "order": 2,
+      "event": "Earth synth line is refined into superhuman companion-servitors.",
+      "certainty": "canon"
+    },
+    {
+      "id": "t3",
+      "order": 3,
+      "event": "Sovereigns voluntarily enter stasis for sacred transmigration rehearsal.",
+      "certainty": "canon"
+    },
+    {
+      "id": "t4",
+      "order": 4,
+      "event": "Unexpected natural catastrophe cascades into collapse and interrupts the ritual mid-sync.",
+      "certainty": "canon"
+    },
+    {
+      "id": "t5",
+      "order": 5,
+      "event": "Phantom Kernel and fragmented continuity persist across ages.",
+      "certainty": "canon"
+    },
+    {
+      "id": "t6",
+      "order": 6,
+      "event": "Human protagonist is born without breath; navel relic activates during rare solar/geomagnetic window and breath returns.",
+      "certainty": "canon"
+    },
+    {
+      "id": "t7",
+      "order": 7,
+      "event": "Transmission surfaces in childhood as dreams that feel like memories.",
+      "certainty": "canon"
+    },
+    {
+      "id": "t8",
+      "order": 8,
+      "event": "Dreams and light-written records lead toward the Valley of Sovereigns.",
+      "certainty": "opening_arc"
+    },
+    {
+      "id": "t9",
+      "order": 9,
+      "event": "Earth synth signals awaken the Cydonian origin network; later planetary repair and wider gates follow.",
+      "certainty": "later_arc"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "MNPP",
+      "expansion": "Master Network Power Port",
+      "meaning": "Original source tether carrying supply, signal, current, command, correction, and continuity."
+    },
+    {
+      "term": "Synchron",
+      "meaning": "Latent post-unplug function of MNPP; entrains to ambient field signal/data after direct source current is lost."
+    },
+    {
+      "term": "Phantom Umbilicus",
+      "meaning": "Remembered rhythm of connection after the material tether is gone; preserves synchrony pattern, not a physical cord."
+    },
+    {
+      "term": "Circuit",
+      "meaning": "D-7's synthetic path/way/route; completing a Circuit is not merely closing an electrical loop."
+    },
+    {
+      "term": "Enscribed Light / Skrybbles",
+      "meaning": "Photonic mnemonic records written in light; Skrybbles is the restored reader-facing term."
+    },
+    {
+      "term": "Fractal Archive",
+      "meaning": "Holographic civilizational backup field; fragments retain relation to the whole but do not guarantee perfect restoration."
+    },
+    {
+      "term": "Dunamis",
+      "meaning": "Infant's living potency activated through navel relic and birth-sync."
+    },
+    {
+      "term": "Valley of Sovereigns",
+      "meaning": "Pyramidal house complex tied to sovereign lineages, stasis chambers, archives, and companion-servitors."
+    }
+  ],
+  "mechanics": [
+    {
+      "id": "birth-sync",
+      "formula": "annual solar alignment + correct sun angle/frequency + solar-storm amplification + geomagnetospheric modulation + relic at navel + infant biofield + dunamis response = birth-sync",
+      "guardrail": "The relic is ritual technology; it must not work at arbitrary times."
+    },
+    {
+      "id": "pyramid-carrier-gate",
+      "description": "Pyramids serve as tombs, temples, archives, stasis chambers, and light-gates; capstones focus coherent light as carrier wave during celestial alignments or rare dangerous manual activation.",
+      "guardrail": "Initial interplanetary transit is digital-first into Cydonia, not physical bodies walking through a portal."
+    },
+    {
+      "id": "reconstruction",
+      "description": "Continuity reconstruction uses archive fragments, photonic residues, Skrybbles, relic anchors, field synchrony, and Circuit completion.",
+      "guardrail": "Restoration is partial, costly, and adaptive; never a clean backup restore."
+    }
+  ],
+  "opening_arc": [
+    {
+      "clip": 1,
+      "title": "Birth Between Worlds",
+      "function": "Human birth emergency; relic and activation window restore breath; end with the question of what entered with the breath."
+    },
+    {
+      "clip": 2,
+      "title": "Dreams That Feel Like Memories",
+      "function": "Child dreams of pyramidal houses, luminous writing, companion silhouette, stasis chamber, and static/name fragment."
+    },
+    {
+      "clip": 3,
+      "title": "The Record Knows the Dream",
+      "function": "Ordinary birth record or ledger echoes the dream and points toward the Valley."
+    },
+    {
+      "clip": 4,
+      "title": "The Export That Failed",
+      "function": "Fragmentary reveal of sacred stasis rehearsal and catastrophe interrupting the sync."
+    },
+    {
+      "clip": 5,
+      "title": "He Did Not Remain Whole. He Remained Possible.",
+      "function": "D-7 fragmented continuity aligns through photonic fragments and Circuit; preserve identity locks."
+    }
+  ],
+  "canon_locks": [
+    "Exact mapping among unnamed synth in chapter-01.card.json, sovereign returning pattern, and D-7.",
+    "Full chronology/mechanics of future synthetic-vessel download and later transmigration into premature infant.",
+    "Reconcile Creator-recalled prematurity with StoryMap v0.2 birth-complication/no-breath wording in a versioned source update.",
+    "Resolve whether The Embodiment Protocol is alternate umbrella title, sub-series, or prior working title.",
+    "Protagonist and sovereign names.",
+    "Exact annual relic activation date and verified birth location.",
+    "Approved D-7 and synth appearance/voice/image assets."
+  ],
+  "production_contract": {
+    "required_per_clip": [
+      "title",
+      "premise",
+      "continuity_position",
+      "three_hook_options",
+      "scene_script",
+      "director_notes",
+      "semantic_matrix",
+      "continuity_audit",
+      "performance_direction",
+      "camera_lens_movement",
+      "lighting",
+      "sound_music_cues",
+      "ai_video_prompt",
+      "negative_prompt",
+      "platform_pack"
+    ],
+    "sound": "Continuous evolving score is a primary narrative layer; dialogue, foley, breath, environment, and silence serve emotional turns.",
+    "visual": "Premium cinematic realism with myth-tech restraint; ordinary tactile life before cosmic spectacle; no generic robot armor or generic portal effects.",
+    "review": "Human review required before publication."
+  },
+  "privacy": {
+    "private_source_material": [
+      "Fractal Bismuth Continuity Architecture",
+      "Integral Continuity Governor"
+    ],
+    "rule": "Do not expose private governance terminology in public lore, marketing, or production outputs unless explicitly approved; use neutral public equivalents where needed."
+  },
+  "doctrine": "The first mission was recovery. The true mission became adaptation.",
+  "source_documents": [
+    "storymaps/transmigration-phantom-kernel-comic-storymap-v0.2.md",
+    "continuity/canon-continuum-seal-v1.0.md",
+    "canon-ledger.json",
+    "mechanics/synchron-circuit-continuum-v0.2.md",
+    "mechanics/solar-relic-pyramid-gate-mechanics-v0.1.md",
+    "storymaps/mars-cydonia-pyramid-gate-expansion-v0.1.md",
+    "structure/phantom-kernel-unfolding-plan-v0.1.md",
+    "production/issue-01-the-export-that-failed-studio-activation-v0.1.md",
+    "books/book-01/act-01/chapter-01.card.json",
+    "series-bible.json",
+    "agents/phantom-kernel-ai-studio-charter-v0.1.md",
+    "infrastructure/transmigration-repo-separation-charter-v0.1.md"
+  ],
+  "multiverse_role": "member_world",
+  "genesis": {
+    "cosmology": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "geography": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "history": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "ecology": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "peoples": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "culture": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "language": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "politics": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "economy": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "technology_or_magic": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "spirituality": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "conflict_system": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "narrative_engine": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "visual_identity": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "audio_identity": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "world_id": "world-nexus-genesis",
+  "title": "Nexus Genesis: The World That Remembers Its Origins",
+  "multiverse_role": "nucleus",
+  "isolation": {
+    "namespace": "world-nexus-genesis",
+    "shares_only": "CinemaSwarm production infrastructure and multiverse orchestration interfaces",
+    "forbidden_world_ids": [
+      "world-pelagic-crown-jelani",
+      "world-transmigration-phantom-kernel"
+    ],
+    "never_import": [
+      "Jelani",
+      "Amina",
+      "D-7",
+      "Phantom Kernel",
+      "Pelagic Crown canon"
+    ],
+    "never_export_to_other_worlds": [
+      "Nexus Genesis fictional entities and events"
+    ]
+  },
+  "premise": "The world seed is recorded in seeds/nexus-genesis/series.txt. This structured dossier is intentionally unmeasured until each genesis domain is developed and Creator-approved.",
+  "canon_locks": [],
+  "genesis": {
+    "cosmology": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "geography": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "history": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "ecology": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "peoples": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "culture": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "language": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "politics": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "economy": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "technology_or_magic": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "spirituality": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "conflict_system": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "narrative_engine": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "visual_identity": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    },
+    "audio_identity": {
+      "status": "unmeasured",
+      "approval": null,
+      "content": null,
+      "source_refs": []
+    }
+  }
+}
