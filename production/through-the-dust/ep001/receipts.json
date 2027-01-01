@@ -61,5 +61,14 @@
     "artifact": "studio-ui/public/production/through-the-dust/ep001-timing-preview.mp4",
     "sha256": "2259ad2dea927582b98dd8e423858c7e9185383e567b84c96ec73896ba531999",
     "verifier": "local-production-slice-v1"
+  },
+  {
+    "nodeId": "world-through-the-dust-duat/duat-s1-e001/canon-approval",
+    "inputHash": "f16d163c5ef027397f152d2c5e3b36c28c262a69a61932192d36f427c2800219",
+    "kind": "human-approval",
+    "status": "verified",
+    "artifact": "studio-ui/src/seeds/duat-ep001-canon-decision.json",
+    "sha256": "dbccc8e89830d748f220a54a611f31396fef973b0b6e2c640c37c295cb262cea",
+    "verifier": "local-production-slice-v1"
   }
 ]

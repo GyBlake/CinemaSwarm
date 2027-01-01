@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "decisionId": "DUAT-EP001-CANON-20261231",
+  "worldId": "world-through-the-dust-duat",
+  "episodeId": "duat-s1-e001",
+  "selection": "native-studio",
+  "alternateDisposition": "retained-noncanonical-draft",
+  "status": "creator-authorized",
+  "authority": "CinemaSwarm creator (user authorization in conversation)",
+  "recordedAt": "2027-01-01T02:17:45.426Z",
+  "authorizationText": "Authorized",
+  "authorizationContext": "Response to recommendation to retain the native Studio EP001 royal-chamber opening, aligned with six-shot storyboard and EP002 continuity.",
+  "revisionSha256": "2732ab9ddc2560ca9fd015d98c6e453bcf913996f6a3928b29e3c36c0e047251",
+  "scope": "Narrative-version selection only. No specialist, art, audio, game, final master, publication, or paid generation authorization.",
+  "priorCommit": "538fde89d01d31055f3ab7d452bd3c3d2d3f0eec"
+}

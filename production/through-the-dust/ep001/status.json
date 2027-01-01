@@ -12,14 +12,22 @@
     "verifiedPublishedEpisodes": 0
   },
   "episode": "duat-s1-e001",
-  "issues": [
-    "alternate-script-requires-reconciliation"
-  ],
+  "issues": [],
   "scriptVariants": {
     "studio": "duat-script-seed-v1.js#EP001",
     "alternate": "seeds/through-the-dust-duat/scripts/season-1/EP001-the-last-breath.md"
   },
-  "note": "Draft coverage only; no final media.",
+  "canonDecision": {
+    "selection": "native-studio",
+    "revisionSha256": "2732ab9ddc2560ca9fd015d98c6e453bcf913996f6a3928b29e3c36c0e047251",
+    "recordedAt": "2027-01-01T02:17:45.426Z"
+  },
+  "historicalReview": {
+    "status": "research-prepared-specialist-signoff-pending",
+    "dossier": "production/through-the-dust/ep001/historical-review-dossier.md",
+    "mediaPreflight": "production/through-the-dust/ep001/media-preflight.md"
+  },
+  "note": "Creator selection and draft coverage only; no final media.",
   "gateState": [
     {
       "id": "world-through-the-dust-duat/duat-s1-e001/source",
@@ -88,18 +96,18 @@
       "id": "world-through-the-dust-duat/duat-s1-e001/canon-approval",
       "stage": "canon-approval",
       "kind": "human-approval",
-      "status": "blocked",
-      "reason": "Reconcile alternate screenplay with Studio draft before canon lock",
-      "inputHash": "9931573aa0cb7ed3e530465bda84641a7efe765851763a6f23a4b8270312ce82",
-      "receiptHash": null
+      "status": "verified",
+      "reason": null,
+      "inputHash": "f16d163c5ef027397f152d2c5e3b36c28c262a69a61932192d36f427c2800219",
+      "receiptHash": "d1b8a6c2ec8b04562a0ad57ef1ea25f8c843365180c53452e1bd8c302ead7ef1"
     },
     {
       "id": "world-through-the-dust-duat/duat-s1-e001/historical-qa",
       "stage": "historical-qa",
       "kind": "specialist-approval",
-      "status": "waiting",
-      "reason": "Dependency not verified",
-      "inputHash": "de7a028c08b8648c9b547ae4c7a0d5ae35cd193a072b9bf349aa71bf9e7f9ece",
+      "status": "ready",
+      "reason": null,
+      "inputHash": "7e78a3aef3a2b4e917f5e408e56ee588e0305f4c11633d501896b465429d938f",
       "receiptHash": null
     },
     {
@@ -169,9 +177,9 @@
       "id": "world-through-the-dust-duat/duat-s1-e001/game-adaptation",
       "stage": "game-adaptation",
       "kind": "interactive-build",
-      "status": "waiting",
-      "reason": "Dependency not verified",
-      "inputHash": "b0dc1d17cef4f5b256efc53ff0a695289a8b848827360e2b8c712a63f4de0064",
+      "status": "ready",
+      "reason": null,
+      "inputHash": "83c1eada1eb7510c9be3893f76cf4be108f8566196580355da46c81f0101ae8a",
       "receiptHash": null
     }
   ],

@@ -56,3 +56,19 @@ test("cycles, missing nodes, duplicate IDs fail closed",async()=>{
   await assert.rejects(evaluateGraph([node("A",["X"])]),/Missing dependency/);
   await assert.rejects(evaluateGraph([node("A"),node("A")]),/duplicate/);
 });
+
+test("creator authorization matches only its exact narrative revision and world", async()=>{
+  const {resolveCanonDecision,canonRevisionPayload,hashValue}=await import("./production-engine.js");
+  const m=compileEstate(workspace,"w",{sourceInventory:inventory,packetModules:[packet]}).manifests[0];
+  const decision={schemaVersion:1,status:"creator-authorized",worldId:"w",episodeId:"ep",
+    selection:"native-studio",alternateDisposition:"retained-noncanonical-draft",
+    recordedAt:"2026-12-31T00:00:00Z",authority:"Creator",revisionSha256:await hashValue(canonRevisionPayload(m))};
+  assert.equal(await resolveCanonDecision(m,decision),decision);
+  assert.equal(buildProductionGraph(m,{canonDecision:decision}).find(n=>n.stage==="canon-approval").blocker,null);
+  for(const revised of [{...m,episodeId:"other"},{...m,script:{...m.script,text:"Changed"}},
+    {...m,shots:[{...m.shots[0],shot:"Revised"}]},{...m,inventory:{...m.inventory,alternateScript:{path:"new"}}}]){
+    assert.equal(await resolveCanonDecision(revised,decision),null);
+    assert.ok(buildProductionGraph(revised).find(n=>n.stage==="canon-approval").blocker);
+  }
+  assert.equal(await resolveCanonDecision(m,{...decision,status:"pending"}),null);
+});

@@ -100,3 +100,8 @@ No silent retcons. Each change records: canon ID, old statement, new statement, 
 - EP 004's sensory restoration is a dramatic rendering of ritual symbolism, not a literal medical event.
 - EP 005's ba/ka personifications are explanatory devices; episode-level source notes must distinguish visual metaphor from ancient representation.
 - The daughter's voice and the family-memory flash must remain consistent until a later approved reveal.
+
+## Creator decision — EP001 opening (2026-12-31 EST)
+- **Native Studio narrative selected:** cup in the royal chamber, motionless body, Pharaoh's perception, ba apparition, Henu introduced, threshold visible but closed. This agrees with the six-shot native storyboard and EP002 handoff.
+- The standalone feast opening remains preserved as a noncanonical alternative draft; it is not deleted or consumed as the approved EP001 source.
+- Scope: creator approval of the narrative choice only, bound to the exact compiled revision in `studio-ui/src/seeds/duat-ep001-canon-decision.json`. Historical/specialist, material culture, character art, audio, game, and final-media approvals remain separate.

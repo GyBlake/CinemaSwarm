@@ -4,7 +4,8 @@ import { getWorkspacePreference, initializeDatabase, readWorkspace, rebuildWorld
 import { createWorkspaceBackup, restoreWorkspaceBackup } from "./backup.js";
 import { unpackStudioAssetPack } from "./asset-pack.js";
 import { scopeWorkspaceToWorld } from "./world-scope.js";
-import { compileEstate, buildProductionGraph } from "./production-engine.js";
+import { compileEstate, buildProductionGraph, resolveCanonDecision } from "./production-engine.js";
+import DUAT_EP001_CANON_DECISION from "./seeds/duat-ep001-canon-decision.json";
 import { DUAT_SOURCE_INVENTORY, DUAT_PACKET_MODULES } from "./seeds/duat-production-registry.generated.js";
 import { MEDIA_TASKS, buildMediaBrief, formatHiggsfieldHandoff } from "./media-engine.js";
 import { NAV, NAV_GROUPS, PAGE_DESCRIPTIONS, PRODUCTION_MAP_DEPENDENCIES, PRODUCTION_MAP_NODES, PRODUCTION_MAP_STAGES, CINEMASWARM_CANONICAL_WORLDS, ROUTES, pageFromPath, pathForPage } from "./navigation.js";
@@ -1255,6 +1256,23 @@ function CloudWorkspace({
   </>;
 }
 
+function CanonDecisionStatus({manifest}) {
+  const [check,setCheck] = useState(null);
+  useEffect(()=>{
+    let active=true;
+    resolveCanonDecision(manifest,DUAT_EP001_CANON_DECISION).then(decision=>{
+      if(active)setCheck({manifest,decision});
+    }).catch(()=>{if(active)setCheck({manifest,decision:null});});
+    return ()=>{active=false;};
+  },[manifest]);
+  const decision=check?.manifest===manifest?check.decision:null;
+  const issues=manifest.issues.filter(x=>!(decision && x==="alternate-script-requires-reconciliation"));
+  return <>
+    {decision && <p><strong>Creator-approved native screenplay revision.</strong> Alternate retained as noncanonical draft. Historical specialist review and media approvals remain pending.</p>}
+    {manifest.episodeId===DUAT_EP001_CANON_DECISION.episodeId && !decision && <p>Recorded creator selection requires verification against this exact workspace revision.</p>}
+    <p>{issues.length?issues.join(" · "):"No structural planning gaps identified. Approval and media gates remain separate."}</p>
+  </>;
+}
 function ProductionPlanning({ data, activeWorld }) {
   const [selected, setSelected] = useState("");
   if (activeWorld?.id !== "world-through-the-dust-duat") return null;
@@ -1264,7 +1282,7 @@ function ProductionPlanning({ data, activeWorld }) {
   const c = estate.coverage;
   return <section className="production-map-shell" aria-label="Production evidence">
     <div className="production-map-toolbar"><div className="production-map-title"><h2>Source-to-delivery planning</h2><p>Draft coverage and unresolved dependencies; no media or approval is inferred.</p></div>
-    <button className="button-secondary" onClick={()=>downloadText(JSON.stringify({manifest:m,graph:buildProductionGraph(m)},null,2),m.episodeId+"-production-manifest.json","application/json")}>Export episode manifest</button></div>
+    <button className="button-secondary" onClick={async()=>{const canonDecision=await resolveCanonDecision(m,DUAT_EP001_CANON_DECISION);downloadText(JSON.stringify({manifest:m,graph:buildProductionGraph(m,{canonDecision})},null,2),m.episodeId+"-production-manifest.json","application/json");}}>Export episode manifest</button></div>
     <div className="production-map-summary">
       <div><b>{c.scripts}/{c.episodes}</b><span>script drafts</span></div>
       <div><b>{c.structuredPackets}/{c.episodes}</b><span>structured packets</span></div>
@@ -1272,7 +1290,7 @@ function ProductionPlanning({ data, activeWorld }) {
       <div><b>{c.textualPanels}</b><span>textual panels</span></div>
     </div>
     <label>Episode <select value={m.episodeId} onChange={e=>setSelected(e.target.value)}>{estate.manifests.map(x=><option key={x.episodeId} value={x.episodeId}>EP{String(x.number).padStart(3,"0")} · {x.title}</option>)}</select></label>
-    <p>{m.issues.length ? m.issues.join(" · ") : "No structural planning gaps identified. Approval and media gates remain separate."}</p>
+    <CanonDecisionStatus manifest={m} />
     {m.number === 1 && <p><a href="/production/through-the-dust/ep001-timing-preview.mp4" target="_blank" rel="noreferrer">Watch EP001 silent textual timing preview (85 seconds)</a> · Draft, not final cinematic media.</p>}
   </section>;
 }

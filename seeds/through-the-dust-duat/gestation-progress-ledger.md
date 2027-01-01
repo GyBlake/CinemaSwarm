@@ -1708,3 +1708,8 @@
 - Produced and decoded an 85-second 1280×720, six-shot silent textual timing preview from the native Studio draft. Seven draft/preview stages have local receipts; canon approval is blocked; nine downstream stages wait.
 - EP001 alternate source branch differs from native opening. Preserve both; no canon selection or historical approval implied by preview. No paid generation, dialogue, score, final master, game build, or publication performed.
 - See `docs/gestation-engine.md` and `production/through-the-dust/ep001/status.json` for reproducibility and stage evidence.
+
+### 2026-12-31 EST — Creator authorization / EP001 source resolution
+- Creator authorized the native Studio branch of EP001; preserved the alternate standalone draft as noncanonical. Recorded a revision-bound decision in the Studio seed and canonical registry; no specialist or media approval implied.
+- Prepared EP001 specialist-review dossier with dated New Kingdom material witnesses and a separate Ptolemaic chapter 89 text; exact historical art frame and independent review remain open.
+- Prepared six-shot media preflight, including formerly unregistered physician/attendant roles and score/SFX handoffs. No generated media or spending.

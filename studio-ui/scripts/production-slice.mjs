@@ -2,7 +2,7 @@
 // Run from anywhere: node studio-ui/scripts/production-slice.mjs [--inspect]
 import "fake-indexeddb/auto";
 import { initializeDatabase } from "../src/db.js";
-import { compileEstate, buildProductionGraph, dispatchReady, evaluateGraph } from "../src/production-engine.js";
+import { compileEstate, buildProductionGraph, dispatchReady, evaluateGraph, resolveCanonDecision, hashValue } from "../src/production-engine.js";
 import { DUAT_PACKET_MODULES, DUAT_SOURCE_INVENTORY } from "../src/seeds/duat-production-registry.generated.js";
 import { readFile, writeFile, mkdir, mkdtemp, rm } from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -22,7 +22,10 @@ const data=await initializeDatabase();
 const estate=compileEstate(data,"world-through-the-dust-duat",{sourceInventory:DUAT_SOURCE_INVENTORY,packetModules:DUAT_PACKET_MODULES});
 const m=estate.manifests.find(x=>x.number===1);
 if(estate.manifests.length!==150 || [1,2,3].some(n=>estate.manifests.filter(x=>x.season===n).length!==50))throw Error("Scope violation");
-const graph=buildProductionGraph(m);
+const decisionPath="studio-ui/src/seeds/duat-ep001-canon-decision.json";
+const decision=await readFile(abs(decisionPath),"utf8").then(JSON.parse).catch(e=>{if(e.code==="ENOENT")return null;throw e;});
+const canonDecision=await resolveCanonDecision(m,decision);
+const graph=buildProductionGraph(m,{canonDecision});
 const planStages=new Set(["source","world","season","script","storyboard","packet"]);
 const previewNode=graph.find(n=>n.stage==="timing-preview");
 const receiptFile=stage=>out+"/evidence/"+stage+".json";
@@ -35,14 +38,20 @@ function probe(file){
 const expectedPreviewDuration=85;
 async function verifyEvidence(r,node){
   try{
-    // This runner can verify only planning receipts and a text-card timing preview.
-    // Approval or media-provider receipts require separate trusted adapters.
+    // This runner verifies draft planning, the timing preview and the recorded creator selection.
+    // Specialist sign-off and media-provider receipts require separate trusted adapters.
     if(r.verifier!=="local-production-slice-v1")return false;
     if(planStages.has(node.stage)){
       if(r.artifact!==receiptFile(node.stage))return false;
       if(node.stage==="source")await validateSource();
       const v=JSON.parse(await readFile(abs(r.artifact),"utf8"));
       if(v.nodeId!==r.nodeId || v.inputHash!==r.inputHash || v.kind!==r.kind || v.status!=="draft-evidence-only")return false;
+    }else if(node.stage==="canon-approval"){
+      if(r.artifact!==decisionPath || !canonDecision)return false;
+      const recorded=JSON.parse(await readFile(abs(decisionPath),"utf8"));
+      const matched=await resolveCanonDecision(m,recorded);
+      if(!matched || await hashValue(matched)!==await hashValue(node.input.decision))return false;
+      await validateSource();
     }else if(node.id===previewNode.id){
       if(r.artifact!==preview)return false;
       const p=probe(abs(preview));
@@ -52,7 +61,7 @@ async function verifyEvidence(r,node){
   }catch{return false;}
 }
 const proof=async(n,artifact)=>({nodeId:n.id,inputHash:n.inputHash,kind:n.kind,status:"verified",artifact,sha256:await bytesHash(artifact),verifier:"local-production-slice-v1"});
-const summary=()=>({coverage:estate.coverage,episode:m.episodeId,issues:m.issues,scriptVariants:{studio:"duat-script-seed-v1.js#EP001",alternate:m.inventory.alternateScript.path},note:"Draft coverage only; no final media."});
+const summary=()=>({coverage:estate.coverage,episode:m.episodeId,issues:m.issues.filter(x=>!(canonDecision&&x==="alternate-script-requires-reconciliation")),scriptVariants:{studio:"duat-script-seed-v1.js#EP001",alternate:m.inventory.alternateScript.path},canonDecision:canonDecision?{selection:canonDecision.selection,revisionSha256:canonDecision.revisionSha256,recordedAt:canonDecision.recordedAt}:null, historicalReview:{status:"research-prepared-specialist-signoff-pending",dossier:out+"/historical-review-dossier.md",mediaPreflight:out+"/media-preflight.md"},note:"Creator selection and draft coverage only; no final media."});
 async function validateSource(){
   for(const [p,hash] of [[m.inventory.consolidatedScript,m.inventory.consolidatedSha256],[m.inventory.alternateScript.path,m.inventory.alternateScript.sha256],[m.inventory.packetDocument.path,m.inventory.packetDocument.sha256]]){
     if(await bytesHash(p)!==hash)throw Error("Source revision mismatch: "+p);
@@ -100,6 +109,7 @@ if(process.argv.includes("--inspect")){
     return proof(n,receiptFile(stage));
   };
   handlers["timing-preview"]=async n=>{await renderPreview();return proof(n,preview);};
+  if(canonDecision)handlers["canon-approval"]=async n=>proof(n,decisionPath);
   const result=await dispatchReady(graph,receipts,handlers,verifyEvidence, async checkpoint=>writeJSON(receiptPath,checkpoint));
   await writeJSON(receiptPath,result.receipts);
   await writeJSON(out+"/status.json",{...summary(),gateState:result.state,failures:result.failures});

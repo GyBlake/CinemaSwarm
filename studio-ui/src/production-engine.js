@@ -104,7 +104,20 @@ export const STAGES = [
   ["delivery", ["archive"], "publication-receipt"],
   ["game-adaptation", ["canon-approval"], "interactive-build"]
 ];
-export function buildProductionGraph(manifest) {
+// The creator's selection applies only to the exact native narrative revision.
+export const canonRevisionPayload = m => ({
+  worldId:m.worldId, episodeId:m.episodeId, world:m.worldContract, season:m.seasonContract,
+  inventory:m.inventory, script:m.script, shots:m.shots, packet:m.packet, continuity:m.continuity
+});
+export async function resolveCanonDecision(manifest, decision) {
+  if (!decision || decision.schemaVersion!==1 || decision.status!=="creator-authorized" ||
+      decision.worldId!==manifest.worldId || decision.episodeId!==manifest.episodeId ||
+      decision.selection!=="native-studio" || decision.alternateDisposition!=="retained-noncanonical-draft" ||
+      !nonempty(decision.recordedAt) || !nonempty(decision.authority) ||
+      !sha.test(decision.revisionSha256) || decision.revisionSha256!==await hashValue(canonRevisionPayload(manifest))) return null;
+  return decision;
+}
+export function buildProductionGraph(manifest, {canonDecision = null} = {}) {
   // All stage inputs are scoped to this exact episode. Upstream receipt hashes
   // make downstream receipts stale when their approved inputs change.
   const id = stage => manifest.worldId + "/" + manifest.episodeId + "/" + stage;
@@ -112,10 +125,10 @@ export function buildProductionGraph(manifest) {
     id:id(stage), stage, dependencies:deps.map(id), kind,
     input:stage==="source"?manifest.inventory:stage==="world"?manifest.worldContract:stage==="season"?manifest.seasonContract:stage==="script"?manifest.script:
       stage==="storyboard"?manifest.shots:stage==="packet"?{packet:manifest.packet,continuity:manifest.continuity,source:manifest.source,cues:manifest.cues,assets:manifest.assetDependencies}:
-      stage==="canon-approval"?{issues:manifest.issues,source:manifest.inventory}: {worldId:manifest.worldId,episodeId:manifest.episodeId,number:manifest.number,season:manifest.season,runtime:manifest.runtimeTarget},
+      stage==="canon-approval"?{issues:manifest.issues,source:manifest.inventory,decision:canonDecision}: {worldId:manifest.worldId,episodeId:manifest.episodeId,number:manifest.number,season:manifest.season,runtime:manifest.runtimeTarget},
     blocker:stage==="source" && !manifest.inventory ? "Source inventory is missing" :
       stage==="packet" && manifest.issues.some(x=>x!=="alternate-script-requires-reconciliation") ? manifest.issues.join("; ") :
-      stage==="canon-approval" && manifest.issues.includes("alternate-script-requires-reconciliation") ? "Reconcile alternate screenplay with Studio draft before canon lock" : null
+      stage==="canon-approval" && !canonDecision ? (manifest.issues.includes("alternate-script-requires-reconciliation") ? "Reconcile alternate screenplay with Studio draft before canon lock" : "Creator canon approval required") : null
   }));
 }
 
